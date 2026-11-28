@@ -2,9 +2,11 @@
 
 One file per analysed repository: `rules/<repo_id>.yaml`.
 
-`codexray decisions propose` writes a proposal into the run folder. A person reviews it,
-sets `reviewed: true` on the rules that are right, and commits the result here. Only
-reviewed rules can produce a finding. The record is `Decision` in
+`codexray decisions propose` writes the proposals into the run folder: `proposals.yaml`
+in this format, and `proposals.json` with each source's outcome and a dry run of every
+checkable proposal against the map (links it applies to, exceptions, examples). A person
+reviews them, sets `reviewed: true` on the rules that are right, and commits the result
+here. Only reviewed rules can produce a finding. The record is `Decision` in
 `src/codexray/core/contracts.py`; the shapes and sources are in spec.md §9.1.
 
 ```yaml

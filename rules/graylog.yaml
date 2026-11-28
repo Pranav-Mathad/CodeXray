@@ -1,0 +1,49 @@
+- id: graylog/datanode-packages-private
+  statement: Data Node packages (org.graylog.datanode) must not be used outside the data-node module.
+  shape: forbid
+  args:
+    from: '!M:data-node'
+    to: path:*/org/graylog/datanode/*
+  source:
+    kind: enforced
+    path: pom.xml
+    lines:
+    - 1243
+    - 1252
+  scope:
+    modules_covered: 102
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: graylog/no-permissions-mixin-import
+  statement: Web interface code must not import `util/PermissionsMixin`; use the `usePermissions` hook
+    from `hooks/usePermissions` instead.
+  shape: forbid
+  args:
+    from: path:graylog2-web-interface/*
+    to: path:graylog2-web-interface/src/util/PermissionsMixin*
+  source:
+    kind: enforced
+    path: graylog2-web-interface/packages/eslint-config-graylog/index.js
+    lines:
+    - 225
+    - 228
+  scope:
+    modules_covered: 27
+  exceptions_allowed:
+  - from: graylog2-web-interface/src/components/users/StartpageFormGroup.tsx
+    to: graylog2-web-interface/src/util/PermissionsMixin.ts
+    source:
+      path: graylog2-web-interface/src/components/users/StartpageFormGroup.tsx
+      lines:
+      - 35
+      - 35
+  - from: graylog2-web-interface/src/hooks/usePermissions.ts
+    to: graylog2-web-interface/src/util/PermissionsMixin.ts
+    source:
+      path: graylog2-web-interface/src/hooks/usePermissions.ts
+      lines:
+      - 21
+      - 21
+  proposed_by: ai
+  reviewed: true

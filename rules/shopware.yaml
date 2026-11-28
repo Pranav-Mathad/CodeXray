@@ -1,0 +1,1117 @@
+- id: shopware/admin-modules-independent
+  statement: Administration module code stays independent and does not import directly from another module;
+    it communicates through registered services, repositories, routes, stores, or shared app/core code.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: coding-guidelines/administration/architecture.md
+    lines:
+    - 11
+    - 11
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/administration-not-depend-on-bundles
+  statement: Classes in the Shopware\Administration namespace must not depend on classes in the Shopware\Elasticsearch
+    or Shopware\Storefront namespaces.
+  shape: forbid
+  args:
+    from: path:src/Administration/*.php
+    to:
+    - path:src/Elasticsearch/*.php
+    - path:src/Storefront/*.php
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php
+    lines:
+    - 25
+    - 35
+  scope:
+    modules_covered: 8
+  exceptions_allowed: []
+  proposed_by: hand
+  reviewed: true
+- id: shopware/app-feature-storage-entry-point
+  statement: Consumers read manifest-declared app features only through AppFeatureStorage, while feature
+    owners implement the AppFeatureConfig and AppFeatureDefinition contracts in Shopware\Core\Framework\App\Feature.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-07-13-app-feature-storage.md
+    lines:
+    - 1
+    - 155
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/attributes-only-in-glue-code
+  statement: Symfony autowiring attributes should only be used in framework glue code such as controllers
+    and commands, so that domain code is not coupled too closely to Symfony.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/_superseded/2023-05-16-symfony-dependency-management.md
+    lines:
+    - 26
+    - 26
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: false
+- id: shopware/base-context-factory-internal
+  statement: The BaseSalesChannelContextFactory and BaseSalesChannelContext are marked @internal and are
+    not intended for use by extensions.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2022-03-25-base-context-factory.md
+    lines:
+    - 1
+    - 120
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/core-never-imports-app-module
+  statement: Administration core code must never depend on app or module code; dependencies flow Modules
+    → App → Core only.
+  shape: forbid
+  args:
+    from: M:src/Administration/Resources/app/administration/src/core
+    to:
+    - path:src/Administration/Resources/app/administration/src/app/*
+    - path:src/Administration/Resources/app/administration/src/module/*
+  source:
+    kind: written
+    path: src/Administration/Resources/app/administration/src/core/AGENTS.md
+    lines:
+    - 7
+    - 11
+  scope:
+    modules_covered: 10
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/core-not-depend-on-bundles
+  statement: Classes in the Shopware\Core namespace must not depend on classes in the Shopware\Administration,
+    Shopware\Elasticsearch or Shopware\Storefront namespaces.
+  shape: forbid
+  args:
+    from: path:src/Core/*.php
+    to:
+    - path:src/Administration/*.php
+    - path:src/Elasticsearch/*.php
+    - path:src/Storefront/*.php
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php
+    lines:
+    - 37
+    - 49
+  scope:
+    modules_covered: 18
+  exceptions_allowed:
+  - from: src/Core/Content/Cookie/Service/CookieProvider.php
+    to: src/Storefront/Framework/Cookie/CookieProviderInterface.php
+    source:
+      path: src/Core/Content/Cookie/Service/CookieProvider.php
+      lines:
+      - 47
+      - 47
+  - from: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Internal/InternalClassRule.php
+    to: src/Storefront/Controller/StorefrontController.php
+    source:
+      path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Internal/InternalClassRule.php
+      lines:
+      - 211
+      - 211
+  - from: src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php
+    to: src/Elasticsearch/Product/ElasticsearchProductException.php
+    source:
+      path: src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php
+      lines:
+      - 1028
+      - 1035
+  - from: src/Core/Framework/Script/Api/ScriptResponseFactoryFacade.php
+    to: src/Storefront/Controller/ScriptController.php
+    source:
+      path: src/Core/Framework/Script/Api/ScriptResponseFactoryFacade.php
+      lines:
+      - 30
+      - 30
+  - from: src/Core/Framework/Script/Api/ScriptResponseFactoryFacadeHookFactory.php
+    to: src/Storefront/Controller/ScriptController.php
+    source:
+      path: src/Core/Framework/Script/Api/ScriptResponseFactoryFacadeHookFactory.php
+      lines:
+      - 24
+      - 24
+  - from: src/Core/System/Snippet/SnippetFileHandler.php
+    to: src/Administration/Administration.php
+    source:
+      path: src/Core/System/Snippet/SnippetFileHandler.php
+      lines:
+      - 67
+      - 80
+  proposed_by: ai
+  reviewed: true
+- id: shopware/core-uses-canonical-class-names
+  statement: Core code uses only the canonical name of a moved class and does not introduce new references
+    to its previous class name.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-09-16-use-runtime-aliases-for-moved-php-classes.md
+    lines:
+    - 24
+    - 27
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/core-uses-canonical-class-names-2
+  statement: Core code must reference a moved class by its canonical name, and the previous class name
+    must not become a new Core source reference.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: coding-guidelines/core/feature-flags.md
+    lines:
+    - 235
+    - 237
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/deprecated-code-not-called
+  statement: Deprecated code must not be called anywhere in the code basis while the corresponding feature
+    flag is active.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/_superseded/2021-01-21-deprecation-strategy.md
+    lines:
+    - 1
+    - 195
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: false
+- id: shopware/deprecated-services-need-removal-tag
+  statement: A service whose class carries a versioned @deprecated annotation must have the matching shopware.inactiveFeature
+    tag so the FeatureFlagCompilerPass removes it when its major flag is active.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-09-25-remove-deprecated-services-with-major-feature-flags.md
+    lines:
+    - 1
+    - 47
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/elasticsearch-not-depend-on-bundles
+  statement: Classes in the Shopware\Elasticsearch namespace must not depend on classes in the Shopware\Administration
+    or Shopware\Storefront namespaces.
+  shape: forbid
+  args:
+    from: path:src/Elasticsearch/*.php
+    to:
+    - path:src/Administration/*.php
+    - path:src/Storefront/*.php
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php
+    lines:
+    - 51
+    - 62
+  scope:
+    modules_covered: 8
+  exceptions_allowed: []
+  proposed_by: hand
+  reviewed: true
+- id: shopware/flow-actions-no-original-events
+  statement: Flow Builder actions must not access the original events and work only with the StorableFlow
+    restored via Storer classes.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2022-07-21-adding-the-storable-flow-to-implement-delay-action-in-flow-builder.md
+    lines:
+    - 1
+    - 192
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/future-property-visibility-respected
+  statement: Code must not access Core properties from outside the visibility scope announced by their
+    VisibilityChange attribute.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Deprecation/FuturePropertyVisibilityChangeRule.php
+    lines:
+    - 1
+    - 116
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/global-components-no-local-imports
+  statement: Components are registered globally through Shopware.Component.register and injected services
+    are used through dependency injection, rather than being imported locally.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: src/Administration/Resources/app/administration/src/app/AGENTS.md
+    lines:
+    - 1
+    - 142
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/http-facade-extension-boundary
+  statement: Extensions use the Administration HTTP client only through the Shopware-owned facade (createHTTPClient
+    and the Shopware HTTP types), not Axios directly.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-09-11-administration-http-client-single-transport.md
+    lines:
+    - 1
+    - 51
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/http-via-shopware-facade
+  statement: New Administration code uses Shopware's HTTP client facade and types instead of depending
+    on a concrete Axios instance, which stays private.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-07-23-administration-http-client-compatibility-facade.md
+    lines:
+    - 1
+    - 30
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/inject-abstract-decorated-services
+  statement: Production classes must not take a concrete class that uses the decoration pattern (has getDecorated)
+    as a constructor parameter; they must depend on the abstract class instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/AbstractClassUsageRule.php
+    lines:
+    - 32
+    - 73
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/interfaces-not-extend-flow-event-aware
+  statement: Interfaces should not depend on (extend) FlowEventAware, so flow events are not derived from
+    each other.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NotExtendFlowEventAwareRule.php
+    lines:
+    - 20
+    - 29
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/internal-annotation-required
+  statement: Test classes, storefront controllers, bundles, compiler passes, event subscribers, migrations,
+    message handlers and classes in internal namespaces must be flagged @internal to stay outside the
+    BC checker.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Internal/InternalClassRule.php
+    lines:
+    - 1
+    - 196
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/internal-classes-not-used-externally
+  statement: Classes annotated @internal are private API and should not be used or extended by other developers.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: coding-guidelines/core/final-and-internal.md
+    lines:
+    - 1
+    - 28
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/internal-not-for-third-party
+  statement: Classes marked @internal are not intended to be used, extended, decorated, or referenced
+    by third party developers.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: coding-guidelines/core/internal.md
+    lines:
+    - 1
+    - 51
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/mcp-capability-registration-by-tag
+  statement: MCP capabilities are registered by their DI tag and attribute and assigned to exactly one
+    server through namespace prefixes in packages/mcp.php or explicit assignment by the compiler pass.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-08-31-mcp-capability-registration-via-container.md
+    lines:
+    - 1
+    - 95
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/mcp-tool-placement-model
+  statement: The MCP platform foundation and generic primitives live in core, while opinionated merchant-assistant
+    workflow tools belong in a plugin or bundle.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-03-17-mcp-server-placement-and-extensibility.md
+    lines:
+    - 1
+    - 193
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/mcp-tools-return-result-object
+  statement: 'MCP tools return an McpToolResult object built with McpToolResponse helpers, every #[McpTool]
+    class extends McpToolResponse, and only the central output mapper knows the wire format.'
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-09-24-mcp-tool-result-envelope.md
+    lines:
+    - 1
+    - 186
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/mcp-workflow-tools-out-of-core
+  statement: Workflow, reporting, storefront and media MCP tools should move out of src/Core/Framework/Mcp/Tool
+    into plugins or bundles, leaving only platform primitives in core.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-03-17-mcp-server-placement-and-extensibility.md
+    lines:
+    - 194
+    - 387
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/media-url-generation-without-dal
+  statement: The new media path strategy and URL generator do not depend on the Data Abstraction Layer.
+  shape: forbid
+  args:
+    from: path:src/Core/Content/Media/Core/*
+    to: path:src/Core/Framework/DataAbstractionLayer/*
+  source:
+    kind: written
+    path: adr/2023-08-17-media-path.md
+    lines:
+    - 65
+    - 68
+  scope:
+    modules_covered: 2
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: false
+- id: shopware/no-class-alias-usage
+  statement: Code must not reference deprecated class aliases kept only for backwards compatibility; use
+    the canonical class name instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Deprecation/NoClassAliasUsageRule.php
+    lines:
+    - 1
+    - 48
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-delay-stamp
+  statement: No code may instantiate Symfony Messenger's DelayStamp, because it is not compatible with
+    all messenger transports.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoDelayStampRule.php
+    lines:
+    - 1
+    - 47
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-direct-add-cache-tag-event
+  statement: AddCacheTagEvent must not be instantiated directly anywhere except inside CacheTagCollector;
+    code should call CacheTagCollector->addTag instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoAddCacheTagEventRule.php
+    lines:
+    - 1
+    - 80
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-direct-profiler-trace
+  statement: New code does not call Profiler::trace() directly but routes profiler spans through Telemetry::instrument().
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-04-23-telemetry-v2-metrics-evolution.md
+    lines:
+    - 476
+    - 478
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-env-helper-in-compiler-pass
+  statement: Classes implementing CompilerPassInterface must not call EnvironmentHelper::getVariable or
+    hasVariable.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoEnvironmentHelperInsideCompilerPassRule.php
+    lines:
+    - 43
+    - 66
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-flow-getstore-outside-storers
+  statement: Calling StorableFlow::getStore is not allowed outside FlowStorer classes; use getData instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoFlowStoreFunctionRule.php
+    lines:
+    - 1
+    - 73
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-imports-from-meta-or-test
+  statement: Administration code must not import from src/meta or test folders, because they are excluded
+    from the Composer package and a dist install could not build it.
+  shape: forbid
+  args:
+    from: path:src/Administration/Resources/app/administration/src/*
+    to: M:src/Administration/Resources/app/administration/src/meta
+  source:
+    kind: enforced
+    path: src/Administration/Resources/app/administration/eslint.config.ts
+    lines:
+    - 1035
+    - 1051
+  scope:
+    modules_covered: 91
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-internal-callers-of-deprecated
+  statement: Core and Administration code must not introduce new internal callers of deprecated APIs and
+    should use the replacement instead.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: coding-guidelines/administration/feature-flags-and-deprecations.md
+    lines:
+    - 19
+    - 19
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-kernel-lifecycle-in-unit-tests
+  statement: Unit test classes in the enabled namespaces never call KernelLifecycleManager, except for
+    ensureKernelShutdown.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Tests/NoKernelLifecycleManagerInUnitTestsRule.php
+    lines:
+    - 1
+    - 90
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-kernel-traits-in-unit-tests
+  statement: A unit test must not compose, directly or through other traits, a trait from the Framework
+    Test TestCaseBase or Test DataAbstractionLayer namespaces, except EnvTestBehaviour and EventDispatcherBehaviour.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Tests/NoKernelInUnitTestsRule.php
+    lines:
+    - 1
+    - 132
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-manual-saleschannelcontext-creation
+  statement: Code must not instantiate SalesChannelContext or its subclasses directly with `new`; it should
+    use SalesChannelContextFactory or Generator::generateSalesChannelContext instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoManualSalesChannelContextCreationRule.php
+    lines:
+    - 1
+    - 93
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-native-time-functions
+  statement: Production code outside migrations, hydrators, tests, profiling, telemetry and DevOps must
+    not call native time functions such as time(), microtime() or strtotime() and should inject Psr\Clock\ClockInterface
+    instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoNativeTimeFunctionRule.php
+    lines:
+    - 24
+    - 43
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-native-time-reads
+  statement: Code outside migrations, hydrators, tests, profiling and DevOps must not construct DateTime
+    or DateTimeImmutable reading the current time; it must use an injected Psr ClockInterface instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoNativeTimeClassRule.php
+    lines:
+    - 23
+    - 38
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-new-request-in-storefront-controller
+  statement: Classes in the Shopware\Storefront\Controller namespace must not create new Symfony Request
+    objects.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoNewRequestInStorefrontRule.php
+    lines:
+    - 1
+    - 48
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-reflection-on-non-public-methods
+  statement: Tests must not use reflection to access non-public methods of Shopware classes; they test
+    behaviour through the public API instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Tests/NoReflectionOnNonPublicMethodsRule.php
+    lines:
+    - 1
+    - 186
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-storefront-iterator-helper
+  statement: Storefront JavaScript stops using the deprecated src/helper/iterator.helper.js and uses native
+    loops instead.
+  shape: forbid
+  args:
+    from: M:src/Storefront/Resources/app/storefront
+    to: path:src/Storefront/Resources/app/storefront/src/helper/iterator.helper.js
+  source:
+    kind: written
+    path: adr/2025-02-06-deprecate-iterator-iterate.md
+    lines:
+    - 22
+    - 28
+  scope:
+    modules_covered: 2
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-storefront-route-names-outside-storefront
+  statement: Production code outside the configured allowed namespaces must not use route names starting
+    with "frontend." or "widgets.", because those routes are provided by the Storefront package, which
+    is not always installed.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/StorefrontRouteUsageRule.php
+    lines:
+    - 29
+    - 83
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-violation-getmessage-in-controllers
+  statement: Storefront controllers must not call ConstraintViolationInterface::getMessage() and should
+    translate getCode() through the Shopware translator instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoConstraintViolationGetMessageRule.php
+    lines:
+    - 24
+    - 58
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/no-xmlutils-parsing
+  statement: Production code other than XmlParser must not call Symfony XmlUtils::parse() or XmlUtils::loadFile(),
+    and should use Shopware's XmlParser instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoXmlUtilsParsingRule.php
+    lines:
+    - 1
+    - 72
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/prefer-extension-events-over-decoration
+  statement: Plugin extensions should use extension events instead of decorating abstract route classes
+    where events are available.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-09-24-replace-abstract-route-classes-with-extension-events.md
+    lines:
+    - 167
+    - 168
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/routes-use-extension-events
+  statement: New store-api routes must use extension events from the start instead of introducing an abstract
+    route class that plugins decorate.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-09-24-replace-abstract-route-classes-with-extension-events.md
+    lines:
+    - 152
+    - 154
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/rule-areas-flag-only-in-ruledefinition
+  statement: The RuleAreas flag may only be added via addFlags within RuleDefinition (or subclasses) and
+    only on AssociationField instances.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RuleAreasFlagNotAllowedRule.php
+    lines:
+    - 77
+    - 91
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/rule-classes-internal
+  statement: Existing rule classes are marked @internal so third parties do not use or extend them directly,
+    except for a listed set of rule classes that stay public.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2025-01-29-make-rule-classes-internal.md
+    lines:
+    - 14
+    - 27
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/script-service-no-context-property
+  statement: Classes marked @script-service must not keep a Context in a property; every call needs its
+    own context.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/ScriptServiceContextPropertyRule.php
+    lines:
+    - 1
+    - 111
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/service-declared-in-own-bundle
+  statement: Each service must be declared in the dependency-injection configuration files of the bundle
+    (Administration, Core, Elasticsearch, Storefront) it belongs to.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/ServiceDefinitionRule.php
+    lines:
+    - 1
+    - 196
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/service-registered-in-own-bundle
+  statement: A service must be registered in a DependencyInjection file of the bundle that its effective
+    class belongs to.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/ServiceDefinitionRule.php
+    lines:
+    - 279
+    - 310
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/shared-order-restoration-logic
+  statement: The order-based context must not be rebuilt independently in every route; restoration goes
+    through OrderRestorer and the resolver loads orders through the order route.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2026-03-13-store-api-order-based-effective-context.md
+    lines:
+    - 133
+    - 140
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/store-api-tools-no-admin-acl
+  statement: Store API MCP tools declare no Admin ACL attribute and do not call requirePrivilege() or
+    requirePrivilegeResult(), with the server determined from the container tags.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: src/Core/Framework/Mcp/AGENTS.md
+    lines:
+    - 210
+    - 220
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/store-mcp-tools-no-admin-acl
+  statement: 'Store API MCP tools must not declare #[McpToolRequires] or call requirePrivilege() or requirePrivilegeResult(),
+    because Admin ACL privileges do not apply in a sales channel context.'
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/McpStoreApiToolAdminAclRule.php
+    lines:
+    - 1
+    - 90
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/storefront-controllers-no-repositories
+  statement: A storefront controller should never use a repository directly; repository access belongs
+    inside a store-api Route.
+  shape: forbid
+  args:
+    from: M:src/Storefront/Controller
+    to: path:src/Core/Framework/DataAbstractionLayer/*Repository.php
+  source:
+    kind: written
+    path: adr/2021-08-10-storefront-coding-standards.md
+    lines:
+    - 54
+    - 55
+  scope:
+    modules_covered: 15
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/storefront-not-depend-on-bundles
+  statement: Classes in the Shopware\Storefront namespace must not depend on classes in the Shopware\Administration
+    or Shopware\Elasticsearch namespaces.
+  shape: forbid
+  args:
+    from: path:src/Storefront/*.php
+    to:
+    - path:src/Administration/*.php
+    - path:src/Elasticsearch/*.php
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php
+    lines:
+    - 64
+    - 75
+  scope:
+    modules_covered: 21
+  exceptions_allowed: []
+  proposed_by: hand
+  reviewed: true
+- id: shopware/tagged-service-contract
+  statement: Services tagged with a configured tag must implement or extend the tag's declared contract,
+    and consumers of tagged iterators or locators must type the parameter as that contract.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/TaggedServiceContractRule.php
+    lines:
+    - 1
+    - 199
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/tagged-service-contract-2
+  statement: Services injected through tagged iterators or locators must satisfy the contract expected
+    for that tag.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/TaggedServiceContractRule.php
+    lines:
+    - 398
+    - 537
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/theme-cleanup-only-from-tasks
+  statement: Referenced assets such as theme directories are deleted only from a scheduled task or message
+    handler (DeleteThemeFilesTask, DeleteThemeFilesTaskHandler), never from commands, requests or compile
+    steps.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: coding-guidelines/core/http-cache-and-assets.md
+    lines:
+    - 24
+    - 29
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/throw-own-domain-exceptions
+  statement: Core classes must not throw new exceptions directly; they must throw via the domain exception
+    class of their own domain or subdomain, which has to extend HttpException.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/DomainExceptionRule.php
+    lines:
+    - 130
+    - 196
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/tools-never-mint-request-state
+  statement: Core MCP tools ask at most once per call and never call RequestContext::mintRequestState().
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: src/Core/Framework/Mcp/AGENTS.md
+    lines:
+    - 134
+    - 135
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/use-cli-context-in-commands
+  statement: Classes extending Command or ScheduledTaskHandler must not call Context::createDefaultContext()
+    and should use Context::createCLIContext() instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/UseCLIContextRule.php
+    lines:
+    - 1
+    - 65
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/use-dal-not-plain-sql
+  statement: Store API routes, storefront page loaders and controllers, admin API code and all data writes
+    go through the Data Abstraction Layer, while entity indexers and core components such as the theme
+    compiler use the database connection directly.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2021-05-14-when-to-use-plain-sql-or-dal.md
+    lines:
+    - 14
+    - 43
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/use-hasher-not-hash-functions
+  statement: Production code outside the Hasher class must not call the PHP functions md5, md5_file, sha1,
+    sha1_file, hash or hash_file, and must use Shopware\Core\Framework\Util\Hasher instead.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: src/Core/DevOps/StaticAnalyze/PHPStan/Rules/UseHasherRule.php
+    lines:
+    - 1
+    - 67
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/v1-documents-no-v2-dependency
+  statement: The v1 document generation code paths take no dependency on the v2 (DocumentV2) implementation.
+  shape: forbid
+  args:
+    from: path:src/Core/Checkout/Document/*
+    to: path:src/Core/Checkout/DocumentV2/*
+  source:
+    kind: written
+    path: adr/2026-08-05-document-generation-v1-to-v2-migration-strategy.md
+    lines:
+    - 27
+    - 27
+  scope:
+    modules_covered: 5
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: false
+- id: shopware/vendor-telemetry-outside-core
+  statement: Vendor-specific telemetry transport implementations are not part of the core and are shipped
+    as external libraries that implement the telemetry abstraction layer.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2024-07-30-add-telemetry-abstraction-layer.md
+    lines:
+    - 29
+    - 29
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
+- id: shopware/wrap-services-in-facades
+  statement: Structs with business logic and services with side effects must be wrapped into a facade
+    before being injected into app script hooks.
+  shape: null
+  args: {}
+  source:
+    kind: written
+    path: adr/2021-10-21-app-scripting.md
+    lines:
+    - 1
+    - 136
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: true
