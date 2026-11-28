@@ -28,7 +28,12 @@ cleaning:
   noise:
     max_files: 500
     max_changed_lines: 50000
-  restructuring_subject_patterns: ["restructure", "upgrade", "migrate", "rename", "format"]
+  # The spec's five words, the -ing forms two of them miss, and general words for moving,
+  # reshaping or mechanically rewriting code. Case is ignored; the first match is the label.
+  restructuring_subject_patterns:
+    ["restructure", "upgrade", "migrate", "rename", "format", "restructuring", "migrating",
+     '\bmove', "organize", "organise", "split", "extract", "refactor", "lint", "convert",
+     "transition"]
   path_classes:
     ["production", "test", "generated", "vendored", "lockfile", "translation", "docs", "template", "asset"]
   # The repo's own markers win over any path guess.
