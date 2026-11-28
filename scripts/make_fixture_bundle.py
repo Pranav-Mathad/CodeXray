@@ -26,6 +26,7 @@ from typing import NamedTuple
 
 from codexray.core import contracts as c
 from codexray.core.runs import canonical_json, write_json
+from codexray.report.bundle import bundle_list
 
 NOTE = "Synthetic fixture. Not measured on any real repository."
 ORIGIN_NOTE = "explicit markers only; lower bound"
@@ -2079,9 +2080,11 @@ def build() -> dict[str, c.Record]:
     errors = [err for folder, files in bundles.items() for err in check_bundle(folder, files)]
     if errors:
         raise SystemExit("fixture bundles are inconsistent:\n" + "\n".join(errors))
+    # The two fixtures come first; bundles installed with `make bundle` stay listed.
     out: dict[str, c.Record] = {
-        "index.json": c.BundleList(
-            bundles=[
+        "index.json": bundle_list(
+            OUT,
+            [
                 c.BundleListEntry(
                     repo_id=REPO_ID, label="Synthetic fixture", path="fixture/index.json"
                 ),
@@ -2090,7 +2093,7 @@ def build() -> dict[str, c.Record]:
                     label="Synthetic fixture, wide",
                     path="fixture-wide/index.json",
                 ),
-            ]
+            ],
         )
     }
     for folder, files in bundles.items():
@@ -2104,7 +2107,13 @@ def render() -> dict[str, str]:
 
 if __name__ == "__main__":
     records = build()
-    stale = sorted(p for p in OUT.rglob("*.json") if p.relative_to(OUT).as_posix() not in records)
+    # Only the fixture folders are cleaned: other folders hold installed bundles.
+    stale = sorted(
+        p
+        for folder in (REPO_ID, WIDE_ID)
+        for p in (OUT / folder).rglob("*.json")
+        if p.relative_to(OUT).as_posix() not in records
+    )
     for path in stale:
         path.unlink()
         print(f"removed {path.relative_to(OUT.parent.parent.parent)}")
