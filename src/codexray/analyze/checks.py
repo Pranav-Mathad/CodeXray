@@ -128,16 +128,22 @@ def check_rows(
 ) -> tuple[list[dict[str, Any]], dict[tuple[str, str], CheckResult]]:
     """`decision_checks` rows for every checkable decision on every snapshot.
 
-    `maps` is oldest first; the status at a snapshot uses the series up to it.
+    `maps` is oldest first; the status at a snapshot uses the series up to it. A snapshot
+    without a map, or where the decision has no opportunities, gets no row and stays out
+    of the series: no data is not the same as full conformance.
     """
     rows = []
     results: dict[tuple[str, str], CheckResult] = {}
     for decision in sorted(decisions, key=lambda d: d.id):
         series: list[CheckPoint] = []
         for smap in maps:
+            if not smap.files:
+                continue  # no map at this snapshot: nothing was measured
             result = check_decision(decision, smap)
             if result is None:
                 break
+            if not result.opportunities:
+                continue  # the rule does not apply here, which is not the same as holding
             results[(decision.id, smap.sha)] = result
             point = CheckPoint(
                 snapshot_date=smap.snapshot_date.isoformat(),

@@ -16,7 +16,7 @@ EXPECTED_TABLES = {
     # Stage 3 (§7.1)
     "nodes", "edges",
     # Stage 5 (§9)
-    "decision_checks", "candidate_findings", "yardsticks", "module_order",
+    "decision_checks", "candidate_findings", "yardsticks", "module_order", "hotspots",
 }  # fmt: skip
 
 

@@ -12,8 +12,8 @@ Every finding also carries two facts for ranking (spec.md §11.1):
   spec.md §9.4). The affected code is the source files of the offending links for a
   broken rule or a foundation on features, the imported declarations for a cheap loop,
   and the class's file for an overloaded class.
-- `pressure`: non-bot commits touching the affected files in the ranking window before
-  the snapshot date.
+- `pressure`: commits touching the affected files in the ranking window before
+  the snapshot date, leaving out bot, noise and planned-restructuring commits.
 
 Every gate comes from `settings["analyze"]["gates"]`.
 """
@@ -39,7 +39,7 @@ OFFENDING_USE = "offending use"
 
 @dataclass(frozen=True)
 class History:
-    """Non-bot changes, for change pressure: (canonical path, commit, committer date)."""
+    """Counted changes, for change pressure: (canonical path, commit, committer date)."""
 
     changes: tuple[tuple[str, str, datetime], ...]
 

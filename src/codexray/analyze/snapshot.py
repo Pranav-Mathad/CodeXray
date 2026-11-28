@@ -217,13 +217,15 @@ def load_snapshot(
             names[(by_path[src_path], by_path[dst_path])].append(name)
 
     functions: dict[str, list[FunctionInfo]] = defaultdict(list)
-    class_blobs = sorted({files[c.file_id].blob_sha for c in classes if files[c.file_id].blob_sha})
-    if class_blobs:
+    production_blobs = sorted(
+        {f.blob_sha for f in files.values() if f.kind == "production" and f.blob_sha}
+    )
+    if production_blobs:
         for blob, name, start, end, length, branches in con.execute(
             "SELECT blob_sha, name, start_line, end_line, length, branch_count FROM functions "
             "WHERE blob_sha IN (SELECT unnest(?::VARCHAR[])) "
             "ORDER BY blob_sha, start_line, name",
-            [class_blobs],
+            [production_blobs],
         ).fetchall():
             functions[blob].append(FunctionInfo(name, start, end, length, branches))
 

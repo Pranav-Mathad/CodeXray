@@ -41,3 +41,15 @@ CREATE TABLE IF NOT EXISTS module_order (
     module_id     VARCHAR NOT NULL,
     PRIMARY KEY (repo, snapshot_sha, position)
 );
+
+-- Emerging hotspots (spec.md §12.2), per snapshot: the report's `ReportFile.hotspots`.
+CREATE TABLE IF NOT EXISTS hotspots (
+    repo          VARCHAR NOT NULL,
+    snapshot_sha  VARCHAR NOT NULL,
+    node_id       VARCHAR NOT NULL,   -- F:<canonical path>
+    path          VARCHAR NOT NULL,
+    recent        INTEGER NOT NULL,   -- changes in the last recent_months
+    prior         DOUBLE  NOT NULL,   -- expected changes in a window of the same length
+    z             DOUBLE  NOT NULL,   -- (recent - prior) / sqrt(prior + 1), rounded to 2 places
+    PRIMARY KEY (repo, snapshot_sha, node_id)
+);
