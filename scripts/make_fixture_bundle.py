@@ -2003,9 +2003,19 @@ def check_bundle(folder: str, files: dict[str, c.Record]) -> list[str]:
     module_ids = {n.id for n in the_map.nodes if n.level == "module"}
     finding_ids = {f.id for f in findings}
 
-    # Cells and cell changes name module nodes.
-    cell_lists = [("before_after.cells", before_after.cells)]
-    cell_lists += [
+    # Cells and cell changes name module nodes. The before-and-after grid also holds the
+    # modules that exist only at the earlier date, so its cells name its own module order,
+    # which holds every module node once.
+    ba_order = set(before_after.module_order)
+    for cell in before_after.cells:
+        for end in (cell.src, cell.dst):
+            if end not in ba_order:
+                fail(f"before_after.cells names {end}, which is not in its module_order")
+    if len(ba_order) != len(before_after.module_order):
+        fail("before_after.module_order names a module more than once")
+    for module in sorted(module_ids - ba_order):
+        fail(f"before_after.module_order leaves out the module node {module}")
+    cell_lists = [
         (f"{f.id} simulation.cell_changes", f.simulation.cell_changes)
         for f in findings
         if f.simulation
@@ -2019,7 +2029,7 @@ def check_bundle(folder: str, files: dict[str, c.Record]) -> list[str]:
             for end in (cell.src, cell.dst):
                 if end not in module_ids:
                     fail(f"{where} names {end}, which is not a module node")
-    for module in [*the_map.module_order, *before_after.module_order]:
+    for module in the_map.module_order:
         if module not in module_ids:
             fail(f"module_order names {module}, which is not a module node")
     for edge in the_map.edges:
