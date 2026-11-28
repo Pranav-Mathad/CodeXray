@@ -10,6 +10,56 @@ ranking:
     - { max_places: null, value: 0.6 }
   overloaded_class: { authority: 0.8, ease: 0.6 }
   change_pressure_window_months: 12
+  # Which fact of a finding is its breach size (S), by finding type (§11.1).
+  breach_fact:
+    broken_rule: violating_links
+    cheap_loop: weak_links
+    foundation_on_features: feature_links
+    overloaded_class: lines
+    shaky_foundation: direct_users
+    hidden_partners: shared_commits
+    large_complex_changed: changes_12m
+  # Which fact says how many places the fix touches (ease). A type not listed touches one
+  # place per target.
+  places_fact:
+    broken_rule: files
+    cheap_loop: weak_links
+    foundation_on_features: feature_links
+  reach_fact: reach
+  pressure_fact: pressure
+
+# The one-line headline of a finding. Names in braces are the short names of the targets,
+# by role, and the finding's facts. A headline that cannot be filled uses `fallback`.
+titles:
+  broken_rule: "{source} uses {target} in {violating_links} place(s), against a decision"
+  cheap_loop: "{source} uses {target} through {weak_links} link(s); {target} uses {source} {strong_links} times"
+  foundation_on_features: "{source} is widely used and itself uses {target} through {feature_links} link(s)"
+  overloaded_class: "{class} has {lines} lines, depends on {dependencies} project files and is used by {direct_users} files"
+  shaky_foundation: "{file} is used by {direct_users} files and changed {changes_12m} times in 12 months"
+  hidden_partners: "{a} and {b} changed together in {shared_commits} commits and have no link between them"
+  large_complex_changed: "{file} changed {changes_12m} times in 12 months and has {branch_count} branches"
+  fallback: "{type} in {first}"
+
+bundle:
+  # Evidence lines kept per grid cell (one module using another). Every cited file is
+  # copied into the bundle, so this bounds its size.
+  max_refs_per_cell: 10
+  # Evidence roles that mark a line as going against a decision, by their first word.
+  offending_role_prefix: "offending"
+  # Finding types whose offending lines count as exceptions in the node numbers.
+  exception_types: ["broken_rule", "cheap_loop", "foundation_on_features"]
+  # Units shown beside each project yardstick, by name; others have no unit.
+  yardstick_units:
+    against_grain_share: "share"
+    against_grain_links: "links"
+    cross_module_links: "links"
+    two_way_module_pairs: "pairs"
+    exceptions_per_kloc: "per 1,000 lines"
+    decisions_holding: "decisions"
+    decisions_mostly_holding: "decisions"
+    decisions_spreading: "decisions"
+    decisions_slipping: "decisions"
+    decisions_broken: "decisions"
 
 post_processing:
   merge_when_shared_nodes_at_least: 0.5

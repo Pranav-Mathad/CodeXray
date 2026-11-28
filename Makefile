@@ -1,4 +1,4 @@
-.PHONY: setup check lint fmt test contracts web web-check help
+.PHONY: setup check lint fmt test contracts bundle web web-check help
 
 help:
 	@echo "make setup      install Python and web dependencies"
@@ -7,7 +7,8 @@ help:
 	@echo "make lint       ruff"
 	@echo "make fmt        format Python and web code"
 	@echo "make contracts  regenerate schemas/, the fixture bundle and the web types"
-	@echo "make web        run the web app against the synthetic fixture"
+	@echo "make bundle REPO=<id>  copy that repo's report bundle into the web app"
+	@echo "make web        run the web app against the bundles in web/public/bundles"
 
 setup:
 	uv sync
@@ -31,6 +32,14 @@ contracts:
 	uv run codexray contracts-export
 	uv run python scripts/make_fixture_bundle.py
 	cd web && npm run contracts
+
+# After `codexray report --repo <id>`: copies runs/<id>/<current run>/web to
+# web/public/bundles/<id>, lists it in bundles/index.json, and computes the close-up
+# positions.
+bundle:
+	@test -n "$(REPO)" || (echo "usage: make bundle REPO=<repo id>"; exit 2)
+	uv run python -c 'from codexray.report.bundle import main; main()' $(REPO)
+	@if [ -f web/scripts/layout.mjs ]; then node web/scripts/layout.mjs web/public/bundles/$(REPO); fi
 
 web:
 	cd web && npm run dev
