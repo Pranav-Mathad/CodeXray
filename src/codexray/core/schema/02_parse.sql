@@ -69,3 +69,8 @@ CREATE TABLE IF NOT EXISTS parse_coverage (
     imports_unexplained   INTEGER NOT NULL,   -- matched neither: the silent-miss count
     PRIMARY KEY (repo, snapshot_sha, language)
 );
+
+-- Imports of the language's own library (settings parse.linking.platform_imports): not in
+-- the project and not declared, so counted apart from outside and unexplained. Added with
+-- ALTER so that run databases created before it get the column too, in the same place.
+ALTER TABLE parse_coverage ADD COLUMN IF NOT EXISTS imports_platform INTEGER DEFAULT 0;

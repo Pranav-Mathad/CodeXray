@@ -3,6 +3,10 @@
 # code changes. An extension that is not listed gets history-only facts.
 #
 # `module` is the Python package; `function` is the name inside it that returns the grammar.
+#
+# One file content is read once. When the same content appears under extensions that
+# name different grammars (a copy saved under two extensions), the extension listed
+# first here decides which grammar reads it.
 
 by_extension:
   .java: { language: java, module: tree_sitter_java, function: language }
