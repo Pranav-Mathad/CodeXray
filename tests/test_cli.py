@@ -27,7 +27,6 @@ def runs_dir(tmp_path: Path) -> Path:
 
 # Delete a line here when its stage is built; the stage's own tests take over.
 STUBS = [
-    ["model", "--repo", "demo"],
     ["decisions", "propose", "--repo", "demo"],
     ["judge", "--repo", "demo"],
     ["report", "--repo", "demo"],

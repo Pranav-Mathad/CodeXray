@@ -1,14 +1,32 @@
 # Stage 3: Model. Starting values from spec.md §7. Lane: model.
 
 modules:
+  # A build unit is a folder that holds one of these files; a file belongs to the nearest
+  # build unit above it.
+  build_unit_files:
+    ["pom.xml", "build.gradle", "build.gradle.kts", "package.json", "composer.json",
+     "pyproject.toml", "setup.py", "Cargo.toml", "go.mod"]
   # Rule 1: a module is a build unit when the project has enough large ones.
   min_build_units: 8
   min_files_per_build_unit: 20
-  # Rule 2: follow the folder path while one folder dominates, then take the depth
-  # that yields enough groups. Stray files form one "other" group.
+  # Rule 1 applies only while no single build unit holds more than this share of the code
+  # files. One unit holding most of the code is too coarse to be a module, so rule 2 is
+  # applied inside each unit instead. (Not in spec.md §7.2; see the measurements in #4.)
+  max_build_unit_share: 0.5
+  # Rule 2: follow the folder path while one folder dominates, then take the folders
+  # below it when there are enough of them. Stray files form one "other" group.
   dominant_folder_share: 0.90
   min_groups: 8
-  other_group_name: "other"
+  # A build unit or folder with fewer code files than this is one module and is not split
+  # further. Where fewer than `min_groups` folders are found, each folder with at least
+  # this many files is an area and is split the same way (several top-level areas).
+  split_min_files: 200
+  max_area_depth: 4
+  # A module is named by its folder path. The two groups that are not one folder are
+  # named after the folder they belong to, with these endings: stray files of an area, and
+  # files directly in the folder whose sub-folders are the modules.
+  other_group_name: "(other)"
+  root_group_name: "(root)"
 
 # Roles defined by folder alone (§7.3): the folder directly under the module.
 roles:
