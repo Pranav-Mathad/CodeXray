@@ -200,7 +200,7 @@ git -c diff.renameLimit=10000 -c core.quotepath=off \
 |---|---|
 | Bot | Author matches `\[bot\]`, dependabot, renovate, github-actions, or a known release bot |
 | Noise | More than 500 files or more than 50,000 changed lines |
-| Planned restructuring | Noise commit whose subject matches restructure, upgrade, migrate, rename or format; also written to an ignore-revs file |
+| Planned restructuring | Noise commit whose subject matches a word for restructuring, upgrading, migrating, renaming, formatting, moving or mechanically rewriting code (list: `cleaning.restructuring_subject_patterns` in `settings/repository.yaml`); also written to an ignore-revs file |
 | Path class | production, test, generated, vendored, lockfile, translation, docs, template, asset |
 | Identity | Apply `.mailmap`, then lower-cased email, then collapse noreply addresses |
 
@@ -231,7 +231,7 @@ Every file row carries its `blob_sha` (a fingerprint of its content), so an unch
 
 For every production file at END, record which commit last wrote each line (`git blame` with the ignore-revs file). Joined to §5.3 and §5.4, each line gets an origin: before or after 2025-03-01, bot or not, AI-marked or not.
 
-Stated limit: this is the last change to touch a line, which is not always who first wrote it. Runtime on these repos has not been measured; measure on Artemis first.
+Stated limit: this is the last change to touch a line, which is not always who first wrote it. Measured runtime: blame over Artemis's 8,954 production files and 1,029,656 lines took 104 s with 8 workers on a 10-core machine; the whole ingest took 3.4, 7.6 and 3.6 minutes for Artemis, Shopware and Graylog.
 
 ### 5.7 Pull requests and issues
 
@@ -634,7 +634,7 @@ Instability is outgoing links divided by all links of a module.
 
 | Type | Gate (initial) | Evidence |
 |---|---|---|
-| Shaky foundation | In the top tenth for direct users and the top tenth for changes in the last 12 months | The users, and the commits |
+| Shaky foundation | In the top twentieth for direct users and the top twentieth for changes in the last 12 months. Calibrated on all three repos: at the top tenth the bar was 7 to 9 direct users, giving 133, 184 and 115 findings at END | The users, and the commits |
 | Hidden partners | Two files in different modules changed together in at least 5 commits and at least 30% of their changes over 24 months, with no link between them; commits touching more than 30 files ignored | Both files and the shared commits |
 
 **Inside a file:**
