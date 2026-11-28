@@ -118,9 +118,36 @@ class Edge(Record):
     refs: list[Evidence] = Field(default_factory=list)
 
 
-class MapFile(Record):
-    """`map.json` in the web bundle: one snapshot's map at the level the grid draws.
+class NodeStats(Record):
+    """The numbers the size map and table show for one module or file node (spec.md §10.2).
 
+    `share_after_2025_03` is the share of the node's lines that arrived after the sponsor
+    date, from 0 to 1.
+    """
+
+    node_id: str
+    files: int
+    loc: int
+    links_in: int
+    links_out: int
+    changes_12m: int
+    exceptions: int
+    share_after_2025_03: float = Field(ge=0, le=1)
+
+
+class NodeDescription(Record):
+    """A short description of one node: job C's text (spec.md §8.1) or a computed one."""
+
+    node_id: str
+    text: str
+    source: Literal["ai", "computed"]
+
+
+class MapFile(Record):
+    """`map.json` in the web bundle: one snapshot's map.
+
+    `nodes` holds the repo, module and file levels; `edges` stay module to module, at
+    the level the grid draws. `stats` has one entry per module node and per file node.
     `module_order` is the users-to-foundations order of spec.md §9.5.
     """
 
@@ -129,6 +156,8 @@ class MapFile(Record):
     nodes: list[Node]
     edges: list[Edge]
     module_order: list[str]
+    stats: list[NodeStats]
+    descriptions: list[NodeDescription]
 
 
 # --- Decisions (spec.md §9.1, §9.2) ------------------------------------------------
@@ -218,7 +247,19 @@ class Judgement(Record):
     votes: list[Verdict] = Field(default_factory=list)
 
 
+class CellChange(Record):
+    """One grid cell, module `src` using module `dst`, counted in links before and after."""
+
+    src: str
+    dst: str
+    before: int
+    after: int
+
+
 class Simulation(Record):
+    """A fix applied to a copy of the map (spec.md §8.5). `cell_changes` lists the grid
+    cells whose link count the fix changes."""
+
     simulated: bool
     target_link_removed: bool = False
     loops_before: int | None = None
@@ -226,6 +267,7 @@ class Simulation(Record):
     links_removed: int = 0
     links_added: int = 0
     new_exceptions: list[str] = Field(default_factory=list)
+    cell_changes: list[CellChange] = Field(default_factory=list)
 
 
 class BatchSimulation(Record):
@@ -239,6 +281,7 @@ class BatchSimulation(Record):
     links_removed: int
     links_added: int
     new_exceptions: list[str] = Field(default_factory=list)
+    cell_changes: list[CellChange] = Field(default_factory=list)
 
 
 # --- The finding record (spec.md §11.2) --------------------------------------------
@@ -298,7 +341,11 @@ class LinkQuality(Record):
 
 
 class Finding(Record):
-    """One root cause. The ID holds the repo, type and sorted targets, and no commit."""
+    """One root cause. The ID holds the repo, type and sorted targets, and no commit.
+
+    `summary` is the fixed sentence built only from facts (spec.md §8.7). It is always
+    present, so the report is complete with zero AI calls.
+    """
 
     schema_: Literal["codexray.finding/1"] = Field("codexray.finding/1", alias="schema")
     id: str
@@ -306,6 +353,7 @@ class Finding(Record):
     type: FindingType
     decision_id: str | None = None
     title: str
+    summary: str
     targets: list[Target]
     facts: list[Fact]
     evidence: list[Evidence]
@@ -335,7 +383,12 @@ class FindingsFile(Record):
 
 
 class Manifest(Record):
-    """`manifest.json`. Holds no clock time, so a re-run writes the same bytes."""
+    """`manifest.json`. Holds no clock time, so a re-run writes the same bytes.
+
+    `params_hash` names the run folder and does not cover the rules file. `rules_hash` is
+    the hash of the reviewed rules file, for the cache key of anything that depends on
+    rules; it is None until rules have been reviewed (spec.md §4.3).
+    """
 
     schema_: Literal["codexray.manifest/1"] = Field("codexray.manifest/1", alias="schema")
     repo_id: str
@@ -343,6 +396,7 @@ class Manifest(Record):
     repo_url: str
     end_sha: str
     params_hash: str
+    rules_hash: str | None = None
     tool_versions: dict[str, str]
     settings: dict[str, Any]
     coverage: dict[str, Any] = Field(default_factory=dict)
@@ -377,11 +431,162 @@ class SnapshotRef(Record):
     role: Literal["quarter", "sponsor_date", "end"]
 
 
+class Position(Record):
+    node_id: str
+    x: float
+    y: float
+
+
+class CloseUpLayout(Record):
+    """Box positions for one finding's close-up, computed when the bundle is built."""
+
+    finding_id: str
+    positions: list[Position]
+
+
+class LayoutsFile(Record):
+    """`layouts.json`: stored positions, so the picture is identical on every run (§10.4)."""
+
+    schema_: Literal["codexray.layouts/1"] = Field("codexray.layouts/1", alias="schema")
+    layouts: list[CloseUpLayout]
+
+
+class CodeFile(Record):
+    """`code/<blob_sha>.json`: the text of one cited file, for the code pane (§10.2).
+
+    `language` is None when no grammar is known for the file.
+    """
+
+    schema_: Literal["codexray.code/1"] = Field("codexray.code/1", alias="schema")
+    blob_sha: str
+    path: str
+    language: str | None
+    text: str
+
+
+class StructuralChange(Record):
+    """One structural change between the two compared dates, labelled with its basis
+    (spec.md §12.3). A change without a basis is "no_stated_intent", never "unplanned"."""
+
+    id: str
+    title: str
+    kind: Literal["restructuring", "link_added", "link_removed", "module_added", "module_removed"]
+    label: Literal["planned", "no_stated_intent"]
+    basis: (
+        Literal["same_code_old_layout", "restructuring_commit", "decision_document", "pr_goal"]
+        | None
+    )
+    source: Literal["ai", "computed"]
+    evidence: list[Evidence]
+
+
+class YardstickSeries(Record):
+    """One project yardstick (spec.md §9.5) at every snapshot date."""
+
+    name: str
+    series: list[TrendPoint]
+
+
+class BeforeAfterFile(Record):
+    """`before_after.json`: the before-and-after screen (spec.md §10.2, §12).
+
+    `cells` holds every module pair with links at either date, both counts on the same
+    `module_order`, so switching dates only changes colours.
+    """
+
+    schema_: Literal["codexray.before_after/1"] = Field("codexray.before_after/1", alias="schema")
+    before: SnapshotRef
+    after: SnapshotRef
+    adoption_date: str | None
+    module_order: list[str]
+    cells: list[CellChange]
+    changes: list[StructuralChange]
+    yardsticks: list[YardstickSeries]
+
+
+class Yardstick(Record):
+    """One project yardstick at the end snapshot, shown without a grade (spec.md §9.5)."""
+
+    name: str
+    value: float
+    unit: str
+
+
+class CoverageRow(Record):
+    """What was read and linked for one language (spec.md §11.4 item 6)."""
+
+    language: str
+    files_read: int
+    files_with_unread: int
+    imports_linked_share: float
+    imports_outside_share: float
+    imports_unexplained: int
+    link_agreement: float | None
+
+
+class StabilityRow(Record):
+    """One row of the stability table (spec.md §11.3)."""
+
+    test: str
+    top5_overlap: float
+    top10_overlap: float
+    rbo: float
+
+
+class UsageRow(Record):
+    """AI usage summed per job and model, for the usage ledger (spec.md §11.4 item 7)."""
+
+    job: Literal["A", "B", "C"]
+    model: str
+    calls: int
+    cached_calls: int
+    input_tokens: int
+    output_tokens: int
+    cached_input_tokens: int
+    cost_usd: float
+
+
+class Hotspot(Record):
+    """An emerging hotspot (spec.md §12.2): z = (recent - prior) / sqrt(prior + 1)."""
+
+    node_id: str
+    path: str
+    recent: int
+    prior: float
+    z: float
+
+
+class ReportFile(Record):
+    """`report.json`: the report screen's numbers that are not findings or decisions."""
+
+    schema_: Literal["codexray.report/1"] = Field("codexray.report/1", alias="schema")
+    yardsticks: list[Yardstick]
+    weights: dict[str, float]
+    batch_simulation: BatchSimulation | None
+    coverage: list[CoverageRow]
+    limits: list[str]
+    stability: list[StabilityRow]
+    usage: list[UsageRow]
+    hotspots: list[Hotspot]
+
+
+BUNDLE_FILE_KEYS: tuple[str, ...] = (
+    "findings",
+    "decisions",
+    "map",
+    "layouts",
+    "before_after",
+    "report",
+)
+
+
 class BundleIndex(Record):
     """`index.json` of one repo's web bundle. Draft v1, owned jointly by report and web.
 
     `host_url` is None for a private repository; the app then offers only the
-    "open in editor" link (spec.md §4.4).
+    "open in editor" link (spec.md §4.4). `files` maps each key in `BUNDLE_FILE_KEYS`
+    to a path inside the bundle folder. Cited code is not listed: it is always at
+    `code/<blob_sha>.json`.
     """
 
     schema_: Literal["codexray.bundle/1"] = Field("codexray.bundle/1", alias="schema")
@@ -393,6 +598,12 @@ class BundleIndex(Record):
     synthetic: bool = False
     snapshots: list[SnapshotRef]
     files: dict[str, str]
+
+    @model_validator(mode="after")
+    def _lists_every_file(self) -> BundleIndex:
+        if sorted(self.files) != sorted(BUNDLE_FILE_KEYS):
+            raise ValueError(f"files must have exactly the keys {', '.join(BUNDLE_FILE_KEYS)}")
+        return self
 
 
 class BundleListEntry(Record):
@@ -412,11 +623,14 @@ CONTRACT_MODELS: tuple[type[Record], ...] = (
     Evidence,
     Node,
     Edge,
+    NodeStats,
+    NodeDescription,
     MapFile,
     Decision,
     DecisionCheck,
     DecisionsFile,
     Judgement,
+    CellChange,
     Simulation,
     BatchSimulation,
     Finding,
@@ -424,6 +638,19 @@ CONTRACT_MODELS: tuple[type[Record], ...] = (
     Manifest,
     UsageEntry,
     UsageFile,
+    Position,
+    CloseUpLayout,
+    LayoutsFile,
+    CodeFile,
+    StructuralChange,
+    YardstickSeries,
+    BeforeAfterFile,
+    Yardstick,
+    CoverageRow,
+    StabilityRow,
+    UsageRow,
+    Hotspot,
+    ReportFile,
     BundleIndex,
     BundleList,
 )

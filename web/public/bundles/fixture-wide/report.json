@@ -1,0 +1,193 @@
+{
+  "batch_simulation": {
+    "cell_changes": [
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:orders",
+        "src": "M:accounts"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:search",
+        "src": "M:catalog"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:billing",
+        "src": "M:storage"
+      }
+    ],
+    "fixes_applied": 3,
+    "fixes_skipped": 0,
+    "links_added": 0,
+    "links_removed": 4,
+    "loops_after": 1,
+    "loops_before": 4,
+    "new_exceptions": [],
+    "type": "cheap_loop"
+  },
+  "coverage": [
+    {
+      "files_read": 47,
+      "files_with_unread": 2,
+      "imports_linked_share": 0.93,
+      "imports_outside_share": 0.05,
+      "imports_unexplained": 4,
+      "language": "synthetic (.src)",
+      "link_agreement": 0.97
+    },
+    {
+      "files_read": 4,
+      "files_with_unread": 0,
+      "imports_linked_share": 0.88,
+      "imports_outside_share": 0.1,
+      "imports_unexplained": 1,
+      "language": "synthetic-view (.view)",
+      "link_agreement": null
+    }
+  ],
+  "hotspots": [
+    {
+      "node_id": "F:orders/OrderService.src",
+      "path": "orders/OrderService.src",
+      "prior": 4.0,
+      "recent": 15,
+      "z": 4.9193
+    },
+    {
+      "node_id": "F:core/Config.src",
+      "path": "core/Config.src",
+      "prior": 8.0,
+      "recent": 22,
+      "z": 4.6667
+    },
+    {
+      "node_id": "F:search/QueryParser.src",
+      "path": "search/QueryParser.src",
+      "prior": 3.0,
+      "recent": 10,
+      "z": 3.5
+    }
+  ],
+  "limits": [
+    "Synthetic fixture. Not measured on any real repository.",
+    "AI share counts explicit markers only, so it is a lower bound.",
+    "Links made only at run time, such as configuration wiring, are not seen.",
+    "Three snapshots with no comparison group cannot show cause; the before and after panel is descriptive."
+  ],
+  "schema": "codexray.report/1",
+  "stability": [
+    {
+      "rbo": 1.0,
+      "test": "identical_rerun",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "test": "fresh_ai_run",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 0.91,
+      "test": "commits_removed_5pct",
+      "top10_overlap": 0.9,
+      "top5_overlap": 0.8
+    },
+    {
+      "rbo": 0.87,
+      "test": "end_date_minus_1_month",
+      "top10_overlap": 0.8,
+      "top5_overlap": 0.8
+    },
+    {
+      "rbo": 0.95,
+      "test": "weights_changed_20pct",
+      "top10_overlap": 0.9,
+      "top5_overlap": 1.0
+    }
+  ],
+  "usage": [
+    {
+      "cached_calls": 0,
+      "cached_input_tokens": 0,
+      "calls": 3,
+      "cost_usd": 0.05,
+      "input_tokens": 9600,
+      "job": "A",
+      "model": "synthetic-model",
+      "output_tokens": 1200
+    },
+    {
+      "cached_calls": 3,
+      "cached_input_tokens": 10500,
+      "calls": 6,
+      "cost_usd": 0.09,
+      "input_tokens": 21000,
+      "job": "B",
+      "model": "synthetic-model",
+      "output_tokens": 2400
+    },
+    {
+      "cached_calls": 0,
+      "cached_input_tokens": 0,
+      "calls": 2,
+      "cost_usd": 0.02,
+      "input_tokens": 4800,
+      "job": "C",
+      "model": "synthetic-model",
+      "output_tokens": 400
+    }
+  ],
+  "weights": {
+    "P": 0.2,
+    "R": 0.4,
+    "S": 0.4
+  },
+  "yardsticks": [
+    {
+      "name": "against_the_grain_share",
+      "unit": "share",
+      "value": 0.0132
+    },
+    {
+      "name": "two_way_module_pairs",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "name": "exceptions_per_kloc",
+      "unit": "per 1,000 lines",
+      "value": 0.85
+    },
+    {
+      "name": "decisions_broken",
+      "unit": "decisions",
+      "value": 1.0
+    },
+    {
+      "name": "decisions_slipping",
+      "unit": "decisions",
+      "value": 2.0
+    },
+    {
+      "name": "decisions_spreading",
+      "unit": "decisions",
+      "value": 1.0
+    },
+    {
+      "name": "decisions_holding",
+      "unit": "decisions",
+      "value": 1.0
+    },
+    {
+      "name": "decisions_mostly_holding",
+      "unit": "decisions",
+      "value": 0.0
+    }
+  ]
+}

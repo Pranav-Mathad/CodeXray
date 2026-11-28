@@ -1,11 +1,15 @@
 // Loads the prepared data for one repository. The app reads only these static files:
 // it needs no server and never calls an AI model (spec.md §10.1).
 import type {
+  BeforeAfterFile,
   BundleIndex,
   BundleList,
+  CodeFile,
   DecisionsFile,
   FindingsFile,
+  LayoutsFile,
   MapFile,
+  ReportFile,
 } from "../contracts/generated";
 
 export interface Bundle {
@@ -13,6 +17,11 @@ export interface Bundle {
   findings: FindingsFile;
   decisions: DecisionsFile;
   map: MapFile;
+  layouts: LayoutsFile;
+  beforeAfter: BeforeAfterFile;
+  report: ReportFile;
+  /** URL of the bundle folder, ending with "/". Code files live under `code/` in it. */
+  folder: string;
 }
 
 type FetchJson = (url: string) => Promise<unknown>;
@@ -50,6 +59,10 @@ export async function loadBundleList(
   return expectSchema<BundleList>(await get(url), "codexray.bundles/1", url);
 }
 
+// How each bundle folder was read, so code files come from the same place as the rest
+// of the bundle (the network in the app, the disk in tests).
+const readers = new Map<string, FetchJson>();
+
 export async function loadBundle(
   indexPath: string,
   root = bundlesRoot(),
@@ -65,10 +78,43 @@ export async function loadBundle(
     return expectSchema<T>(await get(folder + file), schema, folder + file);
   };
 
-  const [findings, decisions, map] = await Promise.all([
+  const [findings, decisions, map, layouts, beforeAfter, report] = await Promise.all([
     part<FindingsFile>("findings", "codexray.findings/1"),
     part<DecisionsFile>("decisions", "codexray.decisions/1"),
     part<MapFile>("map", "codexray.map/1"),
+    part<LayoutsFile>("layouts", "codexray.layouts/1"),
+    part<BeforeAfterFile>("before_after", "codexray.before_after/1"),
+    part<ReportFile>("report", "codexray.report/1"),
   ]);
-  return { index, findings, decisions, map };
+  readers.set(folder, get);
+  return { index, findings, decisions, map, layouts, beforeAfter, report, folder };
+}
+
+// Keyed by file URL. A blob's content never changes, so a cached file stays correct.
+const codeCache = new Map<string, Promise<CodeFile>>();
+
+/**
+ * The text of one cited file, from `code/<blob_sha>.json` in the bundle folder. Each file
+ * is fetched once; later calls for the same bundle and blob reuse the first result.
+ */
+export function loadCode(bundle: Bundle, blobSha: string): Promise<CodeFile> {
+  if (!/^[0-9a-f]+$/.test(blobSha)) {
+    return Promise.reject(new Error(`${JSON.stringify(blobSha)} is not a blob id`));
+  }
+  const url = `${bundle.folder}code/${blobSha}.json`;
+  const cached = codeCache.get(url);
+  if (cached) return cached;
+
+  const get = readers.get(bundle.folder) ?? fetchJson;
+  const loading = get(url).then((data) => {
+    const code = expectSchema<CodeFile>(data, "codexray.code/1", url);
+    if (code.blob_sha !== blobSha) {
+      throw new Error(`${url} holds blob ${code.blob_sha}, not ${blobSha}`);
+    }
+    return code;
+  });
+  codeCache.set(url, loading);
+  // A failed load is not kept, so the screen can try again.
+  loading.catch(() => codeCache.delete(url));
+  return loading;
 }

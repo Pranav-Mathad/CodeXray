@@ -3,9 +3,8 @@ import { Navigate, Route, Routes, useParams } from "react-router";
 import { Shell } from "./components/Shell";
 import type { BundleList } from "./contracts/generated";
 import { type Bundle, loadBundle, loadBundleList } from "./data/bundle";
+import { BundlesProvider } from "./data/context";
 import { SCREENS } from "./screens";
-import { Decisions } from "./screens/Decisions";
-import { Placeholder } from "./screens/Placeholder";
 
 type Loaded<T> =
   { state: "loading" } | { state: "ready"; value: T } | { state: "failed"; why: string };
@@ -37,10 +36,15 @@ export function App() {
   if (!first) return <main>No repository bundles found in bundles/index.json.</main>;
 
   return (
-    <Routes>
-      <Route path="/:repoId/:screen" element={<RepoScreen list={list.value} />} />
-      <Route path="*" element={<Navigate to={`/${first.repo_id}/${SCREENS[0]!.path}`} replace />} />
-    </Routes>
+    <BundlesProvider bundles={list.value.bundles}>
+      <Routes>
+        <Route path="/:repoId/:screen" element={<RepoScreen list={list.value} />} />
+        <Route
+          path="*"
+          element={<Navigate to={`/${first.repo_id}/${SCREENS[0]!.path}`} replace />}
+        />
+      </Routes>
+    </BundlesProvider>
   );
 }
 
@@ -58,13 +62,10 @@ function RepoScreen({ list }: { list: BundleList }) {
   if (bundle.state === "failed") return <main role="alert">{bundle.why}</main>;
   if (!bundle.value) return <Navigate to="/" replace />;
 
+  const Screen = screen.component;
   return (
     <Shell index={bundle.value.index}>
-      {screen.path === "decisions" ? (
-        <Decisions bundle={bundle.value} />
-      ) : (
-        <Placeholder screen={screen} />
-      )}
+      <Screen bundle={bundle.value} />
     </Shell>
   );
 }

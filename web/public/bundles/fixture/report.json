@@ -1,0 +1,126 @@
+{
+  "batch_simulation": {
+    "cell_changes": [
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:billing",
+        "src": "M:shared"
+      }
+    ],
+    "fixes_applied": 1,
+    "fixes_skipped": 0,
+    "links_added": 0,
+    "links_removed": 1,
+    "loops_after": 0,
+    "loops_before": 1,
+    "new_exceptions": [],
+    "type": "cheap_loop"
+  },
+  "coverage": [
+    {
+      "files_read": 12,
+      "files_with_unread": 0,
+      "imports_linked_share": 0.95,
+      "imports_outside_share": 0.04,
+      "imports_unexplained": 1,
+      "language": "synthetic (.src)",
+      "link_agreement": null
+    }
+  ],
+  "hotspots": [
+    {
+      "node_id": "F:orders/OrderManager.src",
+      "path": "orders/OrderManager.src",
+      "prior": 2.0,
+      "recent": 12,
+      "z": 5.7735
+    }
+  ],
+  "limits": [
+    "Synthetic fixture. Not measured on any real repository.",
+    "AI share counts explicit markers only, so it is a lower bound.",
+    "No adoption date was detected; only the sponsor date is compared."
+  ],
+  "schema": "codexray.report/1",
+  "stability": [
+    {
+      "rbo": 1.0,
+      "test": "identical_rerun",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "test": "fresh_ai_run",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "test": "commits_removed_5pct",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "test": "end_date_minus_1_month",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "test": "weights_changed_20pct",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    }
+  ],
+  "usage": [],
+  "weights": {
+    "P": 0.2,
+    "R": 0.4,
+    "S": 0.4
+  },
+  "yardsticks": [
+    {
+      "name": "against_the_grain_share",
+      "unit": "share",
+      "value": 0.0179
+    },
+    {
+      "name": "two_way_module_pairs",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "name": "exceptions_per_kloc",
+      "unit": "per 1,000 lines",
+      "value": 0.11
+    },
+    {
+      "name": "decisions_broken",
+      "unit": "decisions",
+      "value": 1.0
+    },
+    {
+      "name": "decisions_slipping",
+      "unit": "decisions",
+      "value": 0.0
+    },
+    {
+      "name": "decisions_spreading",
+      "unit": "decisions",
+      "value": 0.0
+    },
+    {
+      "name": "decisions_holding",
+      "unit": "decisions",
+      "value": 1.0
+    },
+    {
+      "name": "decisions_mostly_holding",
+      "unit": "decisions",
+      "value": 0.0
+    }
+  ]
+}

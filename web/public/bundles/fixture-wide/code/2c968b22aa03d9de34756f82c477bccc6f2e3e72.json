@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2c968b22aa03d9de34756f82c477bccc6f2e3e72",
+  "language": null,
+  "path": "billing/CurrencyCode.src",
+  "schema": "codexray.code/1",
+  "text": "type CurrencyCode {\n    // Synthetic fixture file. Not from any real repository.\n    value_1: Code\n    value_2: Code\n    value_3: Code\n    value_4: Code\n    value_5: Code\n    value_6: Code\n    value_7: Code\n    value_8: Code\n    value_9: Code\n    value_10: Code\n    value_11: Code\n}\n\nfn part_16() {\n    let value = read(17)\n    return value\n}\n\nfn part_21() {\n    let value = read(22)\n    return value\n}\n\nfn part_26() {\n    let value = read(27)\n    return value\n}\n\nfn part_31() {\n    let value = read(32)\n    return value\n}\n\nfn part_36() {\n    let value = read(37)\n    return value\n}\n\n"
+}

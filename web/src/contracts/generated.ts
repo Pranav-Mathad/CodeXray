@@ -5,8 +5,13 @@
  */
 export interface CodeXrayContracts {
   BatchSimulation?: BatchSimulation;
+  BeforeAfterFile?: BeforeAfterFile;
   BundleIndex?: BundleIndex;
   BundleList?: BundleList;
+  CellChange?: CellChange;
+  CloseUpLayout?: CloseUpLayout;
+  CodeFile?: CodeFile;
+  CoverageRow?: CoverageRow;
   Decision?: Decision;
   DecisionCheck?: DecisionCheck;
   DecisionsFile?: DecisionsFile;
@@ -14,13 +19,24 @@ export interface CodeXrayContracts {
   Evidence?: Evidence;
   Finding?: Finding;
   FindingsFile?: FindingsFile;
+  Hotspot?: Hotspot;
   Judgement?: Judgement;
+  LayoutsFile?: LayoutsFile;
   Manifest?: Manifest;
   MapFile?: MapFile;
   Node?: Node;
+  NodeDescription?: NodeDescription;
+  NodeStats?: NodeStats;
+  Position?: Position;
+  ReportFile?: ReportFile;
   Simulation?: Simulation;
+  StabilityRow?: StabilityRow;
+  StructuralChange?: StructuralChange;
   UsageEntry?: UsageEntry;
   UsageFile?: UsageFile;
+  UsageRow?: UsageRow;
+  Yardstick?: Yardstick;
+  YardstickSeries?: YardstickSeries;
 }
 /**
  * `simulation_batch.json`: every cheap-loop fix applied together, in finding-id order.
@@ -29,6 +45,7 @@ export interface CodeXrayContracts {
  * via the `definition` "BatchSimulation".
  */
 export interface BatchSimulation {
+  cell_changes: CellChange[];
   fixes_applied: number;
   fixes_skipped: number;
   links_added: number;
@@ -39,10 +56,104 @@ export interface BatchSimulation {
   type: "cheap_loop";
 }
 /**
+ * One grid cell, module `src` using module `dst`, counted in links before and after.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "CellChange".
+ */
+export interface CellChange {
+  after: number;
+  before: number;
+  dst: string;
+  src: string;
+}
+/**
+ * `before_after.json`: the before-and-after screen (spec.md §10.2, §12).
+ *
+ * `cells` holds every module pair with links at either date, both counts on the same
+ * `module_order`, so switching dates only changes colours.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "BeforeAfterFile".
+ */
+export interface BeforeAfterFile {
+  adoption_date: string | null;
+  after: SnapshotRef;
+  before: SnapshotRef;
+  cells: CellChange[];
+  changes: StructuralChange[];
+  module_order: string[];
+  schema: "codexray.before_after/1";
+  yardsticks: YardstickSeries[];
+}
+/**
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "SnapshotRef".
+ */
+export interface SnapshotRef {
+  date: string;
+  role: "quarter" | "sponsor_date" | "end";
+  sha: string;
+}
+/**
+ * One structural change between the two compared dates, labelled with its basis
+ * (spec.md §12.3). A change without a basis is "no_stated_intent", never "unplanned".
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "StructuralChange".
+ */
+export interface StructuralChange {
+  basis: ("same_code_old_layout" | "restructuring_commit" | "decision_document" | "pr_goal") | null;
+  evidence: Evidence[];
+  id: string;
+  kind: "restructuring" | "link_added" | "link_removed" | "module_added" | "module_removed";
+  label: "planned" | "no_stated_intent";
+  source: "ai" | "computed";
+  title: string;
+}
+/**
+ * Proof for one fact. A fact that cannot fill this in is not stored.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "Evidence".
+ */
+export interface Evidence {
+  blob_sha: string | null;
+  commits: string[];
+  end_line: number | null;
+  id: string;
+  kind: "lines" | "commits";
+  path: string | null;
+  repo: string;
+  role: string;
+  snapshot_sha: string;
+  start_line: number | null;
+}
+/**
+ * One project yardstick (spec.md §9.5) at every snapshot date.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "YardstickSeries".
+ */
+export interface YardstickSeries {
+  name: string;
+  series: TrendPoint[];
+}
+/**
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "TrendPoint".
+ */
+export interface TrendPoint {
+  snapshot_date: string;
+  value: number;
+}
+/**
  * `index.json` of one repo's web bundle. Draft v1, owned jointly by report and web.
  *
  * `host_url` is None for a private repository; the app then offers only the
- * "open in editor" link (spec.md §4.4).
+ * "open in editor" link (spec.md §4.4). `files` maps each key in `BUNDLE_FILE_KEYS`
+ * to a path inside the bundle folder. Cited code is not listed: it is always at
+ * `code/<blob_sha>.json`.
  *
  * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
  * via the `definition` "BundleIndex".
@@ -59,15 +170,6 @@ export interface BundleIndex {
   schema: "codexray.bundle/1";
   snapshots: SnapshotRef[];
   synthetic: boolean;
-}
-/**
- * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
- * via the `definition` "SnapshotRef".
- */
-export interface SnapshotRef {
-  date: string;
-  role: "quarter" | "sponsor_date" | "end";
-  sha: string;
 }
 /**
  * `bundles/index.json`: which repo bundles the web app can open.
@@ -87,6 +189,55 @@ export interface BundleListEntry {
   label: string;
   path: string;
   repo_id: string;
+}
+/**
+ * Box positions for one finding's close-up, computed when the bundle is built.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "CloseUpLayout".
+ */
+export interface CloseUpLayout {
+  finding_id: string;
+  positions: Position[];
+}
+/**
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "Position".
+ */
+export interface Position {
+  node_id: string;
+  x: number;
+  y: number;
+}
+/**
+ * `code/<blob_sha>.json`: the text of one cited file, for the code pane (§10.2).
+ *
+ * `language` is None when no grammar is known for the file.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "CodeFile".
+ */
+export interface CodeFile {
+  blob_sha: string;
+  language: string | null;
+  path: string;
+  schema: "codexray.code/1";
+  text: string;
+}
+/**
+ * What was read and linked for one language (spec.md §11.4 item 6).
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "CoverageRow".
+ */
+export interface CoverageRow {
+  files_read: number;
+  files_with_unread: number;
+  imports_linked_share: number;
+  imports_outside_share: number;
+  imports_unexplained: number;
+  language: string;
+  link_agreement: number | null;
 }
 /**
  * A rule the team chose about structure.
@@ -165,25 +316,10 @@ export interface Edge {
   src: string;
 }
 /**
- * Proof for one fact. A fact that cannot fill this in is not stored.
- *
- * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
- * via the `definition` "Evidence".
- */
-export interface Evidence {
-  blob_sha: string | null;
-  commits: string[];
-  end_line: number | null;
-  id: string;
-  kind: "lines" | "commits";
-  path: string | null;
-  repo: string;
-  role: string;
-  snapshot_sha: string;
-  start_line: number | null;
-}
-/**
  * One root cause. The ID holds the repo, type and sorted targets, and no commit.
+ *
+ * `summary` is the fixed sentence built only from facts (spec.md §8.7). It is always
+ * present, so the report is complete with zero AI calls.
  *
  * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
  * via the `definition` "Finding".
@@ -201,6 +337,7 @@ export interface Finding {
   run: FindingRun;
   schema: "codexray.finding/1";
   simulation: Simulation | null;
+  summary: string;
   targets: Target[];
   title: string;
   trend: Trend;
@@ -328,10 +465,14 @@ export interface FindingRun {
   snapshot_sha: string;
 }
 /**
+ * A fix applied to a copy of the map (spec.md §8.5). `cell_changes` lists the grid
+ * cells whose link count the fix changes.
+ *
  * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
  * via the `definition` "Simulation".
  */
 export interface Simulation {
+  cell_changes: CellChange[];
   links_added: number;
   links_removed: number;
   loops_after: number | null;
@@ -358,14 +499,6 @@ export interface Trend {
   status: "new_since_2025_03" | "worse" | "better" | "unchanged";
 }
 /**
- * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
- * via the `definition` "TrendPoint".
- */
-export interface TrendPoint {
-  snapshot_date: string;
-  value: number;
-}
-/**
  * `findings.json`: the ranked findings, rank ascending.
  *
  * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
@@ -376,7 +509,34 @@ export interface FindingsFile {
   schema: "codexray.findings/1";
 }
 /**
+ * An emerging hotspot (spec.md §12.2): z = (recent - prior) / sqrt(prior + 1).
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "Hotspot".
+ */
+export interface Hotspot {
+  node_id: string;
+  path: string;
+  prior: number;
+  recent: number;
+  z: number;
+}
+/**
+ * `layouts.json`: stored positions, so the picture is identical on every run (§10.4).
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "LayoutsFile".
+ */
+export interface LayoutsFile {
+  layouts: CloseUpLayout[];
+  schema: "codexray.layouts/1";
+}
+/**
  * `manifest.json`. Holds no clock time, so a re-run writes the same bytes.
+ *
+ * `params_hash` names the run folder and does not cover the rules file. `rules_hash` is
+ * the hash of the reviewed rules file, for the cache key of anything that depends on
+ * rules; it is None until rules have been reviewed (spec.md §4.3).
  *
  * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
  * via the `definition` "Manifest".
@@ -391,6 +551,7 @@ export interface Manifest {
   repo: string;
   repo_id: string;
   repo_url: string;
+  rules_hash: string | null;
   schema: "codexray.manifest/1";
   settings: {
     [k: string]: unknown;
@@ -400,19 +561,34 @@ export interface Manifest {
   };
 }
 /**
- * `map.json` in the web bundle: one snapshot's map at the level the grid draws.
+ * `map.json` in the web bundle: one snapshot's map.
  *
+ * `nodes` holds the repo, module and file levels; `edges` stay module to module, at
+ * the level the grid draws. `stats` has one entry per module node and per file node.
  * `module_order` is the users-to-foundations order of spec.md §9.5.
  *
  * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
  * via the `definition` "MapFile".
  */
 export interface MapFile {
+  descriptions: NodeDescription[];
   edges: Edge[];
   module_order: string[];
   nodes: Node[];
   schema: "codexray.map/1";
   snapshot_sha: string;
+  stats: NodeStats[];
+}
+/**
+ * A short description of one node: job C's text (spec.md §8.1) or a computed one.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "NodeDescription".
+ */
+export interface NodeDescription {
+  node_id: string;
+  source: "ai" | "computed";
+  text: string;
 }
 /**
  * One thing on the map. IDs are stable across snapshot dates.
@@ -429,6 +605,83 @@ export interface Node {
   parent_id: string | null;
   path: string;
   start_line: number | null;
+}
+/**
+ * The numbers the size map and table show for one module or file node (spec.md §10.2).
+ *
+ * `share_after_2025_03` is the share of the node's lines that arrived after the sponsor
+ * date, from 0 to 1.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "NodeStats".
+ */
+export interface NodeStats {
+  changes_12m: number;
+  exceptions: number;
+  files: number;
+  links_in: number;
+  links_out: number;
+  loc: number;
+  node_id: string;
+  share_after_2025_03: number;
+}
+/**
+ * `report.json`: the report screen's numbers that are not findings or decisions.
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "ReportFile".
+ */
+export interface ReportFile {
+  batch_simulation: BatchSimulation | null;
+  coverage: CoverageRow[];
+  hotspots: Hotspot[];
+  limits: string[];
+  schema: "codexray.report/1";
+  stability: StabilityRow[];
+  usage: UsageRow[];
+  weights: {
+    [k: string]: number;
+  };
+  yardsticks: Yardstick[];
+}
+/**
+ * One row of the stability table (spec.md §11.3).
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "StabilityRow".
+ */
+export interface StabilityRow {
+  rbo: number;
+  test: string;
+  top10_overlap: number;
+  top5_overlap: number;
+}
+/**
+ * AI usage summed per job and model, for the usage ledger (spec.md §11.4 item 7).
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "UsageRow".
+ */
+export interface UsageRow {
+  cached_calls: number;
+  cached_input_tokens: number;
+  calls: number;
+  cost_usd: number;
+  input_tokens: number;
+  job: "A" | "B" | "C";
+  model: string;
+  output_tokens: number;
+}
+/**
+ * One project yardstick at the end snapshot, shown without a grade (spec.md §9.5).
+ *
+ * This interface was referenced by `CodeXrayContracts`'s JSON-Schema
+ * via the `definition` "Yardstick".
+ */
+export interface Yardstick {
+  name: string;
+  unit: string;
+  value: number;
 }
 /**
  * One AI call in `usage.json`. Token usage per analysis is part of the submission.
