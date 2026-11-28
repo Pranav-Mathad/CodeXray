@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b1fbda80b2a043f5fc626484aa3427b8ac718058",
+  "language": "typescript",
+  "path": "src/main/webapp/app/core/legal/data-export/data-export.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { HttpClient } from '@angular/common/http';\nimport { Service, inject } from '@angular/core';\nimport { Observable } from 'rxjs';\nimport { DataExport } from 'app/admin/admin-data-exports/data-export.model';\n\n@Service()\nexport class DataExportService {\n    private http = inject(HttpClient);\n\n    requestDataExport(): Observable<DataExport> {\n        return this.http.post<DataExport>(`api/core/data-exports`, {});\n    }\n\n    downloadDataExport(dataExportId: number) {\n        const url = `api/core/data-exports/${dataExportId}`;\n        window.open(url, '_blank');\n    }\n\n    canRequestDataExport(): Observable<boolean> {\n        return this.http.get<boolean>(`api/core/data-exports/can-request`);\n    }\n\n    canDownloadAnyDataExport(): Observable<DataExport> {\n        return this.http.get<DataExport>(`api/core/data-exports/can-download`);\n    }\n    canDownloadSpecificDataExport(dataExportId: number): Observable<boolean> {\n        return this.http.get<boolean>(`api/core/data-exports/${dataExportId}/can-download`);\n    }\n\n    requestDataExportForAnotherUser(login: string): Observable<DataExport> {\n        return this.http.post<DataExport>(`api/admin/data-exports/${login}`, {});\n    }\n}\n"
+}

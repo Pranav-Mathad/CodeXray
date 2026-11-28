@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1aa535c168435c269cd390fc31762d68b5ab54c5",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/Aggregate/CustomerRecovery/CustomerRecoveryEntity.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\Aggregate\\CustomerRecovery;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityIdTrait;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('checkout')]\nclass CustomerRecoveryEntity extends Entity\n{\n    use EntityIdTrait;\n\n    protected string $customerId;\n\n    protected string $hash;\n\n    protected ?CustomerEntity $customer = null;\n\n    public function getCustomerId(): string\n    {\n        return $this->customerId;\n    }\n\n    public function setCustomerId(string $customerId): void\n    {\n        $this->customerId = $customerId;\n    }\n\n    public function getHash(): string\n    {\n        $this->checkIfPropertyAccessIsAllowed('hash');\n\n        return $this->hash;\n    }\n\n    public function setHash(string $hash): void\n    {\n        $this->hash = $hash;\n    }\n\n    public function getCustomer(): ?CustomerEntity\n    {\n        return $this->customer;\n    }\n\n    public function setCustomer(CustomerEntity $customer): void\n    {\n        $this->customer = $customer;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "32239b3a8e0f8b23b8135d60664c9cd14c058f34",
+  "language": "php",
+  "path": "src/Core/Framework/App/Validation/TranslationValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Validation;\n\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\App\\Validation\\Error\\Error;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nclass TranslationValidator extends AbstractManifestValidator\n{\n    /**\n     * @return list<Error>\n     */\n    public function validate(Manifest $manifest, ?Context $context): array\n    {\n        $error = $manifest->getMetadata()->validateTranslations();\n\n        return $error === null ? [] : [$error];\n    }\n}\n"
+}

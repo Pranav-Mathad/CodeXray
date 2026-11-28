@@ -1,0 +1,7 @@
+{
+  "blob_sha": "62938f95bb526abe025d5c167750abc27bf81c8c",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/Extension/AddWishlistProductRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\Extension;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Core\\System\\SalesChannel\\SuccessResponse;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<SuccessResponse>\n */\n#[Package('checkout')]\nfinal class AddWishlistProductRouteExtension extends Extension\n{\n    public const NAME = 'add-wishlist-product-route.add';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly string $productId,\n        public readonly SalesChannelContext $context,\n        public readonly CustomerEntity $customer,\n    ) {\n    }\n}\n"
+}

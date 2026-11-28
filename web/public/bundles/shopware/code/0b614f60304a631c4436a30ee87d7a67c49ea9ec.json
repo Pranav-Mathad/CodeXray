@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0b614f60304a631c4436a30ee87d7a67c49ea9ec",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Exception/InvalidAggregationQueryException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass InvalidAggregationQueryException extends DataAbstractionLayerException\n{\n    public function __construct(string $message)\n    {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            'FRAMEWORK__INVALID_AGGREGATION_QUERY',\n            '{{ message }}',\n            ['message' => $message]\n        );\n    }\n}\n"
+}

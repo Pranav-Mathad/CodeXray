@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ff87c24b9089f628cd49e19cc098280c62bbb207",
+  "language": "php",
+  "path": "src/Core/Framework/Migration/ColumnExistsTrait.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Migration;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\ExceptionChange;\nuse Shopware\\Core\\Framework\\Feature;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\ntrait ColumnExistsTrait\n{\n    /**\n     * @param non-empty-string $table\n     */\n    #[ExceptionChange(version: 'v6.8.0', newExceptions: [], description: 'Will no longer throw TableNotFoundException for a missing table but return false.')]\n    protected function columnExists(Connection $connection, string $table, string $column): bool\n    {\n        if (Feature::isActive('v6.8.0.0')) {\n            return TableHelper::columnExists($connection, $table, $column);\n        }\n\n        return (bool) $connection->fetchOne(\n            'SHOW COLUMNS FROM `' . $table . '` WHERE `Field` LIKE :column',\n            ['column' => $column]\n        );\n    }\n}\n"
+}

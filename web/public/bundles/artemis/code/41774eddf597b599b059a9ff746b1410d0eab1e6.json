@@ -1,0 +1,7 @@
+{
+  "blob_sha": "41774eddf597b599b059a9ff746b1410d0eab1e6",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/event/NewResultEvent.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.service.pyris.event;\n\nimport de.tum.cit.aet.artemis.assessment.domain.Result;\n\npublic class NewResultEvent extends PyrisEvent<Result> {\n\n    public NewResultEvent(Result eventObject) {\n        super(eventObject);\n    }\n}\n"
+}

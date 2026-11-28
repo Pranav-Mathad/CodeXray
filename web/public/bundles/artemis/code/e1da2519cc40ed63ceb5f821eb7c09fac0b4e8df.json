@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e1da2519cc40ed63ceb5f821eb7c09fac0b4e8df",
+  "language": "typescript",
+  "path": "src/main/webapp/app/programming/shared/entities/static-code-analysis-issue.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Feedback } from 'app/assessment/shared/entities/feedback.model';\nimport { parseJson } from 'app/foundation/util/json.util';\n\n/** Instantiated and/or deserialized from server data; fields are populated after construction, hence the definite-assignment (!) markers. */\nexport class StaticCodeAnalysisIssue {\n    public filePath!: string;\n    public startLine!: number;\n    public endLine!: number;\n    public startColumn?: number;\n    public endColumn?: number;\n    public rule!: string;\n    public category!: string;\n    public message!: string;\n    public priority!: string;\n    public penalty?: number;\n\n    static fromFeedback(feedback: Feedback): StaticCodeAnalysisIssue {\n        return parseJson<StaticCodeAnalysisIssue>(feedback.detailText!);\n    }\n}\n"
+}

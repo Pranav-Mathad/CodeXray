@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a7413dea4695afbd1b59e6f364cfda00f66803b9",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exam/domain/event/ExamWideAnnouncementEvent.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exam.domain.event;\n\nimport jakarta.persistence.Column;\nimport jakarta.persistence.DiscriminatorValue;\nimport jakarta.persistence.Entity;\n\nimport de.tum.cit.aet.artemis.exam.dto.examevent.ExamWideAnnouncementEventDTO;\n\n/**\n * An exam wide announcement event.\n */\n@Entity\n@DiscriminatorValue(value = \"A\")\npublic class ExamWideAnnouncementEvent extends ExamLiveEvent {\n\n    /**\n     * The text content of the announcement.\n     */\n    @Column(name = \"textContent\")\n    private String textContent;\n\n    public String getTextContent() {\n        return textContent;\n    }\n\n    public void setTextContent(String textContent) {\n        this.textContent = textContent;\n    }\n\n    @Override\n    public ExamWideAnnouncementEventDTO asDTO() {\n        return new ExamWideAnnouncementEventDTO(this.getId(), this.getCreatedDate(), textContent);\n    }\n}\n"
+}

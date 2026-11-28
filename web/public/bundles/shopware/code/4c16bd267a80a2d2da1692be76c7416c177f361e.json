@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4c16bd267a80a2d2da1692be76c7416c177f361e",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-media/component/sw-media-collapse/index.js",
+  "schema": "codexray.code/1",
+  "text": "import 'src/app/component/base/sw-collapse';\nimport template from './sw-media-collapse.html.twig';\nimport './sw-media-collapse.scss';\n\n/**\n * @sw-package discovery\n */\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default {\n    template,\n\n    props: {\n        title: {\n            type: String,\n            required: true,\n        },\n    },\n\n    computed: {\n        expandButtonClass() {\n            return {\n                'is--hidden': this.expanded,\n            };\n        },\n        collapseButtonClass() {\n            return {\n                'is--hidden': !this.expanded,\n            };\n        },\n    },\n};\n"
+}

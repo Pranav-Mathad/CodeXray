@@ -1,0 +1,7 @@
+{
+  "blob_sha": "65dd52d4720d6ad9a32b53c744b4d54882599228",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Extension/ProductShippingCostRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Extension;\n\nuse Shopware\\Core\\Checkout\\Cart\\SalesChannel\\ShippingCostRouteResponse;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<ShippingCostRouteResponse>\n */\n#[Package('checkout')]\nfinal class ProductShippingCostRouteExtension extends Extension\n{\n    public const NAME = 'product-shipping-cost-route.shipping-costs-by-product';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly string $productId,\n        public readonly Criteria $criteria,\n        public readonly SalesChannelContext $salesChannelContext,\n    ) {\n    }\n}\n"
+}

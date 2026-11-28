@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7090c1c81be821d988b43ed8e48e510785a38aef",
+  "language": "php",
+  "path": "src/Core/Framework/Notification/NotificationBulkEntityExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Notification;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\BulkEntityExtension;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToManyAssociationField;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Integration\\IntegrationDefinition;\nuse Shopware\\Core\\System\\User\\UserDefinition;\n\n/**\n * @internal\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass NotificationBulkEntityExtension extends BulkEntityExtension\n{\n    public function collect(): \\Generator\n    {\n        yield IntegrationDefinition::ENTITY_NAME => [\n            new OneToManyAssociationField('createdNotifications', NotificationDefinition::class, 'created_by_integration_id', 'id'),\n        ];\n\n        yield UserDefinition::ENTITY_NAME => [\n            new OneToManyAssociationField('createdNotifications', NotificationDefinition::class, 'created_by_user_id', 'id'),\n        ];\n    }\n}\n"
+}

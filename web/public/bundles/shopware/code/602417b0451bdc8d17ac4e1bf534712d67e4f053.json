@@ -1,0 +1,7 @@
+{
+  "blob_sha": "602417b0451bdc8d17ac4e1bf534712d67e4f053",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Cache/InvalidateCacheTaskHandler.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Cache;\n\nuse Psr\\Log\\LoggerInterface;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityRepository;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\MessageQueue\\ScheduledTask\\ScheduledTaskHandler;\nuse Symfony\\Component\\Messenger\\Attribute\\AsMessageHandler;\n\n/**\n * @internal\n */\n#[Package('framework')]\n#[AsMessageHandler(handles: InvalidateCacheTask::class)]\nfinal class InvalidateCacheTaskHandler extends ScheduledTaskHandler\n{\n    public function __construct(\n        EntityRepository $scheduledTaskRepository,\n        LoggerInterface $logger,\n        private readonly CacheInvalidator $cacheInvalidator\n    ) {\n        parent::__construct($scheduledTaskRepository, $logger);\n    }\n\n    public function run(): void\n    {\n        try {\n            $this->cacheInvalidator->invalidateExpired();\n        } catch (\\Throwable) {\n        }\n    }\n}\n"
+}

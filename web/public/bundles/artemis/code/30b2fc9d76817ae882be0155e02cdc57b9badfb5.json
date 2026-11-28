@@ -1,0 +1,7 @@
+{
+  "blob_sha": "30b2fc9d76817ae882be0155e02cdc57b9badfb5",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/additional-feedback/additional-feedback.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input } from '@angular/core';\nimport { Feedback, buildFeedbackTextForReview } from 'app/assessment/shared/entities/feedback.model';\nimport { getCourseFromExercise } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { Course } from 'app/course/shared/entities/course.model';\nimport { faCommentDots } from '@fortawesome/free-regular-svg-icons';\nimport { FaIconComponent } from '@fortawesome/angular-fontawesome';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { UnifiedFeedbackComponent } from 'app/shared/components/unified-feedback/unified-feedback.component';\n\n@Component({\n    selector: 'jhi-additional-feedback',\n    templateUrl: './additional-feedback.component.html',\n    imports: [FaIconComponent, TranslateDirective, UnifiedFeedbackComponent],\n})\nexport class AdditionalFeedbackComponent {\n    readonly feedback = input<Feedback[]>(undefined!);\n    readonly additional = input<boolean>(undefined!);\n    readonly course = input<Course>();\n\n    // Icons\n    faCommentDots = faCommentDots;\n\n    // Expose the function to the template\n    readonly getCourseFromExercise = getCourseFromExercise;\n    readonly buildFeedbackTextForReview = buildFeedbackTextForReview;\n}\n"
+}

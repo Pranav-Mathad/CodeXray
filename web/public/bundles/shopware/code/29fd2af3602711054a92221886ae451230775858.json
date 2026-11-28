@@ -1,0 +1,7 @@
+{
+  "blob_sha": "29fd2af3602711054a92221886ae451230775858",
+  "language": "php",
+  "path": "src/Core/System/Snippet/DataTransfer/Language/Language.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Snippet\\DataTransfer\\Language;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Snippet\\SnippetException;\nuse Shopware\\Core\\System\\Snippet\\SnippetPatterns;\nuse Symfony\\Component\\Intl\\Locales;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nclass Language\n{\n    public function __construct(\n        public readonly string $locale,\n        public readonly string $name,\n    ) {\n        $this->validateLocale($locale);\n    }\n\n    private function validateLocale(string $locale): void\n    {\n        if (\\array_key_exists($locale, SnippetPatterns::ALLOWED_PSEUDO_LOCALES)) {\n            return;\n        }\n\n        if (str_contains($locale, '-')) {\n            // Symfony expects underscores instead of hyphens in locale identifiers\n            $locale = str_replace('-', '_', $locale);\n        }\n\n        if (!Locales::exists($locale)) {\n            throw SnippetException::localeDoesNotExist($locale);\n        }\n    }\n}\n"
+}

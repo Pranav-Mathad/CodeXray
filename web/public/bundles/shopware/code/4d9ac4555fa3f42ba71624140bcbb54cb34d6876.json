@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4d9ac4555fa3f42ba71624140bcbb54cb34d6876",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Exception/UnmappedFieldException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityDefinition;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass UnmappedFieldException extends DataAbstractionLayerException\n{\n    public function __construct(string $field, EntityDefinition $definition)\n    {\n        $fieldParts = explode('.', $field);\n        $name = array_pop($fieldParts);\n\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            DataAbstractionLayerException::DBAL_UNMAPPED_FIELD,\n            'Field \"{{ field }}\" in entity \"{{ entity }}\" was not found.',\n            ['field' => $name, 'entity' => $definition->getEntityName()]\n        );\n    }\n}\n"
+}

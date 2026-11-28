@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5dbea81ec768a93dbd7c94af822395553862650a",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Service/ProductExportValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Service;\n\nuse Shopware\\Core\\Content\\ProductExport\\Error\\Error;\nuse Shopware\\Core\\Content\\ProductExport\\Error\\ErrorCollection;\nuse Shopware\\Core\\Content\\ProductExport\\ProductExportEntity;\nuse Shopware\\Core\\Content\\ProductExport\\Validator\\ValidatorInterface;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('inventory')]\nclass ProductExportValidator implements ProductExportValidatorInterface\n{\n    /**\n     * @internal\n     *\n     * @param ValidatorInterface[] $validators\n     */\n    public function __construct(private readonly iterable $validators)\n    {\n    }\n\n    /**\n     * @return list<Error>\n     */\n    public function validate(ProductExportEntity $productExportEntity, string $productExportContent): array\n    {\n        $errors = new ErrorCollection();\n        foreach ($this->validators as $validator) {\n            $validator->validate($productExportEntity, $productExportContent, $errors);\n        }\n\n        return array_values($errors->getElements());\n    }\n}\n"
+}

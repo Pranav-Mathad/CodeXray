@@ -1,0 +1,7 @@
+{
+  "blob_sha": "302cab132ea22da8a994cebad8f8c57055fdf8f1",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Delivery/Struct/DeliveryPosition.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Delivery\\Struct;\n\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItem;\nuse Shopware\\Core\\Checkout\\Cart\\Price\\Struct\\CalculatedPrice;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Struct;\n\n#[Package('checkout')]\nclass DeliveryPosition extends Struct\n{\n    public function __construct(\n        protected string $identifier,\n        protected LineItem $lineItem,\n        protected int $quantity,\n        protected CalculatedPrice $price,\n        protected DeliveryDate $deliveryDate\n    ) {\n    }\n\n    public function getLineItem(): LineItem\n    {\n        return $this->lineItem;\n    }\n\n    public function getQuantity(): int\n    {\n        return $this->quantity;\n    }\n\n    public function getPrice(): CalculatedPrice\n    {\n        return $this->price;\n    }\n\n    public function getIdentifier(): string\n    {\n        return $this->identifier;\n    }\n\n    public function getDeliveryDate(): DeliveryDate\n    {\n        return $this->deliveryDate;\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'cart_delivery_position';\n    }\n}\n"
+}

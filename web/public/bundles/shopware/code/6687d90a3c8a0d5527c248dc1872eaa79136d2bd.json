@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6687d90a3c8a0d5527c248dc1872eaa79136d2bd",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/UserAbortedCommandException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass UserAbortedCommandException extends AppException\n{\n}\n"
+}

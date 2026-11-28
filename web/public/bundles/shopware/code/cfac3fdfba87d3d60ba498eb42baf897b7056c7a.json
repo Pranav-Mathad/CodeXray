@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cfac3fdfba87d3d60ba498eb42baf897b7056c7a",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1615359964AddTaxFreeFromAmountForCurrencyAndCountry.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1615359964AddTaxFreeFromAmountForCurrencyAndCountry extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1615359964;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (!TableHelper::columnExists($connection, 'country', 'tax_free_from')) {\n            $connection->executeStatement('\n            ALTER TABLE `country` ADD COLUMN `tax_free_from` DOUBLE DEFAULT 0 AFTER `shipping_available`;\n            ');\n        }\n\n        if (!TableHelper::columnExists($connection, 'currency', 'tax_free_from')) {\n            $connection->executeStatement('\n            ALTER TABLE `currency` ADD COLUMN `tax_free_from` DOUBLE DEFAULT 0 AFTER `total_rounding`;\n            ');\n        }\n    }\n}\n"
+}

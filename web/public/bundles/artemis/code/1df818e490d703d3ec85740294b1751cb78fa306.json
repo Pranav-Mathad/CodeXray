@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1df818e490d703d3ec85740294b1751cb78fa306",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/CompetencyLinksHolderDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto;\n\nimport java.util.Set;\n\nimport de.tum.cit.aet.artemis.lecture.dto.CompetencyLinkDTO;\n\npublic interface CompetencyLinksHolderDTO {\n\n    Set<CompetencyLinkDTO> competencyLinks();\n}\n"
+}

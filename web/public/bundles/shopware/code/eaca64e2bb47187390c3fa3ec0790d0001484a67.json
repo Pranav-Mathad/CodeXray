@@ -1,0 +1,7 @@
+{
+  "blob_sha": "eaca64e2bb47187390c3fa3ec0790d0001484a67",
+  "language": "php",
+  "path": "src/Core/Content/Shared/MailFlow/DataProvider/SalesChannelProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Shared\\MailFlow\\DataProvider;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelCollection;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelDefinition;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelEntity;\n\n/**\n * @internal\n *\n * @extends AbstractProvider<SalesChannelEntity, SalesChannelCollection>\n */\n#[Package('after-sales')]\nclass SalesChannelProvider extends AbstractProvider\n{\n    public function getEntityName(): string\n    {\n        return SalesChannelDefinition::ENTITY_NAME;\n    }\n\n    protected function constructCriteria(string $entityId): Criteria\n    {\n        $criteria = new Criteria([$entityId]);\n\n        $criteria->addAssociations([\n            'domains',\n            'mailHeaderFooter',\n        ]);\n\n        return $criteria;\n    }\n}\n"
+}

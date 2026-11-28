@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7c6f5420af8149e573436777ddb2c16cbe929c96",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/SalesChannel/AbstractCustomerRoute.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\SalesChannel;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * This route is used to get information about the current logged-in customer\n */\n#[Package('checkout')]\nabstract class AbstractCustomerRoute\n{\n    abstract public function getDecorated(): AbstractCustomerRoute;\n\n    abstract public function load(Request $request, SalesChannelContext $context, Criteria $criteria, CustomerEntity $customer): CustomerResponse;\n}\n"
+}

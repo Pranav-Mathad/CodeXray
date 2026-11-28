@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bcb6372dac360ed563f61e3e50c30f0d6c962153",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/lecture/config/LectureWithIrisEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.lecture.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if both the lecture module and the Iris module are enabled.\n * Used for beans that depend on the lecture content processing pipeline backed by Iris/Pyris.\n */\npublic class LectureWithIrisEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public LectureWithIrisEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isLectureEnabled(context.getEnvironment()) && artemisConfigHelper.isIrisEnabled(context.getEnvironment());\n    }\n}\n"
+}

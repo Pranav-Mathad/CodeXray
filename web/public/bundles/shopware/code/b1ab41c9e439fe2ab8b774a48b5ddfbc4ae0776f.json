@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b1ab41c9e439fe2ab8b774a48b5ddfbc4ae0776f",
+  "language": "php",
+  "path": "src/Core/Framework/Util/ArrayComparator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Util;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('framework')]\nclass ArrayComparator\n{\n    /**\n     * @param array<string|int|bool|float> $a\n     * @param array<string|int|bool|float> $b\n     */\n    public static function compare(array $a, array $b, string $operator): bool\n    {\n        return match ($operator) {\n            '!=' => self::notEquals($a, $b),\n            '=' => self::equals($a, $b),\n            default => throw UtilException::operatorNotSupported($operator),\n        };\n    }\n\n    /**\n     * @param array<string|int|bool|float> $a\n     * @param array<string|int|bool|float> $b\n     */\n    public static function equals(array $a, array $b): bool\n    {\n        return array_intersect($a, $b) !== [];\n    }\n\n    /**\n     * @param array<string|int|bool|float> $a\n     * @param array<string|int|bool|float> $b\n     */\n    public static function notEquals(array $a, array $b): bool\n    {\n        return array_intersect($a, $b) === [];\n    }\n}\n"
+}

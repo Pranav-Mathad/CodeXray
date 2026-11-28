@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f44fd821fee396c95f2566c0a579314bac8eece9",
+  "language": "php",
+  "path": "src/Storefront/Framework/Routing/RobotsRouteScopeWhitelist.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Framework\\Routing;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Routing\\RouteScopeWhitelistInterface;\nuse Shopware\\Storefront\\Controller\\RobotsController;\n\n#[Package('discovery')]\nclass RobotsRouteScopeWhitelist implements RouteScopeWhitelistInterface\n{\n    public function applies(string $controllerClass): bool\n    {\n        return $controllerClass === RobotsController::class;\n    }\n}\n"
+}

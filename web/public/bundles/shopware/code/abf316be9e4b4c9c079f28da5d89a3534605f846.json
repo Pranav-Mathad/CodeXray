@@ -1,0 +1,7 @@
+{
+  "blob_sha": "abf316be9e4b4c9c079f28da5d89a3534605f846",
+  "language": "php",
+  "path": "src/Core/Installer/Configuration/AdminConfigurationService.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Installer\\Configuration;\n\nuse Doctrine\\DBAL\\Connection;\nuse Psr\\Clock\\ClockInterface;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Maintenance\\User\\Service\\UserProvisioner;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass AdminConfigurationService\n{\n    public function __construct(private readonly ClockInterface $clock)\n    {\n    }\n\n    /**\n     * @param array{\n     *     username: string,\n     *     password: string,\n     *     firstName?: string,\n     *     lastName?: string,\n     *     email?: string,\n     *     localeId?: string,\n     *     admin?: bool\n     * } $user\n     */\n    public function createAdmin(array $user, Connection $connection): void\n    {\n        $userProvisioner = new UserProvisioner($connection, $this->clock);\n        $userName = $user['username'];\n        $password = $user['password'];\n        unset($user['username'], $user['password']);\n\n        $userProvisioner->provision(\n            $userName,\n            $password,\n            $user,\n        );\n    }\n}\n"
+}

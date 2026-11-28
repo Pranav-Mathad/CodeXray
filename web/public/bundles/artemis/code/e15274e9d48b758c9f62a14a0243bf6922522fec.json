@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e15274e9d48b758c9f62a14a0243bf6922522fec",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/review/ConsistencyIssueCommentContentDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto.review;\n\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.NotNull;\nimport jakarta.validation.constraints.Size;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.hyperion.domain.ConsistencyIssueCategory;\nimport de.tum.cit.aet.artemis.hyperion.domain.Severity;\nimport io.swagger.v3.oas.annotations.media.Schema;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\n@Schema(description = \"Content describing a detected consistency issue in a review.\")\npublic record ConsistencyIssueCommentContentDTO(@Schema(description = \"Severity level assigned to the issue.\") @NotNull Severity severity,\n        @Schema(description = \"Category of the consistency issue.\") @NotNull ConsistencyIssueCategory category,\n        @Schema(description = \"Human-readable description of the issue.\") @NotBlank @Size(max = 10000) String text,\n        @Schema(description = \"Inline code change suggestion, if applicable.\", nullable = true) InlineCodeChangeDTO suggestedFix) implements CommentContentDTO {\n}\n"
+}

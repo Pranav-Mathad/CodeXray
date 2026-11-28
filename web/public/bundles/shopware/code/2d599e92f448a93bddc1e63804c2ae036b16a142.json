@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2d599e92f448a93bddc1e63804c2ae036b16a142",
+  "language": "php",
+  "path": "src/Core/Checkout/CheckoutRuleScope.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Rule\\RuleScope;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\nclass CheckoutRuleScope extends RuleScope\n{\n    public function __construct(\n        protected SalesChannelContext $context\n    ) {\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->context;\n    }\n\n    public function getCustomer(): ?CustomerEntity\n    {\n        // a visitor who entered an address is matched as if they registered as a new guest right now\n        return $this->context->getCustomer() ?? $this->context->getProspectiveCustomer()?->getRuleCustomer();\n    }\n\n    public function getContext(): Context\n    {\n        return $this->context->getContext();\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a8dce14f6a5d6e5f8e7a0932247299953e8faa2e",
+  "language": null,
+  "path": "src/main/webapp/app/iris/about-iris/about-iris.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component } from '@angular/core';\nimport { faRobot } from '@fortawesome/free-solid-svg-icons';\nimport { IrisLogoComponent, IrisLogoSize } from '../iris-logo/iris-logo.component';\nimport { ArtemisTranslatePipe } from 'app/shared/pipes/artemis-translate.pipe';\nimport { TranslateDirective } from 'app/shared/language/translate.directive';\n\n@Component({\n    selector: 'jhi-about-iris',\n    templateUrl: './about-iris.component.html',\n    styleUrls: ['about-iris.component.scss'],\n    imports: [IrisLogoComponent, ArtemisTranslatePipe, TranslateDirective],\n})\nexport class AboutIrisComponent {\n    faRobot = faRobot;\n    // How many bullet points each heading has\n    bulletPoints: { [key: string]: number } = { '1': 2, '2': 5, '3': 3, '4': 5 };\n\n    objectKeys = Object.keys;\n    array = Array;\n    protected readonly IrisLogoSize = IrisLogoSize;\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6f062cec6b16ca2e4b1162988107e41d2e8ba60a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/dto/FileUploadUserDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.fileupload.dto;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n/**\n * DTO representing user details for file upload contexts (e.g. assessor, note creator).\n *\n * @param id        the ID of the user\n * @param login     the login/username of the user\n * @param name      the full name of the user\n * @param firstName the first name of the user\n * @param lastName  the last name of the user\n * @param imageUrl  the URL to the user's profile image\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record FileUploadUserDTO(Long id, String login, @Nullable String name, @Nullable String firstName, @Nullable String lastName, @Nullable String imageUrl) {\n\n    /**\n     * Factory method to create a {@link FileUploadUserDTO} from a {@link User} entity.\n     *\n     * @param user the user entity to map, can be null\n     * @return the mapped DTO, or null if the input was null\n     */\n    public static @Nullable FileUploadUserDTO of(@Nullable User user) {\n        if (user == null) {\n            return null;\n        }\n        return new FileUploadUserDTO(user.getId(), user.getLogin(), user.getName(), user.getFirstName(), user.getLastName(), user.getImageUrl());\n    }\n}\n"
+}

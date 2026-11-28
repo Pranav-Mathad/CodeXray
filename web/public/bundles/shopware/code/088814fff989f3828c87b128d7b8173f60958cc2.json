@@ -1,0 +1,7 @@
+{
+  "blob_sha": "088814fff989f3828c87b128d7b8173f60958cc2",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/consent.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework:fundamentals\n */\nimport useConsentStore from 'src/core/consent/consent.store';\nimport ConsentApiService from 'src/core/consent/consent.api.service';\nimport broadcastConsentChanges from 'src/core/consent/broadcast-changes';\nimport { handleConsentRequest, handleConsentStatus } from 'src/core/consent/sdk-handler';\n\n/**\n * @private\n */\nexport default async function initConsent(): Promise<void> {\n    /**\n     * @private\n     */\n    Shopware.Service().register('consentApiService', (serviceContainer) => {\n        return new ConsentApiService(Shopware.Application.getContainer('init').httpClient, serviceContainer.loginService);\n    });\n\n    const consentStore = useConsentStore();\n\n    try {\n        await consentStore.update();\n    } catch {\n        // keep empty store and wait for next update interval\n    }\n\n    setInterval(() => {\n        if (!Shopware.Service('loginService').isLoggedIn()) {\n            return;\n        }\n\n        void consentStore.update();\n    }, 300000); // every 5 minutes\n\n    broadcastConsentChanges();\n\n    Shopware.ExtensionAPI.handle('consentStatus', handleConsentStatus);\n    Shopware.ExtensionAPI.handle('consentRequest', handleConsentRequest);\n}\n"
+}

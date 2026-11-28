@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9a404480bfefa9723db8dfb6f97255d3baaf3247",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1620146632AddActiveAndErrorCountIntoWebhook.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1620146632AddActiveAndErrorCountIntoWebhook extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1620146632;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (!TableHelper::columnExists($connection, 'webhook', 'active')) {\n            $connection->executeStatement('ALTER TABLE `webhook` ADD COLUMN `active` TINYINT(1) DEFAULT 1 AFTER `app_id`');\n        }\n\n        if (!TableHelper::columnExists($connection, 'webhook', 'error_count')) {\n            $connection->executeStatement('ALTER TABLE `webhook` ADD COLUMN `error_count` INT(11) NOT NULL DEFAULT 0');\n        }\n    }\n}\n"
+}

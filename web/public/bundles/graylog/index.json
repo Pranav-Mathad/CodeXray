@@ -1,0 +1,89 @@
+{
+  "end_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
+  "files": {
+    "before_after": "before_after.json",
+    "decisions": "decisions.json",
+    "findings": "findings.json",
+    "layouts": "layouts.json",
+    "map": "map.json",
+    "report": "report.json"
+  },
+  "host_url": "https://github.com/Graylog2/graylog2-server",
+  "params_hash": "1e285507b98fd92b52c7a643932ee9ec2c899d587fb57436d3d56d6e3b0157a2",
+  "repo": "Graylog2/graylog2-server",
+  "repo_id": "graylog",
+  "schema": "codexray.bundle/1",
+  "snapshots": [
+    {
+      "date": "2024-01-01",
+      "role": "quarter",
+      "sha": "80a9e8e69f0635e489b076c7dac62a7ef45c409f"
+    },
+    {
+      "date": "2024-04-01",
+      "role": "quarter",
+      "sha": "0e231ae7e7927b5452817d3eaa36bb103dc15a79"
+    },
+    {
+      "date": "2024-07-01",
+      "role": "quarter",
+      "sha": "58548177c34d56e2ccca755f613ded620a7fd319"
+    },
+    {
+      "date": "2024-10-01",
+      "role": "quarter",
+      "sha": "13b0f8366404421dc4bd9ea1e5e4a9acd1f722b4"
+    },
+    {
+      "date": "2025-01-01",
+      "role": "quarter",
+      "sha": "6864f1d6c55e150f856aeb50f977b1e2ec8fb8b4"
+    },
+    {
+      "date": "2025-03-01",
+      "role": "sponsor_date",
+      "sha": "db4b77c5823296e35f7764e4d6c3c0435b42857b"
+    },
+    {
+      "date": "2025-04-01",
+      "role": "quarter",
+      "sha": "eeb1381bbe1a5dddeafb80e6c73f08709ef926f1"
+    },
+    {
+      "date": "2025-07-01",
+      "role": "quarter",
+      "sha": "49a678e358679ffb39aae1c0ad19787886ef7f6c"
+    },
+    {
+      "date": "2025-10-01",
+      "role": "quarter",
+      "sha": "e55164247dbe6a82975d54d59672f7895b0cca45"
+    },
+    {
+      "date": "2026-01-01",
+      "role": "quarter",
+      "sha": "9e56ea19fe17f8d3ae766464ce8a402415d024d7"
+    },
+    {
+      "date": "2026-04-01",
+      "role": "quarter",
+      "sha": "3fb1491843bd6a1acc9b3b117442ac99a2b4274c"
+    },
+    {
+      "date": "2026-07-01",
+      "role": "quarter",
+      "sha": "e9034656f7c0646ea348977878a44a6dfdc7a389"
+    },
+    {
+      "date": "2026-10-01",
+      "role": "quarter",
+      "sha": "8527f7c7b6937514457404f73e0671c66f5509f6"
+    },
+    {
+      "date": "2026-11-27",
+      "role": "end",
+      "sha": "4912933127e13ba7e84d74daef36f5c182af1320"
+    }
+  ],
+  "synthetic": false
+}

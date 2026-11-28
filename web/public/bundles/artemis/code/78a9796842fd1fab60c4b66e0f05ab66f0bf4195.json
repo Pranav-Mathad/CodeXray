@@ -1,0 +1,7 @@
+{
+  "blob_sha": "78a9796842fd1fab60c4b66e0f05ab66f0bf4195",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/calendar/dto/ExamCalendarEventDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.calendar.dto;\n\nimport java.time.ZonedDateTime;\n\nimport jakarta.validation.constraints.NotNull;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exam.domain.Exam;\n\n/**\n * A DTO primarily used to retrieve data about an {@link Exam} that are needed to create {@link CalendarEventDTO}s.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ExamCalendarEventDTO(long originEntityId, @NotNull String title, @NotNull ZonedDateTime visibleDate, @NotNull ZonedDateTime startDate, @NotNull ZonedDateTime endDate,\n        @Nullable ZonedDateTime publishResultsDate, @Nullable ZonedDateTime studentReviewStart, @Nullable ZonedDateTime studentReviewEnd, @Nullable String examiner) {\n}\n"
+}

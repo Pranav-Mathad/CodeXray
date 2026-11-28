@@ -1,0 +1,7 @@
+{
+  "blob_sha": "824612919e169e00970f8359cca195c57b29ef8c",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Event/ProductExportChangeEncodingEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Event;\n\nuse Shopware\\Core\\Content\\ProductExport\\ProductExportEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('inventory')]\nclass ProductExportChangeEncodingEvent extends Event\n{\n    final public const NAME = 'product_export.change_encoding';\n\n    public function __construct(\n        private readonly ProductExportEntity $productExportEntity,\n        private readonly string $content,\n        private string $encodedContent\n    ) {\n    }\n\n    public function getProductExportEntity(): ProductExportEntity\n    {\n        return $this->productExportEntity;\n    }\n\n    public function getContent(): string\n    {\n        return $this->content;\n    }\n\n    public function getEncodedContent(): string\n    {\n        return $this->encodedContent;\n    }\n\n    public function setEncodedContent(string $encodedContent): void\n    {\n        $this->encodedContent = $encodedContent;\n    }\n}\n"
+}

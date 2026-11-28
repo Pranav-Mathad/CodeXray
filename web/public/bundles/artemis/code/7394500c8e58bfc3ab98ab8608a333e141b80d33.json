@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7394500c8e58bfc3ab98ab8608a333e141b80d33",
+  "language": "typescript",
+  "path": "src/main/webapp/app/logos/llm-selection-popup.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, signal } from '@angular/core';\nimport { Observable, Subject, firstValueFrom } from 'rxjs';\nimport { LLMModalResult, LLMSelectionDecision } from 'app/account/user/shared/dto/updateLLMSelectionDecision.dto';\n\n@Service()\nexport class LLMSelectionModalService {\n    readonly isOpen = signal(false);\n    private openModalSubject = new Subject<LLMSelectionDecision | undefined>();\n    private choiceSubject = new Subject<LLMModalResult>();\n\n    openModal$: Observable<LLMSelectionDecision | undefined> = this.openModalSubject.asObservable();\n    choice$: Observable<LLMModalResult> = this.choiceSubject.asObservable();\n\n    open(currentSelection?: LLMSelectionDecision): Promise<LLMModalResult> {\n        this.isOpen.set(true);\n        this.openModalSubject.next(currentSelection);\n        return firstValueFrom(this.choice$);\n    }\n\n    emitChoice(choice: LLMModalResult): void {\n        this.isOpen.set(false);\n        this.choiceSubject.next(choice);\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2b6e66303e5695275da863413ee7d2ac7f025c19",
+  "language": "typescript",
+  "path": "src/main/webapp/app/lti/manage/lti-course-card/lti-course-card.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, computed, input } from '@angular/core';\nimport { Course } from 'app/course/shared/entities/course.model';\nimport { ARTEMIS_DEFAULT_COLOR } from 'app/app.constants';\nimport { ImageComponent } from 'app/shared-ui/image/image.component';\nimport { RouterLink } from '@angular/router';\nimport { TumAetUiCardComponent } from '@tumaet/ui-angular/card';\nimport { getContrastingTextColor } from 'app/foundation/util/color.utils';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { ArtemisDatePipe } from 'app/foundation/pipes/artemis-date.pipe';\n\n@Component({\n    selector: 'jhi-overview-lti-course-card',\n    templateUrl: './lti-course-card.component.html',\n    styleUrl: './lti-course-card.component.css',\n    imports: [RouterLink, ImageComponent, TranslateDirective, ArtemisDatePipe, TumAetUiCardComponent],\n})\nexport class LtiCourseCardComponent {\n    readonly ARTEMIS_DEFAULT_COLOR = ARTEMIS_DEFAULT_COLOR;\n    course = input.required<Course>();\n    readonly courseColor = computed(() => this.course()?.color || this.ARTEMIS_DEFAULT_COLOR);\n    readonly contentColor = computed(() => getContrastingTextColor(this.courseColor()));\n}\n"
+}

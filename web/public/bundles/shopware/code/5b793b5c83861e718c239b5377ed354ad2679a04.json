@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5b793b5c83861e718c239b5377ed354ad2679a04",
+  "language": "php",
+  "path": "src/Storefront/DependencyInjection/DisableTemplateCachePass.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\DependencyInjection;\n\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\BecomesInternal;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\DependencyInjection\\Compiler\\CompilerPassInterface;\nuse Symfony\\Component\\DependencyInjection\\ContainerBuilder;\n\n#[Package('discovery')]\n#[BecomesInternal(version: 'v6.8.0')]\nclass DisableTemplateCachePass implements CompilerPassInterface\n{\n    /**\n     * You can modify the container here before it is dumped to PHP code.\n     */\n    public function process(ContainerBuilder $container): void\n    {\n        if (!$container->hasDefinition('twig.cache_warmer') || !$container->hasDefinition('twig.template_cache_warmer')) {\n            return;\n        }\n        // disable cache warm-up as it breaks the inheritance\n        $container->getDefinition('twig.cache_warmer')->clearTag('kernel.cache_warmer');\n        $container->getDefinition('twig.template_cache_warmer')->clearTag('kernel.cache_warmer');\n    }\n}\n"
+}

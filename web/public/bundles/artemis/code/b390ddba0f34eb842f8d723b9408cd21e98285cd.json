@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b390ddba0f34eb842f8d723b9408cd21e98285cd",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/plagiarism/api/AbstractPlagiarismApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.plagiarism.api;\n\nimport de.tum.cit.aet.artemis.core.api.AbstractApi;\n\npublic abstract class AbstractPlagiarismApi implements AbstractApi {\n}\n"
+}

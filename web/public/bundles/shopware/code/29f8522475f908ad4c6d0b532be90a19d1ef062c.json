@@ -1,0 +1,7 @@
+{
+  "blob_sha": "29f8522475f908ad4c6d0b532be90a19d1ef062c",
+  "language": "php",
+  "path": "src/Core/Framework/App/Template/AbstractTemplateLoader.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Template;\n\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nabstract class AbstractTemplateLoader\n{\n    /**\n     * Returns the list of template paths the given app ships\n     *\n     * @return array<string>\n     */\n    abstract public function getTemplatePathsForApp(Manifest $app): array;\n\n    /**\n     * Returns the content of the template\n     */\n    abstract public function getTemplateContent(string $path, Manifest $app): string;\n}\n"
+}

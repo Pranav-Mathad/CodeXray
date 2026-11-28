@@ -1,0 +1,7 @@
+{
+  "blob_sha": "22179ee4fdf0c28e4a46387c2c5c87688a81a6c2",
+  "language": "php",
+  "path": "src/Core/Framework/Routing/Exception/CustomerNotLoggedInRoutingException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Routing\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Routing\\RoutingException;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass CustomerNotLoggedInRoutingException extends RoutingException\n{\n}\n"
+}

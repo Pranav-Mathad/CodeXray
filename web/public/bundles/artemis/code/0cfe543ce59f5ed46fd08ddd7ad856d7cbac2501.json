@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0cfe543ce59f5ed46fd08ddd7ad856d7cbac2501",
+  "language": "typescript",
+  "path": "src/main/webapp/app/communication/course-faq/course-faq-accordion-component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input } from '@angular/core';\nimport { Faq } from 'app/communication/shared/entities/faq.model';\nimport { MarkdownDirective } from 'app/foundation/directives/markdown.directive';\nimport { CustomExerciseCategoryBadgeComponent } from 'app/exercise/exercise-categories/custom-exercise-category-badge/custom-exercise-category-badge.component';\n\n@Component({\n    selector: 'jhi-course-faq-accordion',\n    templateUrl: './course-faq-accordion.component.html',\n    imports: [CustomExerciseCategoryBadgeComponent, MarkdownDirective],\n})\nexport class CourseFaqAccordionComponent {\n    faq = input.required<Faq>();\n}\n"
+}

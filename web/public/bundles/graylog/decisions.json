@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "conformance": 0.999732,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 7,
+      "exceptions_per_kloc": 0.013136,
+      "modules_covered": 91,
+      "opportunities": 26135,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "80a9e8e69f0635e489b076c7dac62a7ef45c409f",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999856,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 4,
+      "exceptions_per_kloc": 0.007164,
+      "modules_covered": 93,
+      "opportunities": 27695,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "0e231ae7e7927b5452817d3eaa36bb103dc15a79",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999824,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 5,
+      "exceptions_per_kloc": 0.00877,
+      "modules_covered": 93,
+      "opportunities": 28425,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "58548177c34d56e2ccca755f613ded620a7fd319",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999829,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 5,
+      "exceptions_per_kloc": 0.008569,
+      "modules_covered": 93,
+      "opportunities": 29234,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "13b0f8366404421dc4bd9ea1e5e4a9acd1f722b4",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999966,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001709,
+      "modules_covered": 93,
+      "opportunities": 29806,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6864f1d6c55e150f856aeb50f977b1e2ec8fb8b4",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999967,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001658,
+      "modules_covered": 94,
+      "opportunities": 30241,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "db4b77c5823296e35f7764e4d6c3c0435b42857b",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999935,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.003278,
+      "modules_covered": 94,
+      "opportunities": 30684,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "eeb1381bbe1a5dddeafb80e6c73f08709ef926f1",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999936,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.003226,
+      "modules_covered": 96,
+      "opportunities": 31469,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "49a678e358679ffb39aae1c0ad19787886ef7f6c",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999907,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 3,
+      "exceptions_per_kloc": 0.004757,
+      "modules_covered": 96,
+      "opportunities": 32169,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "e55164247dbe6a82975d54d59672f7895b0cca45",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999912,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 3,
+      "exceptions_per_kloc": 0.00453,
+      "modules_covered": 99,
+      "opportunities": 33938,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "9e56ea19fe17f8d3ae766464ce8a402415d024d7",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999915,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 3,
+      "exceptions_per_kloc": 0.004383,
+      "modules_covered": 100,
+      "opportunities": 35282,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "3fb1491843bd6a1acc9b3b117442ac99a2b4274c",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999918,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 3,
+      "exceptions_per_kloc": 0.004216,
+      "modules_covered": 102,
+      "opportunities": 36666,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.99992,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 3,
+      "exceptions_per_kloc": 0.004099,
+      "modules_covered": 102,
+      "opportunities": 37498,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "8527f7c7b6937514457404f73e0671c66f5509f6",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999869,
+      "decision_id": "graylog/production-not-tests",
+      "exceptions": 5,
+      "exceptions_per_kloc": 0.006682,
+      "modules_covered": 103,
+      "opportunities": 38265,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
+      "status": "spreading"
+    }
+  ],
+  "decisions": [
+    {
+      "args": {
+        "from": "kind:production",
+        "to": "kind:test"
+      },
+      "exceptions_allowed": [],
+      "id": "graylog/production-not-tests",
+      "proposed_by": "computed",
+      "reviewed": true,
+      "scope": {},
+      "shape": "forbid",
+      "source": {
+        "kind": "universal",
+        "lines": null,
+        "path": null
+      },
+      "statement": "Production code does not depend on test code."
+    }
+  ],
+  "schema": "codexray.decisions/1"
+}

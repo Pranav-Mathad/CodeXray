@@ -1,0 +1,7 @@
+{
+  "blob_sha": "da43de780c79261bfe526d646e6b242020f10bd8",
+  "language": "javascript",
+  "path": "src/Storefront/Resources/app/storefront/src/plugin/google-analytics/events/checkout-progress.event.js",
+  "schema": "codexray.code/1",
+  "text": "import AnalyticsEvent from 'src/plugin/google-analytics/analytics-event';\nimport LineItemHelper from 'src/plugin/google-analytics/line-item.helper';\n\n/**\n * @deprecated tag:v6.8.0 - Will be removed without replacement.\n * The `checkout_progress` event was a Universal Analytics (GA3) event that has been deprecated in GA4.\n * It was incorrectly fired on the cart page, which is now covered by the `view_cart` event.\n * In GA4, the checkout funnel should use: view_cart → begin_checkout → add_shipping_info → add_payment_info → purchase.\n * This event is no longer registered by default since v6.7.6.0.\n */\nexport default class CheckoutProgressEvent extends AnalyticsEvent\n{\n    /**\n     * @param {string} controllerName @deprecated tag:v6.8.0 - Will be removed, use activeRoute instead.\n     * @param {string} actionName @deprecated tag:v6.8.0 - Will be removed, use activeRoute instead.\n     * @param {string} activeRoute\n     * @returns {boolean}\n     */\n    supports(controllerName, actionName, activeRoute) {\n        return activeRoute === 'frontend.checkout.cart.page';\n    }\n\n    execute() {\n        if (!this.active) {\n            return;\n        }\n\n        this.pushEvent('checkout_progress', {\n            'items': LineItemHelper.getLineItems(),\n        });\n    }\n}\n"
+}

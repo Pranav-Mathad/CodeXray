@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b8173a78ffcda703aa0da131e4cad0ebe452a8fa",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/config/AtlasEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the Atlas module is enabled.\n * Based on this condition, Spring components concerning atlas functionality can be enabled or disabled.\n */\npublic class AtlasEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public AtlasEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isAtlasEnabled(context.getEnvironment());\n    }\n}\n"
+}

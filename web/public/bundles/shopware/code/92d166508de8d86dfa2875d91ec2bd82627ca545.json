@@ -1,0 +1,7 @@
+{
+  "blob_sha": "92d166508de8d86dfa2875d91ec2bd82627ca545",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Service/ProductExportGeneratorInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Service;\n\nuse Shopware\\Core\\Content\\ProductExport\\ProductExportEntity;\nuse Shopware\\Core\\Content\\ProductExport\\Struct\\ExportBehavior;\nuse Shopware\\Core\\Content\\ProductExport\\Struct\\ProductExportResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('inventory')]\ninterface ProductExportGeneratorInterface\n{\n    public function generate(\n        ProductExportEntity $productExport,\n        ExportBehavior $exportBehavior\n    ): ?ProductExportResult;\n}\n"
+}

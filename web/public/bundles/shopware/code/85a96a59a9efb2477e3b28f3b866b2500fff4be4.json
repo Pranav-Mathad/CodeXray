@@ -1,0 +1,7 @@
+{
+  "blob_sha": "85a96a59a9efb2477e3b28f3b866b2500fff4be4",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/scripts/generate-data-set-list/index.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @package admin\n * @private\n */\n\nimport fs from 'fs';\nimport path from 'path';\nimport cliProgress from 'cli-progress';\nimport colors from 'picocolors';\nimport { globSync } from 'glob';\nimport { extractDataSetIds } from './extract-data-set-ids';\nimport { isDataSetSourceFile } from '../public-api-source-files';\n\nconst srcFiles = globSync(`${path.join(__dirname, '../../src')}/**/*.*`).filter(isDataSetSourceFile);\n\nconsole.log(colors.blue('Gathering data sets...\\n'));\n\n// Create and start a progress bar\nconst pb = new cliProgress.SingleBar({}, cliProgress.Presets.shades_classic);\npb.start(srcFiles.length, 0);\n\nconst result = srcFiles.flatMap((file) => {\n    pb.increment();\n\n    return extractDataSetIds(fs.readFileSync(file, { encoding: 'utf-8' }));\n});\n\n// Stop the progress bar\npb.stop();\n\n// Sorted, so the generated file does not depend on the order the file system hands the sources back\nconst sortedDataSetIds = result.sort((a, b) => a.localeCompare(b));\n\n// Define the output file path for the result\nconst outputFile = path.join(__dirname, '../../src/meta/data-sets.json');\n\nconsole.log(colors.blueBright(`\\nWriting to ${outputFile}`));\nfs.writeFileSync(outputFile, JSON.stringify(sortedDataSetIds));\n\nconsole.log(colors.green('\\nAll done!'));\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1c46c44bc30304ba00d794cc1693b55d38a8e3a1",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/mixin/salutation.mixin.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\nimport { defineComponent } from 'vue';\nimport type { SalutationFilterEntityType } from '../composables/use-salutation';\n\n/**\n * @private\n *\n * Duplicated in `src/app/composables/use-salutation`; change both together.\n */\nexport default Shopware.Mixin.register(\n    'salutation',\n    defineComponent({\n        computed: {\n            salutationFilter(): (entity: SalutationFilterEntityType, fallbackSnippet: string) => string {\n                return Shopware.Filter.getByName('salutation');\n            },\n        },\n\n        methods: {\n            salutation(entity: SalutationFilterEntityType, fallbackSnippet = '') {\n                return this.salutationFilter(entity, fallbackSnippet);\n            },\n        },\n    }),\n);\n"
+}

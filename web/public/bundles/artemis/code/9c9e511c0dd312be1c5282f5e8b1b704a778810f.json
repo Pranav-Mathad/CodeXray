@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9c9e511c0dd312be1c5282f5e8b1b704a778810f",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exam/config/ExamEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exam.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the Exam module is enabled.\n * Based on this condition, Spring components concerning exam functionality can be enabled or disabled.\n */\npublic class ExamEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public ExamEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isExamEnabled(context.getEnvironment());\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "91ca253c23d289c4fd4e95775bc72e86e08ba3b9",
+  "language": "php",
+  "path": "src/Core/Checkout/Document/Service/AbstractDocumentTypeRenderer.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Document\\Service;\n\nuse Shopware\\Core\\Checkout\\DocumentV2\\Renderer\\AbstractDocumentRenderer;\nuse Shopware\\Core\\Checkout\\DocumentV2\\Struct\\RenderedDocument;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\ExperimentalReplacement;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('after-sales')]\n#[ExperimentalReplacement(\n    version: 'v6.9.0',\n    feature: 'DOCUMENT_GENERATION_REWORK',\n    replacement: AbstractDocumentRenderer::class,\n    description: 'DocumentV2 ships its own HTML, PDF and ZUGFeRD renderers. Implement AbstractDocumentRenderer to add a custom output format.',\n)]\nabstract class AbstractDocumentTypeRenderer\n{\n    abstract public function getContentType(): string;\n\n    abstract public function render(RenderedDocument $document): string;\n\n    abstract public function getDecorated(): AbstractDocumentTypeRenderer;\n}\n"
+}

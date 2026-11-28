@@ -1,0 +1,7 @@
+{
+  "blob_sha": "69c20582ed3495edef88f8062824105b60ff2263",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/assessment/dto/BonusResultDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.assessment.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\nimport com.fasterxml.jackson.annotation.JsonProperty;\n\nimport de.tum.cit.aet.artemis.assessment.domain.BonusStrategy;\nimport de.tum.cit.aet.artemis.plagiarism.domain.PlagiarismVerdict;\n\n/**\n * Represents a bonus grade result with the relevant parameters from bonusFrom and bonusTo grading scales.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record BonusResultDTO(BonusStrategy bonusStrategy, String bonusFromTitle, Double studentPointsOfBonusSource, String bonusGrade, Double finalPoints, String finalGrade,\n        PlagiarismVerdict mostSeverePlagiarismVerdict, Double achievedPresentationScore, Integer presentationScoreThreshold) {\n\n    /** A submitted bonus source without completed points must not be reported as a completed zero bonus. */\n    @JsonProperty(value = \"pending\", access = JsonProperty.Access.READ_ONLY)\n    public boolean pending() {\n        return studentPointsOfBonusSource == null && finalGrade == null;\n    }\n}\n"
+}

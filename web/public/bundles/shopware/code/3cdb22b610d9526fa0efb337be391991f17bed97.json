@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3cdb22b610d9526fa0efb337be391991f17bed97",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Twig/TemplateScopeDetector.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Twig;\n\nuse Shopware\\Core\\Framework\\Adapter\\AdapterException;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\BecomesFinal;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\RequestStack;\n\n#[Package('framework')]\n#[BecomesFinal(version: 'v6.8.0')]\nclass TemplateScopeDetector\n{\n    public const SCOPES_ATTRIBUTE = '_templateScopes';\n    public const DEFAULT_SCOPE = 'default';\n\n    /**\n     * @internal\n     */\n    public function __construct(\n        private readonly RequestStack $requestStack,\n    ) {\n    }\n\n    /**\n     * @return string[]\n     */\n    public function getScopes(): array\n    {\n        $request = $this->requestStack->getCurrentRequest();\n\n        if ($request === null) {\n            return [self::DEFAULT_SCOPE];\n        }\n\n        $scope = $request->attributes->get(self::SCOPES_ATTRIBUTE);\n        if (\\is_string($scope)) {\n            return [$scope];\n        }\n\n        if (\\is_array($scope)) {\n            return $scope;\n        }\n\n        if (!$scope) {\n            return [self::DEFAULT_SCOPE];\n        }\n\n        throw AdapterException::invalidTemplateScope($scope);\n    }\n}\n"
+}

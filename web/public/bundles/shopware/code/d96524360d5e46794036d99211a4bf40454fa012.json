@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d96524360d5e46794036d99211a4bf40454fa012",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/core/factory/app-context.factory.js",
+  "schema": "codexray.code/1",
+  "text": "import useContext from '../../app/composables/use-context';\n/**\n * @sw-package framework\n *\n * @private\n * @module core/factory/context\n * @param {Object} context\n * @type factory\n */\nexport default function createContext(context = {}) {\n    // set initial context\n    const contextStore = useContext();\n    contextStore.app.environment = process.env.NODE_ENV;\n    contextStore.app.fallbackLocale = 'en-GB';\n\n    // assign unknown context information\n    Object.entries(context).forEach(([key, value]) => {\n        contextStore.addAppValue({ key, value });\n    });\n\n    return Shopware.Context.app;\n}\n"
+}

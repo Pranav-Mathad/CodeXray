@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e193573fe9663cd87195656290723c09b28baf3e",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/AppNotFoundException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass AppNotFoundException extends AppException\n{\n}\n"
+}

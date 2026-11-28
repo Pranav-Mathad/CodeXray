@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c6ed5c0df56c8dfc14d3f887511a8f260fe9374b",
+  "language": "php",
+  "path": "src/Core/Framework/Api/ApiDefinition/ApiDefinitionGeneratorNotFoundException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Api\\ApiDefinition;\n\nuse Shopware\\Core\\Framework\\Api\\ApiException;\nuse Shopware\\Core\\Framework\\Feature;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\ShopwareHttpException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @deprecated tag:v6.8.0 - Will be removed. Use {@see ApiException::apiDefinitionGeneratorNotFound} instead\n */\n#[Package('framework')]\nclass ApiDefinitionGeneratorNotFoundException extends ShopwareHttpException\n{\n    public function __construct(string $format)\n    {\n        Feature::throwIfActive('v6.8.0.0', Feature::deprecatedClassMessage(self::class, 'v6.8.0.0'));\n\n        parent::__construct(\n            'A definition generator for format \"{{ format }}\" was not found.',\n            ['format' => $format]\n        );\n    }\n\n    public function getStatusCode(): int\n    {\n        return Response::HTTP_BAD_REQUEST;\n    }\n\n    public function getErrorCode(): string\n    {\n        return 'FRAMEWORK__API_DEFINITION_GENERATOR_NOT_SUPPORTED';\n    }\n}\n"
+}

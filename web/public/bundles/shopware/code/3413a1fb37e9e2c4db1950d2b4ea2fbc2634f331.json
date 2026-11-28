@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3413a1fb37e9e2c4db1950d2b4ea2fbc2634f331",
+  "language": "php",
+  "path": "src/Core/Content/Cookie/Struct/CookieGroupCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Cookie\\Struct;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n *  Collection of {@see CookieGroup} indexed by the group's technicalName\n *\n * @extends Collection<CookieGroup>\n */\n#[Package('discovery')]\nclass CookieGroupCollection extends Collection\n{\n    public function set($key, $element): void\n    {\n        parent::set($element->getTechnicalName(), $element);\n    }\n\n    public function add($element): void\n    {\n        $this->validateType($element);\n\n        parent::set($element->getTechnicalName(), $element);\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'cookie_group_collection';\n    }\n\n    protected function getExpectedClass(): string\n    {\n        return CookieGroup::class;\n    }\n}\n"
+}

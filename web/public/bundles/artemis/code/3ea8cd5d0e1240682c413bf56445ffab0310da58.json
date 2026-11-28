@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3ea8cd5d0e1240682c413bf56445ffab0310da58",
+  "language": "typescript",
+  "path": "src/main/webapp/app/assessment/manage/assessment-complaint-alert/assessment-complaint-alert.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { TumAetUiMessageComponent } from '@tumaet/ui-angular/message';\nimport { Component, input } from '@angular/core';\nimport { Complaint, ComplaintType } from 'app/assessment/shared/entities/complaint.model';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\n\n/**\n * This shows an alert, notifying the assessor on possible complaints at the bottom of the page.\n */\n@Component({\n    selector: 'jhi-assessment-complaint-alert',\n    templateUrl: './assessment-complaint-alert.component.html',\n    styleUrls: [],\n    imports: [TranslateDirective, TumAetUiMessageComponent],\n})\nexport class AssessmentComplaintAlertComponent {\n    ComplaintType = ComplaintType;\n\n    readonly complaint = input<Complaint>();\n}\n"
+}

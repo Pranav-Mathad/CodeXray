@@ -1,0 +1,7 @@
+{
+  "blob_sha": "69e97d08f82f6744cb88ef760dbedc3e56b4d4c5",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/dto/FileUploadExamContextDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.fileupload.dto;\n\nimport org.hibernate.Hibernate;\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.course.domain.Course;\nimport de.tum.cit.aet.artemis.exam.domain.Exam;\n\n/**\n * DTO representing the exam context for a file upload exercise/submission.\n *\n * @param id     the ID of the exam\n * @param course the course context of the exam\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record FileUploadExamContextDTO(Long id, @Nullable FileUploadCourseContextDTO course) {\n\n    /**\n     * Factory method to create a {@link FileUploadExamContextDTO} from an {@link Exam} entity.\n     *\n     * @param exam the exam entity to map, can be null\n     * @return the mapped DTO, or null if the input was null\n     */\n    public static @Nullable FileUploadExamContextDTO of(@Nullable Exam exam) {\n        if (exam == null) {\n            return null;\n        }\n        Course course = exam.getCourse();\n        FileUploadCourseContextDTO courseDTO = course != null && Hibernate.isInitialized(course) ? FileUploadCourseContextDTO.of(course) : null;\n        return new FileUploadExamContextDTO(exam.getId(), courseDTO);\n    }\n}\n"
+}

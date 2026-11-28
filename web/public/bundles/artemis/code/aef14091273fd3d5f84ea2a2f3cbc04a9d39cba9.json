@@ -1,0 +1,7 @@
+{
+  "blob_sha": "aef14091273fd3d5f84ea2a2f3cbc04a9d39cba9",
+  "language": "typescript",
+  "path": "src/main/webapp/app/foundation/feature-toggle/feature-toggle-hide.directive.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Directive, computed, effect, inject, input, signal } from '@angular/core';\nimport { FeatureToggle, FeatureToggleService } from 'app/foundation/feature-toggle/feature-toggle.service';\n\n@Directive({\n    selector: '[jhiFeatureToggleHide]',\n    host: {\n        '[style.display]': 'hidden() ? \"none\" : null',\n    },\n})\nexport class FeatureToggleHideDirective {\n    private featureToggleService = inject(FeatureToggleService);\n\n    feature = input<FeatureToggle | undefined>(undefined, { alias: 'jhiFeatureToggleHide' });\n\n    private featureActive = signal(true);\n    hidden = computed(() => !this.featureActive());\n\n    constructor() {\n        effect((onCleanup) => {\n            const featureInput = this.feature();\n\n            // if no feature, default to \"visible\"\n            if (!featureInput) {\n                this.featureActive.set(true);\n                return;\n            }\n\n            const sub = this.featureToggleService.getFeatureToggleActive(featureInput).subscribe((active) => this.featureActive.set(active));\n\n            onCleanup(() => sub.unsubscribe());\n        });\n    }\n}\n"
+}

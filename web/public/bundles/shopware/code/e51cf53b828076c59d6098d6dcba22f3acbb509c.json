@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e51cf53b828076c59d6098d6dcba22f3acbb509c",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Exception/InvalidSortQueryException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass InvalidSortQueryException extends DataAbstractionLayerException\n{\n    public function __construct(?string $message = null, array $parameters = [])\n    {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            DataAbstractionLayerException::INVALID_SORT_QUERY,\n            $message ?? 'Invalid sort query',\n            $parameters\n        );\n    }\n}\n"
+}

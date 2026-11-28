@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a9ec81cb1478ca69f1894664f6d7683abc3dbdef",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/SubmissionWithParticipationDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exercise.domain.Submission;\n\n/**\n * A DTO representing a submission.\n *\n * @param id            the id of the submission\n * @param participation the participation DTO, the submission belongs to\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record SubmissionWithParticipationDTO(long id, ParticipationWithExerciseDTO participation) {\n\n    /**\n     * Converts a submission to a submission DTO.\n     *\n     * @param submission the submission to convert\n     * @return the submission DTO\n     */\n    public static SubmissionWithParticipationDTO of(Submission submission) {\n        return new SubmissionWithParticipationDTO(submission.getId(),\n                submission.getParticipation() != null ? ParticipationWithExerciseDTO.of(submission.getParticipation()) : null);\n    }\n}\n"
+}

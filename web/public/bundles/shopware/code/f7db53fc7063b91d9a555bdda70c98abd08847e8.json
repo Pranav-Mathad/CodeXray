@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f7db53fc7063b91d9a555bdda70c98abd08847e8",
+  "language": "php",
+  "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Migration/InMigrationClassTrait.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\DevOps\\StaticAnalyze\\PHPStan\\Rules\\Migration;\n\nuse PHPStan\\Analyser\\Scope;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\n\n/**\n * @internal\n */\n#[Package('framework')]\ntrait InMigrationClassTrait\n{\n    protected function isInMigrationClass(Scope $scope): bool\n    {\n        if (!$scope->isInClass()) {\n            return false;\n        }\n\n        return $scope->getClassReflection()->is(MigrationStep::class);\n    }\n}\n"
+}

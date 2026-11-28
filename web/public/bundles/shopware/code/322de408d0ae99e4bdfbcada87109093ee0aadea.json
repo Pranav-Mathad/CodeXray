@@ -1,0 +1,7 @@
+{
+  "blob_sha": "322de408d0ae99e4bdfbcada87109093ee0aadea",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/LineItem/LineItemValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\LineItem;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Checkout\\Cart\\CartValidatorInterface;\nuse Shopware\\Core\\Checkout\\Cart\\Error\\ErrorCollection;\nuse Shopware\\Core\\Checkout\\Cart\\Error\\IncompleteLineItemError;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\nclass LineItemValidator implements CartValidatorInterface\n{\n    public function validate(Cart $cart, ErrorCollection $errors, SalesChannelContext $context): void\n    {\n        foreach ($cart->getLineItems()->getFlat() as $lineItem) {\n            if ($lineItem->getLabel() === null && $lineItem->getType() !== LineItem::CONTAINER_LINE_ITEM) {\n                $errors->add(new IncompleteLineItemError($lineItem->getId(), 'label'));\n                $cart->getLineItems()->removeElement($lineItem);\n            }\n\n            if ($lineItem->getPrice() === null) {\n                $errors->add(new IncompleteLineItemError($lineItem->getId(), 'price'));\n                $cart->getLineItems()->removeElement($lineItem);\n            }\n        }\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1c2578664d52add5e78ecc485bfabbc64b7db1f3",
+  "language": "php",
+  "path": "src/Core/Framework/App/Validation/Requirements/AbstractRequirement.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Validation\\Requirements;\n\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n *\n * @internal\n */\n#[Package('framework')]\nabstract class AbstractRequirement implements Requirement\n{\n    public function required(Manifest $manifest): bool\n    {\n        return \\in_array(static::name(), $manifest->getRequirements(), true);\n    }\n}\n"
+}

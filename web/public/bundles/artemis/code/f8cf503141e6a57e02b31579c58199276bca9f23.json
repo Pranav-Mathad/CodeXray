@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f8cf503141e6a57e02b31579c58199276bca9f23",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/sharing/SharingEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.programming.service.sharing;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the Sharing feature (for the Programming Exercise Sharing Platform) is enabled.\n * Based on this condition, Spring components concerning Sharing functionality can be enabled or disabled.\n */\npublic class SharingEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public SharingEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isSharingEnabled(context.getEnvironment());\n    }\n}\n"
+}

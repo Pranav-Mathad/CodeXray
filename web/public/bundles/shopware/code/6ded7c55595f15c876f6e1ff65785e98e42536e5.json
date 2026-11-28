@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6ded7c55595f15c876f6e1ff65785e98e42536e5",
+  "language": "php",
+  "path": "src/Core/Framework/DependencyInjection/rate-limiter.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DependencyInjection;\n\nuse Shopware\\Core\\Framework\\RateLimiter\\RateLimiter;\nuse Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator;\n\nreturn static function (ContainerConfigurator $containerConfigurator): void {\n    $services = $containerConfigurator->services();\n\n    $services->set(RateLimiter::class);\n};\n"
+}

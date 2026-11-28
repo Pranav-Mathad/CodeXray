@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6490bf02d2be66ce40d355df5d26f01fd8131346",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/theme/utils/sizeForMantine.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\n\nimport type { BsSize } from 'components/bootstrap/types';\nimport type { SupportedMantineSize } from 'theme/types';\n\nconst sizeForMantine = (size: BsSize): SupportedMantineSize => {\n  switch (size) {\n    case 'xs':\n    case 'xsmall':\n      return 'xs';\n    case 'sm':\n    case 'small':\n      return 'sm';\n    case 'lg':\n    case 'large':\n      return 'lg';\n    default:\n      return 'md';\n  }\n};\n\nexport default sizeForMantine;\n"
+}

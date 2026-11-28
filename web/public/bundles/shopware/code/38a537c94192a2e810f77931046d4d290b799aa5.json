@@ -1,0 +1,7 @@
+{
+  "blob_sha": "38a537c94192a2e810f77931046d4d290b799aa5",
+  "language": "php",
+  "path": "src/Core/Framework/Api/Acl/Event/CommandAclValidationEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Api\\Acl\\Event;\n\nuse Shopware\\Core\\Framework\\Api\\Context\\AdminApiSource;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Write\\Command\\WriteCommand;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass CommandAclValidationEvent extends Event\n{\n    /**\n     * @param list<string> $missingPrivileges\n     */\n    public function __construct(\n        private array $missingPrivileges,\n        private readonly AdminApiSource $source,\n        private readonly WriteCommand $command\n    ) {\n    }\n\n    /**\n     * @return list<string>\n     */\n    public function getMissingPrivileges(): array\n    {\n        return $this->missingPrivileges;\n    }\n\n    public function addMissingPrivilege(string $privilege): void\n    {\n        $this->missingPrivileges[] = $privilege;\n    }\n\n    public function getSource(): AdminApiSource\n    {\n        return $this->source;\n    }\n\n    public function getCommand(): WriteCommand\n    {\n        return $this->command;\n    }\n}\n"
+}

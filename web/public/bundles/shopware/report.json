@@ -1,0 +1,134 @@
+{
+  "batch_simulation": null,
+  "coverage": [
+    {
+      "files_read": 2881,
+      "files_with_unread": 0,
+      "imports_linked_share": 0.7875,
+      "imports_outside_share": 0.2065,
+      "imports_unexplained": 34,
+      "language": "javascript",
+      "link_agreement": null
+    },
+    {
+      "files_read": 12824,
+      "files_with_unread": 1,
+      "imports_linked_share": 0.7644,
+      "imports_outside_share": 0.2338,
+      "imports_unexplained": 220,
+      "language": "php",
+      "link_agreement": null
+    },
+    {
+      "files_read": 1588,
+      "files_with_unread": 2,
+      "imports_linked_share": 0.6763,
+      "imports_outside_share": 0.2713,
+      "imports_unexplained": 255,
+      "language": "typescript",
+      "link_agreement": null
+    }
+  ],
+  "hotspots": [],
+  "limits": [
+    "END_SHA is ec8b7141762457f03741e59f85cb1eeb852b062d, taken from the pin in repos.yaml; every table holds history up to that commit only.",
+    "One first-parent commit is one landed change; time windows use the committer date in UTC, measured from END's date.",
+    "The mainline is merge-heavy (65% of first-parent commits are merges), so each merge is diffed against its first parent.",
+    "Each dated snapshot is the last mainline commit, walking back from END, whose committer date is before 00:00 UTC on that date; the END snapshot is dated by END's committer date in UTC.",
+    "Lines are not counted for binary files (a NUL byte in the first 8000 bytes, 728 unique blobs) or for files over 5000000 bytes (0 unique blobs, not read); their rows have no line count.",
+    "Submodule links (0) and symbolic links (17), summed over the snapshot commits, are not file rows.",
+    "Generated code is recognised from the repository's own markers (git attributes at each snapshot commit, and header markers in the first 10 lines of a file) before any path rule; files without a marker are classed by path rules, which are initial guesses.",
+    "AI markers are a minimum: tools can be set to leave none. A change without an explicit marker is labelled no AI signal; that does not say who wrote it.",
+    "The detected adoption date describes when markers appear; with three repositories and no comparison group, the before-and-after view describes and does not show cause.",
+    "A file whose extension has no grammar gets history-only facts (no language).",
+    "Line origin is the last change to touch each line of a production file at END (git blame, skipping the 25 planned-restructuring commits in the ignore-revs file). That is not always the change that first wrote the line.",
+    "A line last touched by a side-branch commit is credited to the first-parent commit that brought it into the mainline: 10552 of the 15489 blamed commits were credited this way.",
+    "A line's era is before or after the sponsor date (2025-03-01, 00:00 UTC), by the committer date of its landed change; its AI label is that change's label, and a change without an explicit marker is no AI signal.",
+    "Pull requests are fetched only for the landed changes in structural_events that carry a pull-request number (21), at most 200: one pull request costs three or more host requests, so fetching every pull request does not fit the host's rate limit. 21 were asked for and 21 stored.",
+    "Parse: Linking accuracy is agreement with separate language-specific linkers written for comparison (spec.md §6.4), not with a compiler: the links are not compiler-checked.",
+    "Parse: Links made while the program runs are not seen: files loaded by a computed path, parts wired together in settings files, calls made by name through reflection (spec.md §6.7). Older-style code that loads files by computed paths shows fewer links than it has.",
+    "Parse: An import whose name appears only in comments still counts as a link; this run does not record which links those are.",
+    "Parse: Imports of a language's own library are counted apart (imports_platform), from the patterns in settings; they are neither in the project nor declared dependencies.",
+    "Parse: Dependencies are compared with imports by name patterns from settings, not by a package manager, so a library whose import names differ from its declared name, or one that arrives through another library without being declared, is counted as unexplained.",
+    "Parse: An import of a whole folder (a wildcard) or of one of the project's own packages by its package name makes no link unless its path ends like a file of the project.",
+    "Parse: The same-folder rule links by name: a name that only happens to match something defined next door (a field or attribute name, or the original name in an aliased import) can make a link that is not a use.",
+    "Parse: A file whose extension has no grammar is not read: it has history facts only and no links from it.",
+    "Parse: Open gap of spec.md §6.5: path aliases from project settings (aliases declared in project settings are not read; an aliased path still links when its last segments match a file (rule 1)).",
+    "Parse: At END, 34 of 5632 javascript imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
+    "Parse: At END, 220 of 120060 php imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
+    "Parse: At END, 255 of 4872 typescript imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
+    "Model: Modules are found from paths alone, separately for every snapshot (modules are folders, found inside each build unit at END); a module that moves to another folder gets a new name and id.",
+    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 1960 links at END have an end outside it and are left out.",
+    "Model: Test files that are not inside a module's folder are in a stray group; tests are tagged and are meant to be left out of structure measurements.",
+    "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
+    "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links.",
+    "Report: imports counted as outside the project include the language's own library.",
+    "Report: the share of lines that arrived after 2025-03-01 is measured from line origin at END, for production files only: test and generated files have no recorded origin and show 0, and a module counts only its files on the map. A finding's shares count the distinct lines its evidence cites that have a recorded origin.",
+    "Report: line origin is the last change to touch a line, which is not always the change that first wrote it. The AI-marked share counts strong explicit markers only, so it is a lower bound; lines with only a weak marker are kept apart and named in the finding's note.",
+    "Report: exceptions per file count the evidence lines kept.",
+    "Report: the before-and-after labels do not use the stated goal of the pull request behind a change (spec.md §12.3, the fourth basis), which this run does not read; a change labelled no stated intent may still have a stated goal in its pull request.",
+    "Report: between 2025-03-01 and 2026-11-27, 103 module pairs gained their first links (5 expected and found, 98 found but not expected) and 14 lost all their links (3 renamed by a change of layout, 8 expected but missing, 3 code no longer there). The before-and-after view lists 25 of the first and 14 of the second, those with the most link lines; every pair is in the grid. A first link is expected and found when at least 50% of its link lines join files that already existed at 2025-03-01 and were already linked, or in one module, under the 2025-03-01 layout; a link line with an end file that did not exist at 2025-03-01 counts against, since nothing recorded says it was expected. A lost link counts as renamed by a change of layout only through link lines between such files.",
+    "Report: a layout change counts as a reorganisation when the newer snapshot, measured again with the older snapshot's modules, loses at least 50% of its change in exceptions per 1,000 lines or in links between modules; for this re-measurement a file that is new since the older snapshot takes the module most common among the older files in its folder, so new code is counted as part of the modules around it.",
+    "Report: a decision document counts only when it was added after 2025-03-01 and names the module's full folder path, or the commit's pull-request number or id; 4 changes matched one of 60 such documents."
+  ],
+  "schema": "codexray.report/1",
+  "stability": [],
+  "usage": [],
+  "weights": {
+    "P": 0.2,
+    "R": 0.4,
+    "S": 0.4
+  },
+  "yardsticks": [
+    {
+      "name": "against_grain_links",
+      "unit": "links",
+      "value": 3015.0
+    },
+    {
+      "name": "against_grain_share",
+      "unit": "share",
+      "value": 0.126367
+    },
+    {
+      "name": "cross_module_links",
+      "unit": "links",
+      "value": 23859.0
+    },
+    {
+      "name": "decisions_broken",
+      "unit": "decisions",
+      "value": 0.0
+    },
+    {
+      "name": "decisions_holding",
+      "unit": "decisions",
+      "value": 0.0
+    },
+    {
+      "name": "decisions_mostly_holding",
+      "unit": "decisions",
+      "value": 0.0
+    },
+    {
+      "name": "decisions_slipping",
+      "unit": "decisions",
+      "value": 1.0
+    },
+    {
+      "name": "decisions_spreading",
+      "unit": "decisions",
+      "value": 0.0
+    },
+    {
+      "name": "exceptions_per_kloc",
+      "unit": "per 1,000 lines",
+      "value": 0.133868
+    },
+    {
+      "name": "two_way_module_pairs",
+      "unit": "pairs",
+      "value": 47.0
+    }
+  ]
+}

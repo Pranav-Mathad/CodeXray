@@ -1,0 +1,7 @@
+{
+  "blob_sha": "80a4d95d6a58f1ec215ed97f5e8c7c6dd8b11dfc",
+  "language": "php",
+  "path": "src/Core/Content/Breadcrumb/SalesChannel/AbstractBreadcrumbRoute.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Breadcrumb\\SalesChannel;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n#[Package('inventory')]\nabstract class AbstractBreadcrumbRoute\n{\n    abstract public function getDecorated(): AbstractBreadcrumbRoute;\n\n    abstract public function load(Request $request, SalesChannelContext $salesChannelContext): BreadcrumbRouteResponse;\n}\n"
+}

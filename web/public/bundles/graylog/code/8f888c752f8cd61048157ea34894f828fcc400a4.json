@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8f888c752f8cd61048157ea34894f828fcc400a4",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/components/lookup-tables/adapter-view/index.tsx",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport * as React from 'react';\nimport { useParams } from 'react-router-dom';\n\nimport { Spinner } from 'components/common';\nimport { useFetchDataAdapter } from 'components/lookup-tables/hooks/useLookupTablesAPI';\n\nimport AdapterShow from './adapter-show';\n\nfunction AdapterView() {\n  const { adapterIdOrName } = useParams<{ adapterIdOrName: string }>();\n  const { dataAdapter, loadingDataAdapter } = useFetchDataAdapter(adapterIdOrName);\n\n  if (loadingDataAdapter) return <Spinner text=\"Loading data adapter details\" />;\n\n  return <AdapterShow dataAdapter={dataAdapter} />;\n}\n\nexport default AdapterView;\n"
+}

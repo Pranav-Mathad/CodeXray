@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b381ea85f5c36c96596c8f69c59259c9a396c285",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Service/ProductExportRendererInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Service;\n\nuse Shopware\\Core\\Content\\ProductExport\\ProductExportEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('inventory')]\ninterface ProductExportRendererInterface\n{\n    public function renderHeader(\n        ProductExportEntity $productExport,\n        SalesChannelContext $salesChannelContext\n    ): string;\n\n    public function renderFooter(\n        ProductExportEntity $productExport,\n        SalesChannelContext $salesChannelContext\n    ): string;\n\n    /**\n     * @param array<string, mixed> $data\n     */\n    public function renderBody(\n        ProductExportEntity $productExport,\n        SalesChannelContext $salesChannelContext,\n        array $data\n    ): string;\n}\n"
+}

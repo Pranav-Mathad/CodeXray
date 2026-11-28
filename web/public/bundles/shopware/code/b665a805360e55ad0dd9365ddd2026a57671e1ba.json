@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b665a805360e55ad0dd9365ddd2026a57671e1ba",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Cache/Script/Facade/CacheInvalidatorFacadeHookFactory.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Cache\\Script\\Facade;\n\nuse Shopware\\Core\\Framework\\Adapter\\Cache\\CacheInvalidator;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Script\\Execution\\Awareness\\HookServiceFactory;\nuse Shopware\\Core\\Framework\\Script\\Execution\\Hook;\nuse Shopware\\Core\\Framework\\Script\\Execution\\Script;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass CacheInvalidatorFacadeHookFactory extends HookServiceFactory\n{\n    public function __construct(private readonly CacheInvalidator $cacheInvalidator)\n    {\n    }\n\n    public function factory(Hook $hook, Script $script): CacheInvalidatorFacade\n    {\n        return new CacheInvalidatorFacade($this->cacheInvalidator);\n    }\n\n    public function getName(): string\n    {\n        return 'cache';\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "aa6ca26d5109171954229a7f953a9e068211467b",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/AppValidationRefusedException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * Thrown when an app is refused, so callers that only report validation problems can catch this\n * without also catching every other way an installation can fail.\n *\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nclass AppValidationRefusedException extends AppException\n{\n}\n"
+}

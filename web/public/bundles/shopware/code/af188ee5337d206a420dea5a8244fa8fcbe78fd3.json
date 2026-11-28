@@ -1,0 +1,7 @@
+{
+  "blob_sha": "af188ee5337d206a420dea5a8244fa8fcbe78fd3",
+  "language": "php",
+  "path": "src/Core/Content/Cms/DataResolver/FieldConfigCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Cms\\DataResolver;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<FieldConfig>\n */\n#[Package('discovery')]\nclass FieldConfigCollection extends Collection\n{\n    /**\n     * @param FieldConfig $element\n     */\n    public function add($element): void\n    {\n        $this->set($element->getName(), $element);\n    }\n\n    /**\n     * @param string|int $key\n     * @param FieldConfig $element\n     */\n    public function set($key, $element): void\n    {\n        parent::set($element->getName(), $element);\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'cms_data_resolver_field_config_collection';\n    }\n\n    protected function getExpectedClass(): ?string\n    {\n        return FieldConfig::class;\n    }\n}\n"
+}

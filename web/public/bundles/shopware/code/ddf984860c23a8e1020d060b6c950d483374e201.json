@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ddf984860c23a8e1020d060b6c950d483374e201",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/service/product-type.api.service.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @private\n * @sw-package inventory\n */\nimport type { HttpClient } from 'src/core/factory/http-client.types';\n\nimport ApiService from 'src/core/service/api.service';\nimport type { ApiResponse } from 'src/core/service/api.service';\nimport type { LoginService } from 'src/core/service/login.service';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default class ProductTypeApiService extends ApiService {\n    constructor(httpClient: HttpClient, loginService: LoginService, apiEndpoint: string = '_action/product/types') {\n        super(httpClient, loginService, apiEndpoint);\n\n        this.name = 'productTypeApiService';\n    }\n\n    async fetchProductTypes(): Promise<unknown> {\n        const response = await this.httpClient.get(`/${this.apiEndpoint}`, {\n            headers: this.getBasicHeaders(),\n        });\n\n        const result: ApiResponse<unknown> = await ApiService.handleResponse(response);\n\n        if (!Array.isArray(result)) {\n            return Promise.resolve([]);\n        }\n\n        return result;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2517ab5635a26f92f590b57b1831ced45fabd25b",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/LineItem/Group/ProductLineItemProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\LineItem\\Group;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItem;\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItemCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\Exception\\DecorationPatternException;\n\n#[Package('checkout')]\nclass ProductLineItemProvider extends AbstractProductLineItemProvider\n{\n    public function getDecorated(): AbstractProductLineItemProvider\n    {\n        throw new DecorationPatternException(self::class);\n    }\n\n    public function getProducts(Cart $cart): LineItemCollection\n    {\n        return $cart->getLineItems()->filterType(LineItem::PRODUCT_LINE_ITEM_TYPE);\n    }\n}\n"
+}

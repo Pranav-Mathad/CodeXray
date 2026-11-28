@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ba52f02f69c95183e47baba51027b25bc0ca0c3d",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/account/api/UserApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.account.api;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_CORE;\n\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\nimport org.springframework.stereotype.Controller;\n\nimport de.tum.cit.aet.artemis.account.api.dtos.DemoUsers;\nimport de.tum.cit.aet.artemis.account.service.user.UserDemoService;\n\n/**\n * API for user functionality that other modules need to access.\n */\n@Controller\n@Lazy\n@Profile(PROFILE_CORE)\npublic class UserApi extends AbstractAccountApi {\n\n    private final UserDemoService userDemoService;\n\n    public UserApi(UserDemoService userDemoService) {\n        this.userDemoService = userDemoService;\n    }\n\n    /**\n     * Creates the demo users that do not exist yet, identified by their logins.\n     *\n     * @return all demo users with their authorities, whether they already existed or were created by this call.\n     */\n    public DemoUsers createDemoUsers() {\n        return userDemoService.createDemoUsers();\n    }\n}\n"
+}

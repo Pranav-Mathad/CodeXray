@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9a52b89f1505098c6de4c5ae7da21c70960238a0",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/AuthorityRepository.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.account.repository;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_CORE;\n\nimport java.util.List;\n\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\nimport org.springframework.stereotype.Repository;\n\nimport de.tum.cit.aet.artemis.account.domain.Authority;\nimport de.tum.cit.aet.artemis.core.repository.base.ArtemisJpaRepository;\n\n/**\n * Spring Data JPA repository for the Authority entity.\n */\n@Profile(PROFILE_CORE)\n@Lazy\n@Repository\npublic interface AuthorityRepository extends ArtemisJpaRepository<Authority, String> {\n\n    /**\n     * @return an unmodifiable list of all the authorities\n     */\n    default List<String> getAuthorities() {\n        return findAll().stream().map(Authority::getName).toList();\n    }\n}\n"
+}

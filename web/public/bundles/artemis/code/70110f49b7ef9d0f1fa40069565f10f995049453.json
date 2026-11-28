@@ -1,0 +1,7 @@
+{
+  "blob_sha": "70110f49b7ef9d0f1fa40069565f10f995049453",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/globalsearch/config/WeaviateEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.globalsearch.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if Weaviate integration is enabled.\n * Based on this condition, Spring components concerning Weaviate functionality can be enabled or disabled.\n */\npublic class WeaviateEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public WeaviateEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isWeaviateEnabled(context.getEnvironment());\n    }\n}\n"
+}

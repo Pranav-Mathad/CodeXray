@@ -1,0 +1,7 @@
+{
+  "blob_sha": "984e96467c09c4f7cd17ae557f3959c13ed3cbbb",
+  "language": "typescript",
+  "path": "src/main/webapp/app/text/overview/service/string-count.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service } from '@angular/core';\n\n@Service()\nexport class StringCountService {\n    /**\n     * includes Latin-1 Supplement 00C0 to 00FF to support german \"umlaute\"\n     */\n    private readonly WORD_MATCH_REGEX = /[\\w\\u00C0-\\u00ff]+/g;\n\n    /**\n     * Counts the number of words in a text\n     * @param text\n     */\n    public countWords(text: string | null | undefined): number {\n        let wordCount = 0;\n        if (text) {\n            const match = text.match(this.WORD_MATCH_REGEX);\n            if (match) {\n                wordCount = match.length;\n            }\n        }\n        return wordCount;\n    }\n\n    /**\n     * Counts the number of characters in a text\n     * @param text\n     */\n    public countCharacters(text: string | null | undefined): number {\n        if (text) {\n            return text.length;\n        } else {\n            return 0;\n        }\n    }\n}\n"
+}

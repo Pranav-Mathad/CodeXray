@@ -1,0 +1,7 @@
+{
+  "blob_sha": "06373e32d734590104275e43e6b733b8989b37d5",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/SalesChannel/AbstractProductShippingCostRoute.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\SalesChannel;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\nabstract class AbstractProductShippingCostRoute\n{\n    abstract public function getDecorated(): AbstractProductShippingCostRoute;\n\n    abstract public function shippingCostsByProduct(string $productId, Criteria $criteria, SalesChannelContext $salesChannelContext): ShippingCostRouteResponse;\n}\n"
+}

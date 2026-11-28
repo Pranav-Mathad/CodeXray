@@ -1,0 +1,7 @@
+{
+  "blob_sha": "08fc8f82ee38d7632d65630a69d28397a459bad1",
+  "language": "typescript",
+  "path": "src/main/webapp/app/logos/llm-selection-info.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component } from '@angular/core';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\n\n@Component({\n    selector: 'jhi-llm-selection-info',\n    templateUrl: './llm-selection-info.component.html',\n    imports: [TranslateDirective],\n})\nexport class LlmSelectionInfoComponent {}\n"
+}

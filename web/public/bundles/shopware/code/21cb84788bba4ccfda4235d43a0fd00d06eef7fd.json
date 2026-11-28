@@ -1,0 +1,7 @@
+{
+  "blob_sha": "21cb84788bba4ccfda4235d43a0fd00d06eef7fd",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/ProductExportCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @extends EntityCollection<ProductExportEntity>\n *\n * @codeCoverageIgnore\n */\n#[Package('inventory')]\nclass ProductExportCollection extends EntityCollection\n{\n    public function getApiAlias(): string\n    {\n        return 'product_export_collection';\n    }\n\n    protected function getExpectedClass(): string\n    {\n        return ProductExportEntity::class;\n    }\n}\n"
+}

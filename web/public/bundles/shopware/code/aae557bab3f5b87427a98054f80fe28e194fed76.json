@@ -1,0 +1,7 @@
+{
+  "blob_sha": "aae557bab3f5b87427a98054f80fe28e194fed76",
+  "language": "php",
+  "path": "src/Core/Framework/Gateway/Context/Command/ContextGatewayCommandCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Gateway\\Context\\Command;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @template T of AbstractContextGatewayCommand = AbstractContextGatewayCommand\n *\n * @extends Collection<T>\n */\n#[Package('framework')]\nclass ContextGatewayCommandCollection extends Collection\n{\n    public function getSingleTokenCommand(): LoginCustomerCommand|RegisterCustomerCommand|null\n    {\n        return $this->getTokenCommands()->first();\n    }\n\n    /**\n     * @return self<LoginCustomerCommand|RegisterCustomerCommand>\n     */\n    public function getTokenCommands(): self\n    {\n        return $this->filter(static fn (AbstractContextGatewayCommand $command) => $command instanceof LoginCustomerCommand || $command instanceof RegisterCustomerCommand);\n    }\n\n    /**\n     * @return string[]\n     */\n    public function getCommandTypes(): array\n    {\n        return $this->map(static fn (AbstractContextGatewayCommand $command) => $command::getDefaultKeyName());\n    }\n}\n"
+}

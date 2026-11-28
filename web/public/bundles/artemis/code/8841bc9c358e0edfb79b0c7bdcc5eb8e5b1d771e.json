@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8841bc9c358e0edfb79b0c7bdcc5eb8e5b1d771e",
+  "language": "typescript",
+  "path": "src/main/webapp/app/foundation/pipes/exercise-type.pipe.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Pipe, PipeTransform } from '@angular/core';\nimport { ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\n\n@Pipe({ name: 'exerciseTypeLabel' })\nexport class ExerciseTypePipe implements PipeTransform {\n    /**\n     * Returns the type of the exercise as a string.\n     * @param type the type of the exercise as an object.\n     */\n    transform(type: ExerciseType): string {\n        switch (type) {\n            case ExerciseType.PROGRAMMING:\n                return 'Programming';\n            case ExerciseType.MODELING:\n                return 'Modeling';\n            case ExerciseType.QUIZ:\n                return 'Quiz';\n            case ExerciseType.TEXT:\n                return 'Text';\n            case ExerciseType.FILE_UPLOAD:\n                return 'File Upload';\n            default:\n                return 'Exercise';\n        }\n    }\n}\n"
+}

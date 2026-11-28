@@ -1,0 +1,7 @@
+{
+  "blob_sha": "61f189df64d7b1c00667d1b2f40492872e1a40f1",
+  "language": "typescript",
+  "path": "src/main/webapp/app/lecture/manage/services/lecture-resolve.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Lecture } from 'app/lecture/shared/entities/lecture.model';\nimport { LectureService } from 'app/lecture/manage/services/lecture.service';\nimport { Service, inject } from '@angular/core';\nimport { ActivatedRouteSnapshot, Resolve } from '@angular/router';\nimport { Observable, of } from 'rxjs';\n\n@Service()\nexport class LectureResolve implements Resolve<Lecture> {\n    private lectureService = inject(LectureService);\n\n    resolve(route: ActivatedRouteSnapshot): Observable<Lecture> {\n        const lectureId = route.params['lectureId'];\n        if (lectureId) {\n            return this.lectureService.find(lectureId);\n        }\n        return of(new Lecture());\n    }\n}\n"
+}

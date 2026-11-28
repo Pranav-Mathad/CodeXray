@@ -1,0 +1,7 @@
+{
+  "blob_sha": "94d42851437aaf7702a05b481308b809e078d5bf",
+  "language": "typescript",
+  "path": "src/main/webapp/app/course/manage/course-scores/exercise-type-statistics-map.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Exercise, ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\n\ntype ExerciseId = number;\n\n/**\n * Maps exercise types to exercises of this type. For each of such exercises a value can be stored.\n */\nexport class ExerciseTypeStatisticsMap extends Map<ExerciseType, Map<ExerciseId, number>> {\n    /**\n     * Returns the value stored under the exercise type and exercise in this map.\n     * @param exerciseType The type the exercise belongs to.\n     * @param exercise The exercise for which a value should be returned.\n     */\n    public getValue(exerciseType: ExerciseType, exercise: Exercise): number | undefined {\n        return this.get(exerciseType)?.get(exercise.id!);\n    }\n\n    /**\n     * Stores a value for the given exercise and type in this map.\n     * @param exerciseType The type the exercise belongs to.\n     * @param exercise The exercise for which a value should be stored.\n     * @param value The value that should be stores in this map.\n     */\n    public setValue(exerciseType: ExerciseType, exercise: Exercise, value: number) {\n        if (!this.get(exerciseType)) {\n            this.set(exerciseType, new Map());\n        }\n\n        this.get(exerciseType)!.set(exercise.id!, value);\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a5e56d845b0a18af7fc0bbea6a6493e73e3bb739",
+  "language": "php",
+  "path": "src/Core/Framework/Util/Exception/Base64DecodingException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Util\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\UtilException;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass Base64DecodingException extends UtilException\n{\n}\n"
+}

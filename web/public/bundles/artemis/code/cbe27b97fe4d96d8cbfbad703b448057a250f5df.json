@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cbe27b97fe4d96d8cbfbad703b448057a250f5df",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/plagiarism/exception/ProgrammingLanguageNotSupportedForPlagiarismDetectionException.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.plagiarism.exception;\n\nimport de.tum.cit.aet.artemis.programming.domain.ProgrammingLanguage;\n\npublic class ProgrammingLanguageNotSupportedForPlagiarismDetectionException extends Exception {\n\n    public ProgrammingLanguageNotSupportedForPlagiarismDetectionException(ProgrammingLanguage language) {\n        super(\"Artemis does not support plagiarism checks for the programming language \" + language);\n    }\n}\n"
+}

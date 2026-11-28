@@ -1,0 +1,7 @@
+{
+  "blob_sha": "638734f24310f5660ea815c865e3a2d1d9a8a5f2",
+  "language": "php",
+  "path": "src/Core/Framework/Api/Acl/ApiCaller.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Api\\Acl;\n\nuse Shopware\\Core\\Framework\\Api\\Context\\AdminApiSource;\nuse Shopware\\Core\\Framework\\Api\\Context\\ContextSource;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('framework')]\nfinal readonly class ApiCaller\n{\n    /**\n     * @param IdentityType::User|IdentityType::Integration|IdentityType::AppIntegration $type\n     */\n    private function __construct(\n        public IdentityType $type,\n        public string $id,\n    ) {\n    }\n\n    /**\n     * When an app sends the `sw-app-user-id` header, the caller is the app, not that user.\n     */\n    public static function of(ContextSource $source): ?self\n    {\n        if (!$source instanceof AdminApiSource) {\n            return null;\n        }\n\n        $integrationId = $source->getIntegrationId();\n        if ($integrationId !== null) {\n            return new self($source->getAppId() !== null ? IdentityType::AppIntegration : IdentityType::Integration, $integrationId);\n        }\n\n        $userId = $source->getUserId();\n\n        return $userId !== null ? new self(IdentityType::User, $userId) : null;\n    }\n}\n"
+}

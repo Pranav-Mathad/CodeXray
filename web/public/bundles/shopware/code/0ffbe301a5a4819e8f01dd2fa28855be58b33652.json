@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0ffbe301a5a4819e8f01dd2fa28855be58b33652",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/ShopIdChangeStrategyNotFoundException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass ShopIdChangeStrategyNotFoundException extends AppException\n{\n    public function __construct(string $strategyName)\n    {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            AppException::SHOP_ID_CHANGE_STRATEGY_NOT_FOUND,\n            'Shop ID change resolver with name \"{{ strategyName }}\" not found.',\n            ['strategyName' => $strategyName]\n        );\n    }\n}\n"
+}

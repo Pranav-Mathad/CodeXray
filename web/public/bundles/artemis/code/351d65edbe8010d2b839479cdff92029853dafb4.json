@@ -1,0 +1,7 @@
+{
+  "blob_sha": "351d65edbe8010d2b839479cdff92029853dafb4",
+  "language": "typescript",
+  "path": "src/main/webapp/app/foundation/pipes/exercise-course-title.pipe.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Pipe, PipeTransform } from '@angular/core';\nimport { Exercise } from 'app/exercise/shared/entities/exercise/exercise.model';\n\n@Pipe({ name: 'courseTitle' })\nexport class ExerciseCourseTitlePipe implements PipeTransform {\n    /**\n     * Returns the course title of the exercise via the exerciseGroup or the usual course member\n     *\n     * @param exercise for which the course title should be retrieved\n     * @returns title of the exercise course\n     */\n    transform(exercise: Exercise): string {\n        return exercise?.exerciseGroup?.exam?.course?.title || exercise?.course?.title || '';\n    }\n}\n"
+}

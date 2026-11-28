@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ec0510f8e0e3456a17d8f9b210bd59f5c3163145",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/domain/science/ScienceEnabledCourse.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.domain.science;\n\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.FetchType;\nimport jakarta.persistence.JoinColumn;\nimport jakarta.persistence.ManyToOne;\nimport jakarta.persistence.Table;\nimport jakarta.persistence.UniqueConstraint;\n\nimport de.tum.cit.aet.artemis.core.domain.AbstractAuditingEntity;\nimport de.tum.cit.aet.artemis.core.domain.Parent;\nimport de.tum.cit.aet.artemis.course.domain.Course;\n\n@Entity\n@Table(name = \"science_enabled_course\", uniqueConstraints = { @UniqueConstraint(columnNames = { \"course_id\" }) })\npublic class ScienceEnabledCourse extends AbstractAuditingEntity {\n\n    @Parent\n    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"course_id\", nullable = false)\n    private Course course;\n\n    private boolean active;\n\n    public Course getCourse() {\n        return course;\n    }\n\n    public void setCourse(Course course) {\n        this.course = course;\n    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    public void setActive(boolean active) {\n        this.active = active;\n    }\n}\n"
+}

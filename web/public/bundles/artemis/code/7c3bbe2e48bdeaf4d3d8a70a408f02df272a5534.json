@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7c3bbe2e48bdeaf4d3d8a70a408f02df272a5534",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/config/FileUploadEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.fileupload.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the file upload module is enabled.\n * Based on this condition, Spring components concerning file upload functionality can be enabled or disabled.\n */\npublic class FileUploadEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public FileUploadEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isFileUploadEnabled(context.getEnvironment());\n    }\n}\n"
+}

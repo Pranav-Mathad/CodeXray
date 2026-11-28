@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cae2d8a108ff9a482866687ebf4daf1d78841804",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/config/IrisEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the Iris module is enabled.\n * Based on this condition, Spring components concerning Iris / Pyris functionality can be enabled or disabled.\n */\npublic class IrisEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public IrisEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isIrisEnabled(context.getEnvironment());\n    }\n}\n"
+}

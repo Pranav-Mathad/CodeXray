@@ -1,0 +1,7 @@
+{
+  "blob_sha": "02d277ca57a1b1a980a4c7c62c7ea63c6f3e0b98",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1655730949AddIsRunningColumnToProductExport.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1655730949AddIsRunningColumnToProductExport extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1655730949;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (TableHelper::columnExists($connection, 'product_export', 'is_running')) {\n            return;\n        }\n\n        $sql = <<<'SQL'\n            ALTER TABLE `product_export`\n            ADD COLUMN `is_running` TINYINT(1) NOT NULL DEFAULT 0\n        SQL;\n\n        $connection->executeStatement($sql);\n    }\n\n    public function updateDestructive(Connection $connection): void\n    {\n        // Implement updateDestructive() method.\n    }\n}\n"
+}

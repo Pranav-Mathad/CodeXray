@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6513ba8dc47b24da6416ca7b94b79448a0442111",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/service/snackbar.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { Snackbar } from '@shopware-ag/meteor-component-library';\nimport useSnackbar from 'src/app/composables/use-snackbar';\n\n/**\n * @sw-package framework\n *\n * @public\n */\nexport default class SnackbarService {\n    addSnackbar(config: Omit<Snackbar, 'id'>): Snackbar {\n        return useSnackbar().addSnackbar(config);\n    }\n\n    removeSnackbar(id: string): void {\n        useSnackbar().removeSnackbar(id);\n    }\n}\n"
+}

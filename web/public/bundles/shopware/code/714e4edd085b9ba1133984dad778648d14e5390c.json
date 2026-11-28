@@ -1,0 +1,7 @@
+{
+  "blob_sha": "714e4edd085b9ba1133984dad778648d14e5390c",
+  "language": "php",
+  "path": "src/Core/Content/Product/IsNewDetector.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product;\n\nuse Psr\\Clock\\ClockInterface;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\Exception\\DecorationPatternException;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Core\\System\\SystemConfig\\SystemConfigService;\n\n#[Package('inventory')]\nclass IsNewDetector extends AbstractIsNewDetector\n{\n    /**\n     * @internal\n     */\n    public function __construct(\n        private readonly SystemConfigService $systemConfigService,\n        private readonly ClockInterface $clock\n    ) {\n    }\n\n    public function getDecorated(): AbstractIsNewDetector\n    {\n        throw new DecorationPatternException(self::class);\n    }\n\n    public function isNew(Entity $product, SalesChannelContext $context): bool\n    {\n        $markAsNewDayRange = $this->systemConfigService->get(\n            'core.listing.markAsNew',\n            $context->getSalesChannelId()\n        );\n\n        $now = $this->clock->now();\n\n        /** @var \\DateTimeInterface|null $releaseDate */\n        $releaseDate = $product->get('releaseDate');\n\n        return $releaseDate instanceof \\DateTimeInterface\n            && $releaseDate->diff($now)->days <= $markAsNewDayRange;\n    }\n}\n"
+}

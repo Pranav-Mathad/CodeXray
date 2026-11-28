@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e9aa5d5f2b5ebe206d30c3b435b5980654e6042a",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/Password/LegacyPasswordVerifier.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\Password;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Checkout\\Customer\\CustomerException;\nuse Shopware\\Core\\Checkout\\Customer\\Password\\LegacyEncoder\\LegacyEncoderInterface;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('checkout')]\nclass LegacyPasswordVerifier\n{\n    /**\n     * @internal\n     *\n     * @param LegacyEncoderInterface[] $encoder\n     */\n    public function __construct(private readonly iterable $encoder)\n    {\n    }\n\n    public function verify(#[\\SensitiveParameter] string $password, CustomerEntity $customer): bool\n    {\n        if (!$customer->getLegacyEncoder() || !$customer->getLegacyPassword()) {\n            throw CustomerException::badCredentials();\n        }\n\n        foreach ($this->encoder as $encoder) {\n            if ($encoder->getName() !== $customer->getLegacyEncoder()) {\n                continue;\n            }\n\n            return $encoder->isPasswordValid($password, $customer->getLegacyPassword());\n        }\n\n        throw CustomerException::legacyPasswordEncoderNotFound($customer->getLegacyEncoder());\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ccb9e60784c7bf803e0a1e48d253b5bb61b0c12f",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/ApplicationWebXml.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core;\n\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.web.servlet.support.SpringBootServletInitializer;\n\nimport de.tum.cit.aet.artemis.ArtemisApp;\nimport de.tum.cit.aet.artemis.core.config.DefaultProfileUtil;\n\n/**\n * This is a helper Java class that provides an alternative to creating a {@code web.xml}.\n * This will be invoked only when the application is deployed to a Servlet container like Tomcat, JBoss etc.\n */\npublic class ApplicationWebXml extends SpringBootServletInitializer {\n\n    @Override\n    protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {\n        // set a default to use when no profile is configured.\n        DefaultProfileUtil.addDefaultProfile(application.application());\n        return application.sources(ArtemisApp.class);\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d8c78e86d6e6e59a85430e2ee676fc960149b5aa",
+  "language": "typescript",
+  "path": "src/main/webapp/app/account/shared/password-max-bytes.validator.ts",
+  "schema": "codexray.code/1",
+  "text": "import { ValidatorFn } from '@angular/forms';\nimport { PASSWORD_MAX_BYTES } from 'app/app.constants';\n\n/** Reject new passwords exceeding BCrypt's UTF-8 byte limit, independently of their character count. */\nexport const passwordMaxBytesValidator: ValidatorFn = (control) => (new TextEncoder().encode(control.value).length > PASSWORD_MAX_BYTES ? { maxbytes: true } : null);\n"
+}

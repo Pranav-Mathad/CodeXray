@@ -1,0 +1,7 @@
+{
+  "blob_sha": "585ac16cb21dd7a0c9de127311befdbe9ab92a86",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/assessment/dto/AssessmentUpdateBaseDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.assessment.dto;\n\nimport java.util.List;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.assessment.domain.ComplaintResponse;\nimport de.tum.cit.aet.artemis.assessment.domain.Feedback;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic interface AssessmentUpdateBaseDTO {\n\n    List<Feedback> feedbacks();\n\n    ComplaintResponse complaintResponse();\n\n    @Nullable\n    String assessmentNote();\n}\n"
+}

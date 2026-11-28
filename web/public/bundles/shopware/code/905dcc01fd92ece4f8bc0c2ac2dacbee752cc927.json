@@ -1,0 +1,7 @@
+{
+  "blob_sha": "905dcc01fd92ece4f8bc0c2ac2dacbee752cc927",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/service/product-analytics-session-snapshot.service.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport useTheme from 'src/app/composables/use-theme';\nimport useModuleIconColors from 'src/app/composables/use-module-icon-colors';\n\n/**\n * Product analytics event carrying the global Admin setup of the current user.\n *\n * @private\n */\nexport const SESSION_SNAPSHOT_EVENT = 'admin_session_started';\n\n/**\n * Reports the global Admin setup of the current user to product analytics. Sent once\n * per Admin boot after the user was identified. `theme` is the applied outcome, `theme_preference`\n * the stored choice, which may be `system`.\n *\n * @private\n */\nexport function trackSessionSnapshot(): void {\n    const { theme, resolvedTheme } = useTheme();\n\n    Shopware.Telemetry.track({\n        eventName: SESSION_SNAPSHOT_EVENT,\n        theme: resolvedTheme.value,\n        theme_preference: theme.value,\n        module_icon_colors: useModuleIconColors().enabled.value,\n    });\n}\n"
+}

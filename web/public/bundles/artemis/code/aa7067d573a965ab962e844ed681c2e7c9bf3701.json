@@ -1,0 +1,7 @@
+{
+  "blob_sha": "aa7067d573a965ab962e844ed681c2e7c9bf3701",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/athena/dto/ResponseMetaDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.athena.dto;\n\nimport java.util.List;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.admin.domain.LLMRequest;\n\n/**\n * DTO representing the meta information in the Athena response.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ResponseMetaDTO(TotalUsage totalUsage, List<LLMRequest> llmRequests) {\n\n    public record TotalUsage(Integer numInputTokens, Integer numOutputTokens, Integer numTotalTokens, Float cost) {\n    }\n}\n"
+}

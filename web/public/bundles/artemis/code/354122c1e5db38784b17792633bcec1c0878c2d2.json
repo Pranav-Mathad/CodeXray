@@ -1,0 +1,7 @@
+{
+  "blob_sha": "354122c1e5db38784b17792633bcec1c0878c2d2",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/calendar/dto/NonQuizExerciseCalendarEventDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.calendar.dto;\n\nimport java.time.ZonedDateTime;\n\nimport jakarta.validation.constraints.NotNull;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.calendar.util.CalendarEventType;\nimport de.tum.cit.aet.artemis.fileupload.domain.FileUploadExercise;\nimport de.tum.cit.aet.artemis.modeling.domain.ModelingExercise;\nimport de.tum.cit.aet.artemis.programming.domain.ProgrammingExercise;\nimport de.tum.cit.aet.artemis.text.domain.TextExercise;\n\n/**\n * A DTO primarily used to retrieve data about {@link ModelingExercise}s, {@link ProgrammingExercise}s, {@link FileUploadExercise}s and {@link TextExercise}s that are needed to\n * create {@link CalendarEventDTO}s.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record NonQuizExerciseCalendarEventDTO(long originEntityId, @NotNull CalendarEventType type, @NotNull String title, @Nullable ZonedDateTime releaseDate,\n        @Nullable ZonedDateTime startDate, @Nullable ZonedDateTime dueDate, @Nullable ZonedDateTime assessmentDueDate) {\n}\n"
+}

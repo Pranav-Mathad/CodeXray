@@ -1,0 +1,7 @@
+{
+  "blob_sha": "993d8b1309513f1ea80baf2af8568d54a1d14e99",
+  "language": "php",
+  "path": "src/Core/Content/Breadcrumb/Struct/BreadcrumbCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Breadcrumb\\Struct;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<Breadcrumb>\n */\n#[Package('inventory')]\nclass BreadcrumbCollection extends Collection\n{\n    public function getApiAlias(): string\n    {\n        return 'breadcrumb_collection';\n    }\n\n    protected function getExpectedClass(): string\n    {\n        return Breadcrumb::class;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "faeb88df6b5dde0db01f6a3ec4697067f5adf5d4",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Validator/ValidatorInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Validator;\n\nuse Shopware\\Core\\Content\\ProductExport\\Error\\ErrorCollection;\nuse Shopware\\Core\\Content\\ProductExport\\ProductExportEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('inventory')]\ninterface ValidatorInterface\n{\n    public function validate(ProductExportEntity $productExportEntity, string $productExportContent, ErrorCollection $errors): void;\n}\n"
+}

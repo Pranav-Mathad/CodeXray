@@ -1,0 +1,7 @@
+{
+  "blob_sha": "455a348d2ffa78b688c5aae48c9bd2bfea620d50",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/UserRoleDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.communication.domain.UserRole;\n\n/**\n * A Data Transfer Object (DTO) representing a user's role within a course.\n *\n * <p>\n * This DTO contains the user ID, login, and role of a user. It is used to encapsulate and transfer\n * the user role information between different layers of the application.\n * </p>\n *\n * <p>\n * The `UserRoleDTO` can be initialized either with a {@link UserRole} enum or a {@link String} that will\n * be converted to the corresponding {@link UserRole}.\n * </p>\n *\n * @param userId   the unique identifier of the user\n * @param username the login of the user\n * @param role     the role of the user within the course, represented as a {@link UserRole} enum\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record UserRoleDTO(Long userId, String username, UserRole role) {\n\n    @SuppressWarnings(\"unused\")\n    UserRoleDTO(Long userId, String username, String role) {\n        this(userId, username, role != null ? UserRole.valueOf(role) : null);\n    }\n}\n"
+}

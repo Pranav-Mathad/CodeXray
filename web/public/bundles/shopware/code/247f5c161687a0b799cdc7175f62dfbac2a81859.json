@@ -1,0 +1,7 @@
+{
+  "blob_sha": "247f5c161687a0b799cdc7175f62dfbac2a81859",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/CartDataCollectorInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart;\n\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\CartDataCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\ninterface CartDataCollectorInterface\n{\n    public function collect(CartDataCollection $data, Cart $original, SalesChannelContext $context, CartBehavior $behavior): void;\n}\n"
+}

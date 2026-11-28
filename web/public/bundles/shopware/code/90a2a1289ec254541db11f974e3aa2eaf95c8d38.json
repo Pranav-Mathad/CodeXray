@@ -1,0 +1,7 @@
+{
+  "blob_sha": "90a2a1289ec254541db11f974e3aa2eaf95c8d38",
+  "language": "php",
+  "path": "src/Core/Checkout/Gateway/Command/CheckoutGatewayCommandCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Gateway\\Command;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<AbstractCheckoutGatewayCommand>\n *\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass CheckoutGatewayCommandCollection extends Collection\n{\n}\n"
+}

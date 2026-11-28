@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6e8876ffbcf631987e89d678b986ba4066c72fc5",
+  "language": "php",
+  "path": "src/Core/Framework/App/Validation/AbstractManifestValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Validation;\n\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\App\\Validation\\Error\\Error;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nabstract class AbstractManifestValidator\n{\n    /**\n     * @return list<Error>\n     */\n    abstract public function validate(Manifest $manifest, Context $context): array;\n}\n"
+}

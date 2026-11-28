@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b81543babaf9e21f1f3898b6a064b1784ad6366c",
+  "language": "php",
+  "path": "src/Core/Content/Shared/MailFlow/DataProvider/OrderDeliveryProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Shared\\MailFlow\\DataProvider;\n\nuse Shopware\\Core\\Checkout\\Order\\Aggregate\\OrderDelivery\\OrderDeliveryCollection;\nuse Shopware\\Core\\Checkout\\Order\\Aggregate\\OrderDelivery\\OrderDeliveryDefinition;\nuse Shopware\\Core\\Checkout\\Order\\Aggregate\\OrderDelivery\\OrderDeliveryEntity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n *\n * @extends AbstractProvider<OrderDeliveryEntity, OrderDeliveryCollection>\n */\n#[Package('after-sales')]\nclass OrderDeliveryProvider extends AbstractProvider\n{\n    public function getEntityName(): string\n    {\n        return OrderDeliveryDefinition::ENTITY_NAME;\n    }\n\n    protected function constructCriteria(string $entityId): Criteria\n    {\n        return (new Criteria([$entityId]))\n            ->addAssociations([\n                'positions.orderLineItem',\n                'shippingMethod',\n                'stateMachineState',\n                'shippingOrderAddress.country',\n                'shippingOrderAddress.countryState',\n            ]);\n    }\n}\n"
+}

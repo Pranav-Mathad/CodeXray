@@ -1,0 +1,7 @@
+{
+  "blob_sha": "84cc4d6177c51c9437a4250ff7e4c0cbdefef9ad",
+  "language": "php",
+  "path": "src/Storefront/Theme/Extension/LanguageExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Theme\\Extension;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityExtension;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\CascadeDelete;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\FieldCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Language\\LanguageDefinition;\nuse Shopware\\Storefront\\Theme\\Aggregate\\ThemeTranslationDefinition;\n\n#[Package('discovery')]\nclass LanguageExtension extends EntityExtension\n{\n    public function extendFields(FieldCollection $collection): void\n    {\n        $collection->add(\n            (new OneToManyAssociationField('themeTranslations', ThemeTranslationDefinition::class, 'language_id'))->addFlags(new CascadeDelete())\n        );\n    }\n\n    public function getEntityName(): string\n    {\n        return LanguageDefinition::ENTITY_NAME;\n    }\n}\n"
+}

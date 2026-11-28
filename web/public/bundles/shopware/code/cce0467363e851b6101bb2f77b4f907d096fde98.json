@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cce0467363e851b6101bb2f77b4f907d096fde98",
+  "language": "php",
+  "path": "src/Core/Maintenance/Staging/Event/SetupStagingEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Maintenance\\Staging\\Event;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\Console\\Style\\SymfonyStyle;\n\n/**\n * @internal\n *\n * @phpstan-type DomainRewriteRule = array{match: string, type: string, replace: string}\n */\n#[Package('framework')]\nclass SetupStagingEvent\n{\n    public const CONFIG_FLAG = 'core.staging';\n\n    public bool $canceled = false;\n\n    /**\n     * @param list<DomainRewriteRule> $domainMappings\n     * @param list<string> $extensionsToDisable\n     * @param array<string, array<string, mixed>> $systemConfigOverrides\n     */\n    public function __construct(\n        public readonly Context $context,\n        public readonly SymfonyStyle $io,\n        public readonly bool $disableMailDelivery = true,\n        public readonly array $domainMappings = [],\n        public readonly array $extensionsToDisable = [],\n        public readonly array $systemConfigOverrides = [],\n        public readonly bool $reinstallApps = false,\n    ) {\n    }\n}\n"
+}

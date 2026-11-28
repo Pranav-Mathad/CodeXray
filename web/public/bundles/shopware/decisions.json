@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "conformance": 0.999412,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 19,
+      "exceptions_per_kloc": 0.028727,
+      "modules_covered": 109,
+      "opportunities": 32331,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999627,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 12,
+      "exceptions_per_kloc": 0.019169,
+      "modules_covered": 109,
+      "opportunities": 32214,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999636,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 12,
+      "exceptions_per_kloc": 0.018539,
+      "modules_covered": 111,
+      "opportunities": 33007,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999647,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 12,
+      "exceptions_per_kloc": 0.017991,
+      "modules_covered": 113,
+      "opportunities": 33960,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999594,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 14,
+      "exceptions_per_kloc": 0.020349,
+      "modules_covered": 113,
+      "opportunities": 34479,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999585,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 14,
+      "exceptions_per_kloc": 0.020988,
+      "modules_covered": 114,
+      "opportunities": 33769,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999588,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 14,
+      "exceptions_per_kloc": 0.020885,
+      "modules_covered": 114,
+      "opportunities": 33945,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999592,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 14,
+      "exceptions_per_kloc": 0.020657,
+      "modules_covered": 112,
+      "opportunities": 34303,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999582,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 15,
+      "exceptions_per_kloc": 0.021406,
+      "modules_covered": 115,
+      "opportunities": 35873,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999533,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 17,
+      "exceptions_per_kloc": 0.023854,
+      "modules_covered": 117,
+      "opportunities": 36407,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999524,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 18,
+      "exceptions_per_kloc": 0.024296,
+      "modules_covered": 118,
+      "opportunities": 37818,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.998545,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 59,
+      "exceptions_per_kloc": 0.0736,
+      "modules_covered": 121,
+      "opportunities": 40543,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.997655,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 110,
+      "exceptions_per_kloc": 0.121163,
+      "modules_covered": 126,
+      "opportunities": 46900,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.997374,
+      "decision_id": "shopware/production-not-tests",
+      "exceptions": 130,
+      "exceptions_per_kloc": 0.133868,
+      "modules_covered": 135,
+      "opportunities": 49500,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "slipping"
+    }
+  ],
+  "decisions": [
+    {
+      "args": {
+        "from": "kind:production",
+        "to": "kind:test"
+      },
+      "exceptions_allowed": [],
+      "id": "shopware/production-not-tests",
+      "proposed_by": "computed",
+      "reviewed": true,
+      "scope": {},
+      "shape": "forbid",
+      "source": {
+        "kind": "universal",
+        "lines": null,
+        "path": null
+      },
+      "statement": "Production code does not depend on test code."
+    }
+  ],
+  "schema": "codexray.decisions/1"
+}

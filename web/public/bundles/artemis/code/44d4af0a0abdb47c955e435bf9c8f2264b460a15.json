@@ -1,0 +1,7 @@
+{
+  "blob_sha": "44d4af0a0abdb47c955e435bf9c8f2264b460a15",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/hyperion/dto/CodeGenerationJobStartDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.hyperion.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.programming.domain.RepositoryType;\nimport io.swagger.v3.oas.annotations.media.Schema;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CodeGenerationJobStartDTO(String jobId, @Schema(implementation = String.class, allowableValues = {\n        \"TEMPLATE\", \"SOLUTION\", \"TESTS\", \"AUXILIARY\", \"USER\" }) RepositoryType repositoryType){\n}\n"
+}

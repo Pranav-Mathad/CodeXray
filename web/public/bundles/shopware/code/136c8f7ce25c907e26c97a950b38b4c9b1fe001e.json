@@ -1,0 +1,7 @@
+{
+  "blob_sha": "136c8f7ce25c907e26c97a950b38b4c9b1fe001e",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/LineItemFactoryHandler/LineItemFactoryInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\LineItemFactoryHandler;\n\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItem;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * A LineItemFactory is, as the name suggests, responsible for creating a LineItem for the shopping cart.\n * Even if the Cart\\LineItem is kept abstract, some LineItems need additional data to be created.\n * Since this is knowledge from the LineItem's processor, it should not be necessary to know this knowledge as a user of the cart.\n */\n#[Package('checkout')]\ninterface LineItemFactoryInterface\n{\n    public function supports(string $type): bool;\n\n    /**\n     * @param array<string, mixed> $data\n     */\n    public function create(array $data, SalesChannelContext $context): LineItem;\n\n    /**\n     * @param array<string, mixed> $data\n     */\n    public function update(LineItem $lineItem, array $data, SalesChannelContext $context): void;\n}\n"
+}

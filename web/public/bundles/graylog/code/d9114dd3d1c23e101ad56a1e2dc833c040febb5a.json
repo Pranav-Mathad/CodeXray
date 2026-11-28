@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d9114dd3d1c23e101ad56a1e2dc833c040febb5a",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/hooks/useDocumentTitle.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport { useContext, useEffect, useState } from 'react';\n\nimport DocumentTitleContext from 'contexts/DocumentTitleContext';\n\nconst useDocumentTitle = (title: string) => {\n  const registry = useContext(DocumentTitleContext);\n\n  if (!registry) {\n    throw new Error('useDocumentTitle needs to be used inside DocumentTitleContextProvider.');\n  }\n\n  // Reserved during render, where parents come before their children, unlike effects.\n  const [position] = useState(registry.reservePosition);\n\n  useEffect(() => registry.register(title, position), [registry, title, position]);\n};\n\nexport default useDocumentTitle;\n"
+}

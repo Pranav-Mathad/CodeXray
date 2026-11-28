@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1fdbca2b67912daed1a0ca0ce78553c96061c90b",
+  "language": "php",
+  "path": "src/Core/Framework/App/Validation/AppValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Validation;\n\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\App\\Validation\\Error\\Error;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\Result;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nclass AppValidator\n{\n    /**\n     * @param iterable<AbstractManifestValidator> $validators\n     */\n    public function __construct(private readonly iterable $validators)\n    {\n    }\n\n    /**\n     * @return Result<list<Error>>\n     */\n    public function validate(Manifest $manifest, Context $context): Result\n    {\n        $errors = [];\n        foreach ($this->validators as $validator) {\n            $errors = [...$errors, ...$validator->validate($manifest, $context)];\n        }\n\n        return $errors === [] ? Result::ok() : Result::failed($errors);\n    }\n}\n"
+}

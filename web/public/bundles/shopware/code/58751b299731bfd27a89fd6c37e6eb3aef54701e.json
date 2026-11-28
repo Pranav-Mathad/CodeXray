@@ -1,0 +1,7 @@
+{
+  "blob_sha": "58751b299731bfd27a89fd6c37e6eb3aef54701e",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/Extension/DeleteAddressRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\Extension;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\NoContentResponse;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<NoContentResponse>\n */\n#[Package('checkout')]\nfinal class DeleteAddressRouteExtension extends Extension\n{\n    public const NAME = 'delete-address-route.delete';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly string $addressId,\n        public readonly SalesChannelContext $context,\n        public readonly CustomerEntity $customer,\n    ) {\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bceb33ff3ff1b26f8872db14174e08a42998b618",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/AppRegistrationException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass AppRegistrationException extends AppException\n{\n}\n"
+}

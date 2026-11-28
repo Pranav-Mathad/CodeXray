@@ -1,0 +1,7 @@
+{
+  "blob_sha": "083d4c9ce689108e60f56b038dd8c7ef4782b5f4",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1647511158AddRefundUrlToAppPaymentMethod.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1647511158AddRefundUrlToAppPaymentMethod extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1647511158;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (!TableHelper::columnExists($connection, 'app_payment_method', 'refund_url')) {\n            $connection->executeStatement('ALTER TABLE `app_payment_method` ADD COLUMN `refund_url` VARCHAR(255) NULL AFTER `capture_url`');\n        }\n    }\n}\n"
+}

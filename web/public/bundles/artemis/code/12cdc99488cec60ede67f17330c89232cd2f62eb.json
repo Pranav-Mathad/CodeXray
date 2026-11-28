@@ -1,0 +1,7 @@
+{
+  "blob_sha": "12cdc99488cec60ede67f17330c89232cd2f62eb",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/course/dto/LectureForCourseManagementDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.course.dto;\n\nimport java.time.ZonedDateTime;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\nimport com.fasterxml.jackson.annotation.JsonProperty;\n\nimport de.tum.cit.aet.artemis.lecture.domain.Lecture;\n\n/** A lecture summary used by course content selection screens. */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record LectureForCourseManagementDTO(long id, String title, @Nullable String description, @Nullable ZonedDateTime startDate, @Nullable ZonedDateTime endDate,\n        @JsonProperty(\"isTutorialLecture\") boolean tutorialLecture) {\n\n    /** Maps a lecture without traversing its units or course. */\n    public static LectureForCourseManagementDTO of(Lecture lecture) {\n        return new LectureForCourseManagementDTO(lecture.getId(), lecture.getTitle(), lecture.getDescription(), lecture.getStartDate(), lecture.getEndDate(),\n                lecture.isTutorialLecture());\n    }\n}\n"
+}

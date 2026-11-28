@@ -1,0 +1,7 @@
+{
+  "blob_sha": "78e6b639da8d174ec9d2e91550abefc460ff1b04",
+  "language": null,
+  "path": "src/main/webapp/app/entities/attachment.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import dayjs from 'dayjs/esm';\nimport { BaseEntity } from 'app/shared/model/base-entity';\nimport { Lecture } from 'app/entities/lecture.model';\nimport { Exercise } from 'app/entities/exercise.model';\nimport { AttachmentUnit } from 'app/entities/lecture-unit/attachmentUnit.model';\n\nexport const enum AttachmentType {\n    FILE = 'FILE',\n    URL = 'URL',\n}\n\nexport class Attachment implements BaseEntity {\n    id?: number;\n    name?: string;\n    link?: string;\n    releaseDate?: dayjs.Dayjs;\n    version?: number;\n    uploadDate?: dayjs.Dayjs;\n    attachmentType?: AttachmentType;\n    lecture?: Lecture;\n    exercise?: Exercise;\n    attachmentUnit?: AttachmentUnit;\n}\n"
+}

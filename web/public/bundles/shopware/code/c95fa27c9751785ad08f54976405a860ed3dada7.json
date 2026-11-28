@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c95fa27c9751785ad08f54976405a860ed3dada7",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/filter/currency.filter.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport type { CurrencyOptions } from 'src/core/service/utils/format.utils';\n\nconst { currency } = Shopware.Utils.format;\n\n/**\n * @private\n */\nShopware.Filter.register(\n    'currency',\n    (value: string | boolean, format: string, decimalPlaces: number, additionalOptions: CurrencyOptions) => {\n        if (\n            (!value || value === true) &&\n            (!Shopware.Utils.types.isNumber(value) || Shopware.Utils.types.isEqual(value, NaN))\n        ) {\n            return '-';\n        }\n\n        if (Shopware.Utils.types.isEqual(parseInt(value, 10), NaN)) {\n            return value;\n        }\n\n        return currency(parseFloat(value), format, decimalPlaces, additionalOptions);\n    },\n);\n"
+}

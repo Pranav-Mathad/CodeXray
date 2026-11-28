@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4b0fb5ba7432ad5f38b70a03e65f77fdfd750766",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/core/service/api/checkout-store.api.service.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package checkout\n */\n\nimport type { HttpClient } from 'src/core/factory/http-client.types';\nimport ApiService from '../api.service';\nimport type { LoginService } from '../login.service';\n\n/**\n * Gateway for the API end point \"order\"\n * Uses the _proxy endpoint of the admin api to connect to the store-api endpoint cart\n * @class\n * @extends ApiService\n */\nclass CheckoutStoreService extends ApiService {\n    constructor(httpClient: HttpClient, loginService: LoginService, apiEndpoint = 'checkout') {\n        super(httpClient, loginService, apiEndpoint);\n        this.name = 'checkoutStoreService';\n    }\n\n    checkout(\n        salesChannelId: EntityKey<'sales_channel'>,\n        contextToken: string,\n        additionalParams = {},\n        additionalHeaders = {},\n        payload = {},\n    ) {\n        const route = `_proxy-order/${salesChannelId}`;\n        const headers = {\n            ...this.getBasicHeaders(additionalHeaders),\n            'sw-context-token': contextToken,\n        };\n        return this.httpClient.post(route, payload, { ...additionalParams, headers });\n    }\n}\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default CheckoutStoreService;\n"
+}

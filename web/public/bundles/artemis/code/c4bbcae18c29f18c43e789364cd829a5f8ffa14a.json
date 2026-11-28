@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c4bbcae18c29f18c43e789364cd829a5f8ffa14a",
+  "language": "typescript",
+  "path": "src/main/webapp/app/account/user/settings/ai-experience/data-guard.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { CanActivate } from '@angular/router';\nimport { ProfileService } from 'app/core/layouts/profiles/shared/profile.service';\nimport { MODULE_FEATURE_ATHENA, MODULE_FEATURE_HYPERION, MODULE_FEATURE_IRIS } from 'app/app.constants';\n\n/**\n * Guard to check if the route \"/user-settings/ai-experience\" can be activated.\n */\n@Service()\nexport class DataGuard implements CanActivate {\n    private readonly profileService = inject(ProfileService);\n\n    /**\n     * Check if the client can activate a route.\n     *\n     * @return true if {@link isUsingLLM} returns true, false otherwise.\n     */\n    canActivate(): boolean | Promise<boolean> {\n        return this.isUsingLLM();\n    }\n\n    isUsingLLM(): boolean {\n        const isIrisEnabled = this.profileService.isModuleFeatureActive(MODULE_FEATURE_IRIS);\n        const isAthenaEnabled = this.profileService.isModuleFeatureActive(MODULE_FEATURE_ATHENA);\n        const isHyperionEnabled = this.profileService.isModuleFeatureActive(MODULE_FEATURE_HYPERION);\n\n        return isIrisEnabled || isAthenaEnabled || isHyperionEnabled || this.profileService.isCourseHomeAiAvailable();\n    }\n}\n"
+}

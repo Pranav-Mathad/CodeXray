@@ -1,0 +1,7 @@
+{
+  "blob_sha": "59f36617bb5a80c6dcb70517af531ef50ca29808",
+  "language": "php",
+  "path": "src/Core/Content/Cms/SalesChannel/SalesChannelCmsPageLoaderInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Cms\\SalesChannel;\n\nuse Shopware\\Core\\Content\\Cms\\CmsPageCollection;\nuse Shopware\\Core\\Content\\Cms\\DataResolver\\ResolverContext\\ResolverContext;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n#[Package('discovery')]\ninterface SalesChannelCmsPageLoaderInterface\n{\n    /**\n     * @param array<string, mixed>|null $config\n     *\n     * @return EntitySearchResult<CmsPageCollection>\n     */\n    public function load(\n        Request $request,\n        Criteria $criteria,\n        SalesChannelContext $context,\n        ?array $config = null,\n        ?ResolverContext $resolverContext = null\n    ): EntitySearchResult;\n}\n"
+}

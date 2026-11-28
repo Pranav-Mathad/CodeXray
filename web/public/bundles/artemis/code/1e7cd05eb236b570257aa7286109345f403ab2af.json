@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1e7cd05eb236b570257aa7286109345f403ab2af",
+  "language": "typescript",
+  "path": "src/main/webapp/app/core/auth/user-change.util.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { AccountService } from 'app/core/auth/account.service';\nimport { Subscription } from 'rxjs';\n\n/** Observe identity changes without clearing caches for refreshed sessions of the same user. */\nexport function onUserChange(accountService: Pick<AccountService, 'userIdentity' | 'getAuthenticationState'>, resetState: () => void): Subscription {\n    let currentUserId = accountService.userIdentity()?.id;\n    return accountService.getAuthenticationState().subscribe((user) => {\n        if (currentUserId !== user?.id) {\n            currentUserId = user?.id;\n            resetState();\n        }\n    });\n}\n"
+}

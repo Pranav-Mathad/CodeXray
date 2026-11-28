@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0409a56c82428661bb4b057e82b581b9f1dab6bc",
+  "language": "php",
+  "path": "src/Core/Content/Cms/SalesChannel/Struct/ProductListingStruct.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Cms\\SalesChannel\\Struct;\n\nuse Shopware\\Core\\Content\\Product\\ProductCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Struct;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass ProductListingStruct extends Struct\n{\n    /**\n     * @var EntitySearchResult<ProductCollection>|null\n     */\n    protected ?EntitySearchResult $listing = null;\n\n    /**\n     * @return EntitySearchResult<ProductCollection>|null\n     */\n    public function getListing(): ?EntitySearchResult\n    {\n        return $this->listing;\n    }\n\n    /**\n     * @param EntitySearchResult<ProductCollection> $listing\n     */\n    public function setListing(EntitySearchResult $listing): void\n    {\n        $this->listing = $listing;\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'cms_product_listing';\n    }\n}\n"
+}

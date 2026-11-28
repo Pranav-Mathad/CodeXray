@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f12db2682a9a788288120cfb3f296ee26dc4c5c3",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/admin/dto/FeatureAdoptionDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.admin.dto;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.core.service.featureusage.UserFeature;\n\n/**\n * How many entities have one optional feature switched on.\n * <p>\n * Read together with the call counts. A feature with high adoption and no calls is configured and ignored; one with low\n * adoption and heavy calls from the few who enabled it is worth promoting. Neither is visible from traffic alone.\n *\n * @param module  the Artemis module the setting belongs to\n * @param key     the setting, unique within the module\n * @param feature the catalogue feature the setting switches on, so the page can show it next to that feature's usage\n * @param count   how many entities have it enabled\n * @param total   how many entities of that kind exist\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record FeatureAdoptionDTO(String module, String key, @Nullable UserFeature feature, long count, long total) {\n}\n"
+}

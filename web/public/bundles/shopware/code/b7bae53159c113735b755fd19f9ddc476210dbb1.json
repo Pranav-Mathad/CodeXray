@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b7bae53159c113735b755fd19f9ddc476210dbb1",
+  "language": "php",
+  "path": "src/Core/Framework/Plugin/Util/PluginIdProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Plugin\\Util;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityRepository;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\EqualsFilter;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\PluginCollection;\nuse Shopware\\Core\\Framework\\Plugin\\PluginException;\n\n#[Package('framework')]\nclass PluginIdProvider\n{\n    /**\n     * @internal\n     *\n     * @param EntityRepository<PluginCollection> $pluginRepo\n     */\n    public function __construct(private readonly EntityRepository $pluginRepo)\n    {\n    }\n\n    public function getPluginIdByBaseClass(string $pluginBaseClassName, Context $context): string\n    {\n        $criteria = new Criteria();\n        $criteria->addFilter(new EqualsFilter('baseClass', $pluginBaseClassName));\n        $id = $this->pluginRepo->searchIds($criteria, $context)->firstId();\n        if ($id === null) {\n            throw PluginException::notFound($pluginBaseClassName);\n        }\n\n        return $id;\n    }\n}\n"
+}

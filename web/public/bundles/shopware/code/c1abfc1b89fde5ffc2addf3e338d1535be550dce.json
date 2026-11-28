@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c1abfc1b89fde5ffc2addf3e338d1535be550dce",
+  "language": "php",
+  "path": "src/Storefront/Theme/Extension/MediaExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Theme\\Extension;\n\nuse Shopware\\Core\\Content\\Media\\MediaDefinition;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityExtension;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\RestrictDelete;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\ManyToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\FieldCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Storefront\\Theme\\Aggregate\\ThemeMediaDefinition;\nuse Shopware\\Storefront\\Theme\\ThemeDefinition;\n\n#[Package('discovery')]\nclass MediaExtension extends EntityExtension\n{\n    public function extendFields(FieldCollection $collection): void\n    {\n        $collection->add(\n            new OneToManyAssociationField('themes', ThemeDefinition::class, 'preview_media_id')\n        );\n\n        $collection->add(\n            (new ManyToManyAssociationField('themeMedia', ThemeDefinition::class, ThemeMediaDefinition::class, 'media_id', 'theme_id'))->addFlags(new RestrictDelete())\n        );\n    }\n\n    public function getEntityName(): string\n    {\n        return MediaDefinition::ENTITY_NAME;\n    }\n}\n"
+}

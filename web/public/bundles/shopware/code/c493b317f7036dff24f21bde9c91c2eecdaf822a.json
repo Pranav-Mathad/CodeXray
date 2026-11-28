@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c493b317f7036dff24f21bde9c91c2eecdaf822a",
+  "language": "php",
+  "path": "src/Core/Checkout/DocumentV2/Type/CancellationInvoiceDocumentType.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\DocumentV2\\Type;\n\nuse Shopware\\Core\\Checkout\\DocumentV2\\DocumentFormat;\nuse Shopware\\Core\\Checkout\\DocumentV2\\DocumentType;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n *\n * @codeCoverageIgnore\n */\n#[Package('after-sales')]\nfinal readonly class CancellationInvoiceDocumentType extends AbstractDocumentType\n{\n    public function getTechnicalName(): string\n    {\n        return DocumentType::CANCELLATION_INVOICE->value;\n    }\n\n    public function getSupportedFormats(): array\n    {\n        return [\n            DocumentFormat::HTML->value,\n            DocumentFormat::PDF->value,\n            DocumentFormat::ZUGFERD_XML->value,\n            DocumentFormat::ZUGFERD_EMBEDDED_PDF->value,\n        ];\n    }\n\n    public function allowsNegativeLineItems(): bool\n    {\n        return true;\n    }\n}\n"
+}

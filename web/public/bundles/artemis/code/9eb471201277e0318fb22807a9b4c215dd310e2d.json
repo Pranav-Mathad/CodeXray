@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9eb471201277e0318fb22807a9b4c215dd310e2d",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/tutorialgroup/api/TutorialGroupCommunicationApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.tutorialgroup.api;\n\nimport java.util.Optional;\n\nimport org.springframework.context.annotation.Conditional;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.data.util.Pair;\nimport org.springframework.stereotype.Controller;\n\nimport de.tum.cit.aet.artemis.tutorialgroup.config.TutorialGroupEnabled;\nimport de.tum.cit.aet.artemis.tutorialgroup.domain.TutorialGroup;\nimport de.tum.cit.aet.artemis.tutorialgroup.repository.TutorialGroupRepository;\n\n@Conditional(TutorialGroupEnabled.class)\n@Controller\n@Lazy\npublic class TutorialGroupCommunicationApi extends AbstractTutorialGroupApi {\n\n    private final TutorialGroupRepository tutorialGroupRepository;\n\n    public TutorialGroupCommunicationApi(TutorialGroupRepository tutorialGroupRepository) {\n        this.tutorialGroupRepository = tutorialGroupRepository;\n    }\n\n    public Pair<Long, String> getTutorialGroupCommunicationDetails(long channelId) {\n        Optional<TutorialGroup> tutorialGroup = tutorialGroupRepository.findByTutorialGroupChannelId(channelId);\n        return tutorialGroup.map(group -> Pair.of(group.getId(), group.getTitle())).orElse(null);\n\n    }\n}\n"
+}

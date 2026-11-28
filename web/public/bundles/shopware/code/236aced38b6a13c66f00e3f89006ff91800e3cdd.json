@@ -1,0 +1,7 @@
+{
+  "blob_sha": "236aced38b6a13c66f00e3f89006ff91800e3cdd",
+  "language": "php",
+  "path": "src/Core/System/Consent/Subscriber/SetupStagingEventSubscriber.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Consent\\Subscriber;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Maintenance\\Staging\\Event\\SetupStagingEvent;\nuse Symfony\\Component\\EventDispatcher\\EventSubscriberInterface;\n\n/**\n * @internal\n */\n#[Package('data-services')]\nclass SetupStagingEventSubscriber implements EventSubscriberInterface\n{\n    public function __construct(\n        private readonly Connection $connection,\n    ) {\n    }\n\n    public static function getSubscribedEvents(): array\n    {\n        return [\n            SetupStagingEvent::class => 'removeAllConsents',\n        ];\n    }\n\n    public function removeAllConsents(SetupStagingEvent $event): void\n    {\n        $this->connection->executeStatement('DELETE FROM `consent_state`');\n        $this->connection->executeStatement('DELETE FROM `consent_log`');\n\n        $event->io->info('All consents have been removed for staging setup.');\n    }\n}\n"
+}
