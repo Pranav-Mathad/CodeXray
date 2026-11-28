@@ -6,7 +6,7 @@
 Every file is a record from `core.contracts`, validated before it is written, and goes
 through `runs.write_json`, so a second run gives the same bytes. Every evidence record in
 the bundle is checked against the text of the blob it cites; evidence that does not
-resolve to real lines fails the run.
+resolve to real lines fails the run. `before_after.json` is built in `before_after.py`.
 
 `make bundle REPO=<id>` calls `main` here to copy a run's bundle into the web app.
 """
@@ -27,7 +27,7 @@ import duckdb
 from codexray.core import contracts as c
 from codexray.core import runs
 from codexray.core.errors import CodeXrayError
-from codexray.model.rollup import Tree, load_tree
+from codexray.model.rollup import Tree
 from codexray.report.assemble import Snapshot, module_of
 from codexray.report.line_shares import LineOrigin, share
 from codexray.repository import git
@@ -276,52 +276,6 @@ def build_layouts(findings: Sequence[c.Finding], the_map: c.MapFile, tree: Tree)
     return c.LayoutsFile(layouts=layouts)
 
 
-def build_before_after(
-    con: duckdb.DuckDBPyConnection,
-    repo: str,
-    all_snapshots: Sequence[Snapshot],
-    end: Snapshot,
-    the_map: c.MapFile,
-    adoption_date: str | None,
-) -> c.BeforeAfterFile:
-    """`before_after.json`: the sponsor date against END on END's module order.
-
-    Only modules that exist at END have cells, so a module that was removed since is not
-    shown. The list of labelled structural changes is filled by the bonus stage.
-    """
-    before = next((s for s in all_snapshots if s.role == "sponsor_date"), all_snapshots[0])
-    modules = set(the_map.module_order)
-    now = {(e.src, e.dst): e.count for e in the_map.edges}
-    earlier = module_counts(con, repo, before.sha, load_tree(con, repo, before.sha))
-    then = {pair: n for pair, n in earlier.items() if pair[0] in modules and pair[1] in modules}
-    cells = [
-        c.CellChange(src=a, dst=b, before=then.get((a, b), 0), after=now.get((a, b), 0))
-        for a, b in sorted(set(now) | set(then))
-    ]
-    date_of = {s.sha: s.date for s in all_snapshots}
-    series: dict[str, dict[str, float]] = defaultdict(dict)
-    for sha, name, value in con.execute(
-        "SELECT snapshot_sha, name, value FROM yardsticks WHERE repo = ? ORDER BY name", [repo]
-    ).fetchall():
-        if sha in date_of:
-            series[name][date_of[sha]] = float(value)
-    return c.BeforeAfterFile(
-        before=c.SnapshotRef(date=before.date, sha=before.sha, role=before.role),
-        after=c.SnapshotRef(date=end.date, sha=end.sha, role=end.role),
-        adoption_date=adoption_date,
-        module_order=the_map.module_order,
-        cells=cells,
-        changes=[],
-        yardsticks=[
-            c.YardstickSeries(
-                name=name,
-                series=[c.TrendPoint(snapshot_date=d, value=v) for d, v in sorted(points.items())],
-            )
-            for name, points in sorted(series.items())
-        ],
-    )
-
-
 def build_report(
     con: duckdb.DuckDBPyConnection,
     run: runs.RunPaths,
@@ -329,9 +283,11 @@ def build_report(
     end: Snapshot,
     settings: Mapping[str, Any],
     origin: LineOrigin,
+    before_after_limits: Sequence[str] = (),
 ) -> c.ReportFile:
     """`report.json`: yardsticks, weights, coverage, limits and the AI usage ledger.
 
+    `before_after_limits` are the limits of the before-and-after view (`before_after`).
     The stability table and the hotspot list are filled by later stages; they are empty here.
     """
     repo, report = manifest.repo, settings["report"]
@@ -379,7 +335,13 @@ def build_report(
         "Report: imports counted as outside the project include the language's own library.",
         *origin.limits(),
         "Report: exceptions per file count the evidence lines kept.",
+        *before_after_limits,
     ]
+    if not any("does not show cause" in limit for limit in limits):
+        limits.append(
+            "Report: with three repositories and no comparison group, the before-and-after "
+            "view describes what changed and does not show cause."
+        )
     return c.ReportFile(
         yardsticks=yardsticks,
         weights={k: float(v) for k, v in report["ranking"]["weights"].items()},

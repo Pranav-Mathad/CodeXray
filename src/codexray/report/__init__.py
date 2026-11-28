@@ -6,7 +6,8 @@ Ranks findings by arithmetic alone, writes findings.json and builds the web bund
 AI has no influence on order, and the result is complete with no AI call.
 
 Reads:   candidate_findings, decision_checks, yardsticks, module_order (Stage 5); nodes,
-         edges (Stage 3); commits, file_changes, line_origin (Stage 1); parse_coverage
+         edges, links (Stage 3); commits, file_changes, structural_events, snapshot_files,
+         line_origin (Stage 1); parse_coverage
          (Stage 2); decisions.yaml; judgements/, usage.json and simulation_batch.json when
          present.
 Writes:  findings.json in the run folder, and web/ holding index.json, findings.json,
@@ -15,7 +16,8 @@ Writes:  findings.json in the run folder, and web/ holding index.json, findings.
 Settings: settings/report.yaml.
 AI:      none.
 
-`assemble.py` builds the ranked findings, `bundle.py` the bundle files, and
+`assemble.py` builds the ranked findings, `bundle.py` the bundle files,
+`before_after.py` the before-and-after file and its labelled changes, and
 `line_shares.py` the shares of lines by origin that both show. The bundle is the
 contract with the web app: every file is a record from `core.contracts`.
 `make bundle REPO=<id>` copies it into the web app.
@@ -31,7 +33,7 @@ from codexray.core.errors import CodeXrayError
 from codexray.core.runs import RunPaths
 from codexray.decisions import registry
 from codexray.model.rollup import load_tree
-from codexray.report import assemble, bundle, line_shares
+from codexray.report import assemble, before_after, bundle, line_shares
 from codexray.repository import CLONES_DIR
 
 LANE = "report"
@@ -113,10 +115,14 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
                     blob_paths.setdefault(evidence.blob_sha, evidence.path)
         the_map = bundle.build_map(con, repo, end, tree, findings, cfg, blob_paths, origin)
         adoption = (manifest.coverage.get("adoption") or {}).get("detected_date")
-        before_after = bundle.build_before_after(con, repo, all_snapshots, end, the_map, adoption)
-        report = bundle.build_report(con, run, manifest, end, settings, origin)
+        compared = before_after.build_before_after(
+            con, repo, all_snapshots, end, the_map, adoption, decisions, settings,
+            blob_paths, clone_dir,
+        )  # fmt: skip
+        report = bundle.build_report(con, run, manifest, end, settings, origin, compared.limits)
         cited = [e for f in findings for e in f.evidence]
         cited += [e for edge in the_map.edges for e in edge.refs]
+        cited += [e for change in compared.file.changes for e in change.evidence]
         code = bundle.code_files(con, repo, end, clone_dir, cited)
     finally:
         con.close()
@@ -139,7 +145,7 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
         bundle.FILES["decisions"]: contracts.DecisionsFile(decisions=decisions, checks=checks),
         bundle.FILES["map"]: the_map,
         bundle.FILES["layouts"]: bundle.build_layouts(findings, the_map, tree),
-        bundle.FILES["before_after"]: before_after,
+        bundle.FILES["before_after"]: compared.file,
         bundle.FILES["report"]: report,
     }
     records |= {f"code/{blob}.json": record for blob, record in code.items()}
@@ -170,4 +176,5 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
         f"{len(code)} cited files",
         flush=True,
     )
+    print(before_after.summary(compared), flush=True)
     print(f"written to {run.web.relative_to(run.runs_dir)}", flush=True)
