@@ -30,4 +30,5 @@ web/dist/
 .vscode/*
 !.vscode/extensions.json
 .impeccable/config.local.json
+.impeccable/hook.cache.json
 .claude/settings.local.json
