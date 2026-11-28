@@ -1,5 +1,10 @@
 /* Structure grid. The matrix leads; details sit in a quiet column beside it. */
 
+.grid-screen__lede {
+  max-width: 78ch;
+  margin-top: 6px;
+}
+
 /* The open finding, carried over from the Decisions screen. */
 
 .finding-strip {
