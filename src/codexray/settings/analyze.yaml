@@ -7,9 +7,20 @@ authority:
   habit: 0.8 # measured
   universal: 0.7 # production code does not depend on test code
 
+# Links that count, and how. "count" sums the link lines of each file pair (the map's own
+# counts); "pairs" counts each file pair once, as the measurements in spec.md §9.5 did.
+link_kinds: ["uses", "extends", "calls"]
+link_weight: count
+
 habit:
   min_links: 50
   min_direction_share: 0.95
+  # A folder role (spec.md §7.3) is compared only if this share of modules have it.
+  role_min_module_share: 0.3
+
+evidence:
+  # Offending lines kept per finding; the facts still count every link.
+  max_lines_per_finding: 50
 
 # Checked in this order; the first match wins (§9.2).
 status:

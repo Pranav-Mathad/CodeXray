@@ -29,7 +29,6 @@ def runs_dir(tmp_path: Path) -> Path:
 STUBS = [
     ["model", "--repo", "demo"],
     ["decisions", "propose", "--repo", "demo"],
-    ["analyze", "--repo", "demo"],
     ["judge", "--repo", "demo"],
     ["report", "--repo", "demo"],
     ["check", "main..feature", "--repo", "demo"],
