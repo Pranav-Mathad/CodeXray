@@ -1,0 +1,236 @@
+/* Code pane: the file leads, the finding's facts and evidence sit beside it. */
+
+.code-screen__crumbs {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.code-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--ink);
+}
+
+.code-head__file {
+  min-width: 0;
+}
+
+.code-head__path {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.code-head__file p {
+  margin-top: var(--space-1);
+}
+
+.code-head__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+a.button {
+  text-decoration: none;
+}
+
+.editor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.editor-form__label {
+  color: var(--ink-muted);
+}
+
+.editor-form__row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.editor-form__input {
+  width: min(320px, 60vw);
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  background: var(--ground);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.editor-form__input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  border-color: var(--ink);
+}
+
+.editor-form__input::placeholder {
+  color: #8a929b;
+}
+
+.code-screen__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-8) var(--space-10);
+  margin-top: var(--space-6);
+}
+
+.code-screen__main {
+  flex: 999 1 640px;
+  min-width: 0;
+}
+
+.code-screen__side {
+  flex: 1 1 300px;
+  max-width: 380px;
+  min-width: 0;
+  position: sticky;
+  top: var(--space-6);
+}
+
+@media (max-width: 1023px) {
+  .code-screen__side {
+    position: static;
+    max-width: none;
+  }
+}
+
+.code-side__title {
+  margin-top: var(--space-1);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.code-screen__side .chip .badge {
+  margin-right: 2px;
+}
+
+/* The code itself */
+
+.code-view {
+  max-height: 72vh;
+  overflow: auto;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  background: var(--ground);
+}
+
+.code-view__lines {
+  display: block;
+  min-width: max-content;
+  padding: var(--space-2) 0;
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  line-height: 22px;
+  color: var(--text);
+}
+
+.code-line {
+  display: flex;
+  padding-right: var(--space-4);
+  white-space: pre;
+}
+
+.code-line__no {
+  flex: none;
+  width: var(--gutter, 5ch);
+  padding-right: var(--space-3);
+  text-align: right;
+  color: #6e7781;
+  user-select: none;
+}
+
+.code-line__text {
+  flex: none;
+}
+
+.code-line__role {
+  flex: none;
+  margin-left: var(--space-8);
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* Cited lines: vermilion only where the code goes against a decision. */
+.code-line--evidence {
+  background: var(--shell);
+}
+
+.code-line--evidence .code-line__no {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.code-line--against {
+  background: var(--against-decision-wash);
+}
+
+.code-line--against .code-line__no,
+.code-line--against .code-line__role {
+  color: var(--against-decision-text);
+  font-weight: 600;
+}
+
+/* The evidence list */
+
+.code-evidence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.code-evidence__row {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--hairline);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+a.code-evidence__row:hover {
+  background: var(--shell-hover);
+}
+
+.code-evidence__row.is-here {
+  background: var(--shell);
+}
+
+.code-evidence__id {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.code-evidence__body {
+  min-width: 0;
+}
+
+.code-evidence__loc {
+  display: block;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
