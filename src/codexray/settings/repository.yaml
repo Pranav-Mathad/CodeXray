@@ -8,6 +8,20 @@ git:
   log_args: ["-z", "--raw", "--numstat", "-M", "--first-parent"]
   # Added automatically when most first-parent commits are merges.
   merge_heavy_extra_args: ["--diff-merges=first-parent"]
+  # "Most": the mainline is merge-heavy when merges are more than this share of its commits.
+  merge_heavy_min_share: 0.5
+  # Environment for `git clone`: large-file content is never downloaded (spec.md §5.1).
+  clone_env: { GIT_LFS_SKIP_SMUDGE: "1" }
+
+history:
+  # The pull-request number is read from the commit subject only in these exact forms; the
+  # first group is the number. Any other subject leaves `commits.pr_number` empty.
+  #   "Fix the cart total (#1234)"            squash merge: "(#<n>)" at the end of the subject
+  #   "Merge pull request #1234 from a/b"     merge commit made by the hosting service
+  pr_number_patterns: ['\(#(\d+)\)$', '^Merge pull request #(\d+) from ']
+  # `structural_events.label` for a noise commit whose subject matches no restructuring
+  # pattern.
+  unmatched_structural_label: "unlabelled"
 
 cleaning:
   bot_author_patterns: ['\[bot\]', "dependabot", "renovate", "github-actions"]
@@ -36,3 +50,17 @@ snapshots:
   last_quarter: "2026-10-01"
   extra_dates: ["2025-03-01"]
   include_end: true
+  # A file larger than this is listed but not read: its row has no line count.
+  max_blob_bytes: 5000000
+  # A file is binary, and its lines are not counted, when a NUL byte appears in its first
+  # this-many bytes (the same test git uses).
+  binary_probe_bytes: 8000
+  # Generated markers that are not git attribute names (such as "@generated") are looked
+  # for in this many first lines of each file.
+  header_marker_lines: 10
+
+run:
+  # Installed packages whose versions can change what Stage 1 or Stage 2 writes. Their
+  # versions go into params_hash and the manifest, with git's version, this package's
+  # version and the packages named as grammars in grammars.yaml.
+  versioned_packages: ["duckdb", "pydantic", "pyyaml", "tree-sitter"]
