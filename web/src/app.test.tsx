@@ -60,6 +60,8 @@ describe("decisions screen", () => {
     const detail = screen.getByLabelText("Selected finding");
     expect(detail.textContent).toContain("shared/money/Rounding.src:3");
     expect(detail.textContent).toContain("Computed");
-    expect(detail.textContent).not.toContain("AI");
+    expect(detail.textContent).toContain("loops 1 to 0");
+    expect(detail.textContent).toContain("no AI signal");
+    expect(detail.querySelector(".badge--ai")).toBeNull();
   });
 });

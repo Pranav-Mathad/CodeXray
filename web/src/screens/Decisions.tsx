@@ -1,10 +1,14 @@
-// Screen 1, the opening screen (spec.md §10.2): decisions first, then what to fix first.
-// This is a plain first version that proves the data path. The designed version follows
-// the prototype linked from CONTRIBUTING.md.
+// Screen 1, the opening screen (spec.md §10.2): the verdict, the decisions with their
+// status, and the ranked exceptions to fix first.
+import "./decisions/decisions.css";
 import { useSearchParams } from "react-router";
-import { Status } from "../components/Status";
-import type { Decision, DecisionCheck, Evidence, Finding } from "../contracts/generated";
+import { formatDate } from "../components/Shell";
+import { STATUSES, StatusGlyph } from "../components/Status";
+import type { Decision, DecisionCheck } from "../contracts/generated";
 import type { Bundle } from "../data/bundle";
+import { DecisionsTable, Healthy } from "./decisions/DecisionsTable";
+import { FixFirst } from "./decisions/FixFirst";
+import { TYPE_LABEL } from "./decisions/words";
 
 export function verdictSentence(decisions: Decision[], checksAtEnd: DecisionCheck[]): string {
   const checkable = decisions.filter((decision) => decision.shape !== null).length;
@@ -13,122 +17,133 @@ export function verdictSentence(decisions: Decision[], checksAtEnd: DecisionChec
   return `${holding} of ${checkable} checkable decisions ${holding === 1 ? "is" : "are"} holding.`;
 }
 
-function sourceText(decision: Decision): string {
-  const { kind, path, lines } = decision.source;
-  if (!path) return kind;
-  return lines ? `${kind}: ${path}:${lines[0]}-${lines[lines.length - 1]}` : `${kind}: ${path}`;
-}
-
-function evidenceText(evidence: Evidence): string {
-  if (evidence.kind === "commits") return `${evidence.commits.length} commit(s)`;
-  const { path, start_line: start, end_line: end } = evidence;
-  return start === end ? `${path}:${start}` : `${path}:${start}-${end}`;
-}
-
 export function Decisions({ bundle }: { bundle: Bundle }) {
   const [params, setParams] = useSearchParams();
   const selectedId = params.get("finding");
 
+  const { index } = bundle;
   const { decisions, checks } = bundle.decisions;
+  const order = new Map(index.snapshots.map((snapshot, i) => [snapshot.sha, i]));
   const atEnd = new Map(
     checks
-      .filter((check) => check.snapshot_sha === bundle.index.end_sha)
+      .filter((check) => check.snapshot_sha === index.end_sha)
       .map((check) => [check.decision_id, check]),
   );
+  const series = new Map<string, DecisionCheck[]>();
+  for (const check of [...checks].sort(
+    (a, b) => (order.get(a.snapshot_sha) ?? 0) - (order.get(b.snapshot_sha) ?? 0),
+  )) {
+    series.set(check.decision_id, [...(series.get(check.decision_id) ?? []), check]);
+  }
+  const marks = index.snapshots.filter((s) => s.role === "sponsor_date").map((s) => s.date);
+  const endDate = index.snapshots.find((s) => s.sha === index.end_sha)?.date;
   const findings = bundle.findings.findings;
-  const selected = findings.find((finding) => finding.id === selectedId);
+  const notCheckable = decisions.filter((d) => d.shape === null).length;
+
+  const select = (id: string | null) =>
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        if (id) next.set("finding", id);
+        else next.delete("finding");
+        return next;
+      },
+      { replace: true },
+    );
+
+  const top = findings[0];
+  const openTop = () => {
+    if (!top) return;
+    select(top.id);
+    // Wait for the row to open, then bring it into view and give it keyboard focus.
+    requestAnimationFrame(() => {
+      const row = [...document.querySelectorAll<HTMLElement>("[data-finding]")].find(
+        (element) => element.dataset.finding === top.id,
+      );
+      row?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      row?.focus({ preventScroll: true });
+    });
+  };
 
   return (
-    <>
-      <h1 className="verdict">{verdictSentence(decisions, [...atEnd.values()])}</h1>
-
-      <h2 className="section-title">Decisions</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Decision</th>
-            <th>Source</th>
-            <th>Status</th>
-            <th className="num">Exceptions</th>
-            <th className="num">Conformance</th>
-          </tr>
-        </thead>
-        <tbody>
-          {decisions.map((decision) => {
-            const check = atEnd.get(decision.id);
+    <div className="decisions">
+      <div className="decisions__top">
+        <div className="decisions__verdict">
+          <h1 className="verdict">{verdictSentence(decisions, [...atEnd.values()])}</h1>
+          <p className="decisions__context">
+            <span>{index.repo}</span> at commit{" "}
+            <span className="mono">{index.end_sha.slice(0, 7)}</span>
+            {endDate && <>, {formatDate(endDate)}</>}. {decisions.length} decisions found,{" "}
+            {decisions.length - notCheckable} of them checkable by machine.
+          </p>
+          {top && (
+            <div className="start">
+              <button type="button" className="button button--primary" onClick={openTop}>
+                Open the top exception
+                <svg className="button__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+              <span className="start__title">
+                <span className="start__rank">Rank 1</span>
+                {TYPE_LABEL[top.type]}, priority {top.priority.score.toFixed(2)}
+              </span>
+            </div>
+          )}
+        </div>
+        <ul className="status-list" aria-label="Decisions by status at the newest snapshot">
+          {STATUSES.map((status) => {
+            const count = [...atEnd.values()].filter((c) => c.status === status.key).length;
             return (
-              <tr key={decision.id}>
-                <td>{decision.statement}</td>
-                <td className="mono muted">{sourceText(decision)}</td>
-                <td>
-                  {check ? (
-                    <Status status={check.status} />
-                  ) : (
-                    <span className="muted">Written, not machine-checkable</span>
-                  )}
-                </td>
-                <td className={`num ${check && check.exceptions > 0 ? "exceptions--some" : ""}`}>
-                  {check ? check.exceptions : ""}
-                </td>
-                <td className="num">{check ? `${(check.conformance * 100).toFixed(1)}%` : ""}</td>
-              </tr>
+              <li key={status.key} className={count === 0 ? "is-zero" : undefined}>
+                <span className="status">
+                  <StatusGlyph status={status.key} />
+                  {status.label}
+                </span>
+                <b>{count}</b>
+              </li>
             );
           })}
-        </tbody>
-      </table>
+          {notCheckable > 0 && (
+            <li>
+              <span className="muted">Written, not machine-checkable</span>
+              <b>{notCheckable}</b>
+            </li>
+          )}
+        </ul>
+      </div>
 
-      <h2 className="section-title">Fix first</h2>
-      <table>
-        <thead>
-          <tr>
-            <th className="num">#</th>
-            <th>Finding</th>
-            <th>Type</th>
-            <th className="num">Priority</th>
-          </tr>
-        </thead>
-        <tbody>
-          {findings.map((finding) => (
-            <tr
-              key={finding.id}
-              className="finding-row"
-              aria-selected={finding.id === selectedId}
-              onClick={() => setParams({ finding: finding.id })}
-            >
-              <td className="num">{finding.priority.rank}</td>
-              <td>
-                <button type="button">{finding.title}</button>
-              </td>
-              <td className="muted">{finding.type}</td>
-              <td className="num">{finding.priority.score.toFixed(2)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <section aria-labelledby="decisions-title">
+        <h2 id="decisions-title" className="section-title">
+          Decisions
+        </h2>
+        <DecisionsTable decisions={decisions} atEnd={atEnd} series={series} marks={marks} />
+        {marks.length > 0 && (
+          <p className="footnote">
+            The dashed line in each chart marks {formatDate(marks[0]!)}, the date the before and
+            after comparison uses.
+          </p>
+        )}
+      </section>
 
-      {selected && <FindingDetail finding={selected} />}
-    </>
-  );
-}
+      <section aria-labelledby="fix-title">
+        <div className="section-head">
+          <h2 id="fix-title" className="section-title">
+            Fix first
+          </h2>
+          <span className="muted small">
+            {findings.length} {findings.length === 1 ? "finding" : "findings"}, ranked by priority
+          </span>
+        </div>
+        <FixFirst
+          findings={findings}
+          decisions={decisions}
+          selectedId={selectedId}
+          onSelect={select}
+        />
+      </section>
 
-function FindingDetail({ finding }: { finding: Finding }) {
-  const judgement = finding.judgement;
-  return (
-    <section className="detail" aria-label="Selected finding">
-      {judgement && (
-        <p>
-          <span className="badge">{judgement.status === "ai" ? "AI" : "Computed"}</span>
-          {judgement.claim} {judgement.fix.text}
-        </p>
-      )}
-      <ul>
-        {finding.evidence.map((evidence) => (
-          <li key={evidence.id}>
-            <span className="mono">{evidenceText(evidence)}</span>{" "}
-            <span className="muted">{evidence.role}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <Healthy decisions={decisions} atEnd={atEnd} series={series} />
+    </div>
   );
 }
