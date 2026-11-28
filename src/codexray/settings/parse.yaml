@@ -1,0 +1,22 @@
+# Stage 2: Parse. Starting values from spec.md §6. Lane: parse.
+
+# What counts as an import, a definition or a name is found by matching the labels
+# inside each grammar against these patterns (§6.2). No pattern names a language.
+concepts:
+  import_labels: ["import", "include", "require", "namespace_use", "use_declaration", "using"]
+  definition_stems: ["class", "interface", "trait", "enum", "record", "struct", "type_alias"]
+  definition_suffixes: ["_declaration", "_definition", "_specifier", "_item"]
+  function_label_parts: ["function", "method", "constructor"]
+  name_label_suffix: "identifier"
+  name_label_exact: "name"
+
+linking:
+  # Rule 1, import by path ending (§6.3).
+  min_matching_segments: 2
+  folder_index_names: ["index", "__init__", "mod"]
+  max_trailing_segments_dropped: 2
+  # Rule 2 is same-folder names. A third rule, "defined in exactly one file anywhere",
+  # was tested and rejected: 68% correct on Shopware.
+
+# Files that declare dependencies, for the silent-miss check (§6.6).
+dependency_manifests: ["package.json", "composer.json", "pom.xml", "build.gradle", "build.gradle.kts"]

@@ -1,0 +1,38 @@
+# Stage 1: Repository. Starting values from spec.md §5. Lane: repository.
+
+git:
+  config:
+    diff.renameLimit: "10000"
+    core.quotepath: "off"
+  # Rename detection (-M) is mandatory: without it Artemis's change volume is inflated by 41%.
+  log_args: ["-z", "--raw", "--numstat", "-M", "--first-parent"]
+  # Added automatically when most first-parent commits are merges.
+  merge_heavy_extra_args: ["--diff-merges=first-parent"]
+
+cleaning:
+  bot_author_patterns: ['\[bot\]', "dependabot", "renovate", "github-actions"]
+  noise:
+    max_files: 500
+    max_changed_lines: 50000
+  restructuring_subject_patterns: ["restructure", "upgrade", "migrate", "rename", "format"]
+  path_classes:
+    ["production", "test", "generated", "vendored", "lockfile", "translation", "docs", "template", "asset"]
+  # The repo's own markers win over any path guess.
+  generated_markers: ["linguist-generated", "@generated"]
+
+ai_evidence:
+  sponsor_date: "2025-03-01"
+  agent_instruction_files:
+    ["AGENTS.md", "CLAUDE.md", ".github/copilot-instructions.md", ".cursor*", "GEMINI.md"]
+  adoption_min_strong_changes_per_month: 3
+  # Patterns for strong and weak markers go here once ported from the Stage 1 starter kit
+  # (docs/research/kits/stage1_starter_kit.zip, scripts/analyze_history.py).
+  strong_markers: []
+  weak_markers: []
+
+snapshots:
+  # First day of each quarter in this range, plus the extra dates, plus END: 14 per repo.
+  first_quarter: "2024-01-01"
+  last_quarter: "2026-10-01"
+  extra_dates: ["2025-03-01"]
+  include_end: true

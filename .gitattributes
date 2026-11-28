@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.zip binary
+*.pdf binary
+*.duckdb binary
+
+uv.lock linguist-generated=true
+web/package-lock.json linguist-generated=true
+schemas/*.json linguist-generated=true
+web/src/contracts/generated.ts linguist-generated=true
+
+# Sponsor files are kept byte for byte as received.
+docs/sponsor/** -text

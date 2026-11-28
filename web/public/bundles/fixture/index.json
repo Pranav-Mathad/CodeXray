@@ -1,0 +1,26 @@
+{
+  "end_sha": "0000000000000000000000000000000000000002",
+  "files": {
+    "decisions": "decisions.json",
+    "findings": "findings.json",
+    "map": "map.json"
+  },
+  "host_url": null,
+  "params_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "repo": "example/fixture",
+  "repo_id": "fixture",
+  "schema": "codexray.bundle/1",
+  "snapshots": [
+    {
+      "date": "2025-03-01",
+      "role": "sponsor_date",
+      "sha": "0000000000000000000000000000000000000001"
+    },
+    {
+      "date": "2026-11-27",
+      "role": "end",
+      "sha": "0000000000000000000000000000000000000002"
+    }
+  ],
+  "synthetic": true
+}

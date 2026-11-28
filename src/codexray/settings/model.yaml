@@ -1,0 +1,19 @@
+# Stage 3: Model. Starting values from spec.md §7. Lane: model.
+
+modules:
+  # Rule 1: a module is a build unit when the project has enough large ones.
+  min_build_units: 8
+  min_files_per_build_unit: 20
+  # Rule 2: follow the folder path while one folder dominates, then take the depth
+  # that yields enough groups. Stray files form one "other" group.
+  dominant_folder_share: 0.90
+  min_groups: 8
+  other_group_name: "other"
+
+# Roles defined by folder alone (§7.3): the folder directly under the module.
+roles:
+  web_facing_folder: "web"
+  service_folder: "service"
+
+edges:
+  max_refs: 50

@@ -1,0 +1,131 @@
+{
+  "edges": [
+    {
+      "count": 4,
+      "dst": "M:catalog",
+      "how": "import-path",
+      "id": "M:orders>M:catalog",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 9,
+      "dst": "M:billing",
+      "how": "import-path",
+      "id": "M:orders>M:billing",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 14,
+      "dst": "M:shared",
+      "how": "import-path",
+      "id": "M:orders>M:shared",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 6,
+      "dst": "M:shared",
+      "how": "import-path",
+      "id": "M:catalog>M:shared",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:catalog"
+    },
+    {
+      "count": 22,
+      "dst": "M:shared",
+      "how": "import-path",
+      "id": "M:billing>M:shared",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:billing"
+    },
+    {
+      "count": 1,
+      "dst": "M:billing",
+      "how": "import-path",
+      "id": "M:shared>M:billing",
+      "kind": "uses",
+      "refs": [
+        {
+          "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "commits": [],
+          "end_line": 3,
+          "id": "E1",
+          "kind": "lines",
+          "path": "shared/money/Rounding.src",
+          "repo": "example/fixture",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000002",
+          "start_line": 3
+        }
+      ],
+      "src": "M:shared"
+    }
+  ],
+  "module_order": [
+    "M:orders",
+    "M:catalog",
+    "M:billing",
+    "M:shared"
+  ],
+  "nodes": [
+    {
+      "end_line": null,
+      "id": "R:fixture",
+      "kind": "production",
+      "level": "repo",
+      "loc": 9200,
+      "parent_id": null,
+      "path": "",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:orders",
+      "kind": "production",
+      "level": "module",
+      "loc": 3400,
+      "parent_id": "R:fixture",
+      "path": "orders",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:catalog",
+      "kind": "production",
+      "level": "module",
+      "loc": 1500,
+      "parent_id": "R:fixture",
+      "path": "catalog",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:billing",
+      "kind": "production",
+      "level": "module",
+      "loc": 2600,
+      "parent_id": "R:fixture",
+      "path": "billing",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:shared",
+      "kind": "production",
+      "level": "module",
+      "loc": 1700,
+      "parent_id": "R:fixture",
+      "path": "shared",
+      "start_line": null
+    }
+  ],
+  "schema": "codexray.map/1",
+  "snapshot_sha": "0000000000000000000000000000000000000002"
+}

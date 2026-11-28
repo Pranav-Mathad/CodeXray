@@ -1,0 +1,6 @@
+dist
+node_modules
+package-lock.json
+# Generated; their bytes are checked against their generators.
+src/contracts/generated.ts
+public/bundles

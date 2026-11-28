@@ -1,0 +1,29 @@
+# Stage 7: Rank and explain. Starting values from spec.md §11. Lane: report.
+# The weights are a judgement, not a published standard. They are shown in the interface.
+
+ranking:
+  weights: { S: 0.4, R: 0.4, P: 0.2 }
+  pressure_point_authority: 0.8
+  ease:
+    - { max_places: 3, value: 1.0 }
+    - { max_places: 20, value: 0.8 }
+    - { max_places: null, value: 0.6 }
+  overloaded_class: { authority: 0.8, ease: 0.6 }
+  change_pressure_window_months: 12
+
+post_processing:
+  merge_when_shared_nodes_at_least: 0.5
+  top_n: 10
+  max_per_type_in_top: 3
+  max_per_module_in_top: 2
+  max_overloaded_class_in_top: 2
+  # Supporting-detail findings never enter the top list.
+  excluded_from_top: ["large_complex_changed"]
+
+stability:
+  commit_drop_share: 0.05
+  commit_drop_seed: 20261128
+  end_date_shift_months: 1
+  weight_change_share: 0.20
+  rbo_p: 0.9
+  target_top5_unchanged: 4

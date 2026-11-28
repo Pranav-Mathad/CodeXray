@@ -1,0 +1,4 @@
+﻿Additional Hints for judging
+
+
+We will evaluate whether the tool identifies plausible problems based on actual code evidence, explains why they matter, and suggests realistic improvements. We will focus on whether the findings are understandable, verifiable, and useful to a developer, rather than expecting anyone to know the entire codebase.

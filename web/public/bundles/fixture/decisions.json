@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture/acyclic-modules",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 4,
+      "opportunities": 5,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0000000000000000000000000000000000000001",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.8333,
+      "decision_id": "fixture/acyclic-modules",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.11,
+      "modules_covered": 4,
+      "opportunities": 6,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "0000000000000000000000000000000000000002",
+      "status": "broken"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture/web-uses-service",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 3,
+      "opportunities": 31,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0000000000000000000000000000000000000001",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture/web-uses-service",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 3,
+      "opportunities": 40,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "0000000000000000000000000000000000000002",
+      "status": "holding"
+    }
+  ],
+  "decisions": [
+    {
+      "args": {
+        "scope": "M:*"
+      },
+      "exceptions_allowed": [],
+      "id": "fixture/acyclic-modules",
+      "proposed_by": "hand",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 4
+      },
+      "shape": "acyclic",
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          12
+        ],
+        "path": "docs/decisions/0003-no-module-loops.md"
+      },
+      "statement": "No loops between modules."
+    },
+    {
+      "args": {
+        "from": "role:web",
+        "to": "role:service"
+      },
+      "exceptions_allowed": [],
+      "id": "fixture/web-uses-service",
+      "proposed_by": "computed",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 3
+      },
+      "shape": "direction",
+      "source": {
+        "kind": "habit",
+        "lines": null,
+        "path": null
+      },
+      "statement": "Web-facing code uses service code, never the reverse."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "fixture/one-team-per-module",
+      "proposed_by": "hand",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          9
+        ],
+        "path": "docs/decisions/0001-ownership.md"
+      },
+      "statement": "Each module is owned by one team."
+    }
+  ],
+  "schema": "codexray.decisions/1"
+}

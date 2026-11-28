@@ -1,0 +1,243 @@
+{
+  "findings": [
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": "fixture/acyclic-modules",
+      "evidence": [
+        {
+          "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "commits": [],
+          "end_line": 3,
+          "id": "E1",
+          "kind": "lines",
+          "path": "shared/money/Rounding.src",
+          "repo": "example/fixture",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000002",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "commits": [],
+          "end_line": 18,
+          "id": "E2",
+          "kind": "lines",
+          "path": "billing/tax/TaxTable.src",
+          "repo": "example/fixture",
+          "role": "imported declaration",
+          "snapshot_sha": "0000000000000000000000000000000000000002",
+          "start_line": 1
+        }
+      ],
+      "facts": [
+        {
+          "key": "weak_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 1
+        },
+        {
+          "key": "strong_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 22
+        },
+        {
+          "key": "direct_users",
+          "source": "stage3.edges",
+          "unit": "files",
+          "value": 3
+        }
+      ],
+      "id": "fixture/cheap_loop/M:billing|M:shared",
+      "judgement": {
+        "cache_key": null,
+        "citations": [
+          {
+            "end_line": 3,
+            "evidence_id": "E1",
+            "start_line": 3
+          }
+        ],
+        "claim": "`shared` has 1 link(s) into `billing` (shared/money/Rounding.src:3), while `billing` uses `shared` 22 times. `shared` is used by 3 files, so the loop couples them.",
+        "confidence": "low",
+        "facts_used": [
+          "weak_links",
+          "strong_links",
+          "direct_users"
+        ],
+        "finding_id": "fixture/cheap_loop/M:billing|M:shared",
+        "fix": {
+          "action": "move_symbol",
+          "from": "M:billing",
+          "symbol": "TaxTable",
+          "text": "Moving `TaxTable` removes the link.",
+          "to": "M:shared"
+        },
+        "model": null,
+        "prompt_version": null,
+        "status": "template",
+        "verdict": "insufficient_evidence",
+        "votes": []
+      },
+      "link_quality": {
+        "how": "import-path",
+        "measured_agreement": null
+      },
+      "origin": {
+        "lines_after_2025_03": 1.0,
+        "lines_ai_marked": 0.0,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.9,
+        "P": 1.0,
+        "R": 1.0,
+        "S": 1.0,
+        "ease": 1.0,
+        "rank": 1,
+        "score": 0.9
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000002",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000002"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "links_added": 0,
+        "links_removed": 1,
+        "loops_after": 0,
+        "loops_before": 1,
+        "new_exceptions": [],
+        "simulated": true,
+        "target_link_removed": true
+      },
+      "targets": [
+        {
+          "node_id": "M:shared",
+          "role": "source"
+        },
+        {
+          "node_id": "M:billing",
+          "role": "target"
+        }
+      ],
+      "title": "shared uses billing through 1 link; billing uses shared 22 times",
+      "trend": {
+        "first_seen": "2026-11-27",
+        "series": [
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 0.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 1.0
+          }
+        ],
+        "status": "new_since_2025_03"
+      },
+      "type": "cheap_loop"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": null,
+      "evidence": [
+        {
+          "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "commits": [],
+          "end_line": 640,
+          "id": "E3",
+          "kind": "lines",
+          "path": "orders/OrderManager.src",
+          "repo": "example/fixture",
+          "role": "class outline",
+          "snapshot_sha": "0000000000000000000000000000000000000002",
+          "start_line": 1
+        }
+      ],
+      "facts": [
+        {
+          "key": "lines",
+          "source": "stage2.definitions",
+          "unit": "lines",
+          "value": 640
+        },
+        {
+          "key": "dependencies",
+          "source": "stage3.edges",
+          "unit": "classes",
+          "value": 27
+        },
+        {
+          "key": "direct_users",
+          "source": "stage3.edges",
+          "unit": "files",
+          "value": 14
+        }
+      ],
+      "id": "fixture/overloaded_class/F:orders/OrderManager.src#OrderManager",
+      "judgement": null,
+      "link_quality": null,
+      "origin": {
+        "lines_after_2025_03": 0.36,
+        "lines_ai_marked": 0.0,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.8,
+        "P": 1.0,
+        "R": 1.0,
+        "S": 1.0,
+        "ease": 0.6,
+        "rank": 2,
+        "score": 0.48
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000002",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000002"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "links_added": 0,
+        "links_removed": 0,
+        "loops_after": null,
+        "loops_before": null,
+        "new_exceptions": [],
+        "simulated": false,
+        "target_link_removed": false
+      },
+      "targets": [
+        {
+          "node_id": "F:orders/OrderManager.src#OrderManager",
+          "role": "class"
+        }
+      ],
+      "title": "OrderManager has 640 lines, depends on 27 project classes and is used by 14 files",
+      "trend": {
+        "first_seen": "2025-03-01",
+        "series": [
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 410.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 640.0
+          }
+        ],
+        "status": "worse"
+      },
+      "type": "overloaded_class"
+    }
+  ],
+  "schema": "codexray.findings/1"
+}

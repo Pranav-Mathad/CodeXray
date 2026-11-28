@@ -1,0 +1,1468 @@
+{
+  "$defs": {
+    "BatchSimulation": {
+      "additionalProperties": false,
+      "description": "`simulation_batch.json`: every cheap-loop fix applied together, in finding-id order.",
+      "properties": {
+        "fixes_applied": {
+          "type": "integer"
+        },
+        "fixes_skipped": {
+          "type": "integer"
+        },
+        "links_added": {
+          "type": "integer"
+        },
+        "links_removed": {
+          "type": "integer"
+        },
+        "loops_after": {
+          "type": "integer"
+        },
+        "loops_before": {
+          "type": "integer"
+        },
+        "new_exceptions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "cheap_loop",
+          "default": "cheap_loop",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "fixes_applied",
+        "fixes_skipped",
+        "loops_before",
+        "loops_after",
+        "links_removed",
+        "links_added",
+        "new_exceptions"
+      ],
+      "title": "BatchSimulation",
+      "type": "object"
+    },
+    "BundleIndex": {
+      "additionalProperties": false,
+      "description": "`index.json` of one repo's web bundle. Draft v1, owned jointly by report and web.\n\n`host_url` is None for a private repository; the app then offers only the\n\"open in editor\" link (spec.md §4.4).",
+      "properties": {
+        "end_sha": {
+          "type": "string"
+        },
+        "files": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "host_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "params_hash": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "repo_id": {
+          "type": "string"
+        },
+        "schema": {
+          "const": "codexray.bundle/1",
+          "default": "codexray.bundle/1",
+          "type": "string"
+        },
+        "snapshots": {
+          "items": {
+            "$ref": "#/$defs/SnapshotRef"
+          },
+          "type": "array"
+        },
+        "synthetic": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "repo_id",
+        "repo",
+        "host_url",
+        "end_sha",
+        "params_hash",
+        "synthetic",
+        "snapshots",
+        "files"
+      ],
+      "title": "BundleIndex",
+      "type": "object"
+    },
+    "BundleList": {
+      "additionalProperties": false,
+      "description": "`bundles/index.json`: which repo bundles the web app can open.",
+      "properties": {
+        "bundles": {
+          "items": {
+            "$ref": "#/$defs/BundleListEntry"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "codexray.bundles/1",
+          "default": "codexray.bundles/1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "bundles"
+      ],
+      "title": "BundleList",
+      "type": "object"
+    },
+    "BundleListEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "repo_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo_id",
+        "label",
+        "path"
+      ],
+      "title": "BundleListEntry",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "end_line": {
+          "type": "integer"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "start_line": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "start_line",
+        "end_line"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Decision": {
+      "additionalProperties": false,
+      "description": "A rule the team chose about structure.\n\n`shape` is None for a decision that is written down but not machine-checkable. Such a\ndecision is listed in the report and never produces a finding.",
+      "properties": {
+        "args": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "exceptions_allowed": {
+          "items": {},
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "proposed_by": {
+          "enum": [
+            "ai",
+            "computed",
+            "hand"
+          ],
+          "type": "string"
+        },
+        "reviewed": {
+          "type": "boolean"
+        },
+        "scope": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "forbid",
+                "only_via",
+                "direction",
+                "acyclic"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/DecisionSource"
+        },
+        "statement": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "shape",
+        "args",
+        "source",
+        "scope",
+        "exceptions_allowed",
+        "proposed_by",
+        "reviewed"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "DecisionCheck": {
+      "additionalProperties": false,
+      "description": "One decision checked against one snapshot.",
+      "properties": {
+        "conformance": {
+          "type": "number"
+        },
+        "decision_id": {
+          "type": "string"
+        },
+        "exceptions": {
+          "type": "integer"
+        },
+        "exceptions_per_kloc": {
+          "type": "number"
+        },
+        "modules_covered": {
+          "type": "integer"
+        },
+        "opportunities": {
+          "type": "integer"
+        },
+        "snapshot_date": {
+          "type": "string"
+        },
+        "snapshot_sha": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "broken",
+            "slipping",
+            "spreading",
+            "holding",
+            "mostly_holding"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "snapshot_sha",
+        "snapshot_date",
+        "opportunities",
+        "exceptions",
+        "conformance",
+        "exceptions_per_kloc",
+        "modules_covered",
+        "status"
+      ],
+      "title": "DecisionCheck",
+      "type": "object"
+    },
+    "DecisionSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "enforced",
+            "written",
+            "habit",
+            "universal"
+          ],
+          "type": "string"
+        },
+        "lines": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "path",
+        "lines"
+      ],
+      "title": "DecisionSource",
+      "type": "object"
+    },
+    "DecisionsFile": {
+      "additionalProperties": false,
+      "description": "`decisions.json` in the web bundle.",
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/DecisionCheck"
+          },
+          "type": "array"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/$defs/Decision"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "codexray.decisions/1",
+          "default": "codexray.decisions/1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "decisions",
+        "checks"
+      ],
+      "title": "DecisionsFile",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "description": "One link, stored once at the finest level. `refs` holds up to 50 evidence records.",
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "dst": {
+          "type": "string"
+        },
+        "how": {
+          "enum": [
+            "import-path",
+            "relative",
+            "same-folder",
+            "declared-type",
+            "history"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "uses",
+            "extends",
+            "calls",
+            "changes_with"
+          ],
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "type": "array"
+        },
+        "src": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "src",
+        "dst",
+        "kind",
+        "how",
+        "count",
+        "refs"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Proof for one fact. A fact that cannot fill this in is not stored.",
+      "properties": {
+        "blob_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "commits": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "end_line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "lines",
+            "commits"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "repo": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "snapshot_sha": {
+          "type": "string"
+        },
+        "start_line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "repo",
+        "snapshot_sha",
+        "kind",
+        "role",
+        "path",
+        "start_line",
+        "end_line",
+        "blob_sha",
+        "commits"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "value",
+        "unit",
+        "source"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "description": "One root cause. The ID holds the repo, type and sorted targets, and no commit.",
+      "properties": {
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "type": "array"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/Fact"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "judgement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Judgement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "link_quality": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LinkQuality"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "priority": {
+          "$ref": "#/$defs/Priority"
+        },
+        "run": {
+          "$ref": "#/$defs/FindingRun"
+        },
+        "schema": {
+          "const": "codexray.finding/1",
+          "default": "codexray.finding/1",
+          "type": "string"
+        },
+        "simulation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Simulation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "trend": {
+          "$ref": "#/$defs/Trend"
+        },
+        "type": {
+          "enum": [
+            "broken_rule",
+            "cheap_loop",
+            "foundation_on_features",
+            "shaky_foundation",
+            "hidden_partners",
+            "overloaded_class",
+            "large_complex_changed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "run",
+        "type",
+        "decision_id",
+        "title",
+        "targets",
+        "facts",
+        "evidence",
+        "priority",
+        "trend",
+        "origin",
+        "link_quality",
+        "judgement",
+        "simulation",
+        "caveats"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingRun": {
+      "additionalProperties": false,
+      "properties": {
+        "end_sha": {
+          "type": "string"
+        },
+        "params_hash": {
+          "type": "string"
+        },
+        "snapshot_date": {
+          "type": "string"
+        },
+        "snapshot_sha": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "end_sha",
+        "snapshot_sha",
+        "snapshot_date",
+        "params_hash"
+      ],
+      "title": "FindingRun",
+      "type": "object"
+    },
+    "FindingsFile": {
+      "additionalProperties": false,
+      "description": "`findings.json`: the ranked findings, rank ascending.",
+      "properties": {
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "codexray.findings/1",
+          "default": "codexray.findings/1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "findings"
+      ],
+      "title": "FindingsFile",
+      "type": "object"
+    },
+    "Fix": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "move_symbol",
+            "route_through_api",
+            "invert_dependency",
+            "extract_interface",
+            "split_by_responsibility",
+            "none"
+          ],
+          "type": "string"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text": {
+          "type": "string"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "text",
+        "action",
+        "symbol",
+        "from",
+        "to"
+      ],
+      "title": "Fix",
+      "type": "object"
+    },
+    "Judgement": {
+      "additionalProperties": false,
+      "description": "Job B's answer for one finding, after the checks in spec.md §8.4.\n\n`status` is \"ai\" when the text passed every check, and \"template\" when the fixed\nsentence built from facts is shown instead (labelled \"computed summary\").",
+      "properties": {
+        "cache_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "type": "array"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "type": "string"
+        },
+        "facts_used": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finding_id": {
+          "type": "string"
+        },
+        "fix": {
+          "$ref": "#/$defs/Fix"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "enum": [
+            "ai",
+            "template"
+          ],
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "misplaced_type",
+            "missing_api",
+            "legitimate_wiring",
+            "mixed_concerns",
+            "single_concern",
+            "insufficient_evidence"
+          ],
+          "type": "string"
+        },
+        "votes": {
+          "items": {
+            "enum": [
+              "misplaced_type",
+              "missing_api",
+              "legitimate_wiring",
+              "mixed_concerns",
+              "single_concern",
+              "insufficient_evidence"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_id",
+        "verdict",
+        "confidence",
+        "claim",
+        "facts_used",
+        "citations",
+        "fix",
+        "status",
+        "model",
+        "prompt_version",
+        "cache_key",
+        "votes"
+      ],
+      "title": "Judgement",
+      "type": "object"
+    },
+    "LinkQuality": {
+      "additionalProperties": false,
+      "properties": {
+        "how": {
+          "enum": [
+            "import-path",
+            "relative",
+            "same-folder",
+            "declared-type",
+            "history"
+          ],
+          "type": "string"
+        },
+        "measured_agreement": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "how",
+        "measured_agreement"
+      ],
+      "title": "LinkQuality",
+      "type": "object"
+    },
+    "Manifest": {
+      "additionalProperties": false,
+      "description": "`manifest.json`. Holds no clock time, so a re-run writes the same bytes.",
+      "properties": {
+        "coverage": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "end_sha": {
+          "type": "string"
+        },
+        "limits": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "params_hash": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "repo_id": {
+          "type": "string"
+        },
+        "repo_url": {
+          "type": "string"
+        },
+        "schema": {
+          "const": "codexray.manifest/1",
+          "default": "codexray.manifest/1",
+          "type": "string"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "tool_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "repo_id",
+        "repo",
+        "repo_url",
+        "end_sha",
+        "params_hash",
+        "tool_versions",
+        "settings",
+        "coverage",
+        "limits"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "MapFile": {
+      "additionalProperties": false,
+      "description": "`map.json` in the web bundle: one snapshot's map at the level the grid draws.\n\n`module_order` is the users-to-foundations order of spec.md §9.5.",
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "type": "array"
+        },
+        "module_order": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/Node"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "codexray.map/1",
+          "default": "codexray.map/1",
+          "type": "string"
+        },
+        "snapshot_sha": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "snapshot_sha",
+        "nodes",
+        "edges",
+        "module_order"
+      ],
+      "title": "MapFile",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "description": "One thing on the map. IDs are stable across snapshot dates.",
+      "properties": {
+        "end_line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "production",
+            "test",
+            "generated"
+          ],
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "repo",
+            "area",
+            "module",
+            "folder",
+            "file",
+            "class",
+            "function"
+          ],
+          "type": "string"
+        },
+        "loc": {
+          "type": "integer"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "start_line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "parent_id",
+        "level",
+        "path",
+        "kind",
+        "loc",
+        "start_line",
+        "end_line"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "Origin": {
+      "additionalProperties": false,
+      "description": "Shares of a finding's lines. AI share counts explicit markers only: a lower bound.",
+      "properties": {
+        "lines_after_2025_03": {
+          "type": "number"
+        },
+        "lines_ai_marked": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "lines_after_2025_03",
+        "lines_ai_marked",
+        "note"
+      ],
+      "title": "Origin",
+      "type": "object"
+    },
+    "Priority": {
+      "additionalProperties": false,
+      "properties": {
+        "A": {
+          "type": "number"
+        },
+        "P": {
+          "type": "number"
+        },
+        "R": {
+          "type": "number"
+        },
+        "S": {
+          "type": "number"
+        },
+        "ease": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "score": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "S",
+        "R",
+        "P",
+        "A",
+        "ease",
+        "score",
+        "rank"
+      ],
+      "title": "Priority",
+      "type": "object"
+    },
+    "Simulation": {
+      "additionalProperties": false,
+      "properties": {
+        "links_added": {
+          "default": 0,
+          "type": "integer"
+        },
+        "links_removed": {
+          "default": 0,
+          "type": "integer"
+        },
+        "loops_after": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "loops_before": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "new_exceptions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "simulated": {
+          "type": "boolean"
+        },
+        "target_link_removed": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "simulated",
+        "target_link_removed",
+        "loops_before",
+        "loops_after",
+        "links_removed",
+        "links_added",
+        "new_exceptions"
+      ],
+      "title": "Simulation",
+      "type": "object"
+    },
+    "SnapshotRef": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "quarter",
+            "sponsor_date",
+            "end"
+          ],
+          "type": "string"
+        },
+        "sha": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "sha",
+        "role"
+      ],
+      "title": "SnapshotRef",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "role"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "Trend": {
+      "additionalProperties": false,
+      "properties": {
+        "first_seen": {
+          "type": "string"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/TrendPoint"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "new_since_2025_03",
+            "worse",
+            "better",
+            "unchanged"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "first_seen",
+        "status",
+        "series"
+      ],
+      "title": "Trend",
+      "type": "object"
+    },
+    "TrendPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_date": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "snapshot_date",
+        "value"
+      ],
+      "title": "TrendPoint",
+      "type": "object"
+    },
+    "UsageEntry": {
+      "additionalProperties": false,
+      "description": "One AI call in `usage.json`. Token usage per analysis is part of the submission.",
+      "properties": {
+        "cache_key": {
+          "type": "string"
+        },
+        "cached_input_tokens": {
+          "type": "integer"
+        },
+        "cost_usd": {
+          "type": "number"
+        },
+        "input_tokens": {
+          "type": "integer"
+        },
+        "job": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "output_tokens": {
+          "type": "integer"
+        },
+        "served_from_cache": {
+          "type": "boolean"
+        },
+        "subject": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "job",
+        "model",
+        "subject",
+        "cache_key",
+        "served_from_cache",
+        "input_tokens",
+        "output_tokens",
+        "cached_input_tokens",
+        "cost_usd"
+      ],
+      "title": "UsageEntry",
+      "type": "object"
+    },
+    "UsageFile": {
+      "additionalProperties": false,
+      "properties": {
+        "calls": {
+          "items": {
+            "$ref": "#/$defs/UsageEntry"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "codexray.usage/1",
+          "default": "codexray.usage/1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "calls"
+      ],
+      "title": "UsageFile",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Generated from src/codexray/core/contracts.py. Do not edit by hand.",
+  "properties": {
+    "BatchSimulation": {
+      "$ref": "#/$defs/BatchSimulation"
+    },
+    "BundleIndex": {
+      "$ref": "#/$defs/BundleIndex"
+    },
+    "BundleList": {
+      "$ref": "#/$defs/BundleList"
+    },
+    "Decision": {
+      "$ref": "#/$defs/Decision"
+    },
+    "DecisionCheck": {
+      "$ref": "#/$defs/DecisionCheck"
+    },
+    "DecisionsFile": {
+      "$ref": "#/$defs/DecisionsFile"
+    },
+    "Edge": {
+      "$ref": "#/$defs/Edge"
+    },
+    "Evidence": {
+      "$ref": "#/$defs/Evidence"
+    },
+    "Finding": {
+      "$ref": "#/$defs/Finding"
+    },
+    "FindingsFile": {
+      "$ref": "#/$defs/FindingsFile"
+    },
+    "Judgement": {
+      "$ref": "#/$defs/Judgement"
+    },
+    "Manifest": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "MapFile": {
+      "$ref": "#/$defs/MapFile"
+    },
+    "Node": {
+      "$ref": "#/$defs/Node"
+    },
+    "Simulation": {
+      "$ref": "#/$defs/Simulation"
+    },
+    "UsageEntry": {
+      "$ref": "#/$defs/UsageEntry"
+    },
+    "UsageFile": {
+      "$ref": "#/$defs/UsageFile"
+    }
+  },
+  "title": "CodeXrayContracts",
+  "type": "object"
+}

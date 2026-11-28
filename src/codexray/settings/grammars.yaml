@@ -1,0 +1,16 @@
+# The only per-language input (spec.md §6.1): which grammar reads which file extension.
+# Adding a language is adding lines here and one dependency in pyproject.toml. No engine
+# code changes. An extension that is not listed gets history-only facts.
+#
+# `module` is the Python package; `function` is the name inside it that returns the grammar.
+
+by_extension:
+  .java: { language: java, module: tree_sitter_java, function: language }
+  .php: { language: php, module: tree_sitter_php, function: language_php }
+  .py: { language: python, module: tree_sitter_python, function: language }
+  .ts: { language: typescript, module: tree_sitter_typescript, function: language_typescript }
+  .tsx: { language: typescript, module: tree_sitter_typescript, function: language_tsx }
+  .js: { language: javascript, module: tree_sitter_javascript, function: language }
+  .jsx: { language: javascript, module: tree_sitter_javascript, function: language }
+  .mjs: { language: javascript, module: tree_sitter_javascript, function: language }
+  .cjs: { language: javascript, module: tree_sitter_javascript, function: language }

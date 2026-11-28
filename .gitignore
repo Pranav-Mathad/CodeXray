@@ -1,0 +1,33 @@
+# Pipeline output and clones (spec.md §4.3). Results chosen for submission are copied
+# out deliberately; nothing under these folders is committed by accident.
+runs/
+repos/
+*.duckdb
+*.duckdb.wal
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+
+# Web
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Local tool state
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.impeccable/config.local.json
+.claude/settings.local.json

@@ -1,0 +1,21 @@
+# The repositories CodeXray is judged on (spec.md §3.1).
+#
+# `end_sha` is the head observed on 2026-11-27. Confirm it at kickoff; after that it is
+# never moved during a run. Graylog is SSPL: whether source-available licences are
+# accepted is open question 3 in spec.md §15.
+
+repos:
+  - id: artemis
+    name: ls1intum/Artemis
+    url: https://github.com/ls1intum/Artemis.git
+    end_sha: d8fc4519563de28366e80edd77d2020a2c7a5157
+
+  - id: shopware
+    name: shopware/shopware
+    url: https://github.com/shopware/shopware.git
+    end_sha: ec8b7141762457f03741e59f85cb1eeb852b062d
+
+  - id: graylog
+    name: Graylog2/graylog2-server
+    url: https://github.com/Graylog2/graylog2-server.git
+    end_sha: 4912933127e13ba7e84d74daef36f5c182af1320

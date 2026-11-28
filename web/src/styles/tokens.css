@@ -1,0 +1,35 @@
+/*
+ * Design tokens. The direction is recorded in .impeccable/surfaces/prototype-codexray-demo.md
+ * and the clickable prototype is linked from CONTRIBUTING.md.
+ *
+ * The rule that matters most: vermilion means exactly one thing, code that goes against
+ * a decision. Do not use it for buttons, links, selection or emphasis.
+ */
+:root {
+  --ground: #ffffff;
+  --shell: #f3f4f6;
+  --hairline: #d9dce1;
+  --ink: #0b0c0e;
+  --ink-muted: #5b616b;
+
+  --against-decision: #d55e00;
+
+  /* Okabe-Ito, safe for colour-blind viewers. Each status also has its own glyph shape,
+     so colour is never the only signal. The mapping below is a first pass. */
+  --status-holding: #009e73;
+  --status-mostly-holding: #56b4e9;
+  --status-spreading: #0072b2;
+  --status-slipping: #e69f00;
+  --status-broken: #d55e00;
+
+  --font-text: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-code: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+}

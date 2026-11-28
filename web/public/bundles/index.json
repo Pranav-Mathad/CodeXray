@@ -1,0 +1,10 @@
+{
+  "bundles": [
+    {
+      "label": "Synthetic fixture",
+      "path": "fixture/index.json",
+      "repo_id": "fixture"
+    }
+  ],
+  "schema": "codexray.bundles/1"
+}
