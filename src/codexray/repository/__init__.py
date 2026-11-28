@@ -26,7 +26,15 @@ How `run` works
 - A run is complete when its `manifest.json` exists, is a valid manifest for the same
   END_SHA and `params_hash`, and the database file is there. The manifest is written
   last, so an interrupted run is never complete; the next run starts it again.
-- `line_origin` and `prs` stay empty here (filled by later work).
+- After the history pass and the snapshots, `ignore-revs.txt` is written to the run folder
+  and every production file at END is blamed with it (origin.write_line_origin). Each line
+  range is credited to its landed change (the first-parent commit that brought the blamed
+  commit into the mainline) and gets that change's era and AI label.
+- Pull requests are fetched only for the changes in `structural_events`, up to the bound
+  in `prs` settings, from the configured host and only with a token
+  (origin.write_prs). They are cached in `pr-cache/` in the run folder, which the cleanup
+  of an interrupted run keeps, so a re-run needs no network. Without a token, on another
+  host or without network, `prs` is empty or partial and the run is still complete.
 """
 
 from __future__ import annotations
@@ -46,7 +54,7 @@ from codexray import __version__
 from codexray.core import contracts, db, runs
 from codexray.core.errors import CodeXrayError
 from codexray.core.runs import RunPaths
-from codexray.repository import git, history, snapshots
+from codexray.repository import git, history, origin, snapshots
 
 LANE = "repository"
 SPEC = "§5"
@@ -207,7 +215,11 @@ def _row_counts(con: Any, repo: str) -> dict[str, int]:
 
 
 def _limits(
-    summary: history.HistorySummary, snap: snapshots.SnapshotSummary, pinned_by: str
+    summary: history.HistorySummary,
+    snap: snapshots.SnapshotSummary,
+    pinned_by: str,
+    lines: origin.LineOriginSummary,
+    pulls: origin.PrSummary,
 ) -> list[str]:
     out = [
         f"END_SHA is {summary.end_sha}, taken from {pinned_by}; every table holds history up "
@@ -246,9 +258,9 @@ def _limits(
         "and no comparison group, the before-and-after view describes and does not show "
         "cause.",
         "A file whose extension has no grammar gets history-only facts (no language).",
-        "Line-level origin and pull requests are not collected by this run: the line_origin "
-        "and prs tables are empty.",
     ]
+    out += lines.limits
+    out += pulls.limits
     return out
 
 
@@ -300,6 +312,14 @@ def run(repo_url: str, repo_id: str, runs_dir: Path, settings: dict[str, Any]) -
         print("listing files at each snapshot", flush=True)
         snap = snapshots.write(con, clone_dir, repo, end_sha, settings)
         revs = history.ignore_revs(con, repo)
+        ignore_file = run_paths.root / IGNORE_REVS_FILE
+        runs.write_text_atomic(ignore_file, _ignore_revs_text(revs))
+        print("blaming the production files at END", flush=True)
+        lines = origin.write_line_origin(
+            con, clone_dir, repo, end_sha, ignore_file, len(revs), settings
+        )
+        print("reading pull requests", flush=True)
+        pulls = origin.write_prs(con, repo, repo_url, run_paths.root, settings)
         counts = _row_counts(con, repo)
         bots, strong = con.execute(
             "SELECT count(*) FILTER (WHERE is_bot), "
@@ -311,7 +331,6 @@ def run(repo_url: str, repo_id: str, runs_dir: Path, settings: dict[str, Any]) -
     finally:
         con.close()
 
-    runs.write_text_atomic(run_paths.root / IGNORE_REVS_FILE, _ignore_revs_text(revs))
     adoption = summary.adoption.as_dict()
     manifest = contracts.Manifest(
         repo_id=repo_id,
@@ -341,9 +360,11 @@ def run(repo_url: str, repo_id: str, runs_dir: Path, settings: dict[str, Any]) -
             "adoption": adoption,
             "snapshots": snap.coverage(),
             "ignore_revs": {"file": IGNORE_REVS_FILE, "commits": len(revs)},
+            "line_origin": lines.coverage(),
+            "prs": pulls.coverage(),
             "rows": counts,
         },
-        limits=_limits(summary, snap, pinned_by),
+        limits=_limits(summary, snap, pinned_by, lines, pulls),
     )
     runs.write_json(run_paths.manifest, contracts.to_plain(manifest))
     runs.set_current(run_paths)
@@ -361,6 +382,12 @@ def run(repo_url: str, repo_id: str, runs_dir: Path, settings: dict[str, Any]) -
             f"{end.line_count} lines",
             flush=True,
         )
+    print(
+        f"line origin: {lines.files_blamed} files, {lines.ranges} ranges, {lines.lines} lines "
+        f"({lines.lines_left_out} left out)",
+        flush=True,
+    )
+    print(f"pull requests: {pulls.asked} asked for, {pulls.stored} stored", flush=True)
     detected = adoption["detected_date"] or "none"
     print(f"adoption: sponsor date {adoption['sponsor_date']}, detected {detected}", flush=True)
     print(f"run written to {run_paths.root}", flush=True)
