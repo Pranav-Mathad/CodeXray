@@ -97,7 +97,7 @@ def run(run: RunPaths, settings: dict[str, Any], rules_dir: Path = RULES_DIR) ->
         check_table, results = check_rows(chosen, maps, analyze["status"])
         rows: dict[str, list[dict[str, Any]]] = {name: [] for name in TABLES}
         rows["decision_checks"] = check_table
-        for smap in maps:
+        for smap in (m for m in maps if m.files):  # a snapshot without a map gets no rows
             order = ordered_modules(smap)
             here = [r for r in check_table if r["snapshot_sha"] == smap.sha]
             rows["yardsticks"] += yardstick_rows(smap, order, here)
