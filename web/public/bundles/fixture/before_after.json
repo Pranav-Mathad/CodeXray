@@ -1,0 +1,136 @@
+{
+  "adoption_date": null,
+  "after": {
+    "date": "2026-11-27",
+    "role": "end",
+    "sha": "0000000000000000000000000000000000000002"
+  },
+  "before": {
+    "date": "2025-03-01",
+    "role": "sponsor_date",
+    "sha": "0000000000000000000000000000000000000001"
+  },
+  "cells": [
+    {
+      "after": 4,
+      "before": 3,
+      "dst": "M:catalog",
+      "src": "M:orders"
+    },
+    {
+      "after": 9,
+      "before": 8,
+      "dst": "M:billing",
+      "src": "M:orders"
+    },
+    {
+      "after": 14,
+      "before": 12,
+      "dst": "M:shared",
+      "src": "M:orders"
+    },
+    {
+      "after": 6,
+      "before": 5,
+      "dst": "M:shared",
+      "src": "M:catalog"
+    },
+    {
+      "after": 22,
+      "before": 19,
+      "dst": "M:shared",
+      "src": "M:billing"
+    },
+    {
+      "after": 1,
+      "before": 0,
+      "dst": "M:billing",
+      "src": "M:shared"
+    }
+  ],
+  "changes": [
+    {
+      "basis": null,
+      "evidence": [
+        {
+          "blob_sha": "064c516df86a50ee1114595cb44f7ed8c91ef044",
+          "commits": [],
+          "end_line": 3,
+          "id": "E1",
+          "kind": "lines",
+          "path": "shared/money/Rounding.src",
+          "repo": "example/fixture",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000002",
+          "start_line": 3
+        }
+      ],
+      "id": "fixture/change/link_added/M:shared>M:billing",
+      "kind": "link_added",
+      "label": "no_stated_intent",
+      "source": "computed",
+      "title": "New link: shared uses billing"
+    }
+  ],
+  "module_order": [
+    "M:orders",
+    "M:catalog",
+    "M:billing",
+    "M:shared"
+  ],
+  "schema": "codexray.before_after/1",
+  "yardsticks": [
+    {
+      "name": "against_the_grain_share",
+      "series": [
+        {
+          "snapshot_date": "2025-03-01",
+          "value": 0.0
+        },
+        {
+          "snapshot_date": "2026-11-27",
+          "value": 0.0179
+        }
+      ]
+    },
+    {
+      "name": "two_way_module_pairs",
+      "series": [
+        {
+          "snapshot_date": "2025-03-01",
+          "value": 0.0
+        },
+        {
+          "snapshot_date": "2026-11-27",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "name": "exceptions_per_kloc",
+      "series": [
+        {
+          "snapshot_date": "2025-03-01",
+          "value": 0.0
+        },
+        {
+          "snapshot_date": "2026-11-27",
+          "value": 0.11
+        }
+      ]
+    },
+    {
+      "name": "decisions_holding",
+      "series": [
+        {
+          "snapshot_date": "2025-03-01",
+          "value": 2.0
+        },
+        {
+          "snapshot_date": "2026-11-27",
+          "value": 1.0
+        }
+      ]
+    }
+  ]
+}

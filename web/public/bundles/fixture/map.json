@@ -1,4 +1,26 @@
 {
+  "descriptions": [
+    {
+      "node_id": "M:billing",
+      "source": "computed",
+      "text": "3 files, 2,600 lines. Uses `shared`. Used by `orders` and `shared`."
+    },
+    {
+      "node_id": "M:catalog",
+      "source": "computed",
+      "text": "2 files, 1,500 lines. Uses `shared`. Used by `orders`."
+    },
+    {
+      "node_id": "M:orders",
+      "source": "computed",
+      "text": "4 files, 3,400 lines. Uses `catalog`, `billing` and `shared`. Used by no other module."
+    },
+    {
+      "node_id": "M:shared",
+      "source": "computed",
+      "text": "3 files, 1,700 lines. Uses `billing`. Used by `orders`, `catalog` and `billing`."
+    }
+  ],
   "edges": [
     {
       "count": 4,
@@ -53,7 +75,7 @@
       "kind": "uses",
       "refs": [
         {
-          "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "blob_sha": "064c516df86a50ee1114595cb44f7ed8c91ef044",
           "commits": [],
           "end_line": 3,
           "id": "E1",
@@ -97,12 +119,72 @@
     },
     {
       "end_line": null,
+      "id": "F:orders/OrderManager.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 640,
+      "parent_id": "M:orders",
+      "path": "orders/OrderManager.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:orders/OrderController.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 1210,
+      "parent_id": "M:orders",
+      "path": "orders/OrderController.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:orders/OrderRepository.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 980,
+      "parent_id": "M:orders",
+      "path": "orders/OrderRepository.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:orders/Checkout.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 570,
+      "parent_id": "M:orders",
+      "path": "orders/Checkout.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
       "id": "M:catalog",
       "kind": "production",
       "level": "module",
       "loc": 1500,
       "parent_id": "R:fixture",
       "path": "catalog",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:catalog/Product.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 620,
+      "parent_id": "M:catalog",
+      "path": "catalog/Product.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:catalog/ProductSearch.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 880,
+      "parent_id": "M:catalog",
+      "path": "catalog/ProductSearch.src",
       "start_line": null
     },
     {
@@ -117,6 +199,36 @@
     },
     {
       "end_line": null,
+      "id": "F:billing/Invoice.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 1300,
+      "parent_id": "M:billing",
+      "path": "billing/Invoice.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:billing/tax/TaxTable.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 120,
+      "parent_id": "M:billing",
+      "path": "billing/tax/TaxTable.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:billing/Payments.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 1180,
+      "parent_id": "M:billing",
+      "path": "billing/Payments.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
       "id": "M:shared",
       "kind": "production",
       "level": "module",
@@ -124,8 +236,200 @@
       "parent_id": "R:fixture",
       "path": "shared",
       "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:shared/money/Rounding.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 60,
+      "parent_id": "M:shared",
+      "path": "shared/money/Rounding.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:shared/text/Format.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 740,
+      "parent_id": "M:shared",
+      "path": "shared/text/Format.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:shared/time/Clock.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 900,
+      "parent_id": "M:shared",
+      "path": "shared/time/Clock.src",
+      "start_line": null
     }
   ],
   "schema": "codexray.map/1",
-  "snapshot_sha": "0000000000000000000000000000000000000002"
+  "snapshot_sha": "0000000000000000000000000000000000000002",
+  "stats": [
+    {
+      "changes_12m": 44,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 5,
+      "links_out": 11,
+      "loc": 1300,
+      "node_id": "F:billing/Invoice.src",
+      "share_after_2025_03": 0.58
+    },
+    {
+      "changes_12m": 40,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 4,
+      "links_out": 10,
+      "loc": 1180,
+      "node_id": "F:billing/Payments.src",
+      "share_after_2025_03": 0.71
+    },
+    {
+      "changes_12m": 4,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 1,
+      "links_out": 1,
+      "loc": 120,
+      "node_id": "F:billing/tax/TaxTable.src",
+      "share_after_2025_03": 0.09
+    },
+    {
+      "changes_12m": 14,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 2,
+      "links_out": 2,
+      "loc": 620,
+      "node_id": "F:catalog/Product.src",
+      "share_after_2025_03": 0.83
+    },
+    {
+      "changes_12m": 21,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 2,
+      "links_out": 4,
+      "loc": 880,
+      "node_id": "F:catalog/ProductSearch.src",
+      "share_after_2025_03": 0.06
+    },
+    {
+      "changes_12m": 25,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 4,
+      "loc": 570,
+      "node_id": "F:orders/Checkout.src",
+      "share_after_2025_03": 0.4
+    },
+    {
+      "changes_12m": 54,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 10,
+      "loc": 1210,
+      "node_id": "F:orders/OrderController.src",
+      "share_after_2025_03": 0.34
+    },
+    {
+      "changes_12m": 18,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 5,
+      "loc": 640,
+      "node_id": "F:orders/OrderManager.src",
+      "share_after_2025_03": 0.36
+    },
+    {
+      "changes_12m": 43,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 8,
+      "loc": 980,
+      "node_id": "F:orders/OrderRepository.src",
+      "share_after_2025_03": 0.3
+    },
+    {
+      "changes_12m": 2,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 2,
+      "links_out": 1,
+      "loc": 60,
+      "node_id": "F:shared/money/Rounding.src",
+      "share_after_2025_03": 1.0
+    },
+    {
+      "changes_12m": 23,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 18,
+      "links_out": 0,
+      "loc": 740,
+      "node_id": "F:shared/text/Format.src",
+      "share_after_2025_03": 0.42
+    },
+    {
+      "changes_12m": 27,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 22,
+      "links_out": 0,
+      "loc": 900,
+      "node_id": "F:shared/time/Clock.src",
+      "share_after_2025_03": 0.25
+    },
+    {
+      "changes_12m": 88,
+      "exceptions": 0,
+      "files": 3,
+      "links_in": 10,
+      "links_out": 22,
+      "loc": 2600,
+      "node_id": "M:billing",
+      "share_after_2025_03": 0.6164
+    },
+    {
+      "changes_12m": 35,
+      "exceptions": 0,
+      "files": 2,
+      "links_in": 4,
+      "links_out": 6,
+      "loc": 1500,
+      "node_id": "M:catalog",
+      "share_after_2025_03": 0.3783
+    },
+    {
+      "changes_12m": 140,
+      "exceptions": 0,
+      "files": 4,
+      "links_in": 0,
+      "links_out": 27,
+      "loc": 3400,
+      "node_id": "M:orders",
+      "share_after_2025_03": 0.3423
+    },
+    {
+      "changes_12m": 52,
+      "exceptions": 1,
+      "files": 3,
+      "links_in": 42,
+      "links_out": 1,
+      "loc": 1700,
+      "node_id": "M:shared",
+      "share_after_2025_03": 0.3505
+    }
+  ]
 }

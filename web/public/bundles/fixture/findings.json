@@ -7,7 +7,7 @@
       "decision_id": "fixture/acyclic-modules",
       "evidence": [
         {
-          "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "blob_sha": "064c516df86a50ee1114595cb44f7ed8c91ef044",
           "commits": [],
           "end_line": 3,
           "id": "E1",
@@ -19,7 +19,7 @@
           "start_line": 3
         },
         {
-          "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "blob_sha": "71665d7072cc72de58ff4b9277dcf00e5b77dc97",
           "commits": [],
           "end_line": 18,
           "id": "E2",
@@ -108,6 +108,14 @@
       },
       "schema": "codexray.finding/1",
       "simulation": {
+        "cell_changes": [
+          {
+            "after": 0,
+            "before": 1,
+            "dst": "M:billing",
+            "src": "M:shared"
+          }
+        ],
         "links_added": 0,
         "links_removed": 1,
         "loops_after": 0,
@@ -116,6 +124,7 @@
         "simulated": true,
         "target_link_removed": true
       },
+      "summary": "`shared` has 1 link(s) into `billing` (shared/money/Rounding.src:3), while `billing` uses `shared` 22 times. `shared` is used by 3 files, so the loop couples them. Moving `TaxTable` removes the link.",
       "targets": [
         {
           "node_id": "M:shared",
@@ -150,7 +159,7 @@
       "decision_id": null,
       "evidence": [
         {
-          "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "blob_sha": "925fc080c0787ad5113957164be420939c656440",
           "commits": [],
           "end_line": 640,
           "id": "E3",
@@ -180,6 +189,12 @@
           "source": "stage3.edges",
           "unit": "files",
           "value": 14
+        },
+        {
+          "key": "longest_functions",
+          "source": "stage2.definitions",
+          "unit": null,
+          "value": "`placeOrder` (lines 40–129), `recalculate` (lines 200–279) and `applyDiscounts` (lines 400–469)"
         }
       ],
       "id": "fixture/overloaded_class/F:orders/OrderManager.src#OrderManager",
@@ -207,6 +222,7 @@
       },
       "schema": "codexray.finding/1",
       "simulation": {
+        "cell_changes": [],
         "links_added": 0,
         "links_removed": 0,
         "loops_after": null,
@@ -215,6 +231,7 @@
         "simulated": false,
         "target_link_removed": false
       },
+      "summary": "`OrderManager` has 640 lines, depends on 27 project classes and is used by 14 files. Its longest functions are `placeOrder` (lines 40–129), `recalculate` (lines 200–279) and `applyDiscounts` (lines 400–469).",
       "targets": [
         {
           "node_id": "F:orders/OrderManager.src#OrderManager",

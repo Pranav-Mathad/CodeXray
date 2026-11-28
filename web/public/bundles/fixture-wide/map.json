@@ -1,0 +1,2041 @@
+{
+  "descriptions": [
+    {
+      "node_id": "M:accounts",
+      "source": "computed",
+      "text": "4 files, 830 lines. Uses `orders`, `notify`, `storage` and `core`. Used by `web`, `admin`, `api`, `checkout` and `orders`."
+    },
+    {
+      "node_id": "M:admin",
+      "source": "computed",
+      "text": "4 files, 860 lines. Uses `reports`, `api`, `accounts`, `storage` and `core`. Used by no other module."
+    },
+    {
+      "node_id": "M:api",
+      "source": "computed",
+      "text": "4 files, 1,210 lines. Uses `search`, `checkout`, `orders`, `accounts`, `catalog` and `core`. Used by `web`, `admin` and `reports`."
+    },
+    {
+      "node_id": "M:billing",
+      "source": "ai",
+      "text": "Synthetic stand-in for a generated description. Turns made-up orders into invoices and applies price rules."
+    },
+    {
+      "node_id": "M:catalog",
+      "source": "computed",
+      "text": "3 files, 980 lines. Uses `search`, `storage` and `core`. Used by `api`, `search` and `orders`."
+    },
+    {
+      "node_id": "M:checkout",
+      "source": "computed",
+      "text": "3 files, 830 lines. Uses `orders`, `accounts`, `billing` and `core`. Used by `web` and `api`."
+    },
+    {
+      "node_id": "M:core",
+      "source": "computed",
+      "text": "4 files, 730 lines. Uses `notify`. Used by `web`, `admin`, `reports`, `api`, `search`, `checkout`, `orders`, `accounts`, `catalog`, `billing`, `shipping`, `notify` and `storage`."
+    },
+    {
+      "node_id": "M:notify",
+      "source": "computed",
+      "text": "3 files, 420 lines. Uses `storage` and `core`. Used by `orders`, `accounts`, `billing`, `shipping` and `core`."
+    },
+    {
+      "node_id": "M:orders",
+      "source": "ai",
+      "text": "Synthetic stand-in for a generated description. Takes made-up orders from intake to hand-off and keeps their status."
+    },
+    {
+      "node_id": "M:reports",
+      "source": "computed",
+      "text": "3 files, 740 lines. Uses `api` and `core`. Used by `admin`."
+    },
+    {
+      "node_id": "M:search",
+      "source": "computed",
+      "text": "4 files, 1,145 lines. Uses `catalog`, `storage` and `core`. Used by `web`, `api` and `catalog`."
+    },
+    {
+      "node_id": "M:shipping",
+      "source": "computed",
+      "text": "3 files, 780 lines. Uses `notify`, `storage` and `core`. Used by `orders`."
+    },
+    {
+      "node_id": "M:storage",
+      "source": "computed",
+      "text": "4 files, 1,200 lines. Uses `billing` and `core`. Used by `web`, `admin`, `search`, `orders`, `accounts`, `catalog`, `billing`, `shipping` and `notify`."
+    },
+    {
+      "node_id": "M:web",
+      "source": "computed",
+      "text": "4 files, 560 lines. Uses `api`, `search`, `checkout`, `accounts`, `storage` and `core`. Used by no other module."
+    }
+  ],
+  "edges": [
+    {
+      "count": 41,
+      "dst": "M:api",
+      "how": "import-path",
+      "id": "M:web>M:api",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:web"
+    },
+    {
+      "count": 12,
+      "dst": "M:search",
+      "how": "import-path",
+      "id": "M:web>M:search",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:web"
+    },
+    {
+      "count": 18,
+      "dst": "M:checkout",
+      "how": "import-path",
+      "id": "M:web>M:checkout",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:web"
+    },
+    {
+      "count": 7,
+      "dst": "M:accounts",
+      "how": "import-path",
+      "id": "M:web>M:accounts",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:web"
+    },
+    {
+      "count": 3,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:web>M:storage",
+      "kind": "uses",
+      "refs": [
+        {
+          "blob_sha": "37aff68150ee14960f82a96068ea1521a6d08890",
+          "commits": [],
+          "end_line": 4,
+          "id": "E1",
+          "kind": "lines",
+          "path": "web/Home.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        },
+        {
+          "blob_sha": "2bd6170700c0e1bd34af221e3c41ce7f1d119c0c",
+          "commits": [],
+          "end_line": 5,
+          "id": "E2",
+          "kind": "lines",
+          "path": "web/Cart.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        },
+        {
+          "blob_sha": "b66eb26ea5d407cc6a95477940408c9608d3e39c",
+          "commits": [],
+          "end_line": 3,
+          "id": "E3",
+          "kind": "lines",
+          "path": "web/Profile.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        }
+      ],
+      "src": "M:web"
+    },
+    {
+      "count": 25,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:web>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:web"
+    },
+    {
+      "count": 5,
+      "dst": "M:reports",
+      "how": "import-path",
+      "id": "M:admin>M:reports",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:admin"
+    },
+    {
+      "count": 14,
+      "dst": "M:api",
+      "how": "import-path",
+      "id": "M:admin>M:api",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:admin"
+    },
+    {
+      "count": 12,
+      "dst": "M:accounts",
+      "how": "import-path",
+      "id": "M:admin>M:accounts",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:admin"
+    },
+    {
+      "count": 4,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:admin>M:storage",
+      "kind": "uses",
+      "refs": [
+        {
+          "blob_sha": "5cd38ffb2a9da4ffcd310065ba9544e7ce349373",
+          "commits": [],
+          "end_line": 6,
+          "id": "E5",
+          "kind": "lines",
+          "path": "admin/UserAdmin.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 6
+        },
+        {
+          "blob_sha": "5cd38ffb2a9da4ffcd310065ba9544e7ce349373",
+          "commits": [],
+          "end_line": 7,
+          "id": "E6",
+          "kind": "lines",
+          "path": "admin/UserAdmin.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 7
+        },
+        {
+          "blob_sha": "26acf6ef7e6f3a6bac1c98eb3e55a7ba0d2c043f",
+          "commits": [],
+          "end_line": 5,
+          "id": "E7",
+          "kind": "lines",
+          "path": "admin/AuditLog.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        },
+        {
+          "blob_sha": "c9cd1012a1aaaeefba9ddd759da506079e08a432",
+          "commits": [],
+          "end_line": 4,
+          "id": "E8",
+          "kind": "lines",
+          "path": "admin/Export.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        }
+      ],
+      "src": "M:admin"
+    },
+    {
+      "count": 13,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:admin>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:admin"
+    },
+    {
+      "count": 9,
+      "dst": "M:api",
+      "how": "import-path",
+      "id": "M:reports>M:api",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:reports"
+    },
+    {
+      "count": 8,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:reports>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:reports"
+    },
+    {
+      "count": 6,
+      "dst": "M:search",
+      "how": "import-path",
+      "id": "M:api>M:search",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:api"
+    },
+    {
+      "count": 12,
+      "dst": "M:checkout",
+      "how": "import-path",
+      "id": "M:api>M:checkout",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:api"
+    },
+    {
+      "count": 18,
+      "dst": "M:orders",
+      "how": "import-path",
+      "id": "M:api>M:orders",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:api"
+    },
+    {
+      "count": 13,
+      "dst": "M:accounts",
+      "how": "import-path",
+      "id": "M:api>M:accounts",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:api"
+    },
+    {
+      "count": 10,
+      "dst": "M:catalog",
+      "how": "import-path",
+      "id": "M:api>M:catalog",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:api"
+    },
+    {
+      "count": 19,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:api>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:api"
+    },
+    {
+      "count": 16,
+      "dst": "M:catalog",
+      "how": "import-path",
+      "id": "M:search>M:catalog",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:search"
+    },
+    {
+      "count": 7,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:search>M:storage",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:search"
+    },
+    {
+      "count": 6,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:search>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:search"
+    },
+    {
+      "count": 21,
+      "dst": "M:orders",
+      "how": "import-path",
+      "id": "M:checkout>M:orders",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:checkout"
+    },
+    {
+      "count": 5,
+      "dst": "M:accounts",
+      "how": "import-path",
+      "id": "M:checkout>M:accounts",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:checkout"
+    },
+    {
+      "count": 12,
+      "dst": "M:billing",
+      "how": "import-path",
+      "id": "M:checkout>M:billing",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:checkout"
+    },
+    {
+      "count": 9,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:checkout>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:checkout"
+    },
+    {
+      "count": 30,
+      "dst": "M:accounts",
+      "how": "import-path",
+      "id": "M:orders>M:accounts",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 17,
+      "dst": "M:catalog",
+      "how": "import-path",
+      "id": "M:orders>M:catalog",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 22,
+      "dst": "M:billing",
+      "how": "import-path",
+      "id": "M:orders>M:billing",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 13,
+      "dst": "M:shipping",
+      "how": "import-path",
+      "id": "M:orders>M:shipping",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 6,
+      "dst": "M:notify",
+      "how": "import-path",
+      "id": "M:orders>M:notify",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 26,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:orders>M:storage",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 28,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:orders>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:orders"
+    },
+    {
+      "count": 2,
+      "dst": "M:orders",
+      "how": "import-path",
+      "id": "M:accounts>M:orders",
+      "kind": "uses",
+      "refs": [
+        {
+          "blob_sha": "bef8cf7bf7aba25719a4de1582dc4aaff7f87bb3",
+          "commits": [],
+          "end_line": 4,
+          "id": "E12",
+          "kind": "lines",
+          "path": "accounts/Profile.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        },
+        {
+          "blob_sha": "51ec8a6d22e2a95f465bb72d30d3472502d705b8",
+          "commits": [],
+          "end_line": 3,
+          "id": "E13",
+          "kind": "lines",
+          "path": "accounts/Session.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        }
+      ],
+      "src": "M:accounts"
+    },
+    {
+      "count": 4,
+      "dst": "M:notify",
+      "how": "import-path",
+      "id": "M:accounts>M:notify",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:accounts"
+    },
+    {
+      "count": 15,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:accounts>M:storage",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:accounts"
+    },
+    {
+      "count": 11,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:accounts>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:accounts"
+    },
+    {
+      "count": 1,
+      "dst": "M:search",
+      "how": "import-path",
+      "id": "M:catalog>M:search",
+      "kind": "uses",
+      "refs": [
+        {
+          "blob_sha": "c75cd271becf5753b9c4ce6be95f28b148f074d5",
+          "commits": [],
+          "end_line": 3,
+          "id": "E15",
+          "kind": "lines",
+          "path": "catalog/Listing.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        }
+      ],
+      "src": "M:catalog"
+    },
+    {
+      "count": 17,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:catalog>M:storage",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:catalog"
+    },
+    {
+      "count": 9,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:catalog>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:catalog"
+    },
+    {
+      "count": 3,
+      "dst": "M:notify",
+      "how": "import-path",
+      "id": "M:billing>M:notify",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:billing"
+    },
+    {
+      "count": 20,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:billing>M:storage",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:billing"
+    },
+    {
+      "count": 15,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:billing>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:billing"
+    },
+    {
+      "count": 2,
+      "dst": "M:notify",
+      "how": "import-path",
+      "id": "M:shipping>M:notify",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:shipping"
+    },
+    {
+      "count": 8,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:shipping>M:storage",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:shipping"
+    },
+    {
+      "count": 6,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:shipping>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:shipping"
+    },
+    {
+      "count": 3,
+      "dst": "M:storage",
+      "how": "import-path",
+      "id": "M:notify>M:storage",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:notify"
+    },
+    {
+      "count": 7,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:notify>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:notify"
+    },
+    {
+      "count": 1,
+      "dst": "M:billing",
+      "how": "import-path",
+      "id": "M:storage>M:billing",
+      "kind": "uses",
+      "refs": [
+        {
+          "blob_sha": "bec751272183f9a52e216b983d88fd4760cbd318",
+          "commits": [],
+          "end_line": 3,
+          "id": "E10",
+          "kind": "lines",
+          "path": "storage/Ledger.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        }
+      ],
+      "src": "M:storage"
+    },
+    {
+      "count": 12,
+      "dst": "M:core",
+      "how": "import-path",
+      "id": "M:storage>M:core",
+      "kind": "uses",
+      "refs": [],
+      "src": "M:storage"
+    },
+    {
+      "count": 4,
+      "dst": "M:notify",
+      "how": "import-path",
+      "id": "M:core>M:notify",
+      "kind": "uses",
+      "refs": [
+        {
+          "blob_sha": "e72a89e676ac326a00060b7e2a092593eb3bfde3",
+          "commits": [],
+          "end_line": 4,
+          "id": "E17",
+          "kind": "lines",
+          "path": "core/Events.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "4311bdbeea72b91de5d703f1f6bcb1226fe08444",
+          "commits": [],
+          "end_line": 5,
+          "id": "E18",
+          "kind": "lines",
+          "path": "core/Startup.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        },
+        {
+          "blob_sha": "8b6f1e8f2eaf8cdc64939a405eaa09a100902d04",
+          "commits": [],
+          "end_line": 4,
+          "id": "E19",
+          "kind": "lines",
+          "path": "core/Errors.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        }
+      ],
+      "src": "M:core"
+    }
+  ],
+  "module_order": [
+    "M:web",
+    "M:admin",
+    "M:reports",
+    "M:api",
+    "M:search",
+    "M:checkout",
+    "M:orders",
+    "M:accounts",
+    "M:catalog",
+    "M:billing",
+    "M:shipping",
+    "M:notify",
+    "M:storage",
+    "M:core"
+  ],
+  "nodes": [
+    {
+      "end_line": null,
+      "id": "R:fixture-wide",
+      "kind": "production",
+      "level": "repo",
+      "loc": 12875,
+      "parent_id": null,
+      "path": "",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:web",
+      "kind": "production",
+      "level": "module",
+      "loc": 560,
+      "parent_id": "R:fixture-wide",
+      "path": "web",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:web/Home.view",
+      "kind": "production",
+      "level": "file",
+      "loc": 140,
+      "parent_id": "M:web",
+      "path": "web/Home.view",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:web/Cart.view",
+      "kind": "production",
+      "level": "file",
+      "loc": 120,
+      "parent_id": "M:web",
+      "path": "web/Cart.view",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:web/Profile.view",
+      "kind": "production",
+      "level": "file",
+      "loc": 90,
+      "parent_id": "M:web",
+      "path": "web/Profile.view",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:web/Layout.view",
+      "kind": "production",
+      "level": "file",
+      "loc": 210,
+      "parent_id": "M:web",
+      "path": "web/Layout.view",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:admin",
+      "kind": "production",
+      "level": "module",
+      "loc": 860,
+      "parent_id": "R:fixture-wide",
+      "path": "admin",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:admin/UserAdmin.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 310,
+      "parent_id": "M:admin",
+      "path": "admin/UserAdmin.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:admin/AuditLog.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 220,
+      "parent_id": "M:admin",
+      "path": "admin/AuditLog.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:admin/Export.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 180,
+      "parent_id": "M:admin",
+      "path": "admin/Export.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:admin/Settings.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 150,
+      "parent_id": "M:admin",
+      "path": "admin/Settings.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:reports",
+      "kind": "production",
+      "level": "module",
+      "loc": 740,
+      "parent_id": "R:fixture-wide",
+      "path": "reports",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:reports/Monthly.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 300,
+      "parent_id": "M:reports",
+      "path": "reports/Monthly.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:reports/Exports.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 240,
+      "parent_id": "M:reports",
+      "path": "reports/Exports.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:reports/Charts.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 200,
+      "parent_id": "M:reports",
+      "path": "reports/Charts.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:api",
+      "kind": "production",
+      "level": "module",
+      "loc": 1210,
+      "parent_id": "R:fixture-wide",
+      "path": "api",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:api/Routes.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 380,
+      "parent_id": "M:api",
+      "path": "api/Routes.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:api/Handlers.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 520,
+      "parent_id": "M:api",
+      "path": "api/Handlers.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:api/Auth.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 210,
+      "parent_id": "M:api",
+      "path": "api/Auth.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:api/Errors.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 100,
+      "parent_id": "M:api",
+      "path": "api/Errors.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:search",
+      "kind": "production",
+      "level": "module",
+      "loc": 1145,
+      "parent_id": "R:fixture-wide",
+      "path": "search",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:search/SortKey.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 25,
+      "parent_id": "M:search",
+      "path": "search/SortKey.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:search/QueryParser.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 610,
+      "parent_id": "M:search",
+      "path": "search/QueryParser.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:search/Ranking.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 330,
+      "parent_id": "M:search",
+      "path": "search/Ranking.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:search/Suggest.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 180,
+      "parent_id": "M:search",
+      "path": "search/Suggest.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:checkout",
+      "kind": "production",
+      "level": "module",
+      "loc": 830,
+      "parent_id": "R:fixture-wide",
+      "path": "checkout",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:checkout/CartTotals.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 280,
+      "parent_id": "M:checkout",
+      "path": "checkout/CartTotals.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:checkout/Flow.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 350,
+      "parent_id": "M:checkout",
+      "path": "checkout/Flow.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:checkout/Coupons.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 200,
+      "parent_id": "M:checkout",
+      "path": "checkout/Coupons.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:orders",
+      "kind": "production",
+      "level": "module",
+      "loc": 1370,
+      "parent_id": "R:fixture-wide",
+      "path": "orders",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:orders/OrderStatus.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 30,
+      "parent_id": "M:orders",
+      "path": "orders/OrderStatus.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:orders/OrderService.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 720,
+      "parent_id": "M:orders",
+      "path": "orders/OrderService.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:orders/OrderQueue.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 340,
+      "parent_id": "M:orders",
+      "path": "orders/OrderQueue.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:orders/Returns.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 280,
+      "parent_id": "M:orders",
+      "path": "orders/Returns.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:accounts",
+      "kind": "production",
+      "level": "module",
+      "loc": 830,
+      "parent_id": "R:fixture-wide",
+      "path": "accounts",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:accounts/Profile.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 230,
+      "parent_id": "M:accounts",
+      "path": "accounts/Profile.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:accounts/Session.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 190,
+      "parent_id": "M:accounts",
+      "path": "accounts/Session.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:accounts/Login.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 260,
+      "parent_id": "M:accounts",
+      "path": "accounts/Login.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:accounts/Roles.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 150,
+      "parent_id": "M:accounts",
+      "path": "accounts/Roles.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:catalog",
+      "kind": "production",
+      "level": "module",
+      "loc": 980,
+      "parent_id": "R:fixture-wide",
+      "path": "catalog",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:catalog/Listing.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 300,
+      "parent_id": "M:catalog",
+      "path": "catalog/Listing.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:catalog/Product.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 420,
+      "parent_id": "M:catalog",
+      "path": "catalog/Product.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:catalog/Pricing.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 260,
+      "parent_id": "M:catalog",
+      "path": "catalog/Pricing.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:billing",
+      "kind": "production",
+      "level": "module",
+      "loc": 1220,
+      "parent_id": "R:fixture-wide",
+      "path": "billing",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:billing/CurrencyCode.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 40,
+      "parent_id": "M:billing",
+      "path": "billing/CurrencyCode.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:billing/Invoice.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 560,
+      "parent_id": "M:billing",
+      "path": "billing/Invoice.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:billing/PriceRules.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 240,
+      "parent_id": "M:billing",
+      "path": "billing/PriceRules.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:billing/Payments.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 380,
+      "parent_id": "M:billing",
+      "path": "billing/Payments.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:shipping",
+      "kind": "production",
+      "level": "module",
+      "loc": 780,
+      "parent_id": "R:fixture-wide",
+      "path": "shipping",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:shipping/Rates.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 300,
+      "parent_id": "M:shipping",
+      "path": "shipping/Rates.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:shipping/Labels.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 220,
+      "parent_id": "M:shipping",
+      "path": "shipping/Labels.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:shipping/Tracking.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 260,
+      "parent_id": "M:shipping",
+      "path": "shipping/Tracking.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:notify",
+      "kind": "production",
+      "level": "module",
+      "loc": 420,
+      "parent_id": "R:fixture-wide",
+      "path": "notify",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:notify/Channel.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 120,
+      "parent_id": "M:notify",
+      "path": "notify/Channel.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:notify/Message.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 90,
+      "parent_id": "M:notify",
+      "path": "notify/Message.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:notify/Mailer.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 210,
+      "parent_id": "M:notify",
+      "path": "notify/Mailer.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:storage",
+      "kind": "production",
+      "level": "module",
+      "loc": 1200,
+      "parent_id": "R:fixture-wide",
+      "path": "storage",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:storage/Ledger.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 260,
+      "parent_id": "M:storage",
+      "path": "storage/Ledger.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:storage/Records.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 400,
+      "parent_id": "M:storage",
+      "path": "storage/Records.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:storage/Index.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 330,
+      "parent_id": "M:storage",
+      "path": "storage/Index.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:storage/Cache.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 210,
+      "parent_id": "M:storage",
+      "path": "storage/Cache.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "M:core",
+      "kind": "production",
+      "level": "module",
+      "loc": 730,
+      "parent_id": "R:fixture-wide",
+      "path": "core",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:core/Config.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 260,
+      "parent_id": "M:core",
+      "path": "core/Config.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:core/Events.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 200,
+      "parent_id": "M:core",
+      "path": "core/Events.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:core/Startup.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 150,
+      "parent_id": "M:core",
+      "path": "core/Startup.src",
+      "start_line": null
+    },
+    {
+      "end_line": null,
+      "id": "F:core/Errors.src",
+      "kind": "production",
+      "level": "file",
+      "loc": 120,
+      "parent_id": "M:core",
+      "path": "core/Errors.src",
+      "start_line": null
+    }
+  ],
+  "schema": "codexray.map/1",
+  "snapshot_sha": "0000000000000000000000000000000000000103",
+  "stats": [
+    {
+      "changes_12m": 13,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 21,
+      "links_out": 10,
+      "loc": 260,
+      "node_id": "F:accounts/Login.src",
+      "share_after_2025_03": 0.1
+    },
+    {
+      "changes_12m": 11,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 19,
+      "links_out": 9,
+      "loc": 230,
+      "node_id": "F:accounts/Profile.src",
+      "share_after_2025_03": 0.52
+    },
+    {
+      "changes_12m": 7,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 12,
+      "links_out": 6,
+      "loc": 150,
+      "node_id": "F:accounts/Roles.src",
+      "share_after_2025_03": 0.73
+    },
+    {
+      "changes_12m": 9,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 15,
+      "links_out": 7,
+      "loc": 190,
+      "node_id": "F:accounts/Session.src",
+      "share_after_2025_03": 0.54
+    },
+    {
+      "changes_12m": 8,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 12,
+      "loc": 220,
+      "node_id": "F:admin/AuditLog.src",
+      "share_after_2025_03": 0.78
+    },
+    {
+      "changes_12m": 6,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 10,
+      "loc": 180,
+      "node_id": "F:admin/Export.src",
+      "share_after_2025_03": 0.76
+    },
+    {
+      "changes_12m": 5,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 9,
+      "loc": 150,
+      "node_id": "F:admin/Settings.src",
+      "share_after_2025_03": 0.44
+    },
+    {
+      "changes_12m": 11,
+      "exceptions": 2,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 17,
+      "loc": 310,
+      "node_id": "F:admin/UserAdmin.src",
+      "share_after_2025_03": 0.73
+    },
+    {
+      "changes_12m": 13,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 11,
+      "links_out": 14,
+      "loc": 210,
+      "node_id": "F:api/Auth.src",
+      "share_after_2025_03": 0.7
+    },
+    {
+      "changes_12m": 6,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 5,
+      "links_out": 6,
+      "loc": 100,
+      "node_id": "F:api/Errors.src",
+      "share_after_2025_03": 0.57
+    },
+    {
+      "changes_12m": 32,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 28,
+      "links_out": 34,
+      "loc": 520,
+      "node_id": "F:api/Handlers.src",
+      "share_after_2025_03": 0.3
+    },
+    {
+      "changes_12m": 24,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 20,
+      "links_out": 24,
+      "loc": 380,
+      "node_id": "F:api/Routes.src",
+      "share_after_2025_03": 0.71
+    },
+    {
+      "changes_12m": 2,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 3,
+      "links_out": 1,
+      "loc": 40,
+      "node_id": "F:billing/CurrencyCode.src",
+      "share_after_2025_03": 0.7
+    },
+    {
+      "changes_12m": 32,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 15,
+      "links_out": 17,
+      "loc": 560,
+      "node_id": "F:billing/Invoice.src",
+      "share_after_2025_03": 0.58
+    },
+    {
+      "changes_12m": 22,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 10,
+      "links_out": 12,
+      "loc": 380,
+      "node_id": "F:billing/Payments.src",
+      "share_after_2025_03": 0.71
+    },
+    {
+      "changes_12m": 14,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 7,
+      "links_out": 8,
+      "loc": 240,
+      "node_id": "F:billing/PriceRules.src",
+      "share_after_2025_03": 0.41
+    },
+    {
+      "changes_12m": 10,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 13,
+      "links_out": 8,
+      "loc": 300,
+      "node_id": "F:catalog/Listing.src",
+      "share_after_2025_03": 0.52
+    },
+    {
+      "changes_12m": 9,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 11,
+      "links_out": 7,
+      "loc": 260,
+      "node_id": "F:catalog/Pricing.src",
+      "share_after_2025_03": 0.47
+    },
+    {
+      "changes_12m": 14,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 19,
+      "links_out": 12,
+      "loc": 420,
+      "node_id": "F:catalog/Product.src",
+      "share_after_2025_03": 0.83
+    },
+    {
+      "changes_12m": 20,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 10,
+      "links_out": 16,
+      "loc": 280,
+      "node_id": "F:checkout/CartTotals.src",
+      "share_after_2025_03": 0.24
+    },
+    {
+      "changes_12m": 15,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 7,
+      "links_out": 11,
+      "loc": 200,
+      "node_id": "F:checkout/Coupons.src",
+      "share_after_2025_03": 0.27
+    },
+    {
+      "changes_12m": 26,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 13,
+      "links_out": 20,
+      "loc": 350,
+      "node_id": "F:checkout/Flow.src",
+      "share_after_2025_03": 0.25
+    },
+    {
+      "changes_12m": 46,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 90,
+      "links_out": 0,
+      "loc": 260,
+      "node_id": "F:core/Config.src",
+      "share_after_2025_03": 0.46
+    },
+    {
+      "changes_12m": 9,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 20,
+      "links_out": 1,
+      "loc": 120,
+      "node_id": "F:core/Errors.src",
+      "share_after_2025_03": 0.64
+    },
+    {
+      "changes_12m": 14,
+      "exceptions": 2,
+      "files": 1,
+      "links_in": 33,
+      "links_out": 2,
+      "loc": 200,
+      "node_id": "F:core/Events.src",
+      "share_after_2025_03": 0.33
+    },
+    {
+      "changes_12m": 11,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 25,
+      "links_out": 1,
+      "loc": 150,
+      "node_id": "F:core/Startup.src",
+      "share_after_2025_03": 0.21
+    },
+    {
+      "changes_12m": 8,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 5,
+      "links_out": 3,
+      "loc": 120,
+      "node_id": "F:notify/Channel.src",
+      "share_after_2025_03": 0.77
+    },
+    {
+      "changes_12m": 14,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 10,
+      "links_out": 5,
+      "loc": 210,
+      "node_id": "F:notify/Mailer.src",
+      "share_after_2025_03": 0.83
+    },
+    {
+      "changes_12m": 6,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 4,
+      "links_out": 2,
+      "loc": 90,
+      "node_id": "F:notify/Message.src",
+      "share_after_2025_03": 0.39
+    },
+    {
+      "changes_12m": 49,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 9,
+      "links_out": 35,
+      "loc": 340,
+      "node_id": "F:orders/OrderQueue.src",
+      "share_after_2025_03": 0.49
+    },
+    {
+      "changes_12m": 27,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 19,
+      "links_out": 75,
+      "loc": 720,
+      "node_id": "F:orders/OrderService.src",
+      "share_after_2025_03": 0.15
+    },
+    {
+      "changes_12m": 4,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 6,
+      "links_out": 3,
+      "loc": 30,
+      "node_id": "F:orders/OrderStatus.src",
+      "share_after_2025_03": 0.44
+    },
+    {
+      "changes_12m": 40,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 7,
+      "links_out": 29,
+      "loc": 280,
+      "node_id": "F:orders/Returns.src",
+      "share_after_2025_03": 0.83
+    },
+    {
+      "changes_12m": 5,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 1,
+      "links_out": 5,
+      "loc": 200,
+      "node_id": "F:reports/Charts.src",
+      "share_after_2025_03": 0.12
+    },
+    {
+      "changes_12m": 6,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 2,
+      "links_out": 5,
+      "loc": 240,
+      "node_id": "F:reports/Exports.src",
+      "share_after_2025_03": 0.71
+    },
+    {
+      "changes_12m": 7,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 2,
+      "links_out": 7,
+      "loc": 300,
+      "node_id": "F:reports/Monthly.src",
+      "share_after_2025_03": 0.57
+    },
+    {
+      "changes_12m": 19,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 9,
+      "links_out": 15,
+      "loc": 610,
+      "node_id": "F:search/QueryParser.src",
+      "share_after_2025_03": 0.12
+    },
+    {
+      "changes_12m": 20,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 5,
+      "links_out": 8,
+      "loc": 330,
+      "node_id": "F:search/Ranking.src",
+      "share_after_2025_03": 0.22
+    },
+    {
+      "changes_12m": 2,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 2,
+      "links_out": 1,
+      "loc": 25,
+      "node_id": "F:search/SortKey.src",
+      "share_after_2025_03": 0.35
+    },
+    {
+      "changes_12m": 11,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 3,
+      "links_out": 5,
+      "loc": 180,
+      "node_id": "F:search/Suggest.src",
+      "share_after_2025_03": 0.36
+    },
+    {
+      "changes_12m": 7,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 4,
+      "links_out": 5,
+      "loc": 220,
+      "node_id": "F:shipping/Labels.src",
+      "share_after_2025_03": 0.53
+    },
+    {
+      "changes_12m": 10,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 5,
+      "links_out": 6,
+      "loc": 300,
+      "node_id": "F:shipping/Rates.src",
+      "share_after_2025_03": 0.15
+    },
+    {
+      "changes_12m": 8,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 4,
+      "links_out": 5,
+      "loc": 260,
+      "node_id": "F:shipping/Tracking.src",
+      "share_after_2025_03": 0.73
+    },
+    {
+      "changes_12m": 6,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 18,
+      "links_out": 2,
+      "loc": 210,
+      "node_id": "F:storage/Cache.src",
+      "share_after_2025_03": 0.44
+    },
+    {
+      "changes_12m": 10,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 28,
+      "links_out": 4,
+      "loc": 330,
+      "node_id": "F:storage/Index.src",
+      "share_after_2025_03": 0.3
+    },
+    {
+      "changes_12m": 8,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 22,
+      "links_out": 3,
+      "loc": 260,
+      "node_id": "F:storage/Ledger.src",
+      "share_after_2025_03": 0.52
+    },
+    {
+      "changes_12m": 12,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 35,
+      "links_out": 4,
+      "loc": 400,
+      "node_id": "F:storage/Records.src",
+      "share_after_2025_03": 0.24
+    },
+    {
+      "changes_12m": 14,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 23,
+      "loc": 120,
+      "node_id": "F:web/Cart.view",
+      "share_after_2025_03": 0.67
+    },
+    {
+      "changes_12m": 16,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 26,
+      "loc": 140,
+      "node_id": "F:web/Home.view",
+      "share_after_2025_03": 1.0
+    },
+    {
+      "changes_12m": 24,
+      "exceptions": 0,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 40,
+      "loc": 210,
+      "node_id": "F:web/Layout.view",
+      "share_after_2025_03": 0.5
+    },
+    {
+      "changes_12m": 10,
+      "exceptions": 1,
+      "files": 1,
+      "links_in": 0,
+      "links_out": 17,
+      "loc": 90,
+      "node_id": "F:web/Profile.view",
+      "share_after_2025_03": 0.28
+    },
+    {
+      "changes_12m": 40,
+      "exceptions": 2,
+      "files": 4,
+      "links_in": 67,
+      "links_out": 32,
+      "loc": 830,
+      "node_id": "M:accounts",
+      "share_after_2025_03": 0.431
+    },
+    {
+      "changes_12m": 30,
+      "exceptions": 4,
+      "files": 4,
+      "links_in": 0,
+      "links_out": 48,
+      "loc": 860,
+      "node_id": "M:admin",
+      "share_after_2025_03": 0.6985
+    },
+    {
+      "changes_12m": 75,
+      "exceptions": 0,
+      "files": 4,
+      "links_in": 64,
+      "links_out": 78,
+      "loc": 1210,
+      "node_id": "M:api",
+      "share_after_2025_03": 0.5205
+    },
+    {
+      "changes_12m": 70,
+      "exceptions": 0,
+      "files": 4,
+      "links_in": 35,
+      "links_out": 38,
+      "loc": 1220,
+      "node_id": "M:billing",
+      "share_after_2025_03": 0.591
+    },
+    {
+      "changes_12m": 33,
+      "exceptions": 1,
+      "files": 3,
+      "links_in": 43,
+      "links_out": 27,
+      "loc": 980,
+      "node_id": "M:catalog",
+      "share_after_2025_03": 0.6396
+    },
+    {
+      "changes_12m": 61,
+      "exceptions": 0,
+      "files": 3,
+      "links_in": 30,
+      "links_out": 47,
+      "loc": 830,
+      "node_id": "M:checkout",
+      "share_after_2025_03": 0.2514
+    },
+    {
+      "changes_12m": 80,
+      "exceptions": 4,
+      "files": 4,
+      "links_in": 168,
+      "links_out": 4,
+      "loc": 730,
+      "node_id": "M:core",
+      "share_after_2025_03": 0.4026
+    },
+    {
+      "changes_12m": 28,
+      "exceptions": 0,
+      "files": 3,
+      "links_in": 19,
+      "links_out": 10,
+      "loc": 420,
+      "node_id": "M:notify",
+      "share_after_2025_03": 0.7186
+    },
+    {
+      "changes_12m": 120,
+      "exceptions": 0,
+      "files": 4,
+      "links_in": 41,
+      "links_out": 142,
+      "loc": 1370,
+      "node_id": "M:orders",
+      "share_after_2025_03": 0.3797
+    },
+    {
+      "changes_12m": 18,
+      "exceptions": 0,
+      "files": 3,
+      "links_in": 5,
+      "links_out": 17,
+      "loc": 740,
+      "node_id": "M:reports",
+      "share_after_2025_03": 0.4938
+    },
+    {
+      "changes_12m": 52,
+      "exceptions": 0,
+      "files": 4,
+      "links_in": 19,
+      "links_out": 29,
+      "loc": 1145,
+      "node_id": "M:search",
+      "share_after_2025_03": 0.1916
+    },
+    {
+      "changes_12m": 25,
+      "exceptions": 0,
+      "files": 3,
+      "links_in": 13,
+      "links_out": 16,
+      "loc": 780,
+      "node_id": "M:shipping",
+      "share_after_2025_03": 0.4505
+    },
+    {
+      "changes_12m": 36,
+      "exceptions": 1,
+      "files": 4,
+      "links_in": 103,
+      "links_out": 13,
+      "loc": 1200,
+      "node_id": "M:storage",
+      "share_after_2025_03": 0.3522
+    },
+    {
+      "changes_12m": 64,
+      "exceptions": 3,
+      "files": 4,
+      "links_in": 0,
+      "links_out": 106,
+      "loc": 560,
+      "node_id": "M:web",
+      "share_after_2025_03": 0.6261
+    }
+  ]
+}

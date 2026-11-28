@@ -4,6 +4,11 @@
       "label": "Synthetic fixture",
       "path": "fixture/index.json",
       "repo_id": "fixture"
+    },
+    {
+      "label": "Synthetic fixture, wide",
+      "path": "fixture-wide/index.json",
+      "repo_id": "fixture-wide"
     }
   ],
   "schema": "codexray.bundles/1"
