@@ -1,0 +1,169 @@
+/* Size map: the treemap leads, the table holds the exact numbers. */
+
+.size-lede {
+  max-width: 74ch;
+  margin: 6px 0 var(--space-6);
+}
+
+.treemap {
+  position: relative;
+  width: 100%;
+}
+
+.treemap__canvas {
+  display: block;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.treemap__tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 260px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  pointer-events: none;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+}
+
+.treemap__tip .mono {
+  overflow-wrap: anywhere;
+}
+
+.treemap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.treemap-legend__scale {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The same cividis stops the canvas uses, 0% to 100%. */
+.treemap-legend__ramp {
+  width: 120px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    rgb(0, 32, 81),
+    rgb(60, 77, 110),
+    rgb(127, 124, 117),
+    rgb(187, 175, 113),
+    rgb(253, 234, 69)
+  );
+}
+
+.size-table-title {
+  margin: var(--space-12) 0 var(--space-3);
+}
+
+.stats-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 9px var(--space-4) 9px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.stats-table th:last-child,
+.stats-table td:last-child {
+  padding-right: var(--space-2);
+}
+
+.stats-table thead th {
+  border-bottom-color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.stats-table .num {
+  text-align: right;
+}
+
+.stats-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stats-table__sort:hover,
+.stats-table__sort.is-active {
+  color: var(--ink);
+}
+
+.stats-table__arrow {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.stats-table__arrow.is-up,
+.stats-table__arrow.is-down {
+  opacity: 1;
+}
+
+.stats-table__arrow.is-down {
+  transform: rotate(180deg);
+}
+
+.stats-table tbody tr {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.stats-table tbody tr:hover {
+  background: var(--shell-hover);
+}
+
+.stats-table tbody tr.is-selected {
+  background: var(--shell);
+}
+
+.stats-table tbody th {
+  font-weight: 500;
+}
+
+.stats-table__module {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.stats-table__module:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
