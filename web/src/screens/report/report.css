@@ -1,0 +1,179 @@
+/* The report reads like a document: one column, ruled tables, generous section breaks. */
+
+.report {
+  max-width: 1040px;
+}
+
+.report-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-2) var(--space-6);
+}
+
+.report-head p {
+  grid-column: 1;
+  max-width: 70ch;
+}
+
+.report-print {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.report-section {
+  margin-top: var(--space-12);
+}
+
+.report-section__lede {
+  max-width: 72ch;
+  margin: var(--space-1) 0 var(--space-4);
+  font-size: 0.9375rem;
+}
+
+.report-empty {
+  padding: var(--space-4);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+
+.report-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-10);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--ink);
+}
+
+.report-figures dt {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.report-figures dd {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.report-table th,
+.report-table td {
+  padding: 10px var(--space-4) 10px 0;
+  text-align: left;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.report-table th:last-child,
+.report-table td:last-child {
+  padding-right: 0;
+}
+
+.report-table thead th {
+  border-bottom-color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.report-table .num {
+  text-align: right;
+}
+
+.report-table tfoot th {
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.report-table__statement {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink);
+}
+
+.report-table__path {
+  display: block;
+}
+
+.report-limits {
+  max-width: 78ch;
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.report-limits li {
+  padding: 4px 0;
+}
+
+.report-note {
+  max-width: 78ch;
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+}
+
+.report-miss {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+
+@media (max-width: 760px) {
+  .report-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-print {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+/* Printed, the page is the written report: no shell, no controls, no colour fills. */
+@media print {
+  .topbar,
+  .subbar,
+  .report-print {
+    display: none !important;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .report {
+    max-width: none;
+    font-size: 11pt;
+  }
+
+  .report-section {
+    margin-top: 18pt;
+    break-inside: avoid-page;
+  }
+
+  .report-table thead {
+    display: table-header-group;
+  }
+
+  .report-table tr {
+    break-inside: avoid;
+  }
+
+  .table-scroll {
+    overflow: visible;
+  }
+}
