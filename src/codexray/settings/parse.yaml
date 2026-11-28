@@ -1,22 +1,211 @@
 # Stage 2: Parse. Starting values from spec.md §6. Lane: parse.
 
-# What counts as an import, a definition or a name is found by matching the labels
-# inside each grammar against these patterns (§6.2). No pattern names a language.
+# What counts as an import, a definition, a function or a name is found by matching the
+# labels inside each grammar (its node types) against these patterns (§6.2). No pattern
+# names a language.
+#
+# Every pattern is a regular expression that must match a whole label. Labels are words
+# joined by "_", and `\w` includes "_", so `(\w+_)?import(_\w+)?` reads "the word import
+# anywhere in the label": it matches `import_statement` but not `important_note`.
+# Labels that start with "_" are hidden inside a grammar and are never compared.
+# Field names (`name`, `body`, ...) are the grammar's names for a node's parts; a label
+# whose node has no such part is skipped for that concept.
 concepts:
-  import_labels: ["import", "include", "require", "namespace_use", "use_declaration", "using"]
-  definition_stems: ["class", "interface", "trait", "enum", "record", "struct", "type_alias"]
-  definition_suffixes: ["_declaration", "_definition", "_specifier", "_item"]
-  function_label_parts: ["function", "method", "constructor"]
-  name_label_suffix: "identifier"
-  name_label_exact: "name"
+  imports:
+    # The outermost node with one of these labels is one import statement. Its text is
+    # stored exactly as written (leading dots, quotes and line breaks kept), so the linker
+    # can resolve relative and aliased forms (§6.5).
+    # `require` is a whole word, so a label such as `required_parameter` is not an import.
+    # `using` is limited to the directive form: a `using_declaration` binds a resource.
+    labels:
+      - '(\w+_)?(import|include|require|namespace_use)(_\w+)?'
+      - 'use_declaration'
+      - 'using_directive'
+    # An import label with no named parts is a keyword used as a call (a dynamic import):
+    # the statement is the enclosing node when its label matches one of these, and the
+    # keyword is ignored otherwise.
+    keyword_parent_labels: ['(\w+_)?call(_\w+)?']
+    # Gap 1 of §6.5: an export that names a source (`export ... from`) re-exports another
+    # file, as folder index files do. It counts as an import.
+    reexport_labels: ['(\w+_)?export(_\w+)?']
+    reexport_source_field: source
+
+  definitions:
+    # The group `kind` is stored as the definition's kind. `annotation_type` was in the
+    # measured probe (probes/neutral_probe.py) and is kept.
+    labels:
+      - '(abstract_)?(?P<kind>class|interface|trait|enum|record|struct|type_alias|annotation_type)_(declaration|definition|specifier|item)'
+    name_field: name
+    # Gap 3 of §6.5: in a file with no definition matched above, each function that is
+    # not inside another function is stored as a definition of this kind, so the
+    # same-folder rule works for files without classes. Only function declarations
+    # count: a method of an object literal (`data()`, `get()`) is not inside a function
+    # either, but it is not a name the file offers to its folder.
+    top_level_function_kind: function
+    top_level_function_labels: ['(\w+_)?function_(declaration|definition)']
+
+  functions:
+    # A function is a node with one of these labels that has a name and a body. Bodiless
+    # declarations (abstract or interface methods) have no code to measure and are left
+    # out. Anonymous functions and lambdas are part of the function that holds them.
+    labels: ['(\w+_)?(function|method|constructor)_(declaration|definition)']
+    name_field: name
+    body_field: body
+    parameters_field: parameters
+    # Named parts of the parameter list that are not parameters.
+    not_parameter_labels: ['(\w+_)?comment', '(\w+_)?separator']
+    # Branch count: decision points inside the body. Conditionals and loops, catch
+    # clauses, case arms and conditional expressions. Else parts, try blocks and boolean
+    # operators are not counted. A case label that also covers the default arm counts it.
+    branch_labels:
+      - '(\w+_)?(if|elif|for|foreach|while|do|catch|except)(_\w+)?_(statement|clause)'
+      - '(\w+_)?(ternary|conditional)_expression'
+      - '(switch_)?case(_statement|_clause)?'
+      - 'switch_label'
+    # Nesting depth: the deepest run of blocks nested inside the body (the body itself
+    # is level 0). Counting blocks, not statements, keeps an else-if chain at one level.
+    nesting_labels: ['(\w+_)?block', 'compound_statement', 'switch_body']
+    # The fingerprint is a hash of the body with these parts removed and every run of
+    # white space made one space, so a copy that only differs in layout or comments has
+    # the same fingerprint.
+    comment_labels: ['(\w+_)?comment']
+
+  names:
+    # Every distinct text of a node with one of these labels is a name used, with the
+    # first line it appears on. A node made of other names (a qualified name) is not a
+    # name itself; its parts are.
+    labels: ['\w*identifier', 'name']
 
 linking:
-  # Rule 1, import by path ending (§6.3).
+  # Rule 1, import by path ending (§6.3). An import path matches a file when the file's
+  # path, without its extension, ends with at least this many of the same segments, or
+  # when the import names the file's whole path from the repository root ("or all of
+  # them"; a shorter path matches nothing else, as a single name is too common).
   min_matching_segments: 2
+  # A file with one of these names (without extension) stands for its folder.
   folder_index_names: ["index", "__init__", "mod"]
+  # When nothing matches, up to this many trailing segments are dropped, one at a time,
+  # because they may name something inside a file (a member or a nested type). Never
+  # for a quoted path, which names a file.
   max_trailing_segments_dropped: 2
   # Rule 2 is same-folder names. A third rule, "defined in exactly one file anywhere",
   # was tested and rejected: 68% correct on Shopware.
 
-# Files that declare dependencies, for the silent-miss check (§6.6).
-dependency_manifests: ["package.json", "composer.json", "pom.xml", "build.gradle", "build.gradle.kts"]
+  # How the stored text of one import statement is cut into paths. Steps, in order:
+  #   1. `strip` and `alias` matches are blanked out (line breaks kept, so a path's line
+  #      is known).
+  #   2. Quoted paths: every `quoted_path` match is one path, cut at `quoted_separator`.
+  #      A quoted path that matches `relative_quoted`, or that follows text matching
+  #      `quoted_relative_prefix`, is resolved from the importing file's folder.
+  #   3. Otherwise a `member_list` match gives a base path and a list of members; each
+  #      member is a path below the base. Then `group` matches the same way (a base and
+  #      a braced list).
+  #   4. Otherwise `leading_keywords` is removed and every `path_token` is one path.
+  # Unquoted paths are cut at `separator`; `wildcard` segments are dropped. Leading dots
+  # (`leading_dots`) make an unquoted path relative: one dot is the importing file's
+  # folder, each further dot one folder up (gap 2 of §6.5).
+  import_text:
+    strip:
+      - '/\*.*?\*/'
+      - '(?m)(?:^|(?<=\s))(?://|#)[^\n]*'
+    # An alias clause: blanked like `strip`; the path right before it is marked as
+    # renamed, so its last segment is not a name the file binds.
+    alias: '\s+as\s+[\w$]+'
+    quoted_path: '[''"`]([^''"`\n]+)[''"`]'
+    quoted_separator: '/'
+    relative_quoted: '\.\.?(?:/|$)'
+    # Text right before a quoted path that means "this file's folder".
+    quoted_relative_prefix: '(?:__DIR__|dirname\(\s*__FILE__\s*\))\s*\.\s*$'
+    member_list: '^\s*from\s+(?P<path>\S+)\s+import\s+(?P<members>.*)$'
+    group: '(?P<path>[\w\\.:/]+?)(?:\\|\.|::|/)\{(?P<members>[^}]*)\}'
+    member_separator: ','
+    leading_keywords: '^\s*(?:(?:import|use|using|static|function|const|from)\s+)*'
+    path_token: '\.*[A-Za-z_$][\w$]*(?:(?:\.|\\|::|/)(?:[A-Za-z_$][\w$]*|\*))*'
+    separator: '\.|\\|::|/'
+    leading_dots: '^\.+'
+    wildcard: '*'
+
+  # Imports of a language's own library. They are not in the project and not declared
+  # as dependencies, so the silent-miss check counts them apart (`imports_platform`),
+  # neither as outside nor as unexplained. Each pattern must match a whole import path:
+  # a quoted path as written, an unquoted path with its segments joined by ".".
+  # Keyed by the language names of grammars.yaml.
+  platform_imports:
+    # The standard and the enterprise platform APIs (`jakarta` is the enterprise one,
+    # usually brought in by a framework rather than declared).
+    java: ['(?:java|javax|jakarta|jdk|sun|com\.sun|org\.w3c\.dom|org\.xml\.sax|org\.ietf\.jgss|org\.omg)(?:\..*)?']
+    # A name with no namespace is a global name: the language's own classes and functions.
+    php: ['[A-Za-z_][A-Za-z0-9_]*']
+    typescript: &node_builtins
+      - 'node:.*'
+      - '(?:assert|async_hooks|buffer|child_process|cluster|console|constants|crypto|dgram|diagnostics_channel|dns|domain|events|fs|http|http2|https|inspector|module|net|os|path|perf_hooks|process|punycode|querystring|readline|repl|stream|string_decoder|sys|test|timers|tls|trace_events|tty|url|util|v8|vm|wasi|worker_threads|zlib)(?:/.*)?'
+    javascript: *node_builtins
+    python:
+      - '(?:__future__|abc|aifc|argparse|array|ast|asyncio|atexit|audioop|base64|bdb|binascii|bisect|builtins|bz2|cProfile|calendar|cgi|cgitb|chunk|cmath|cmd|code|codecs|codeop|collections|colorsys|compileall|concurrent|configparser|contextlib|contextvars|copy|copyreg|crypt|csv|ctypes|curses|dataclasses|datetime|dbm|decimal|difflib|dis|doctest|email|encodings|ensurepip|enum|errno|faulthandler|fcntl|filecmp|fileinput|fnmatch|fractions|ftplib|functools|gc|getopt|getpass|gettext|glob|graphlib|grp|gzip|hashlib|heapq|hmac|html|http|imaplib|imghdr|importlib|inspect|io|ipaddress|itertools|json|keyword|lib2to3|linecache|locale|logging|lzma|mailbox|mailcap|marshal|math|mimetypes|mmap|modulefinder|msvcrt|multiprocessing|netrc|numbers|opcode|operator|optparse|os|pathlib|pdb|pickle|pickletools|pipes|pkgutil|platform|plistlib|poplib|posix|posixpath|pprint|profile|pstats|pty|pwd|py_compile|pyclbr|pydoc|queue|quopri|random|re|readline|reprlib|resource|rlcompleter|runpy|sched|secrets|select|selectors|shelve|shlex|shutil|signal|site|smtplib|sndhdr|socket|socketserver|sqlite3|ssl|stat|statistics|string|stringprep|struct|subprocess|sunau|symtable|sys|sysconfig|syslog|tabnanny|tarfile|telnetlib|tempfile|termios|textwrap|threading|time|timeit|tkinter|token|tokenize|tomllib|trace|traceback|tracemalloc|tty|turtle|types|typing|unicodedata|unittest|urllib|uu|uuid|venv|warnings|wave|weakref|webbrowser|winreg|winsound|wsgiref|xdrlib|xml|xmlrpc|zipapp|zipfile|zipimport|zlib|zoneinfo)(?:\..*)?'
+
+# Files that declare dependencies, for the silent-miss check (§6.6). Every file in the
+# snapshot whose name matches `file` (a file-name pattern, `*` for any text) is read at
+# that snapshot's commit.
+#   languages  the languages (grammars.yaml) whose imports these dependencies explain.
+#   json       the file is JSON: the keys of each object named in `sections` are the
+#              dependency names; `own_key` names the project's own package, and the keys
+#              of `own_sections` are packages the project provides itself.
+#   names      otherwise: a regular expression; group 1 of every match is a dependency.
+#   own_name   otherwise: a pattern, or a list of them; group 1 of the first match of
+#              each is one of the project's own package names.
+#   own_parts  how many leading parts of the project's own name mark its family (`all`
+#              by default). Dependencies of that family, and packages the project
+#              provides itself, are left out, so an unmatched import of the project's own
+#              code is never explained away as a dependency.
+#   match      how a dependency name is compared with an import path. The name is cut
+#              into parts at `split` (none: one part). `parts` is how many of its leading
+#              parts must equal the import's leading segments (`all`, or a number; all
+#              if the name has fewer), or `any`: the import's first segment equals one of
+#              the parts. `ignore` is removed from both sides, after lower-casing, before
+#              comparing. With `prefix`, the import's segment may be the start of a part.
+dependency_manifests:
+  - file: package.json
+    languages: [typescript, javascript]
+    json: { sections: [dependencies, devDependencies, peerDependencies, optionalDependencies], own_key: name }
+    match: { split: '/', parts: all }
+  - file: composer.json
+    languages: [php]
+    json: { sections: [require, require-dev, suggest], own_key: name, own_sections: [replace, provide] }
+    # A package is vendor/name; the namespace's first segment is usually one of the two.
+    own_parts: 1
+    match: { split: '/', parts: any, ignore: '[^a-z0-9]', prefix: true }
+  - file: pom.xml
+    languages: [java]
+    names: '<dependency>\s*<groupId>\s*([^<\s]+)\s*</groupId>'
+    # The first group (the parent's, or the project's when it has no parent), and the
+    # module's own group right after the parent.
+    own_name:
+      - '<groupId>\s*([^<\s]+)\s*</groupId>'
+      - '</parent>\s*(?:<\w+>[^<]*</\w+>\s*)*?<groupId>\s*([^<\s]+)\s*</groupId>'
+    own_parts: 2
+    match: { split: '\.', parts: 2 }
+  - file: build.gradle
+    languages: [java]
+    names: '[''"]([A-Za-z][\w.\-]*\.[\w.\-]+):[\w.\-]+(?::[^''"\s]*)?[''"]'
+    own_name: '(?m)^\s*group\s*=\s*[''"]([^''"]+)[''"]'
+    own_parts: 2
+    match: { split: '\.', parts: 2 }
+  - file: build.gradle.kts
+    languages: [java]
+    names: '[''"]([A-Za-z][\w.\-]*\.[\w.\-]+):[\w.\-]+(?::[^''"\s]*)?[''"]'
+    own_name: '(?m)^\s*group\s*=\s*[''"]([^''"]+)[''"]'
+    own_parts: 2
+    match: { split: '\.', parts: 2 }
+  - file: libs.versions.toml
+    languages: [java]
+    names: '(?:module\s*=\s*|group\s*=\s*|[''"])([A-Za-z][\w\-]*\.[\w.\-]+)[:''"]'
+    match: { split: '\.', parts: 2 }
+  - file: pyproject.toml
+    languages: [python]
+    names: '[''"]([A-Za-z][\w.\-]*)\s*(?:\[[^\]]*\])?\s*(?:[<>=!~;@]|[''"])'
+    own_name: '(?m)^\s*name\s*=\s*[''"]([^''"]+)[''"]'
+    match: { parts: 1, ignore: '[^a-z0-9]' }
+  - file: 'requirements*.txt'
+    languages: [python]
+    names: '(?m)^\s*([A-Za-z][\w.\-]*)'
+    match: { parts: 1, ignore: '[^a-z0-9]' }
