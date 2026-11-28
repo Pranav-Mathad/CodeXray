@@ -470,3 +470,35 @@ html {
 .placeholder p {
   margin-top: var(--space-3);
 }
+
+/* Shared by every screen */
+
+.screen-title {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.panel-head {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--ink);
+}
