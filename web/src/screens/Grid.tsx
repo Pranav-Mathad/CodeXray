@@ -13,7 +13,9 @@ import {
   moduleEdges,
   splitCellKey,
 } from "./grid/cells";
+import { applyChanges, changeMap } from "./grid/applyFix";
 import { CellLinks, ModuleText } from "./grid/CellLinks";
+import { FixPanel } from "./grid/FixPanel";
 import { MatrixCanvas } from "./grid/MatrixCanvas";
 
 export function Grid({ bundle }: { bundle: Bundle }) {
@@ -48,12 +50,25 @@ export function Grid({ bundle }: { bundle: Bundle }) {
     [finding, map.nodes],
   );
 
+  // A simulated fix from the address: the open finding's ("one") or the batch ("all").
+  const batch = bundle.report.batch_simulation;
+  const changes = useMemo(() => {
+    if (view.fix === "one" && finding?.simulation?.simulated)
+      return finding.simulation.cell_changes;
+    if (view.fix === "all" && batch) return batch.cell_changes;
+    return [];
+  }, [view.fix, finding, batch]);
+  const shown = useMemo(() => applyChanges(cells, changes), [cells, changes]);
+  const changed = useMemo(() => (changes.length > 0 ? changeMap(changes) : undefined), [changes]);
+
   const selected = view.cell ? splitCellKey(view.cell) : null;
   const validSelection = selected && labels[selected[0]] && labels[selected[1]] ? selected : null;
 
-  const against = edges
-    .filter((e) => againstGrain(order, e.src, e.dst))
-    .sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
+  const against = shown
+    .filter((c) => againstGrain(order, c.src, c.dst))
+    .sort(
+      (a, b) => b.count - a.count || cellKey(a.src, a.dst).localeCompare(cellKey(b.src, b.dst)),
+    );
   const name = (id: string) => labels[id] ?? id;
   const repoId = index.repo_id;
 
@@ -92,11 +107,14 @@ export function Grid({ bundle }: { bundle: Bundle }) {
         </div>
       )}
 
+      <FixPanel finding={finding} batch={batch} fix={view.fix} setFix={(fix) => setView({ fix })} />
+
       <div className="grid-screen__body">
         <div className="grid-screen__matrix">
           <MatrixCanvas
             order={order}
-            cells={cells}
+            cells={shown}
+            changed={changed}
             labels={labels}
             highlight={highlight}
             emphasis={emphasis}
@@ -108,6 +126,13 @@ export function Grid({ bundle }: { bundle: Bundle }) {
         </div>
 
         <aside className="grid-screen__side" aria-label="Details">
+          {validSelection && changed?.has(cellKey(validSelection[0], validSelection[1])) && (
+            <p className="sim-note small">
+              In the simulated fix this cell goes from{" "}
+              {changed.get(cellKey(validSelection[0], validSelection[1]))!.before} to{" "}
+              {changed.get(cellKey(validSelection[0], validSelection[1]))!.after} links.
+            </p>
+          )}
           {validSelection ? (
             <CellLinks
               repoId={repoId}
