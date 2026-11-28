@@ -1,7 +1,7 @@
 ---
 version: 1
 slug: "prototype-codexray-demo"
-primary_target: "prototype/codexray-demo"
+primary_target: "web/src"
 related_targets: []
 ---
 

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: CodeXray",
+  "extensions": {
+    "colorMeta": {
+      "exception-vermilion": {
+        "role": "primary",
+        "displayName": "Exception Vermilion",
+        "canonical": "#d55e00",
+        "tonalRamp": ["#3d1a00", "#6b2e00", "#a84300", "#d55e00", "#e98a4b", "#f6c4a2", "#fbe0cd", "#fdf1e7"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#000000",
+        "tonalRamp": ["#000000", "#1f2328", "#2b3137", "#5b636d", "#8a929b", "#cbd0d6", "#e3e6ea", "#f4f5f7"]
+      },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff" },
+      "shell-grey": { "role": "neutral", "displayName": "Shell Grey", "canonical": "#f4f5f7" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#e3e6ea" },
+      "status-holding": { "role": "tertiary", "displayName": "Holding Green", "canonical": "#009e73" },
+      "status-mostly-holding": { "role": "tertiary", "displayName": "Mostly Holding Sky", "canonical": "#3a9bd9" },
+      "status-spreading": { "role": "tertiary", "displayName": "Spreading Blue", "canonical": "#0072b2" },
+      "status-slipping": { "role": "tertiary", "displayName": "Slipping Ochre", "canonical": "#b97f00" },
+      "status-broken": { "role": "tertiary", "displayName": "Broken Vermilion", "canonical": "#d55e00" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Verdict", "purpose": "The one verdict sentence per screen." },
+      "headline": { "displayName": "Section", "purpose": "Section titles such as Decisions and Fix first." },
+      "title": { "displayName": "Finding title", "purpose": "A finding's title in the fix-first list." },
+      "body": { "displayName": "Body", "purpose": "Running text, measure 62 to 70ch." },
+      "label": { "displayName": "Label", "purpose": "Table headers, legend, chips, footnotes." },
+      "code": { "displayName": "Code", "purpose": "Paths, line numbers, hashes, rule expressions only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The finding reveal (0.28s) and the button arrow nudge (0.2s)." },
+      { "name": "state-quick", "value": "0.12s to 0.15s ease", "purpose": "Colour and background changes on hover." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1023px", "purpose": "Two-row top bar; rows stack into labelled blocks." },
+      { "name": "phone", "value": "760px", "purpose": "Short legend, smaller verdict, full-width primary button." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one call to action per view.",
+      "html": "<button class=\"ds-btn-primary\">Open the top exception <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid #000; border-radius: 8px; background: #000; color: #fff; font: 600 15px/1 'Hanken Grotesk Variable', system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .08s; } .ds-btn-primary svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #2b2f35; } .ds-btn-primary:hover svg { transform: translateX(2px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet actions beside the primary.",
+      "html": "<button class=\"ds-btn-secondary\">Show all findings</button>",
+      "css": ".ds-btn-secondary { height: 40px; padding: 0 16px; border: 1px solid #cbd0d6; border-radius: 8px; background: #fff; color: #000; font: 600 15px/1 'Hanken Grotesk Variable', system-ui, sans-serif; cursor: pointer; transition: background .15s; } .ds-btn-secondary:hover { background: #f4f5f7; } .ds-btn-secondary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }"
+    },
+    {
+      "name": "Origin Badges",
+      "kind": "chip",
+      "refersTo": "badge-ai",
+      "description": "Every sentence says whether a model or ordinary code wrote it.",
+      "html": "<span class=\"ds-badge ds-badge-ai\">AI</span> <span class=\"ds-badge ds-badge-computed\">Computed</span>",
+      "css": ".ds-badge { display: inline-block; padding: 0 5px; border-radius: 3px; font: 700 11px/16px 'Hanken Grotesk Variable', system-ui, sans-serif; } .ds-badge-ai { background: #000; color: #fff; } .ds-badge-computed { background: #fff; color: #5b636d; box-shadow: inset 0 0 0 1px #cbd0d6; }"
+    },
+    {
+      "name": "Fact Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "One measured fact as label and value.",
+      "html": "<span class=\"ds-chip\">Weak links <b>1 link</b></span>",
+      "css": ".ds-chip { display: inline-flex; gap: 6px; align-items: baseline; padding: 3px 8px; border: 1px solid #e3e6ea; border-radius: 6px; background: #fff; color: #5b636d; font: 400 13px/1.45 'Hanken Grotesk Variable', system-ui, sans-serif; } .ds-chip b { font-weight: 600; color: #000; }"
+    },
+    {
+      "name": "Type Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A finding's type in words.",
+      "html": "<span class=\"ds-tag\">Cheap loop to cut</span>",
+      "css": ".ds-tag { display: inline-flex; padding: 1px 8px; border-radius: 6px; background: #f4f5f7; color: #1f2328; font: 500 13px/1.45 'Hanken Grotesk Variable', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Screen tabs in the top bar.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-active\" href=\"#\">Decisions</a><a class=\"ds-tab\" href=\"#\">Map</a><a class=\"ds-tab\" href=\"#\">Before and after</a><a class=\"ds-tab\" href=\"#\">Size</a></nav>",
+      "css": ".ds-tabs { display: flex; gap: 24px; border-bottom: 1px solid #e3e6ea; } .ds-tab { display: flex; align-items: center; height: 56px; border-bottom: 2px solid transparent; color: #5b636d; font: 500 16px/1 'Hanken Grotesk Variable', system-ui, sans-serif; text-decoration: none; transition: color .15s; } .ds-tab:hover { color: #000; } .ds-tab-active { color: #000; border-bottom-color: #000; } .ds-tab:focus-visible { outline: 2px solid #000; outline-offset: -2px; }"
+    },
+    {
+      "name": "Status",
+      "kind": "custom",
+      "description": "A decision status: glyph shape plus Okabe-Ito colour plus label.",
+      "html": "<span class=\"ds-status\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 .5L11.5 6L6 11.5L.5 6z\" fill=\"#d55e00\"/></svg>Broken</span> <span class=\"ds-status\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1a5 5 0 1 0 0 10A5 5 0 0 0 6 1z\" fill=\"#009e73\"/></svg>Holding</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 8px; margin-right: 20px; color: #000; font: 500 16px/1.45 'Hanken Grotesk Variable', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Exception Count",
+      "kind": "custom",
+      "description": "The one place vermilion appears as text.",
+      "html": "<span class=\"ds-ex\">47</span> <span class=\"ds-ex-zero\">0</span>",
+      "css": ".ds-ex { color: #a84300; font: 700 16px/1 'Hanken Grotesk Variable', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-ex-zero { color: #5b636d; font: 400 16px/1 'Hanken Grotesk Variable', system-ui, sans-serif; margin-left: 16px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Evidence Ledger",
+    "overview": "CodeXray reads like a well-kept ledger: black ink on white paper, ruled with hairlines, every entry traceable to its source. Colour is evidence, not mood: the single accent, vermilion, means exactly one thing, code that goes against a decision. Every sentence declares its origin with an AI or Computed badge.",
+    "keyCharacteristics": [
+      "White ground, cool grey shell, black ink for headlines, buttons and selection.",
+      "One accent (vermilion) reserved for exceptions to a decision.",
+      "Status shown by glyph shape plus colour, never colour alone.",
+      "Hairline-ruled tables and lists; no cards, no nested containers.",
+      "Monospace only for code, paths, hashes and rule expressions.",
+      "One motion moment: an opened finding settles in."
+    ],
+    "rules": [
+      { "name": "The One Meaning Rule", "body": "Vermilion marks code that goes against a decision and nothing else: never a button, link, selection, focus ring or emphasis.", "section": "colors" },
+      { "name": "The Glyph-and-Hue Rule", "body": "A status is never shown by colour alone.", "section": "colors" },
+      { "name": "The Tabular Numbers Rule", "body": "All numerals are tabular so counts, scores and percentages line up.", "section": "typography" },
+      { "name": "The No Costume Mono Rule", "body": "Monospace is for code, paths and measurements, never to make prose look technical.", "section": "typography" },
+      { "name": "The Flat Ledger Rule", "body": "No drop shadows on content; use the shell grey ground or a stronger hairline.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do reserve vermilion (#d55e00, text #a84300) for exceptions to a decision.",
+      "Do pair every status colour with its glyph.",
+      "Do put an AI or Computed badge on every sentence.",
+      "Do write \"no AI signal\" for code without an explicit marker.",
+      "Do rule content with hairlines (#e3e6ea) and separate sections with 64px of space.",
+      "Do keep one primary (ink) button per view.",
+      "Do stack rows into labelled blocks below 1024px instead of scrolling tables sideways."
+    ],
+    "donts": [
+      "Don't use vermilion for buttons, links, selection, focus or emphasis.",
+      "Don't wrap content in cards or add drop shadows.",
+      "Don't use monospace for prose.",
+      "Don't write \"written by a human\", \"AI caused\" or \"X% AI-written\".",
+      "Don't rank or name individual developers anywhere.",
+      "Don't add motion beyond the finding reveal without a reason the user can name."
+    ]
+  }
+}
