@@ -1,0 +1,225 @@
+{
+  "layouts": [
+    {
+      "finding_id": "fixture-wide/cheap_loop/M:accounts|M:orders",
+      "positions": [
+        {
+          "node_id": "M:orders",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:accounts",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/broken_rule/M:storage|M:web",
+      "positions": [
+        {
+          "node_id": "M:web",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:storage",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/cheap_loop/M:billing|M:storage",
+      "positions": [
+        {
+          "node_id": "M:billing",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:storage",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/foundation_on_features/M:core|M:notify",
+      "positions": [
+        {
+          "node_id": "M:notify",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:core",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/broken_rule/M:admin|M:storage",
+      "positions": [
+        {
+          "node_id": "M:admin",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:storage",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/cheap_loop/M:catalog|M:search",
+      "positions": [
+        {
+          "node_id": "M:search",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:catalog",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/shaky_foundation/F:core/Config.src",
+      "positions": [
+        {
+          "node_id": "M:orders",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:billing",
+          "x": 138.6,
+          "y": 80.0
+        },
+        {
+          "node_id": "M:core",
+          "x": -138.6,
+          "y": 80.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/overloaded_class/F:orders/OrderService.src#OrderService",
+      "positions": [
+        {
+          "node_id": "M:orders",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:accounts",
+          "x": 113.1,
+          "y": -113.1
+        },
+        {
+          "node_id": "M:catalog",
+          "x": 160.0,
+          "y": 0.0
+        },
+        {
+          "node_id": "M:billing",
+          "x": 113.1,
+          "y": 113.1
+        },
+        {
+          "node_id": "M:shipping",
+          "x": 0.0,
+          "y": 160.0
+        },
+        {
+          "node_id": "M:notify",
+          "x": -113.1,
+          "y": 113.1
+        },
+        {
+          "node_id": "M:storage",
+          "x": -160.0,
+          "y": 0.0
+        },
+        {
+          "node_id": "M:core",
+          "x": -113.1,
+          "y": -113.1
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/hidden_partners/F:billing/PriceRules.src|F:checkout/CartTotals.src",
+      "positions": [
+        {
+          "node_id": "M:checkout",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:billing",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/overloaded_class/F:billing/Invoice.src#Invoice",
+      "positions": [
+        {
+          "node_id": "M:billing",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:notify",
+          "x": 160.0,
+          "y": 0.0
+        },
+        {
+          "node_id": "M:storage",
+          "x": 0.0,
+          "y": 160.0
+        },
+        {
+          "node_id": "M:core",
+          "x": -160.0,
+          "y": 0.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture-wide/large_complex_changed/F:search/QueryParser.src",
+      "positions": [
+        {
+          "node_id": "M:search",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:catalog",
+          "x": 160.0,
+          "y": 0.0
+        },
+        {
+          "node_id": "M:storage",
+          "x": 0.0,
+          "y": 160.0
+        },
+        {
+          "node_id": "M:core",
+          "x": -160.0,
+          "y": 0.0
+        }
+      ]
+    }
+  ],
+  "schema": "codexray.layouts/1"
+}

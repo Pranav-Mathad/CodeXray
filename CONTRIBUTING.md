@@ -10,13 +10,13 @@ Pick a lane and put your name in the Owner column in your first pull request.
 
 | Lane | Owner | You write | Spec | Reads | Start without waiting by |
 |---|---|---|---|---|---|
-| repository | | `src/codexray/repository/`, `core/schema/01_repository.sql`, `settings/repository.yaml` | §5 | a Git repository | the `tiny_repo` test fixture |
-| parse | | `src/codexray/parse/`, `core/schema/02_parse.sql`, `settings/parse.yaml`, `settings/grammars.yaml` | §6 | `snapshot_files`, file contents | reading files from `tiny_repo` with `git ls-tree` and `git cat-file` |
-| model | | `src/codexray/model/`, `core/schema/03_model.sql`, `settings/model.yaml` | §7 | `links`, `snapshot_files`, `path_map` | inserting a few rows into an in-memory database (`db.connect(":memory:")`) |
-| analyze | | `src/codexray/analyze/`, the measured-habit and built-in parts of `src/codexray/decisions/`, `core/schema/05_analyze.sql`, `settings/analyze.yaml` | §9, §12 | `nodes`, `edges`, history tables | inserting a small map by hand |
-| judge | | `src/codexray/judge/`, job A in `src/codexray/decisions/`, `settings/judge.yaml` | §8 | `candidate_findings`, the map | the findings in `web/public/bundles/fixture/findings.json` |
-| report | | `src/codexray/report/`, `src/codexray/check/`, `settings/report.yaml` | §11 | `candidate_findings`, `decision_checks`, `judgements/` | inserting candidate findings by hand |
-| web | | `web/` | §10 | the web bundle | the synthetic bundle in `web/public/bundles/fixture/` |
+| repository | Pranav, Aryan | `src/codexray/repository/`, `core/schema/01_repository.sql`, `settings/repository.yaml` | §5 | a Git repository | the `tiny_repo` test fixture |
+| parse | Pranav | `src/codexray/parse/`, `core/schema/02_parse.sql`, `settings/parse.yaml`, `settings/grammars.yaml` | §6 | `snapshot_files`, file contents | reading files from `tiny_repo` with `git ls-tree` and `git cat-file` |
+| model | Pranav | `src/codexray/model/`, `core/schema/03_model.sql`, `settings/model.yaml` | §7 | `links`, `snapshot_files`, `path_map` | inserting a few rows into an in-memory database (`db.connect(":memory:")`) |
+| analyze | Pranav, Aryan | `src/codexray/analyze/`, the measured-habit and built-in parts of `src/codexray/decisions/`, `core/schema/05_analyze.sql`, `settings/analyze.yaml` | §9, §12 | `nodes`, `edges`, history tables | inserting a small map by hand |
+| judge | Pranav, Aryan | `src/codexray/judge/`, job A in `src/codexray/decisions/`, `settings/judge.yaml` | §8 | `candidate_findings`, the map | the findings in `web/public/bundles/fixture/findings.json` |
+| report | Pranav, Aryan | `src/codexray/report/`, `src/codexray/check/`, `settings/report.yaml` | §11 | `candidate_findings`, `decision_checks`, `judgements/` | inserting candidate findings by hand |
+| web | Viraj, Pranav | `web/` | §10 | the web bundle | the synthetic bundle in `web/public/bundles/fixture/` |
 
 Each package's `__init__.py` is that lane's brief: what it reads, what it writes, when it
 is done, and which probe or starter kit to begin from. The order in which the product
@@ -87,10 +87,11 @@ These were needed to make the pieces fit. Each is open to change by the lanes it
 
 1. **Finding the run.** `codexray ingest` records the run in `runs/<repo_id>/CURRENT`;
    later commands take `--repo <id>` and read it.
-2. **`params_hash` and the rules file.** The spec puts the rules file into `params_hash`,
-   but the rules are written after ingest. As specified, reviewing a rule moves the run to
-   a new folder and earlier stages run again. The repository and analyze lanes should
-   agree whether that is intended or whether the rules get their own hash.
+2. **`params_hash` and the rules file.** Rules are written after ingest, so `params_hash`
+   covers only the git flags, tool and grammar versions and settings, and reviewing a rule
+   does not move the run. The rules file has its own `rules_hash`
+   (`runs.compute_rules_hash`), recorded in the manifest and part of the cache key of
+   anything that depends on rules. Recorded in spec.md §4.3.
 3. **Repo ids** are short lower-case names (`artemis`), set in `repos.yaml` or with
    `ingest --id`; the full name (`ls1intum/Artemis`) is the `repo` field in records.
 4. **Timestamps** are stored as UTC without a zone, so they print the same everywhere.

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "de47c324b68739b223f178c6b0b9539ad8528cff",
+  "language": "markdown",
+  "path": "docs/decisions/0004-admin-storage-via-api.md",
+  "schema": "codexray.code/1",
+  "text": "# 0004 Admin code reaches storage only through api\n\nSynthetic fixture document. Not from any real repository.\n\n## Context\n\nAdmin screens read and change stored records.\nReading storage directly skips the checks in api.\n\n## Decision\n\nAdmin code calls api for every stored record.\napi is the only door into storage for admin.\n\n## Consequences\nAdmin code must not import storage directly.\nSynthetic text, line 17.\nSynthetic text, line 18.\nSynthetic text, line 19.\nSynthetic text, line 20.\nSynthetic text, line 21.\nSynthetic text, line 22.\nSynthetic text, line 23.\nSynthetic text, line 24.\n"
+}

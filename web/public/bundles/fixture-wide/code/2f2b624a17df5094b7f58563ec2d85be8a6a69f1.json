@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2f2b624a17df5094b7f58563ec2d85be8a6a69f1",
+  "language": null,
+  "path": "orders/OrderStatus.src",
+  "schema": "codexray.code/1",
+  "text": "enum OrderStatus {\n    // Synthetic fixture file. Not from any real repository.\n    value_1: Code\n    value_2: Code\n    value_3: Code\n    value_4: Code\n    value_5: Code\n    value_6: Code\n    value_7: Code\n    value_8: Code\n    value_9: Code\n}\n    return value\n}\n\nfn part_16() {\n    let value = read(17)\n    return value\n}\n\nfn part_21() {\n    let value = read(22)\n    return value\n}\n\nfn part_26() {\n    let value = read(27)\n    return value\n}\n\n"
+}

@@ -1,0 +1,1570 @@
+{
+  "findings": [
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": "fixture-wide/acyclic-modules",
+      "evidence": [
+        {
+          "blob_sha": "bef8cf7bf7aba25719a4de1582dc4aaff7f87bb3",
+          "commits": [],
+          "end_line": 4,
+          "id": "E12",
+          "kind": "lines",
+          "path": "accounts/Profile.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        },
+        {
+          "blob_sha": "51ec8a6d22e2a95f465bb72d30d3472502d705b8",
+          "commits": [],
+          "end_line": 3,
+          "id": "E13",
+          "kind": "lines",
+          "path": "accounts/Session.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "2f2b624a17df5094b7f58563ec2d85be8a6a69f1",
+          "commits": [],
+          "end_line": 12,
+          "id": "E14",
+          "kind": "lines",
+          "path": "orders/OrderStatus.src",
+          "repo": "example/fixture-wide",
+          "role": "imported declaration",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 1
+        }
+      ],
+      "facts": [
+        {
+          "key": "weak_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 2
+        },
+        {
+          "key": "strong_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 30
+        },
+        {
+          "key": "direct_users",
+          "source": "stage3.edges",
+          "unit": "files",
+          "value": 9
+        }
+      ],
+      "id": "fixture-wide/cheap_loop/M:accounts|M:orders",
+      "judgement": {
+        "cache_key": null,
+        "citations": [
+          {
+            "end_line": 4,
+            "evidence_id": "E12",
+            "start_line": 4
+          },
+          {
+            "end_line": 3,
+            "evidence_id": "E13",
+            "start_line": 3
+          }
+        ],
+        "claim": "`accounts` has 2 link(s) into `orders` (accounts/Profile.src:4), while `orders` uses `accounts` 30 times. `accounts` is used by 9 files, so the loop couples them. Moving `OrderStatus` removes the link.",
+        "confidence": "medium",
+        "facts_used": [
+          "weak_links",
+          "strong_links",
+          "direct_users"
+        ],
+        "finding_id": "fixture-wide/cheap_loop/M:accounts|M:orders",
+        "fix": {
+          "action": "move_symbol",
+          "from": "M:orders",
+          "symbol": "OrderStatus",
+          "text": "Moving `OrderStatus` removes the link.",
+          "to": "M:accounts"
+        },
+        "model": null,
+        "prompt_version": null,
+        "status": "template",
+        "verdict": "misplaced_type",
+        "votes": []
+      },
+      "link_quality": {
+        "how": "import-path",
+        "measured_agreement": 0.97
+      },
+      "origin": {
+        "lines_after_2025_03": 0.5,
+        "lines_ai_marked": 0.25,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.9,
+        "P": 0.9,
+        "R": 0.8,
+        "S": 1.0,
+        "ease": 1.0,
+        "rank": 1,
+        "score": 0.81
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [
+          {
+            "after": 0,
+            "before": 2,
+            "dst": "M:orders",
+            "src": "M:accounts"
+          }
+        ],
+        "links_added": 0,
+        "links_removed": 2,
+        "loops_after": 3,
+        "loops_before": 4,
+        "new_exceptions": [],
+        "simulated": true,
+        "target_link_removed": true
+      },
+      "summary": "`accounts` has 2 link(s) into `orders` (accounts/Profile.src:4), while `orders` uses `accounts` 30 times. `accounts` is used by 9 files, so the loop couples them. Moving `OrderStatus` removes the link.",
+      "targets": [
+        {
+          "node_id": "M:accounts",
+          "role": "source"
+        },
+        {
+          "node_id": "M:orders",
+          "role": "target"
+        }
+      ],
+      "title": "accounts uses orders through 2 link(s); orders uses accounts 30 times",
+      "trend": {
+        "first_seen": "2025-03-01",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 0.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 1.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 2.0
+          }
+        ],
+        "status": "worse"
+      },
+      "type": "cheap_loop"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": "fixture-wide/web-not-storage",
+      "evidence": [
+        {
+          "blob_sha": "37aff68150ee14960f82a96068ea1521a6d08890",
+          "commits": [],
+          "end_line": 4,
+          "id": "E1",
+          "kind": "lines",
+          "path": "web/Home.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        },
+        {
+          "blob_sha": "2bd6170700c0e1bd34af221e3c41ce7f1d119c0c",
+          "commits": [],
+          "end_line": 5,
+          "id": "E2",
+          "kind": "lines",
+          "path": "web/Cart.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        },
+        {
+          "blob_sha": "b66eb26ea5d407cc6a95477940408c9608d3e39c",
+          "commits": [],
+          "end_line": 3,
+          "id": "E3",
+          "kind": "lines",
+          "path": "web/Profile.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "e127ebb41ed0e8fd6be64ab6b6d2ee0c8685a297",
+          "commits": [],
+          "end_line": 14,
+          "id": "E4",
+          "kind": "lines",
+          "path": "build/rules.cfg",
+          "repo": "example/fixture-wide",
+          "role": "rule source",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 10
+        }
+      ],
+      "facts": [
+        {
+          "key": "violating_links",
+          "source": "stage5.decisions",
+          "unit": "links",
+          "value": 3
+        },
+        {
+          "key": "files",
+          "source": "stage5.decisions",
+          "unit": "files",
+          "value": 3
+        }
+      ],
+      "id": "fixture-wide/broken_rule/M:storage|M:web",
+      "judgement": {
+        "cache_key": "5b17490c2977aa329aa2639377afa3a422a8c2d7d24eb9ea6d244dade45f02df",
+        "citations": [
+          {
+            "end_line": 4,
+            "evidence_id": "E1",
+            "start_line": 4
+          }
+        ],
+        "claim": "Synthetic stand-in for a checked claim: `web` reads stored records directly (web/Home.view:4) because `api` offers no call that returns them.",
+        "confidence": "medium",
+        "facts_used": [
+          "violating_links"
+        ],
+        "finding_id": "fixture-wide/broken_rule/M:storage|M:web",
+        "fix": {
+          "action": "route_through_api",
+          "from": "M:web",
+          "symbol": null,
+          "text": "Add a records call to `api` and use it from `web`.",
+          "to": "M:api"
+        },
+        "model": "synthetic-model",
+        "prompt_version": "synthetic-b-1",
+        "status": "ai",
+        "verdict": "missing_api",
+        "votes": [
+          "missing_api",
+          "missing_api",
+          "missing_api"
+        ]
+      },
+      "link_quality": {
+        "how": "import-path",
+        "measured_agreement": 0.97
+      },
+      "origin": {
+        "lines_after_2025_03": 1.0,
+        "lines_ai_marked": 0.33,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 1.0,
+        "P": 0.8,
+        "R": 0.7,
+        "S": 0.9,
+        "ease": 1.0,
+        "rank": 2,
+        "score": 0.8
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [
+          {
+            "after": 0,
+            "before": 3,
+            "dst": "M:storage",
+            "src": "M:web"
+          }
+        ],
+        "links_added": 0,
+        "links_removed": 3,
+        "loops_after": 4,
+        "loops_before": 4,
+        "new_exceptions": [],
+        "simulated": true,
+        "target_link_removed": true
+      },
+      "summary": "`web` uses `storage` in 3 place(s) (web/Home.view:4), which the decision \"Web code does not use storage directly.\" does not allow. The decision comes from build/rules.cfg, lines 10–14.",
+      "targets": [
+        {
+          "node_id": "M:web",
+          "role": "source"
+        },
+        {
+          "node_id": "M:storage",
+          "role": "target"
+        }
+      ],
+      "title": "web uses storage in 3 places, which an enforced build rule forbids",
+      "trend": {
+        "first_seen": "2026-11-27",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 0.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 0.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 3.0
+          }
+        ],
+        "status": "new_since_2025_03"
+      },
+      "type": "broken_rule"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": "fixture-wide/acyclic-modules",
+      "evidence": [
+        {
+          "blob_sha": "bec751272183f9a52e216b983d88fd4760cbd318",
+          "commits": [],
+          "end_line": 3,
+          "id": "E10",
+          "kind": "lines",
+          "path": "storage/Ledger.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "2c968b22aa03d9de34756f82c477bccc6f2e3e72",
+          "commits": [],
+          "end_line": 14,
+          "id": "E11",
+          "kind": "lines",
+          "path": "billing/CurrencyCode.src",
+          "repo": "example/fixture-wide",
+          "role": "imported declaration",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 1
+        }
+      ],
+      "facts": [
+        {
+          "key": "weak_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 1
+        },
+        {
+          "key": "strong_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 20
+        },
+        {
+          "key": "direct_users",
+          "source": "stage3.edges",
+          "unit": "files",
+          "value": 4
+        }
+      ],
+      "id": "fixture-wide/cheap_loop/M:billing|M:storage",
+      "judgement": {
+        "cache_key": null,
+        "citations": [
+          {
+            "end_line": 3,
+            "evidence_id": "E10",
+            "start_line": 3
+          }
+        ],
+        "claim": "`storage` has 1 link(s) into `billing` (storage/Ledger.src:3), while `billing` uses `storage` 20 times. `storage` is used by 4 files, so the loop couples them. Moving `CurrencyCode` removes the link.",
+        "confidence": "medium",
+        "facts_used": [
+          "weak_links",
+          "strong_links",
+          "direct_users"
+        ],
+        "finding_id": "fixture-wide/cheap_loop/M:billing|M:storage",
+        "fix": {
+          "action": "move_symbol",
+          "from": "M:billing",
+          "symbol": "CurrencyCode",
+          "text": "Moving `CurrencyCode` removes the link.",
+          "to": "M:storage"
+        },
+        "model": null,
+        "prompt_version": null,
+        "status": "template",
+        "verdict": "misplaced_type",
+        "votes": []
+      },
+      "link_quality": {
+        "how": "import-path",
+        "measured_agreement": 0.97
+      },
+      "origin": {
+        "lines_after_2025_03": 1.0,
+        "lines_ai_marked": 0.0,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.9,
+        "P": 0.6,
+        "R": 0.9,
+        "S": 0.8,
+        "ease": 1.0,
+        "rank": 3,
+        "score": 0.72
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [
+          {
+            "after": 0,
+            "before": 1,
+            "dst": "M:billing",
+            "src": "M:storage"
+          }
+        ],
+        "links_added": 0,
+        "links_removed": 1,
+        "loops_after": 3,
+        "loops_before": 4,
+        "new_exceptions": [],
+        "simulated": true,
+        "target_link_removed": true
+      },
+      "summary": "`storage` has 1 link(s) into `billing` (storage/Ledger.src:3), while `billing` uses `storage` 20 times. `storage` is used by 4 files, so the loop couples them. Moving `CurrencyCode` removes the link.",
+      "targets": [
+        {
+          "node_id": "M:storage",
+          "role": "source"
+        },
+        {
+          "node_id": "M:billing",
+          "role": "target"
+        }
+      ],
+      "title": "storage uses billing through 1 link(s); billing uses storage 20 times",
+      "trend": {
+        "first_seen": "2026-11-27",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 0.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 0.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 1.0
+          }
+        ],
+        "status": "new_since_2025_03"
+      },
+      "type": "cheap_loop"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": "fixture-wide/acyclic-modules",
+      "evidence": [
+        {
+          "blob_sha": "e72a89e676ac326a00060b7e2a092593eb3bfde3",
+          "commits": [],
+          "end_line": 4,
+          "id": "E17",
+          "kind": "lines",
+          "path": "core/Events.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "4311bdbeea72b91de5d703f1f6bcb1226fe08444",
+          "commits": [],
+          "end_line": 5,
+          "id": "E18",
+          "kind": "lines",
+          "path": "core/Startup.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        },
+        {
+          "blob_sha": "8b6f1e8f2eaf8cdc64939a405eaa09a100902d04",
+          "commits": [],
+          "end_line": 4,
+          "id": "E19",
+          "kind": "lines",
+          "path": "core/Errors.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        }
+      ],
+      "facts": [
+        {
+          "key": "instability",
+          "source": "stage3.edges",
+          "unit": null,
+          "value": 0.02
+        },
+        {
+          "key": "user_modules",
+          "source": "stage3.edges",
+          "unit": "modules",
+          "value": 13
+        },
+        {
+          "key": "feature_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 4
+        }
+      ],
+      "id": "fixture-wide/foundation_on_features/M:core|M:notify",
+      "judgement": {
+        "cache_key": "9794d804da4384287d6780ea52309123d8d62ab8e06275fbe5079f29514fd266",
+        "citations": [
+          {
+            "end_line": 5,
+            "evidence_id": "E18",
+            "start_line": 5
+          }
+        ],
+        "claim": "Synthetic stand-in for a checked claim: `core` starts the notify channels at start-up (core/Startup.src:5), which may be deliberate wiring.",
+        "confidence": "low",
+        "facts_used": [
+          "feature_links"
+        ],
+        "finding_id": "fixture-wide/foundation_on_features/M:core|M:notify",
+        "fix": {
+          "action": "invert_dependency",
+          "from": "M:core",
+          "symbol": null,
+          "text": "Let `notify` register itself with `core` instead.",
+          "to": "M:notify"
+        },
+        "model": "synthetic-model",
+        "prompt_version": "synthetic-b-1",
+        "status": "ai",
+        "verdict": "legitimate_wiring",
+        "votes": [
+          "legitimate_wiring",
+          "legitimate_wiring",
+          "missing_api"
+        ]
+      },
+      "link_quality": {
+        "how": "import-path",
+        "measured_agreement": 0.97
+      },
+      "origin": {
+        "lines_after_2025_03": 1.0,
+        "lines_ai_marked": 0.5,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.9,
+        "P": 0.7,
+        "R": 1.0,
+        "S": 1.0,
+        "ease": 0.8,
+        "rank": 4,
+        "score": 0.68
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [
+          {
+            "after": 0,
+            "before": 4,
+            "dst": "M:notify",
+            "src": "M:core"
+          }
+        ],
+        "links_added": 0,
+        "links_removed": 4,
+        "loops_after": 3,
+        "loops_before": 4,
+        "new_exceptions": [],
+        "simulated": true,
+        "target_link_removed": true
+      },
+      "summary": "`core` is used by 13 of 14 modules and has instability 0.02, yet it uses the feature module `notify` through 4 link(s) (core/Events.src:3).",
+      "targets": [
+        {
+          "node_id": "M:core",
+          "role": "source"
+        },
+        {
+          "node_id": "M:notify",
+          "role": "target"
+        }
+      ],
+      "title": "core is used by 13 modules and uses the feature module notify through 4 links",
+      "trend": {
+        "first_seen": "2026-11-27",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 0.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 0.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 4.0
+          }
+        ],
+        "status": "new_since_2025_03"
+      },
+      "type": "foundation_on_features"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": "fixture-wide/admin-storage-via-api",
+      "evidence": [
+        {
+          "blob_sha": "5cd38ffb2a9da4ffcd310065ba9544e7ce349373",
+          "commits": [],
+          "end_line": 6,
+          "id": "E5",
+          "kind": "lines",
+          "path": "admin/UserAdmin.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 6
+        },
+        {
+          "blob_sha": "5cd38ffb2a9da4ffcd310065ba9544e7ce349373",
+          "commits": [],
+          "end_line": 7,
+          "id": "E6",
+          "kind": "lines",
+          "path": "admin/UserAdmin.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 7
+        },
+        {
+          "blob_sha": "26acf6ef7e6f3a6bac1c98eb3e55a7ba0d2c043f",
+          "commits": [],
+          "end_line": 5,
+          "id": "E7",
+          "kind": "lines",
+          "path": "admin/AuditLog.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        },
+        {
+          "blob_sha": "c9cd1012a1aaaeefba9ddd759da506079e08a432",
+          "commits": [],
+          "end_line": 4,
+          "id": "E8",
+          "kind": "lines",
+          "path": "admin/Export.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        },
+        {
+          "blob_sha": "de47c324b68739b223f178c6b0b9539ad8528cff",
+          "commits": [],
+          "end_line": 16,
+          "id": "E9",
+          "kind": "lines",
+          "path": "docs/decisions/0004-admin-storage-via-api.md",
+          "repo": "example/fixture-wide",
+          "role": "rule source",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 1
+        }
+      ],
+      "facts": [
+        {
+          "key": "violating_links",
+          "source": "stage5.decisions",
+          "unit": "links",
+          "value": 4
+        },
+        {
+          "key": "files",
+          "source": "stage5.decisions",
+          "unit": "files",
+          "value": 3
+        }
+      ],
+      "id": "fixture-wide/broken_rule/M:admin|M:storage",
+      "judgement": null,
+      "link_quality": {
+        "how": "import-path",
+        "measured_agreement": 0.97
+      },
+      "origin": {
+        "lines_after_2025_03": 0.75,
+        "lines_ai_marked": 0.0,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.9,
+        "P": 0.5,
+        "R": 0.6,
+        "S": 1.0,
+        "ease": 0.8,
+        "rank": 5,
+        "score": 0.53
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [
+          {
+            "after": 18,
+            "before": 14,
+            "dst": "M:api",
+            "src": "M:admin"
+          },
+          {
+            "after": 0,
+            "before": 4,
+            "dst": "M:storage",
+            "src": "M:admin"
+          }
+        ],
+        "links_added": 4,
+        "links_removed": 4,
+        "loops_after": 4,
+        "loops_before": 4,
+        "new_exceptions": [],
+        "simulated": true,
+        "target_link_removed": true
+      },
+      "summary": "`admin` uses `storage` in 4 place(s) (admin/UserAdmin.src:6), which the decision \"Admin code reaches storage only through api.\" does not allow. The decision comes from docs/decisions/0004-admin-storage-via-api.md, lines 1–16.",
+      "targets": [
+        {
+          "node_id": "M:admin",
+          "role": "source"
+        },
+        {
+          "node_id": "M:storage",
+          "role": "target"
+        }
+      ],
+      "title": "admin reaches storage directly in 4 places instead of through api",
+      "trend": {
+        "first_seen": "2024-12-01",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 1.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 1.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 4.0
+          }
+        ],
+        "status": "worse"
+      },
+      "type": "broken_rule"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": "fixture-wide/acyclic-modules",
+      "evidence": [
+        {
+          "blob_sha": "c75cd271becf5753b9c4ce6be95f28b148f074d5",
+          "commits": [],
+          "end_line": 3,
+          "id": "E15",
+          "kind": "lines",
+          "path": "catalog/Listing.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "213a766097e36b4bd2bc6cbf06aad94a280b1e8c",
+          "commits": [],
+          "end_line": 10,
+          "id": "E16",
+          "kind": "lines",
+          "path": "search/SortKey.src",
+          "repo": "example/fixture-wide",
+          "role": "imported declaration",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 1
+        }
+      ],
+      "facts": [
+        {
+          "key": "weak_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 1
+        },
+        {
+          "key": "strong_links",
+          "source": "stage3.edges",
+          "unit": "links",
+          "value": 16
+        },
+        {
+          "key": "direct_users",
+          "source": "stage3.edges",
+          "unit": "files",
+          "value": 2
+        }
+      ],
+      "id": "fixture-wide/cheap_loop/M:catalog|M:search",
+      "judgement": {
+        "cache_key": null,
+        "citations": [
+          {
+            "end_line": 3,
+            "evidence_id": "E15",
+            "start_line": 3
+          }
+        ],
+        "claim": "`catalog` has 1 link(s) into `search` (catalog/Listing.src:3), while `search` uses `catalog` 16 times. `catalog` is used by 2 files, so the loop couples them. Moving `SortKey` removes the link.",
+        "confidence": "medium",
+        "facts_used": [
+          "weak_links",
+          "strong_links",
+          "direct_users"
+        ],
+        "finding_id": "fixture-wide/cheap_loop/M:catalog|M:search",
+        "fix": {
+          "action": "move_symbol",
+          "from": "M:search",
+          "symbol": "SortKey",
+          "text": "Moving `SortKey` removes the link.",
+          "to": "M:catalog"
+        },
+        "model": null,
+        "prompt_version": null,
+        "status": "template",
+        "verdict": "misplaced_type",
+        "votes": []
+      },
+      "link_quality": {
+        "how": "import-path",
+        "measured_agreement": 0.97
+      },
+      "origin": {
+        "lines_after_2025_03": 0.0,
+        "lines_ai_marked": 0.0,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.9,
+        "P": 0.4,
+        "R": 0.5,
+        "S": 0.6,
+        "ease": 1.0,
+        "rank": 6,
+        "score": 0.47
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [
+          {
+            "after": 0,
+            "before": 1,
+            "dst": "M:search",
+            "src": "M:catalog"
+          }
+        ],
+        "links_added": 0,
+        "links_removed": 1,
+        "loops_after": 3,
+        "loops_before": 4,
+        "new_exceptions": [],
+        "simulated": true,
+        "target_link_removed": true
+      },
+      "summary": "`catalog` has 1 link(s) into `search` (catalog/Listing.src:3), while `search` uses `catalog` 16 times. `catalog` is used by 2 files, so the loop couples them. Moving `SortKey` removes the link.",
+      "targets": [
+        {
+          "node_id": "M:catalog",
+          "role": "source"
+        },
+        {
+          "node_id": "M:search",
+          "role": "target"
+        }
+      ],
+      "title": "catalog uses search through 1 link(s); search uses catalog 16 times",
+      "trend": {
+        "first_seen": "2024-12-01",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 1.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 1.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 1.0
+          }
+        ],
+        "status": "unchanged"
+      },
+      "type": "cheap_loop"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": null,
+      "evidence": [
+        {
+          "blob_sha": "f0f8b0a495659d526589d88b20f47573726a42f7",
+          "commits": [],
+          "end_line": 3,
+          "id": "E20",
+          "kind": "lines",
+          "path": "orders/OrderService.src",
+          "repo": "example/fixture-wide",
+          "role": "direct user",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "3959333a9789c7ef8927d64f284ad46c4dc4fc25",
+          "commits": [],
+          "end_line": 3,
+          "id": "E21",
+          "kind": "lines",
+          "path": "billing/Invoice.src",
+          "repo": "example/fixture-wide",
+          "role": "direct user",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": null,
+          "commits": [
+            "14039ddea46d829e3c3674decbd7c556310df5c5",
+            "ccc188866005899f9959d52229b445da200edffa",
+            "05d679b1118f286f10ba02f9bacfc5aeb9b61487",
+            "de2482f039c832f774dc58f8b673b473abae6a88",
+            "73b275e5a53b24281478f8c20dc4108abda5f48a"
+          ],
+          "end_line": null,
+          "id": "E22",
+          "kind": "commits",
+          "path": null,
+          "repo": "example/fixture-wide",
+          "role": "changes",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": null
+        }
+      ],
+      "facts": [
+        {
+          "key": "direct_users",
+          "source": "stage3.edges",
+          "unit": "files",
+          "value": 31
+        },
+        {
+          "key": "changes_12m",
+          "source": "stage1.history",
+          "unit": "changes",
+          "value": 46
+        }
+      ],
+      "id": "fixture-wide/shaky_foundation/F:core/Config.src",
+      "judgement": null,
+      "link_quality": null,
+      "origin": {
+        "lines_after_2025_03": 0.6,
+        "lines_ai_marked": 0.1,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.8,
+        "P": 1.0,
+        "R": 1.0,
+        "S": 0.9,
+        "ease": 0.6,
+        "rank": 7,
+        "score": 0.46
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [],
+        "links_added": 0,
+        "links_removed": 0,
+        "loops_after": null,
+        "loops_before": null,
+        "new_exceptions": [],
+        "simulated": false,
+        "target_link_removed": false
+      },
+      "summary": "`core/Config.src` is used directly by 31 files and changed 46 times in the last 12 months.",
+      "targets": [
+        {
+          "node_id": "F:core/Config.src",
+          "role": "file"
+        }
+      ],
+      "title": "core/Config.src is used by 31 files and changed 46 times in 12 months",
+      "trend": {
+        "first_seen": "2024-12-01",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 30.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 34.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 46.0
+          }
+        ],
+        "status": "worse"
+      },
+      "type": "shaky_foundation"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": null,
+      "evidence": [
+        {
+          "blob_sha": "f0f8b0a495659d526589d88b20f47573726a42f7",
+          "commits": [],
+          "end_line": 720,
+          "id": "E26",
+          "kind": "lines",
+          "path": "orders/OrderService.src",
+          "repo": "example/fixture-wide",
+          "role": "class outline",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        }
+      ],
+      "facts": [
+        {
+          "key": "lines",
+          "source": "stage2.definitions",
+          "unit": "lines",
+          "value": 716
+        },
+        {
+          "key": "dependencies",
+          "source": "stage3.edges",
+          "unit": "classes",
+          "value": 31
+        },
+        {
+          "key": "direct_users",
+          "source": "stage3.edges",
+          "unit": "files",
+          "value": 22
+        }
+      ],
+      "id": "fixture-wide/overloaded_class/F:orders/OrderService.src#OrderService",
+      "judgement": null,
+      "link_quality": null,
+      "origin": {
+        "lines_after_2025_03": 0.15,
+        "lines_ai_marked": 0.04,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.8,
+        "P": 0.9,
+        "R": 0.9,
+        "S": 1.0,
+        "ease": 0.6,
+        "rank": 8,
+        "score": 0.45
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [],
+        "links_added": 0,
+        "links_removed": 0,
+        "loops_after": null,
+        "loops_before": null,
+        "new_exceptions": [],
+        "simulated": false,
+        "target_link_removed": false
+      },
+      "summary": "`OrderService` has 716 lines, depends on 31 project classes and is used by 22 files. Its longest functions are `submit` (lines 60–170), `reprice` (lines 250–340) and `cancel` (lines 500–575).",
+      "targets": [
+        {
+          "node_id": "F:orders/OrderService.src#OrderService",
+          "role": "class"
+        }
+      ],
+      "title": "OrderService has 716 lines, depends on 31 project classes and is used by 22 files",
+      "trend": {
+        "first_seen": "2024-12-01",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 610.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 650.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 716.0
+          }
+        ],
+        "status": "worse"
+      },
+      "type": "overloaded_class"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": null,
+      "evidence": [
+        {
+          "blob_sha": "cd19ed549d017ddabc3206c320e8250425e9454b",
+          "commits": [],
+          "end_line": 90,
+          "id": "E23",
+          "kind": "lines",
+          "path": "checkout/CartTotals.src",
+          "repo": "example/fixture-wide",
+          "role": "partner file",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 30
+        },
+        {
+          "blob_sha": "05e45f12918bbb9686dc9137ce40e5ef551f49ee",
+          "commits": [],
+          "end_line": 75,
+          "id": "E24",
+          "kind": "lines",
+          "path": "billing/PriceRules.src",
+          "repo": "example/fixture-wide",
+          "role": "partner file",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 20
+        },
+        {
+          "blob_sha": null,
+          "commits": [
+            "e6c16bdef0c45670256bb92c474b060e3793b32b",
+            "27dfd38f35e34017560478208f690d5a2329aab6",
+            "1e3dd63b0458e6b8f3d8fd4de0db317772adc804",
+            "18be155d29a40f817fec8345804f0dfa92ca8b60",
+            "e772c019144c91d0f6e0051ee4caf10599652dce",
+            "5e4803d734f8e7c3d5338a205fd7167a9a43f9a8",
+            "beb7a875a5029300dc67d06177774fedd5bfbb9f"
+          ],
+          "end_line": null,
+          "id": "E25",
+          "kind": "commits",
+          "path": null,
+          "repo": "example/fixture-wide",
+          "role": "shared commits",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": null
+        }
+      ],
+      "facts": [
+        {
+          "key": "shared_commits",
+          "source": "stage1.history",
+          "unit": "commits",
+          "value": 7
+        },
+        {
+          "key": "shared_share",
+          "source": "stage1.history",
+          "unit": null,
+          "value": 0.41
+        }
+      ],
+      "id": "fixture-wide/hidden_partners/F:billing/PriceRules.src|F:checkout/CartTotals.src",
+      "judgement": null,
+      "link_quality": null,
+      "origin": {
+        "lines_after_2025_03": 0.4,
+        "lines_ai_marked": 0.0,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.8,
+        "P": 0.8,
+        "R": 0.4,
+        "S": 0.7,
+        "ease": 0.8,
+        "rank": 9,
+        "score": 0.38
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [],
+        "links_added": 0,
+        "links_removed": 0,
+        "loops_after": null,
+        "loops_before": null,
+        "new_exceptions": [],
+        "simulated": false,
+        "target_link_removed": false
+      },
+      "summary": "`checkout/CartTotals.src` and `billing/PriceRules.src` changed together in 7 commits, 41% of their changes over 24 months, with no link between them.",
+      "targets": [
+        {
+          "node_id": "F:checkout/CartTotals.src",
+          "role": "partner"
+        },
+        {
+          "node_id": "F:billing/PriceRules.src",
+          "role": "partner"
+        }
+      ],
+      "title": "checkout/CartTotals.src and billing/PriceRules.src changed together in 7 commits with no link between them",
+      "trend": {
+        "first_seen": "2024-12-01",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 9.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 8.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 7.0
+          }
+        ],
+        "status": "better"
+      },
+      "type": "hidden_partners"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": null,
+      "evidence": [
+        {
+          "blob_sha": "3959333a9789c7ef8927d64f284ad46c4dc4fc25",
+          "commits": [],
+          "end_line": 560,
+          "id": "E27",
+          "kind": "lines",
+          "path": "billing/Invoice.src",
+          "repo": "example/fixture-wide",
+          "role": "class outline",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        }
+      ],
+      "facts": [
+        {
+          "key": "lines",
+          "source": "stage2.definitions",
+          "unit": "lines",
+          "value": 556
+        },
+        {
+          "key": "dependencies",
+          "source": "stage3.edges",
+          "unit": "classes",
+          "value": 24
+        },
+        {
+          "key": "direct_users",
+          "source": "stage3.edges",
+          "unit": "files",
+          "value": 12
+        }
+      ],
+      "id": "fixture-wide/overloaded_class/F:billing/Invoice.src#Invoice",
+      "judgement": null,
+      "link_quality": null,
+      "origin": {
+        "lines_after_2025_03": 0.0,
+        "lines_ai_marked": 0.0,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.8,
+        "P": 0.5,
+        "R": 0.6,
+        "S": 0.5,
+        "ease": 0.6,
+        "rank": 10,
+        "score": 0.26
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [],
+        "links_added": 0,
+        "links_removed": 0,
+        "loops_after": null,
+        "loops_before": null,
+        "new_exceptions": [],
+        "simulated": false,
+        "target_link_removed": false
+      },
+      "summary": "`Invoice` has 556 lines, depends on 24 project classes and is used by 12 files. Its longest functions are `render` (lines 40–130), `totals` (lines 200–270) and `send` (lines 330–390).",
+      "targets": [
+        {
+          "node_id": "F:billing/Invoice.src#Invoice",
+          "role": "class"
+        }
+      ],
+      "title": "Invoice has 556 lines, depends on 24 project classes and is used by 12 files",
+      "trend": {
+        "first_seen": "2024-12-01",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 556.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 556.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 556.0
+          }
+        ],
+        "status": "unchanged"
+      },
+      "type": "overloaded_class"
+    },
+    {
+      "caveats": [
+        "Synthetic fixture. Not measured on any real repository."
+      ],
+      "decision_id": null,
+      "evidence": [
+        {
+          "blob_sha": "06d3ff114c248986ee35244dc9a18ca1eda2b7af",
+          "commits": [],
+          "end_line": 110,
+          "id": "E28",
+          "kind": "lines",
+          "path": "search/QueryParser.src",
+          "repo": "example/fixture-wide",
+          "role": "complex function",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 30
+        },
+        {
+          "blob_sha": "06d3ff114c248986ee35244dc9a18ca1eda2b7af",
+          "commits": [],
+          "end_line": 200,
+          "id": "E29",
+          "kind": "lines",
+          "path": "search/QueryParser.src",
+          "repo": "example/fixture-wide",
+          "role": "complex function",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 140
+        }
+      ],
+      "facts": [
+        {
+          "key": "changes_12m",
+          "source": "stage1.history",
+          "unit": "changes",
+          "value": 19
+        },
+        {
+          "key": "branches",
+          "source": "stage2.definitions",
+          "unit": "branches",
+          "value": 64
+        },
+        {
+          "key": "score",
+          "source": "stage5.findings",
+          "unit": null,
+          "value": 1216
+        }
+      ],
+      "id": "fixture-wide/large_complex_changed/F:search/QueryParser.src",
+      "judgement": null,
+      "link_quality": null,
+      "origin": {
+        "lines_after_2025_03": 0.3,
+        "lines_ai_marked": 0.05,
+        "note": "explicit markers only; lower bound"
+      },
+      "priority": {
+        "A": 0.8,
+        "P": 0.9,
+        "R": 0.7,
+        "S": 1.0,
+        "ease": 0.6,
+        "rank": 11,
+        "score": 0.41
+      },
+      "run": {
+        "end_sha": "0000000000000000000000000000000000000103",
+        "params_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "snapshot_date": "2026-11-27",
+        "snapshot_sha": "0000000000000000000000000000000000000103"
+      },
+      "schema": "codexray.finding/1",
+      "simulation": {
+        "cell_changes": [],
+        "links_added": 0,
+        "links_removed": 0,
+        "loops_after": null,
+        "loops_before": null,
+        "new_exceptions": [],
+        "simulated": false,
+        "target_link_removed": false
+      },
+      "summary": "`search/QueryParser.src` changed 19 times in 12 months and has 64 branches. Its two functions with the most branches are `parseClause` (lines 30–110) and `parseRange` (lines 140–200).",
+      "targets": [
+        {
+          "node_id": "F:search/QueryParser.src",
+          "role": "file"
+        }
+      ],
+      "title": "search/QueryParser.src changed 19 times in 12 months and has 64 branches",
+      "trend": {
+        "first_seen": "2024-12-01",
+        "series": [
+          {
+            "snapshot_date": "2024-12-01",
+            "value": 900.0
+          },
+          {
+            "snapshot_date": "2025-03-01",
+            "value": 1010.0
+          },
+          {
+            "snapshot_date": "2026-11-27",
+            "value": 1216.0
+          }
+        ],
+        "status": "worse"
+      },
+      "type": "large_complex_changed"
+    }
+  ],
+  "schema": "codexray.findings/1"
+}

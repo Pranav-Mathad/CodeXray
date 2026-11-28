@@ -1,0 +1,299 @@
+{
+  "checks": [
+    {
+      "conformance": 0.9762,
+      "decision_id": "fixture-wide/acyclic-modules",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.1,
+      "modules_covered": 13,
+      "opportunities": 42,
+      "snapshot_date": "2024-12-01",
+      "snapshot_sha": "0000000000000000000000000000000000000101",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.9535,
+      "decision_id": "fixture-wide/acyclic-modules",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.18,
+      "modules_covered": 13,
+      "opportunities": 43,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0000000000000000000000000000000000000102",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.9216,
+      "decision_id": "fixture-wide/acyclic-modules",
+      "exceptions": 4,
+      "exceptions_per_kloc": 0.31,
+      "modules_covered": 14,
+      "opportunities": 51,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "0000000000000000000000000000000000000103",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.9706,
+      "decision_id": "fixture-wide/admin-storage-via-api",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.1,
+      "modules_covered": 3,
+      "opportunities": 34,
+      "snapshot_date": "2024-12-01",
+      "snapshot_sha": "0000000000000000000000000000000000000101",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.9737,
+      "decision_id": "fixture-wide/admin-storage-via-api",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.09,
+      "modules_covered": 3,
+      "opportunities": 38,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0000000000000000000000000000000000000102",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.9,
+      "decision_id": "fixture-wide/admin-storage-via-api",
+      "exceptions": 4,
+      "exceptions_per_kloc": 0.31,
+      "modules_covered": 3,
+      "opportunities": 40,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "0000000000000000000000000000000000000103",
+      "status": "slipping"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture-wide/production-not-tests",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 13,
+      "opportunities": 200,
+      "snapshot_date": "2024-12-01",
+      "snapshot_sha": "0000000000000000000000000000000000000101",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture-wide/production-not-tests",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 13,
+      "opportunities": 230,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0000000000000000000000000000000000000102",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture-wide/production-not-tests",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 14,
+      "opportunities": 260,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "0000000000000000000000000000000000000103",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture-wide/web-not-storage",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 2,
+      "opportunities": 20,
+      "snapshot_date": "2024-12-01",
+      "snapshot_sha": "0000000000000000000000000000000000000101",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture-wide/web-not-storage",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 2,
+      "opportunities": 22,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0000000000000000000000000000000000000102",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.88,
+      "decision_id": "fixture-wide/web-not-storage",
+      "exceptions": 3,
+      "exceptions_per_kloc": 0.23,
+      "modules_covered": 2,
+      "opportunities": 25,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "0000000000000000000000000000000000000103",
+      "status": "broken"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture-wide/web-uses-service",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 3,
+      "opportunities": 60,
+      "snapshot_date": "2024-12-01",
+      "snapshot_sha": "0000000000000000000000000000000000000101",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture-wide/web-uses-service",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 3,
+      "opportunities": 66,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0000000000000000000000000000000000000102",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "fixture-wide/web-uses-service",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 3,
+      "opportunities": 75,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "0000000000000000000000000000000000000103",
+      "status": "holding"
+    }
+  ],
+  "decisions": [
+    {
+      "args": {
+        "scope": "M:*"
+      },
+      "exceptions_allowed": [],
+      "id": "fixture-wide/acyclic-modules",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 14
+      },
+      "shape": "acyclic",
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          14
+        ],
+        "path": "docs/decisions/0002-no-module-loops.md"
+      },
+      "statement": "No loops between modules."
+    },
+    {
+      "args": {
+        "from": "M:admin",
+        "target": "M:storage",
+        "via": "M:api"
+      },
+      "exceptions_allowed": [],
+      "id": "fixture-wide/admin-storage-via-api",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 3
+      },
+      "shape": "only_via",
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          16
+        ],
+        "path": "docs/decisions/0004-admin-storage-via-api.md"
+      },
+      "statement": "Admin code reaches storage only through api."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "fixture-wide/one-owner-per-module",
+      "proposed_by": "hand",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          8
+        ],
+        "path": "docs/decisions/0001-ownership.md"
+      },
+      "statement": "Each module has one owning team."
+    },
+    {
+      "args": {
+        "from": "kind:production",
+        "to": "kind:test"
+      },
+      "exceptions_allowed": [],
+      "id": "fixture-wide/production-not-tests",
+      "proposed_by": "computed",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 14
+      },
+      "shape": "direction",
+      "source": {
+        "kind": "universal",
+        "lines": null,
+        "path": null
+      },
+      "statement": "Production code does not depend on test code."
+    },
+    {
+      "args": {
+        "from": "M:web",
+        "to": "M:storage"
+      },
+      "exceptions_allowed": [],
+      "id": "fixture-wide/web-not-storage",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 2
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          10,
+          14
+        ],
+        "path": "build/rules.cfg"
+      },
+      "statement": "Web code does not use storage directly."
+    },
+    {
+      "args": {
+        "from": "role:web",
+        "to": "role:service"
+      },
+      "exceptions_allowed": [],
+      "id": "fixture-wide/web-uses-service",
+      "proposed_by": "computed",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 3
+      },
+      "shape": "direction",
+      "source": {
+        "kind": "habit",
+        "lines": null,
+        "path": null
+      },
+      "statement": "Web-facing code uses service code, never the reverse."
+    }
+  ],
+  "schema": "codexray.decisions/1"
+}

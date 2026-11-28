@@ -57,7 +57,6 @@ def test_params_hash_is_stable_and_sensitive() -> None:
         git_flags=["-M", "--first-parent"],
         tool_versions={"git": "2.51.1", "tree-sitter": "0.27.0"},
         settings_text="a: 1\n",
-        rules_text="",
     )
     first = runs.compute_params_hash(**base)
     assert first == runs.compute_params_hash(**base)
@@ -68,7 +67,6 @@ def test_params_hash_is_stable_and_sensitive() -> None:
         {"git_flags": ["--first-parent", "-M"]},
         {"tool_versions": {"git": "2.51.2", "tree-sitter": "0.27.0"}},
         {"settings_text": "a: 2\n"},
-        {"rules_text": "- id: x\n"},
     ):
         assert runs.compute_params_hash(**(base | change)) != first
 

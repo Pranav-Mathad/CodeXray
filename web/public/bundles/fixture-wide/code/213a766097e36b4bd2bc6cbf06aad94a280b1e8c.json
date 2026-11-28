@@ -1,0 +1,7 @@
+{
+  "blob_sha": "213a766097e36b4bd2bc6cbf06aad94a280b1e8c",
+  "language": null,
+  "path": "search/SortKey.src",
+  "schema": "codexray.code/1",
+  "text": "enum SortKey {\n    // Synthetic fixture file. Not from any real repository.\n    value_1: Code\n    value_2: Code\n    value_3: Code\n    value_4: Code\n    value_5: Code\n    value_6: Code\n    value_7: Code\n}\nfn part_11() {\n    let value = read(12)\n    return value\n}\n\nfn part_16() {\n    let value = read(17)\n    return value\n}\n\nfn part_21() {\n    let value = read(22)\n    return value\n}\n\n"
+}

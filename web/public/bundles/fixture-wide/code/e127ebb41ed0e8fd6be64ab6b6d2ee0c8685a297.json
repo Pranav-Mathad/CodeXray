@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e127ebb41ed0e8fd6be64ab6b6d2ee0c8685a297",
+  "language": null,
+  "path": "build/rules.cfg",
+  "schema": "codexray.code/1",
+  "text": "# Synthetic fixture file. Not from any real repository.\n# setting 2\n# setting 3\n# setting 4\n# setting 5\n# setting 6\n# setting 7\n# setting 8\n# setting 9\n[rule web-not-storage]\nfrom = web\nto = storage\naction = fail-build\nnote = web code goes through api\n# setting 15\n# setting 16\n# setting 17\n# setting 18\n# setting 19\n# setting 20\n# setting 21\n# setting 22\n# setting 23\n# setting 24\n# setting 25\n# setting 26\n# setting 27\n# setting 28\n# setting 29\n# setting 30\n"
+}

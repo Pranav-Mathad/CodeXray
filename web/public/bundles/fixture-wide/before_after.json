@@ -1,0 +1,606 @@
+{
+  "adoption_date": "2025-06-02",
+  "after": {
+    "date": "2026-11-27",
+    "role": "end",
+    "sha": "0000000000000000000000000000000000000103"
+  },
+  "before": {
+    "date": "2025-03-01",
+    "role": "sponsor_date",
+    "sha": "0000000000000000000000000000000000000102"
+  },
+  "cells": [
+    {
+      "after": 41,
+      "before": 34,
+      "dst": "M:api",
+      "src": "M:web"
+    },
+    {
+      "after": 12,
+      "before": 9,
+      "dst": "M:search",
+      "src": "M:web"
+    },
+    {
+      "after": 18,
+      "before": 14,
+      "dst": "M:checkout",
+      "src": "M:web"
+    },
+    {
+      "after": 7,
+      "before": 6,
+      "dst": "M:accounts",
+      "src": "M:web"
+    },
+    {
+      "after": 3,
+      "before": 0,
+      "dst": "M:storage",
+      "src": "M:web"
+    },
+    {
+      "after": 25,
+      "before": 22,
+      "dst": "M:core",
+      "src": "M:web"
+    },
+    {
+      "after": 5,
+      "before": 4,
+      "dst": "M:reports",
+      "src": "M:admin"
+    },
+    {
+      "after": 14,
+      "before": 11,
+      "dst": "M:api",
+      "src": "M:admin"
+    },
+    {
+      "after": 12,
+      "before": 10,
+      "dst": "M:accounts",
+      "src": "M:admin"
+    },
+    {
+      "after": 4,
+      "before": 1,
+      "dst": "M:storage",
+      "src": "M:admin"
+    },
+    {
+      "after": 13,
+      "before": 12,
+      "dst": "M:core",
+      "src": "M:admin"
+    },
+    {
+      "after": 9,
+      "before": 8,
+      "dst": "M:api",
+      "src": "M:reports"
+    },
+    {
+      "after": 0,
+      "before": 3,
+      "dst": "M:storage",
+      "src": "M:reports"
+    },
+    {
+      "after": 8,
+      "before": 6,
+      "dst": "M:core",
+      "src": "M:reports"
+    },
+    {
+      "after": 6,
+      "before": 6,
+      "dst": "M:search",
+      "src": "M:api"
+    },
+    {
+      "after": 12,
+      "before": 10,
+      "dst": "M:checkout",
+      "src": "M:api"
+    },
+    {
+      "after": 18,
+      "before": 15,
+      "dst": "M:orders",
+      "src": "M:api"
+    },
+    {
+      "after": 13,
+      "before": 12,
+      "dst": "M:accounts",
+      "src": "M:api"
+    },
+    {
+      "after": 10,
+      "before": 9,
+      "dst": "M:catalog",
+      "src": "M:api"
+    },
+    {
+      "after": 19,
+      "before": 16,
+      "dst": "M:core",
+      "src": "M:api"
+    },
+    {
+      "after": 16,
+      "before": 13,
+      "dst": "M:catalog",
+      "src": "M:search"
+    },
+    {
+      "after": 7,
+      "before": 6,
+      "dst": "M:storage",
+      "src": "M:search"
+    },
+    {
+      "after": 6,
+      "before": 5,
+      "dst": "M:core",
+      "src": "M:search"
+    },
+    {
+      "after": 21,
+      "before": 18,
+      "dst": "M:orders",
+      "src": "M:checkout"
+    },
+    {
+      "after": 5,
+      "before": 4,
+      "dst": "M:accounts",
+      "src": "M:checkout"
+    },
+    {
+      "after": 12,
+      "before": 10,
+      "dst": "M:billing",
+      "src": "M:checkout"
+    },
+    {
+      "after": 9,
+      "before": 8,
+      "dst": "M:core",
+      "src": "M:checkout"
+    },
+    {
+      "after": 30,
+      "before": 27,
+      "dst": "M:accounts",
+      "src": "M:orders"
+    },
+    {
+      "after": 17,
+      "before": 15,
+      "dst": "M:catalog",
+      "src": "M:orders"
+    },
+    {
+      "after": 22,
+      "before": 19,
+      "dst": "M:billing",
+      "src": "M:orders"
+    },
+    {
+      "after": 13,
+      "before": 11,
+      "dst": "M:shipping",
+      "src": "M:orders"
+    },
+    {
+      "after": 6,
+      "before": 0,
+      "dst": "M:notify",
+      "src": "M:orders"
+    },
+    {
+      "after": 26,
+      "before": 22,
+      "dst": "M:storage",
+      "src": "M:orders"
+    },
+    {
+      "after": 28,
+      "before": 24,
+      "dst": "M:core",
+      "src": "M:orders"
+    },
+    {
+      "after": 2,
+      "before": 1,
+      "dst": "M:orders",
+      "src": "M:accounts"
+    },
+    {
+      "after": 4,
+      "before": 0,
+      "dst": "M:notify",
+      "src": "M:accounts"
+    },
+    {
+      "after": 15,
+      "before": 13,
+      "dst": "M:storage",
+      "src": "M:accounts"
+    },
+    {
+      "after": 11,
+      "before": 10,
+      "dst": "M:core",
+      "src": "M:accounts"
+    },
+    {
+      "after": 1,
+      "before": 1,
+      "dst": "M:search",
+      "src": "M:catalog"
+    },
+    {
+      "after": 17,
+      "before": 15,
+      "dst": "M:storage",
+      "src": "M:catalog"
+    },
+    {
+      "after": 9,
+      "before": 8,
+      "dst": "M:core",
+      "src": "M:catalog"
+    },
+    {
+      "after": 3,
+      "before": 0,
+      "dst": "M:notify",
+      "src": "M:billing"
+    },
+    {
+      "after": 20,
+      "before": 17,
+      "dst": "M:storage",
+      "src": "M:billing"
+    },
+    {
+      "after": 15,
+      "before": 13,
+      "dst": "M:core",
+      "src": "M:billing"
+    },
+    {
+      "after": 2,
+      "before": 0,
+      "dst": "M:notify",
+      "src": "M:shipping"
+    },
+    {
+      "after": 8,
+      "before": 7,
+      "dst": "M:storage",
+      "src": "M:shipping"
+    },
+    {
+      "after": 6,
+      "before": 5,
+      "dst": "M:core",
+      "src": "M:shipping"
+    },
+    {
+      "after": 3,
+      "before": 0,
+      "dst": "M:storage",
+      "src": "M:notify"
+    },
+    {
+      "after": 7,
+      "before": 0,
+      "dst": "M:core",
+      "src": "M:notify"
+    },
+    {
+      "after": 1,
+      "before": 0,
+      "dst": "M:billing",
+      "src": "M:storage"
+    },
+    {
+      "after": 12,
+      "before": 11,
+      "dst": "M:core",
+      "src": "M:storage"
+    },
+    {
+      "after": 4,
+      "before": 0,
+      "dst": "M:notify",
+      "src": "M:core"
+    }
+  ],
+  "changes": [
+    {
+      "basis": null,
+      "evidence": [
+        {
+          "blob_sha": "e72a89e676ac326a00060b7e2a092593eb3bfde3",
+          "commits": [],
+          "end_line": 4,
+          "id": "E17",
+          "kind": "lines",
+          "path": "core/Events.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        },
+        {
+          "blob_sha": "4311bdbeea72b91de5d703f1f6bcb1226fe08444",
+          "commits": [],
+          "end_line": 5,
+          "id": "E18",
+          "kind": "lines",
+          "path": "core/Startup.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        },
+        {
+          "blob_sha": "8b6f1e8f2eaf8cdc64939a405eaa09a100902d04",
+          "commits": [],
+          "end_line": 4,
+          "id": "E19",
+          "kind": "lines",
+          "path": "core/Errors.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        }
+      ],
+      "id": "fixture-wide/change/link_added/M:core>M:notify",
+      "kind": "link_added",
+      "label": "no_stated_intent",
+      "source": "computed",
+      "title": "New link: core uses notify"
+    },
+    {
+      "basis": null,
+      "evidence": [
+        {
+          "blob_sha": "bec751272183f9a52e216b983d88fd4760cbd318",
+          "commits": [],
+          "end_line": 3,
+          "id": "E10",
+          "kind": "lines",
+          "path": "storage/Ledger.src",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        }
+      ],
+      "id": "fixture-wide/change/link_added/M:storage>M:billing",
+      "kind": "link_added",
+      "label": "no_stated_intent",
+      "source": "computed",
+      "title": "New link: storage uses billing"
+    },
+    {
+      "basis": null,
+      "evidence": [
+        {
+          "blob_sha": "37aff68150ee14960f82a96068ea1521a6d08890",
+          "commits": [],
+          "end_line": 4,
+          "id": "E1",
+          "kind": "lines",
+          "path": "web/Home.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 4
+        },
+        {
+          "blob_sha": "2bd6170700c0e1bd34af221e3c41ce7f1d119c0c",
+          "commits": [],
+          "end_line": 5,
+          "id": "E2",
+          "kind": "lines",
+          "path": "web/Cart.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 5
+        },
+        {
+          "blob_sha": "b66eb26ea5d407cc6a95477940408c9608d3e39c",
+          "commits": [],
+          "end_line": 3,
+          "id": "E3",
+          "kind": "lines",
+          "path": "web/Profile.view",
+          "repo": "example/fixture-wide",
+          "role": "offending import",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": 3
+        }
+      ],
+      "id": "fixture-wide/change/link_added/M:web>M:storage",
+      "kind": "link_added",
+      "label": "no_stated_intent",
+      "source": "computed",
+      "title": "New link: web uses storage"
+    },
+    {
+      "basis": "restructuring_commit",
+      "evidence": [
+        {
+          "blob_sha": null,
+          "commits": [
+            "7c0a3085d6b95081ba4bfafc612be61c8ee45293",
+            "1d6d5494cfa4cf4bc36d94b40cffc33956f2e787"
+          ],
+          "end_line": null,
+          "id": "E30",
+          "kind": "commits",
+          "path": null,
+          "repo": "example/fixture-wide",
+          "role": "restructuring commits",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": null
+        }
+      ],
+      "id": "fixture-wide/change/link_removed/M:reports>M:storage",
+      "kind": "link_removed",
+      "label": "planned",
+      "source": "computed",
+      "title": "Removed link: reports no longer uses storage directly"
+    },
+    {
+      "basis": "pr_goal",
+      "evidence": [
+        {
+          "blob_sha": null,
+          "commits": [
+            "e000d052ede9bb769ee3fbe415964bdfcc3e6133",
+            "c5390bd491d470d8ef6c20d25b6ea13c846f579f",
+            "e485240b49c377580c37fa1ed0ee6529a6e20ef4"
+          ],
+          "end_line": null,
+          "id": "E31",
+          "kind": "commits",
+          "path": null,
+          "repo": "example/fixture-wide",
+          "role": "pull request commits",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": null
+        }
+      ],
+      "id": "fixture-wide/change/module_added/M:notify",
+      "kind": "module_added",
+      "label": "planned",
+      "source": "ai",
+      "title": "New module: notify"
+    },
+    {
+      "basis": "same_code_old_layout",
+      "evidence": [
+        {
+          "blob_sha": null,
+          "commits": [
+            "c68316aa38de83d042f1e5b345c4876691c2c4e5",
+            "3b393c5cd47dea08fe81773e620f8661c04f0962"
+          ],
+          "end_line": null,
+          "id": "E32",
+          "kind": "commits",
+          "path": null,
+          "repo": "example/fixture-wide",
+          "role": "restructuring commits",
+          "snapshot_sha": "0000000000000000000000000000000000000103",
+          "start_line": null
+        }
+      ],
+      "id": "fixture-wide/change/restructuring/M:orders",
+      "kind": "restructuring",
+      "label": "planned",
+      "source": "computed",
+      "title": "orders reorganised into sub-folders; most of the change disappears under the old layout"
+    }
+  ],
+  "module_order": [
+    "M:web",
+    "M:admin",
+    "M:reports",
+    "M:api",
+    "M:search",
+    "M:checkout",
+    "M:orders",
+    "M:accounts",
+    "M:catalog",
+    "M:billing",
+    "M:shipping",
+    "M:notify",
+    "M:storage",
+    "M:core"
+  ],
+  "schema": "codexray.before_after/1",
+  "yardsticks": [
+    {
+      "name": "against_the_grain_share",
+      "series": [
+        {
+          "snapshot_date": "2024-12-01",
+          "value": 0.0022
+        },
+        {
+          "snapshot_date": "2025-03-01",
+          "value": 0.0041
+        },
+        {
+          "snapshot_date": "2026-11-27",
+          "value": 0.0132
+        }
+      ]
+    },
+    {
+      "name": "two_way_module_pairs",
+      "series": [
+        {
+          "snapshot_date": "2024-12-01",
+          "value": 1.0
+        },
+        {
+          "snapshot_date": "2025-03-01",
+          "value": 2.0
+        },
+        {
+          "snapshot_date": "2026-11-27",
+          "value": 4.0
+        }
+      ]
+    },
+    {
+      "name": "exceptions_per_kloc",
+      "series": [
+        {
+          "snapshot_date": "2024-12-01",
+          "value": 0.2
+        },
+        {
+          "snapshot_date": "2025-03-01",
+          "value": 0.27
+        },
+        {
+          "snapshot_date": "2026-11-27",
+          "value": 0.85
+        }
+      ]
+    },
+    {
+      "name": "decisions_holding",
+      "series": [
+        {
+          "snapshot_date": "2024-12-01",
+          "value": 3.0
+        },
+        {
+          "snapshot_date": "2025-03-01",
+          "value": 3.0
+        },
+        {
+          "snapshot_date": "2026-11-27",
+          "value": 1.0
+        }
+      ]
+    }
+  ]
+}

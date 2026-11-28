@@ -135,7 +135,7 @@ One command-line program, `codexray`, with one subcommand per step. Every subcom
 
 ```
 runs/<repo_id>/<END_SHA>/<params_hash>/
-  manifest.json        pinned commit, tool versions, settings, coverage, limits
+  manifest.json        pinned commit, params_hash, rules_hash, tool versions, settings, coverage, limits
   codexray.duckdb      all tables from Stages 1–5
   decisions.yaml       the reviewed rules (also kept in our repo under rules/<repo_id>.yaml)
   judgements/          cached AI responses, one file per cache key
@@ -146,7 +146,7 @@ runs/<repo_id>/<END_SHA>/<params_hash>/
   web/                 static bundle for the browser
 ```
 
-`params_hash` is the SHA-256 of the git flag list, tool and grammar versions, and the settings and rules files. A run with the same pinned commit and the same hash is a no-op.
+`params_hash` is the SHA-256 of the git flag list, tool and grammar versions, and the settings files. A run with the same pinned commit and the same hash is a no-op. The rules file is not part of it, because rules are reviewed after ingest and reviewing one must not move the run to a new folder. The rules file has its own `rules_hash` (SHA-256 of the file), recorded in the manifest and included in the cache key of anything that depends on rules.
 
 ### 4.4 The evidence record
 

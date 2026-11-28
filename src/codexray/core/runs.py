@@ -123,20 +123,26 @@ def compute_params_hash(
     git_flags: list[str],
     tool_versions: dict[str, str],
     settings_text: str,
-    rules_text: str,
 ) -> str:
-    """SHA-256 over everything that can change a run's output besides the pinned commit.
+    """SHA-256 over the git flags, tool and grammar versions, and the settings text.
 
+    The rules file is left out on purpose: rules are reviewed after ingest, and reviewing
+    one must not move the run to a new folder. Rules have their own `compute_rules_hash`.
     `git_flags` keeps its order, because flag order is part of the command.
     """
     payload = {
         "git_flags": list(git_flags),
         "tool_versions": dict(tool_versions),
         "settings": settings_text,
-        "rules": rules_text,
     }
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def compute_rules_hash(rules_text: str) -> str:
+    """SHA-256 of the reviewed rules file, for the manifest's `rules_hash` and for the
+    cache key of anything that depends on rules."""
+    return hashlib.sha256(rules_text.encode("utf-8")).hexdigest()
 
 
 def set_current(run: RunPaths) -> None:

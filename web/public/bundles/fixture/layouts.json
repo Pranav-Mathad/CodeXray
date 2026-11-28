@@ -1,0 +1,45 @@
+{
+  "layouts": [
+    {
+      "finding_id": "fixture/cheap_loop/M:billing|M:shared",
+      "positions": [
+        {
+          "node_id": "M:billing",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:shared",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ]
+    },
+    {
+      "finding_id": "fixture/overloaded_class/F:orders/OrderManager.src#OrderManager",
+      "positions": [
+        {
+          "node_id": "M:orders",
+          "x": 0.0,
+          "y": -160.0
+        },
+        {
+          "node_id": "M:catalog",
+          "x": 160.0,
+          "y": 0.0
+        },
+        {
+          "node_id": "M:billing",
+          "x": 0.0,
+          "y": 160.0
+        },
+        {
+          "node_id": "M:shared",
+          "x": -160.0,
+          "y": 0.0
+        }
+      ]
+    }
+  ],
+  "schema": "codexray.layouts/1"
+}

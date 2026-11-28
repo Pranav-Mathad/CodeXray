@@ -1,0 +1,7 @@
+{
+  "blob_sha": "064c516df86a50ee1114595cb44f7ed8c91ef044",
+  "language": null,
+  "path": "shared/money/Rounding.src",
+  "schema": "codexray.code/1",
+  "text": "// Synthetic fixture file. Not from any real repository.\nmodule shared.money\nimport billing.tax.TaxTable\n\nfn round_tax(amount) {\n    return TaxTable.round(amount)\n}\n    return value\n}\n\nfn part_11() {\n    let value = read(12)\n    return value\n}\n\nfn part_16() {\n    let value = read(17)\n    return value\n}\n\nfn part_21() {\n    let value = read(22)\n    return value\n}\n\nfn part_26() {\n    let value = read(27)\n    return value\n}\n\nfn part_31() {\n    let value = read(32)\n    return value\n}\n\nfn part_36() {\n    let value = read(37)\n    return value\n}\n\nfn part_41() {\n    let value = read(42)\n    return value\n}\n\nfn part_46() {\n    let value = read(47)\n    return value\n}\n\nfn part_51() {\n    let value = read(52)\n    return value\n}\n\nfn part_56() {\n    let value = read(57)\n    return value\n}\n\n"
+}

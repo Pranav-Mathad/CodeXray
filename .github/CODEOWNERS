@@ -1,0 +1,45 @@
+# Who reviews which files. The last matching pattern wins, so specific rules come last.
+# Ownership follows the plan in issue #35, "Who owns which files".
+
+# Everything not listed below: architecture, contracts, core pipeline, integration.
+*                                               @Pranav-Mathad
+
+# Web app.
+/web/                                           @Viraj5503
+
+# Web files that hold the contract with the pipeline.
+/web/src/App.tsx                                @Pranav-Mathad
+/web/src/screens.ts                             @Pranav-Mathad
+/web/src/data/                                  @Pranav-Mathad
+/web/src/contracts/                             @Pranav-Mathad
+/web/public/bundles/                            @Pranav-Mathad
+
+# Standalone modules, issues #13 to #25: one module file and one test file each.
+/src/codexray/repository/labels.py              @WiseyXD
+/tests/repository/test_labels.py                @WiseyXD
+/src/codexray/settings/labels.yaml              @WiseyXD
+/src/codexray/repository/line_origin.py         @WiseyXD
+/tests/repository/test_line_origin.py           @WiseyXD
+/src/codexray/repository/prs.py                 @WiseyXD
+/tests/repository/test_prs.py                   @WiseyXD
+/src/codexray/analyze/grain.py                  @WiseyXD
+/tests/analyze/test_grain.py                    @WiseyXD
+/src/codexray/analyze/cochange.py               @WiseyXD
+/tests/analyze/test_cochange.py                 @WiseyXD
+/src/codexray/analyze/trends.py                 @WiseyXD
+/tests/analyze/test_trends.py                   @WiseyXD
+/src/codexray/report/ranking.py                 @WiseyXD
+/tests/report/test_ranking.py                   @WiseyXD
+/src/codexray/report/templates.py               @WiseyXD
+/tests/report/test_templates.py                 @WiseyXD
+/src/codexray/report/stability.py               @WiseyXD
+/tests/report/test_stability.py                 @WiseyXD
+/src/codexray/report/exports.py                 @WiseyXD
+/tests/report/test_exports.py                   @WiseyXD
+/src/codexray/judge/types.py                    @WiseyXD
+/src/codexray/judge/checks.py                   @WiseyXD
+/tests/judge/test_judge_checks.py               @WiseyXD
+/src/codexray/judge/client.py                   @WiseyXD
+/tests/judge/test_client.py                     @WiseyXD
+/src/codexray/judge/simulation.py               @WiseyXD
+/tests/judge/test_simulation.py                 @WiseyXD

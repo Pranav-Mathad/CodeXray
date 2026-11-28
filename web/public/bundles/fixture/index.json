@@ -1,9 +1,12 @@
 {
   "end_sha": "0000000000000000000000000000000000000002",
   "files": {
+    "before_after": "before_after.json",
     "decisions": "decisions.json",
     "findings": "findings.json",
-    "map": "map.json"
+    "layouts": "layouts.json",
+    "map": "map.json",
+    "report": "report.json"
   },
   "host_url": null,
   "params_hash": "0000000000000000000000000000000000000000000000000000000000000000",

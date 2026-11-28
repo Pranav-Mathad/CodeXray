@@ -4,6 +4,12 @@
       "additionalProperties": false,
       "description": "`simulation_batch.json`: every cheap-loop fix applied together, in finding-id order.",
       "properties": {
+        "cell_changes": {
+          "items": {
+            "$ref": "#/$defs/CellChange"
+          },
+          "type": "array"
+        },
         "fixes_applied": {
           "type": "integer"
         },
@@ -42,14 +48,78 @@
         "loops_after",
         "links_removed",
         "links_added",
-        "new_exceptions"
+        "new_exceptions",
+        "cell_changes"
       ],
       "title": "BatchSimulation",
       "type": "object"
     },
+    "BeforeAfterFile": {
+      "additionalProperties": false,
+      "description": "`before_after.json`: the before-and-after screen (spec.md §10.2, §12).\n\n`cells` holds every module pair with links at either date, both counts on the same\n`module_order`, so switching dates only changes colours.",
+      "properties": {
+        "adoption_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "before": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/CellChange"
+          },
+          "type": "array"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/StructuralChange"
+          },
+          "type": "array"
+        },
+        "module_order": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "codexray.before_after/1",
+          "default": "codexray.before_after/1",
+          "type": "string"
+        },
+        "yardsticks": {
+          "items": {
+            "$ref": "#/$defs/YardstickSeries"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema",
+        "before",
+        "after",
+        "adoption_date",
+        "module_order",
+        "cells",
+        "changes",
+        "yardsticks"
+      ],
+      "title": "BeforeAfterFile",
+      "type": "object"
+    },
     "BundleIndex": {
       "additionalProperties": false,
-      "description": "`index.json` of one repo's web bundle. Draft v1, owned jointly by report and web.\n\n`host_url` is None for a private repository; the app then offers only the\n\"open in editor\" link (spec.md §4.4).",
+      "description": "`index.json` of one repo's web bundle. Draft v1, owned jointly by report and web.\n\n`host_url` is None for a private repository; the app then offers only the\n\"open in editor\" link (spec.md §4.4). `files` maps each key in `BUNDLE_FILE_KEYS`\nto a path inside the bundle folder. Cited code is not listed: it is always at\n`code/<blob_sha>.json`.",
       "properties": {
         "end_sha": {
           "type": "string"
@@ -153,6 +223,32 @@
       "title": "BundleListEntry",
       "type": "object"
     },
+    "CellChange": {
+      "additionalProperties": false,
+      "description": "One grid cell, module `src` using module `dst`, counted in links before and after.",
+      "properties": {
+        "after": {
+          "type": "integer"
+        },
+        "before": {
+          "type": "integer"
+        },
+        "dst": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "dst",
+        "before",
+        "after"
+      ],
+      "title": "CellChange",
+      "type": "object"
+    },
     "Citation": {
       "additionalProperties": false,
       "properties": {
@@ -172,6 +268,111 @@
         "end_line"
       ],
       "title": "Citation",
+      "type": "object"
+    },
+    "CloseUpLayout": {
+      "additionalProperties": false,
+      "description": "Box positions for one finding's close-up, computed when the bundle is built.",
+      "properties": {
+        "finding_id": {
+          "type": "string"
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/$defs/Position"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_id",
+        "positions"
+      ],
+      "title": "CloseUpLayout",
+      "type": "object"
+    },
+    "CodeFile": {
+      "additionalProperties": false,
+      "description": "`code/<blob_sha>.json`: the text of one cited file, for the code pane (§10.2).\n\n`language` is None when no grammar is known for the file.",
+      "properties": {
+        "blob_sha": {
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "schema": {
+          "const": "codexray.code/1",
+          "default": "codexray.code/1",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "blob_sha",
+        "path",
+        "language",
+        "text"
+      ],
+      "title": "CodeFile",
+      "type": "object"
+    },
+    "CoverageRow": {
+      "additionalProperties": false,
+      "description": "What was read and linked for one language (spec.md §11.4 item 6).",
+      "properties": {
+        "files_read": {
+          "type": "integer"
+        },
+        "files_with_unread": {
+          "type": "integer"
+        },
+        "imports_linked_share": {
+          "type": "number"
+        },
+        "imports_outside_share": {
+          "type": "number"
+        },
+        "imports_unexplained": {
+          "type": "integer"
+        },
+        "language": {
+          "type": "string"
+        },
+        "link_agreement": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "language",
+        "files_read",
+        "files_with_unread",
+        "imports_linked_share",
+        "imports_outside_share",
+        "imports_unexplained",
+        "link_agreement"
+      ],
+      "title": "CoverageRow",
       "type": "object"
     },
     "Decision": {
@@ -561,7 +762,7 @@
     },
     "Finding": {
       "additionalProperties": false,
-      "description": "One root cause. The ID holds the repo, type and sorted targets, and no commit.",
+      "description": "One root cause. The ID holds the repo, type and sorted targets, and no commit.\n\n`summary` is the fixed sentence built only from facts (spec.md §8.7). It is always\npresent, so the report is complete with zero AI calls.",
       "properties": {
         "caveats": {
           "items": {
@@ -642,6 +843,9 @@
           ],
           "default": null
         },
+        "summary": {
+          "type": "string"
+        },
         "targets": {
           "items": {
             "$ref": "#/$defs/Target"
@@ -674,6 +878,7 @@
         "type",
         "decision_id",
         "title",
+        "summary",
         "targets",
         "facts",
         "evidence",
@@ -797,6 +1002,36 @@
       "title": "Fix",
       "type": "object"
     },
+    "Hotspot": {
+      "additionalProperties": false,
+      "description": "An emerging hotspot (spec.md §12.2): z = (recent - prior) / sqrt(prior + 1).",
+      "properties": {
+        "node_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "prior": {
+          "type": "number"
+        },
+        "recent": {
+          "type": "integer"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "node_id",
+        "path",
+        "recent",
+        "prior",
+        "z"
+      ],
+      "title": "Hotspot",
+      "type": "object"
+    },
     "Judgement": {
       "additionalProperties": false,
       "description": "Job B's answer for one finding, after the checks in spec.md §8.4.\n\n`status` is \"ai\" when the text passed every check, and \"template\" when the fixed\nsentence built from facts is shown instead (labelled \"computed summary\").",
@@ -913,6 +1148,29 @@
       "title": "Judgement",
       "type": "object"
     },
+    "LayoutsFile": {
+      "additionalProperties": false,
+      "description": "`layouts.json`: stored positions, so the picture is identical on every run (§10.4).",
+      "properties": {
+        "layouts": {
+          "items": {
+            "$ref": "#/$defs/CloseUpLayout"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "codexray.layouts/1",
+          "default": "codexray.layouts/1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "layouts"
+      ],
+      "title": "LayoutsFile",
+      "type": "object"
+    },
     "LinkQuality": {
       "additionalProperties": false,
       "properties": {
@@ -947,7 +1205,7 @@
     },
     "Manifest": {
       "additionalProperties": false,
-      "description": "`manifest.json`. Holds no clock time, so a re-run writes the same bytes.",
+      "description": "`manifest.json`. Holds no clock time, so a re-run writes the same bytes.\n\n`params_hash` names the run folder and does not cover the rules file. `rules_hash` is\nthe hash of the reviewed rules file, for the cache key of anything that depends on\nrules; it is None until rules have been reviewed (spec.md §4.3).",
       "properties": {
         "coverage": {
           "additionalProperties": true,
@@ -974,6 +1232,17 @@
         "repo_url": {
           "type": "string"
         },
+        "rules_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "schema": {
           "const": "codexray.manifest/1",
           "default": "codexray.manifest/1",
@@ -997,6 +1266,7 @@
         "repo_url",
         "end_sha",
         "params_hash",
+        "rules_hash",
         "tool_versions",
         "settings",
         "coverage",
@@ -1007,8 +1277,14 @@
     },
     "MapFile": {
       "additionalProperties": false,
-      "description": "`map.json` in the web bundle: one snapshot's map at the level the grid draws.\n\n`module_order` is the users-to-foundations order of spec.md §9.5.",
+      "description": "`map.json` in the web bundle: one snapshot's map.\n\n`nodes` holds the repo, module and file levels; `edges` stay module to module, at\nthe level the grid draws. `stats` has one entry per module node and per file node.\n`module_order` is the users-to-foundations order of spec.md §9.5.",
       "properties": {
+        "descriptions": {
+          "items": {
+            "$ref": "#/$defs/NodeDescription"
+          },
+          "type": "array"
+        },
         "edges": {
           "items": {
             "$ref": "#/$defs/Edge"
@@ -1034,6 +1310,12 @@
         },
         "snapshot_sha": {
           "type": "string"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/$defs/NodeStats"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -1041,7 +1323,9 @@
         "snapshot_sha",
         "nodes",
         "edges",
-        "module_order"
+        "module_order",
+        "stats",
+        "descriptions"
       ],
       "title": "MapFile",
       "type": "object"
@@ -1125,6 +1409,76 @@
       "title": "Node",
       "type": "object"
     },
+    "NodeDescription": {
+      "additionalProperties": false,
+      "description": "A short description of one node: job C's text (spec.md §8.1) or a computed one.",
+      "properties": {
+        "node_id": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "ai",
+            "computed"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "text",
+        "source"
+      ],
+      "title": "NodeDescription",
+      "type": "object"
+    },
+    "NodeStats": {
+      "additionalProperties": false,
+      "description": "The numbers the size map and table show for one module or file node (spec.md §10.2).\n\n`share_after_2025_03` is the share of the node's lines that arrived after the sponsor\ndate, from 0 to 1.",
+      "properties": {
+        "changes_12m": {
+          "type": "integer"
+        },
+        "exceptions": {
+          "type": "integer"
+        },
+        "files": {
+          "type": "integer"
+        },
+        "links_in": {
+          "type": "integer"
+        },
+        "links_out": {
+          "type": "integer"
+        },
+        "loc": {
+          "type": "integer"
+        },
+        "node_id": {
+          "type": "string"
+        },
+        "share_after_2025_03": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "node_id",
+        "files",
+        "loc",
+        "links_in",
+        "links_out",
+        "changes_12m",
+        "exceptions",
+        "share_after_2025_03"
+      ],
+      "title": "NodeStats",
+      "type": "object"
+    },
     "Origin": {
       "additionalProperties": false,
       "description": "Shares of a finding's lines. AI share counts explicit markers only: a lower bound.",
@@ -1145,6 +1499,27 @@
         "note"
       ],
       "title": "Origin",
+      "type": "object"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "node_id",
+        "x",
+        "y"
+      ],
+      "title": "Position",
       "type": "object"
     },
     "Priority": {
@@ -1184,9 +1559,92 @@
       "title": "Priority",
       "type": "object"
     },
+    "ReportFile": {
+      "additionalProperties": false,
+      "description": "`report.json`: the report screen's numbers that are not findings or decisions.",
+      "properties": {
+        "batch_simulation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BatchSimulation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "items": {
+            "$ref": "#/$defs/CoverageRow"
+          },
+          "type": "array"
+        },
+        "hotspots": {
+          "items": {
+            "$ref": "#/$defs/Hotspot"
+          },
+          "type": "array"
+        },
+        "limits": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "codexray.report/1",
+          "default": "codexray.report/1",
+          "type": "string"
+        },
+        "stability": {
+          "items": {
+            "$ref": "#/$defs/StabilityRow"
+          },
+          "type": "array"
+        },
+        "usage": {
+          "items": {
+            "$ref": "#/$defs/UsageRow"
+          },
+          "type": "array"
+        },
+        "weights": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "yardsticks": {
+          "items": {
+            "$ref": "#/$defs/Yardstick"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema",
+        "yardsticks",
+        "weights",
+        "batch_simulation",
+        "coverage",
+        "limits",
+        "stability",
+        "usage",
+        "hotspots"
+      ],
+      "title": "ReportFile",
+      "type": "object"
+    },
     "Simulation": {
       "additionalProperties": false,
+      "description": "A fix applied to a copy of the map (spec.md §8.5). `cell_changes` lists the grid\ncells whose link count the fix changes.",
       "properties": {
+        "cell_changes": {
+          "items": {
+            "$ref": "#/$defs/CellChange"
+          },
+          "type": "array"
+        },
         "links_added": {
           "default": 0,
           "type": "integer"
@@ -1238,7 +1696,8 @@
         "loops_after",
         "links_removed",
         "links_added",
-        "new_exceptions"
+        "new_exceptions",
+        "cell_changes"
       ],
       "title": "Simulation",
       "type": "object"
@@ -1267,6 +1726,101 @@
         "role"
       ],
       "title": "SnapshotRef",
+      "type": "object"
+    },
+    "StabilityRow": {
+      "additionalProperties": false,
+      "description": "One row of the stability table (spec.md §11.3).",
+      "properties": {
+        "rbo": {
+          "type": "number"
+        },
+        "test": {
+          "type": "string"
+        },
+        "top10_overlap": {
+          "type": "number"
+        },
+        "top5_overlap": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "test",
+        "top5_overlap",
+        "top10_overlap",
+        "rbo"
+      ],
+      "title": "StabilityRow",
+      "type": "object"
+    },
+    "StructuralChange": {
+      "additionalProperties": false,
+      "description": "One structural change between the two compared dates, labelled with its basis\n(spec.md §12.3). A change without a basis is \"no_stated_intent\", never \"unplanned\".",
+      "properties": {
+        "basis": {
+          "anyOf": [
+            {
+              "enum": [
+                "same_code_old_layout",
+                "restructuring_commit",
+                "decision_document",
+                "pr_goal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "restructuring",
+            "link_added",
+            "link_removed",
+            "module_added",
+            "module_removed"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "planned",
+            "no_stated_intent"
+          ],
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "ai",
+            "computed"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "label",
+        "basis",
+        "source",
+        "evidence"
+      ],
+      "title": "StructuralChange",
       "type": "object"
     },
     "Target": {
@@ -1405,6 +1959,96 @@
       ],
       "title": "UsageFile",
       "type": "object"
+    },
+    "UsageRow": {
+      "additionalProperties": false,
+      "description": "AI usage summed per job and model, for the usage ledger (spec.md §11.4 item 7).",
+      "properties": {
+        "cached_calls": {
+          "type": "integer"
+        },
+        "cached_input_tokens": {
+          "type": "integer"
+        },
+        "calls": {
+          "type": "integer"
+        },
+        "cost_usd": {
+          "type": "number"
+        },
+        "input_tokens": {
+          "type": "integer"
+        },
+        "job": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "output_tokens": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "job",
+        "model",
+        "calls",
+        "cached_calls",
+        "input_tokens",
+        "output_tokens",
+        "cached_input_tokens",
+        "cost_usd"
+      ],
+      "title": "UsageRow",
+      "type": "object"
+    },
+    "Yardstick": {
+      "additionalProperties": false,
+      "description": "One project yardstick at the end snapshot, shown without a grade (spec.md §9.5).",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit"
+      ],
+      "title": "Yardstick",
+      "type": "object"
+    },
+    "YardstickSeries": {
+      "additionalProperties": false,
+      "description": "One project yardstick (spec.md §9.5) at every snapshot date.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/TrendPoint"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "series"
+      ],
+      "title": "YardstickSeries",
+      "type": "object"
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1414,11 +2058,26 @@
     "BatchSimulation": {
       "$ref": "#/$defs/BatchSimulation"
     },
+    "BeforeAfterFile": {
+      "$ref": "#/$defs/BeforeAfterFile"
+    },
     "BundleIndex": {
       "$ref": "#/$defs/BundleIndex"
     },
     "BundleList": {
       "$ref": "#/$defs/BundleList"
+    },
+    "CellChange": {
+      "$ref": "#/$defs/CellChange"
+    },
+    "CloseUpLayout": {
+      "$ref": "#/$defs/CloseUpLayout"
+    },
+    "CodeFile": {
+      "$ref": "#/$defs/CodeFile"
+    },
+    "CoverageRow": {
+      "$ref": "#/$defs/CoverageRow"
     },
     "Decision": {
       "$ref": "#/$defs/Decision"
@@ -1441,8 +2100,14 @@
     "FindingsFile": {
       "$ref": "#/$defs/FindingsFile"
     },
+    "Hotspot": {
+      "$ref": "#/$defs/Hotspot"
+    },
     "Judgement": {
       "$ref": "#/$defs/Judgement"
+    },
+    "LayoutsFile": {
+      "$ref": "#/$defs/LayoutsFile"
     },
     "Manifest": {
       "$ref": "#/$defs/Manifest"
@@ -1453,14 +2118,41 @@
     "Node": {
       "$ref": "#/$defs/Node"
     },
+    "NodeDescription": {
+      "$ref": "#/$defs/NodeDescription"
+    },
+    "NodeStats": {
+      "$ref": "#/$defs/NodeStats"
+    },
+    "Position": {
+      "$ref": "#/$defs/Position"
+    },
+    "ReportFile": {
+      "$ref": "#/$defs/ReportFile"
+    },
     "Simulation": {
       "$ref": "#/$defs/Simulation"
+    },
+    "StabilityRow": {
+      "$ref": "#/$defs/StabilityRow"
+    },
+    "StructuralChange": {
+      "$ref": "#/$defs/StructuralChange"
     },
     "UsageEntry": {
       "$ref": "#/$defs/UsageEntry"
     },
     "UsageFile": {
       "$ref": "#/$defs/UsageFile"
+    },
+    "UsageRow": {
+      "$ref": "#/$defs/UsageRow"
+    },
+    "Yardstick": {
+      "$ref": "#/$defs/Yardstick"
+    },
+    "YardstickSeries": {
+      "$ref": "#/$defs/YardstickSeries"
     }
   },
   "title": "CodeXrayContracts",
