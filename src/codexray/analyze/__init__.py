@@ -33,13 +33,14 @@ from codexray.core.runs import RunPaths
 LANE = "analyze"
 SPEC = "§9, §12"
 RULES_DIR = Path("rules")
-TABLES = ("decision_checks", "candidate_findings", "yardsticks", "module_order")
+TABLES = ("decision_checks", "candidate_findings", "yardsticks", "module_order", "hotspots")
 
 
 def run(run: RunPaths, settings: dict[str, Any], rules_dir: Path = RULES_DIR) -> None:
     """Entry point called by the command line. Safe to re-run: it replaces its own rows."""
     from codexray.analyze.checks import check_rows
     from codexray.analyze.findings import History, structural_findings
+    from codexray.analyze.history_findings import Change, history_findings
     from codexray.analyze.snapshot import load_snapshot, snapshot_list
     from codexray.analyze.yardsticks import order_rows, ordered_modules, yardstick_rows
     from codexray.core import db
@@ -81,17 +82,17 @@ def run(run: RunPaths, settings: dict[str, Any], rules_dir: Path = RULES_DIR) ->
                 manifest = manifest.model_copy(update={"rules_hash": rules_hash})
                 write_json(run.manifest, manifest.model_dump(mode="json", by_alias=True))
 
-        history = History(
-            tuple(
-                (path, sha, when)
-                for path, sha, when in con.execute(
-                    "SELECT f.canonical_path, c.sha, c.committer_date FROM file_changes f "
-                    "JOIN commits c ON c.repo = f.repo AND c.sha = f.sha "
-                    "WHERE c.repo = ? AND NOT c.is_bot ORDER BY 1, 2",
-                    [repo],
-                ).fetchall()
-            )
-        )
+        changes = [
+            Change(path, sha, when, not (bot or noise or label))
+            for path, sha, when, bot, noise, label in con.execute(
+                "SELECT f.canonical_path, c.sha, c.committer_date, c.is_bot, c.is_noise, "
+                "c.restructuring_label FROM file_changes f "
+                "JOIN commits c ON c.repo = f.repo AND c.sha = f.sha "
+                "WHERE c.repo = ? AND f.canonical_path <> '<deleted>' ORDER BY 1, 2",
+                [repo],
+            ).fetchall()
+        ]
+        history = History(tuple((c.path, c.sha, c.when) for c in changes if c.counted))
 
         check_table, results = check_rows(chosen, maps, analyze["status"])
         rows: dict[str, list[dict[str, Any]]] = {name: [] for name in TABLES}
@@ -104,6 +105,9 @@ def run(run: RunPaths, settings: dict[str, Any], rules_dir: Path = RULES_DIR) ->
             rows["candidate_findings"] += structural_findings(
                 smap, run.repo_id, chosen, results, history, settings
             )
+            found, hotspots = history_findings(smap, run.repo_id, changes, history, settings)
+            rows["candidate_findings"] += found
+            rows["hotspots"] += hotspots
 
         for table in TABLES:
             _replace(con, table, repo, rows[table])
@@ -113,7 +117,8 @@ def run(run: RunPaths, settings: dict[str, Any], rules_dir: Path = RULES_DIR) ->
     found = len(rows["candidate_findings"])
     print(
         f"analyze: {len(chosen)} decisions ({len(reviewed)} reviewed from {rules_path}), "
-        f"{len(maps)} snapshots, {len(check_table)} checks, {found} candidate findings"
+        f"{len(maps)} snapshots, {len(check_table)} checks, {found} candidate findings, "
+        f"{len(rows['hotspots'])} hotspots"
     )
 
 

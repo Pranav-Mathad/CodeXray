@@ -51,6 +51,8 @@ gates:
   large_complex_changed:
     min_non_bot_changes: 5
     window_months: 12
+    # Supporting detail: only the highest scores are kept as findings.
+    max_findings: 25
 
 # Files using the affected code directly or at one remove (§9.4).
 reach_steps: 2
