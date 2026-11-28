@@ -7,8 +7,9 @@ gateway:
 
 # Prices are USD per million tokens at the gateway, checked 2026-11-28.
 jobs:
-  A: { model: "claude-opus-5-5", price_in: 4.00, price_out: 20.00 }
-  B: { model: "claude-opus-5-5", price_in: 4.00, price_out: 20.00 }
+  # spec.md §8.8: set effort explicitly for A and B; thinking is billed as output.
+  A: { model: "claude-opus-5-5", price_in: 4.00, price_out: 20.00, effort: "medium" }
+  B: { model: "claude-opus-5-5", price_in: 4.00, price_out: 20.00, effort: "medium" }
   C: { model: "claude-haiku-5-5", price_in: 0.12, price_out: 0.59, effort: "low" }
 
 # Never send temperature, top_p or top_k; no prefilled answer; no forced tool choice (§8.8).
@@ -31,3 +32,22 @@ output_limits:
 stability:
   votes: 3
   retries: 1
+
+# Calls in flight at once. A finding's votes always go through one worker.
+workers: 6
+
+# Job B: the first findings of these types in the report's final order. The verdicts of
+# spec.md §8.3 are for exceptions (link findings) and overloaded classes; pressure points
+# and supporting detail have none, so they keep their template text.
+job_b:
+  max_findings: 25
+  types: ["broken_rule", "cheap_loop", "foundation_on_features", "overloaded_class"]
+
+# Job C: what each module's packet holds, and the limits on its two sentences.
+job_c:
+  max_names: 25
+  max_neighbours: 6
+  max_changed_files: 5
+  window_months: 12
+  max_sentences: 2
+  max_words: 50
