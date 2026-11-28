@@ -1,81 +1,173 @@
 """Template sentences for every finding type (spec.md §8.7).
 
-A fixed sentence per type, built only from the finding's facts and targets, so the report
-is complete with zero AI calls. The sentences state the numbers and what they mean, with
-no judgement words and no advice beyond `fix_text`.
+A fixed sentence per type, built from the finding itself, so the report is complete with
+zero AI calls. The wording, fact keys and target roles are those of the web bundle
+contract (`web/public/bundles/`, `Finding.summary`).
 
-Every number and every name comes from the finding: numbers from its facts, names from
-its targets and facts. A missing fact key or target role raises ValueError naming it and
-the finding id. Module names are shown without their `M:` prefix, files without `F:`, and
-classes by the name after `#`.
+Where each value comes from:
+
+- numbers and names: the finding's facts and targets;
+- the `file:line` of an offending link: its first "offending import" line evidence;
+- where a broken decision comes from: its "rule source" line evidence, else the decision;
+- the decision statement: the `decision` argument, for broken-rule findings;
+- the length of a history window: the analyze `gates` settings.
+
+A value the sentence needs that the finding does not carry raises ValueError naming it
+and the finding id. Module names are shown without `M:`, files without `F:`, classes by
+the name after `#`.
+
+`summary` is the sentence without the fix and `fix_text` the fix sentence; together they
+are `finding_summary`, the text of `Finding.summary`.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
+from typing import Any
 
-from codexray.core.contracts import Citation, Fact, FactValue, Finding, Fix, Judgement
+from codexray.core import settings as packaged
+from codexray.core.contracts import (
+    Citation,
+    Decision,
+    Evidence,
+    Fact,
+    FactValue,
+    Finding,
+    Fix,
+    Judgement,
+)
+
+OFFENDING = "offending import"
+RULE_SOURCE = "rule source"
+SOURCE_WORDS = {
+    "enforced": "the project's own checks",
+    "written": "a written decision",
+    "habit": "a measured habit",
+    "universal": "a universal rule",
+}
 
 
 class _Reader:
-    """Reads facts and targets of one finding, recording which fact keys were used."""
+    """Reads one finding, recording which fact keys the sentence used."""
 
-    def __init__(self, finding: Finding) -> None:
+    def __init__(self, finding: Finding, decision: Decision | None, gates: Mapping) -> None:
         self.finding = finding
+        self.decision = decision
+        self.gates = gates
         self.facts: dict[str, Fact] = {}
         for fact in finding.facts:
             self.facts.setdefault(fact.key, fact)
         self.used: list[str] = []
 
-    def fact(self, key: str) -> str:
-        if key not in self.facts:
-            raise ValueError(f"finding {self.finding.id} is missing fact '{key}'")
-        if key not in self.used:
-            self.used.append(key)
-        return _number(self.facts[key].value)
+    def _missing(self, what: str) -> ValueError:
+        return ValueError(f"finding {self.finding.id} is missing {what}")
 
     def raw(self, key: str) -> FactValue:
-        self.fact(key)
+        if key not in self.facts:
+            raise self._missing(f"fact '{key}'")
+        if key not in self.used:
+            self.used.append(key)
         return self.facts[key].value
 
-    def names(self, role: str) -> list[str]:
-        ids = sorted({t.node_id for t in self.finding.targets if t.role == role})
-        if not ids:
-            raise ValueError(f"finding {self.finding.id} has no target with role '{role}'")
-        return [_name(node_id) for node_id in ids]
+    def fact(self, key: str) -> str:
+        return _number(self.raw(key))
 
-    def node(self, role: str) -> str:
-        return sorted({t.node_id for t in self.finding.targets if t.role == role} or {""})[0]
+    def names(self, role: str) -> list[str]:
+        """Target names with this role, in the finding's order."""
+        names = [_name(t.node_id) for t in self.finding.targets if t.role == role]
+        if not names:
+            raise self._missing(f"a target with role '{role}'")
+        return list(dict.fromkeys(names))
 
     def name(self, role: str) -> str:
         return self.names(role)[0]
 
+    def node(self, role: str) -> str:
+        return next(t.node_id for t in self.finding.targets if t.role == role)
 
-def _broken_rule(r: _Reader) -> str:
-    return (
-        f"{r.fact('exceptions')} of the {r.fact('opportunities')} links this rule covers "
-        f"break it. They run from `{r.name('source')}` into `{r.name('target')}`, "
-        f"in {r.fact('offending_files')} files."
-    )
+    def lines(self, role: str | None = None) -> list[Evidence]:
+        return [
+            e
+            for e in self.finding.evidence
+            if e.kind == "lines" and (role is None or e.role == role)
+        ]
+
+    def at(self) -> str:
+        """`path:line` of the first offending line, else of the first line evidence."""
+        found = self.lines(OFFENDING) or self.lines()
+        if not found:
+            raise self._missing("line evidence")
+        return f"{found[0].path}:{found[0].start_line}"
+
+    def window(self, gate: str) -> str:
+        return _number(self.gates[gate]["window_months"])
+
+    def statement(self) -> str:
+        if self.decision is None:
+            raise self._missing("its decision (pass decision=)")
+        if self.finding.decision_id and self.decision.id != self.finding.decision_id:
+            raise ValueError(
+                f"finding {self.finding.id} belongs to decision {self.finding.decision_id}, "
+                f"not {self.decision.id}"
+            )
+        return " ".join(self.decision.statement.split())
+
+    def rule_source(self) -> str:
+        found = self.lines(RULE_SOURCE)
+        if found:
+            return _place(found[0].path, [found[0].start_line, found[0].end_line])
+        if self.decision is None:
+            raise self._missing("a rule source or its decision (pass decision=)")
+        source = self.decision.source
+        if source.path:
+            return _place(source.path, source.lines)
+        return SOURCE_WORDS[source.kind]
 
 
 def _cheap_loop(r: _Reader) -> str:
     src, dst = r.name("source"), r.name("target")
     return (
-        f"`{src}` has {r.fact('weak_links')} link(s) into `{dst}` "
-        f"({r.raw('weak_file')}:{r.fact('weak_line')}), while `{dst}` uses `{src}` "
-        f"{r.fact('strong_links')} times. `{src}` is used by {r.fact('direct_users')} files, "
-        f"so the loop couples them."
+        f"`{src}` has {r.fact('weak_links')} link(s) into `{dst}` ({r.at()}), while `{dst}` "
+        f"uses `{src}` {r.fact('strong_links')} times. `{src}` is used by "
+        f"{r.fact('direct_users')} files, so the loop couples them."
+    )
+
+
+def _broken_rule(r: _Reader) -> str:
+    return (
+        f"`{r.name('source')}` uses `{r.name('target')}` in {r.fact('violating_links')} "
+        f'place(s) ({r.at()}), which the decision "{r.statement()}" does not allow. '
+        f"The decision comes from {r.rule_source()}."
     )
 
 
 def _foundation_on_features(r: _Reader) -> str:
-    features = _join([f"`{name}`" for name in r.names("feature")])
     return (
-        f"`{r.name('foundation')}` is used by {r.fact('modules_using')} of "
-        f"{r.fact('modules_total')} modules and has instability {r.fact('instability')}. "
-        f"It has {r.fact('feature_links')} link(s) into {r.fact('feature_modules')} feature "
-        f"module(s), among them {features}."
+        f"`{r.name('source')}` is used by {r.fact('user_modules')} of "
+        f"{r.fact('modules_total')} modules and has instability {r.fact('instability')}, "
+        f"yet it uses the feature module `{r.name('target')}` through "
+        f"{r.fact('feature_links')} link(s) ({r.at()})."
+    )
+
+
+def _shaky_foundation(r: _Reader) -> str:
+    return (
+        f"`{r.name('file')}` is used directly by {r.fact('direct_users')} files and changed "
+        f"{r.fact('changes_12m')} times in the last {r.window('shaky_foundation')} months."
+    )
+
+
+def _hidden_partners(r: _Reader) -> str:
+    partners = r.names("partner")
+    if len(partners) != 2:
+        raise r._missing("exactly two targets with role 'partner'")
+    share = r.raw("shared_share")
+    if isinstance(share, bool) or not isinstance(share, int | float):
+        raise ValueError(f"finding {r.finding.id} has a non-numeric 'shared_share'")
+    return (
+        f"`{partners[0]}` and `{partners[1]}` changed together in {r.fact('shared_commits')} "
+        f"commits, {_number(round(share * 100))}% of their changes over "
+        f"{r.window('hidden_partners')} months, with no link between them."
     )
 
 
@@ -87,27 +179,11 @@ def _overloaded_class(r: _Reader) -> str:
     )
 
 
-def _shaky_foundation(r: _Reader) -> str:
-    return (
-        f"`{r.name('file')}` is used directly by {r.fact('direct_users')} files and changed "
-        f"{r.fact('changes_12m')} times in the last year, so each change can reach "
-        f"all of those files."
-    )
-
-
-def _hidden_partners(r: _Reader) -> str:
-    a, b = r.name("a"), r.name("b")
-    return (
-        f"`{a}` and `{b}` changed together in {r.fact('shared_commits')} commits, a share of "
-        f"{r.fact('share')} of their changes, with no link between them in the code. "
-        f"`{a}` changed {r.fact('changes_a')} times and `{b}` {r.fact('changes_b')} times."
-    )
-
-
 def _large_complex_changed(r: _Reader) -> str:
     return (
-        f"`{r.name('file')}` has {r.fact('lines')} lines and {r.fact('branch_count')} "
-        f"branches, and changed {r.fact('changes_12m')} times in the last year."
+        f"`{r.name('file')}` changed {r.fact('changes_12m')} times in "
+        f"{r.window('large_complex_changed')} months and has {r.fact('branches')} branches. "
+        f"Its two functions with the most branches are {r.raw('top_functions')}."
     )
 
 
@@ -122,37 +198,57 @@ SENTENCES: dict[str, Callable[[_Reader], str]] = {
 }
 
 
-def summary(finding: Finding) -> str:
-    """The template sentence(s) for the finding, without the fix."""
-    return _summary(_Reader(finding))
+def summary(
+    finding: Finding, decision: Decision | None = None, gates: Mapping | None = None
+) -> str:
+    """The template sentence(s) for the finding, without the fix.
+
+    `decision` is the finding's decision, needed for broken-rule findings. `gates` is
+    `settings["analyze"]["gates"]`; the packaged settings when not given.
+    """
+    return _summary(_reader(finding, decision, gates))
 
 
 def fix_text(finding: Finding) -> str:
     """One sentence, or "" when the type has no mechanical fix."""
-    return _fix(_Reader(finding)).text
+    return _fix(_reader(finding, None, {})).text
 
 
-def template_judgement(finding: Finding) -> Judgement:
-    """The judgement shown when no AI judgement passed its checks (spec.md §8.4)."""
-    reader = _Reader(finding)
+def finding_summary(
+    finding: Finding, decision: Decision | None = None, gates: Mapping | None = None
+) -> str:
+    """The text of `Finding.summary`: the sentence, then the fix sentence when there is one."""
+    return " ".join(p for p in (summary(finding, decision, gates), fix_text(finding)) if p)
+
+
+def template_judgement(
+    finding: Finding, decision: Decision | None = None, gates: Mapping | None = None
+) -> Judgement:
+    """The judgement shown when no AI judgement passed its checks (spec.md §8.4).
+
+    The claim is the sentence without the fix, `facts_used` the keys it used, and the
+    citations are the offending lines, else the first line evidence.
+    """
+    reader = _reader(finding, decision, gates)
     claim = _summary(reader)
-    fix = _fix(reader)
-    first = next((e for e in finding.evidence if e.kind == "lines"), None)
-    citations = []
-    if first is not None and first.start_line is not None and first.end_line is not None:
-        citations.append(
-            Citation(evidence_id=first.id, start_line=first.start_line, end_line=first.end_line)
-        )
+    used = list(reader.used)
+    cited = reader.lines(OFFENDING) or reader.lines()[:1]
     return Judgement(
         finding_id=finding.id,
         verdict="insufficient_evidence",
         confidence="low",
         claim=claim,
-        facts_used=list(reader.used),
-        citations=citations,
-        fix=fix,
+        facts_used=used,
+        citations=[_citation(e) for e in cited],
+        fix=_fix(reader),
         status="template",
     )
+
+
+def _reader(finding: Finding, decision: Decision | None, gates: Mapping | None) -> _Reader:
+    if gates is None:
+        gates = packaged.load()["analyze"]["gates"]
+    return _Reader(finding, decision, gates)
 
 
 def _summary(reader: _Reader) -> str:
@@ -166,8 +262,6 @@ def _fix(reader: _Reader) -> Fix:
     if reader.finding.type != "cheap_loop":
         return Fix(text="", action="none")
     symbol = str(reader.raw("symbol"))
-    reader.names("source")
-    reader.names("target")
     return Fix(
         text=f"Moving `{symbol}` removes the link.",
         action="move_symbol",
@@ -175,6 +269,21 @@ def _fix(reader: _Reader) -> Fix:
         from_=reader.node("target"),
         to=reader.node("source"),
     )
+
+
+def _citation(evidence: Evidence) -> Citation:
+    return Citation(
+        evidence_id=evidence.id,
+        start_line=evidence.start_line or 1,
+        end_line=evidence.end_line or evidence.start_line or 1,
+    )
+
+
+def _place(path: str, lines: list[int] | None) -> str:
+    if not lines:
+        return path
+    first, last = lines[0], lines[-1]
+    return f"{path}, line {first}" if first == last else f"{path}, lines {first}–{last}"
 
 
 def _name(node_id: str) -> str:
@@ -187,13 +296,11 @@ def _name(node_id: str) -> str:
     return node_id
 
 
-def _number(value: FactValue) -> str:
-    """A fact value as text, so the number shown equals the stored value."""
+def _number(value: Any) -> str:
+    """A value as text, so the number shown equals the stored value."""
     if isinstance(value, float):
+        if value.is_integer():
+            return str(int(value))
         short = f"{value:g}"
         return short if float(short) == value else repr(value)
     return str(value)
-
-
-def _join(parts: list[str]) -> str:
-    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
