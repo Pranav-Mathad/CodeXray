@@ -6,15 +6,17 @@ Ranks findings by arithmetic alone, writes findings.json and builds the web bund
 AI has no influence on order, and the result is complete with no AI call.
 
 Reads:   candidate_findings, decision_checks, yardsticks, module_order (Stage 5); nodes,
-         edges (Stage 3); commits, file_changes (Stage 1); parse_coverage (Stage 2);
-         decisions.yaml; judgements/, usage.json and simulation_batch.json when present.
+         edges (Stage 3); commits, file_changes, line_origin (Stage 1); parse_coverage
+         (Stage 2); decisions.yaml; judgements/, usage.json and simulation_batch.json when
+         present.
 Writes:  findings.json in the run folder, and web/ holding index.json, findings.json,
          decisions.json, map.json, layouts.json, before_after.json, report.json and
          code/<blob_sha>.json.
 Settings: settings/report.yaml.
 AI:      none.
 
-`assemble.py` builds the ranked findings, `bundle.py` the bundle files. The bundle is the
+`assemble.py` builds the ranked findings, `bundle.py` the bundle files, and
+`line_shares.py` the shares of lines by origin that both show. The bundle is the
 contract with the web app: every file is a record from `core.contracts`.
 `make bundle REPO=<id>` copies it into the web app.
 """
@@ -29,7 +31,7 @@ from codexray.core.errors import CodeXrayError
 from codexray.core.runs import RunPaths
 from codexray.decisions import registry
 from codexray.model.rollup import load_tree
-from codexray.report import assemble, bundle
+from codexray.report import assemble, bundle, line_shares
 from codexray.repository import CLONES_DIR
 
 LANE = "report"
@@ -74,9 +76,10 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
         if end is None:
             raise CodeXrayError(f"the run has no END snapshot for {repo}")
         tree = load_tree(con, repo, end.sha)
+        origin = line_shares.load(con, manifest, end.sha, settings)
         findings, ranked = assemble.assemble(
             con, manifest, settings, by_id, tree, end,
-            assemble.load_ai_judgements(run.judgements),
+            assemble.load_ai_judgements(run.judgements), origin,
         )  # fmt: skip
 
         date_of = {s.sha: s.date for s in all_snapshots}
@@ -108,10 +111,10 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
             for evidence in finding.evidence:
                 if evidence.kind == "lines":
                     blob_paths.setdefault(evidence.blob_sha, evidence.path)
-        the_map = bundle.build_map(con, repo, end, tree, findings, cfg, blob_paths)
+        the_map = bundle.build_map(con, repo, end, tree, findings, cfg, blob_paths, origin)
         adoption = (manifest.coverage.get("adoption") or {}).get("detected_date")
         before_after = bundle.build_before_after(con, repo, all_snapshots, end, the_map, adoption)
-        report = bundle.build_report(con, run, manifest, end, settings)
+        report = bundle.build_report(con, run, manifest, end, settings, origin)
         cited = [e for f in findings for e in f.evidence]
         cited += [e for edge in the_map.edges for e in edge.refs]
         code = bundle.code_files(con, repo, end, clone_dir, cited)

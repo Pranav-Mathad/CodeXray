@@ -29,6 +29,7 @@ from codexray.core import runs
 from codexray.core.errors import CodeXrayError
 from codexray.model.rollup import Tree, load_tree
 from codexray.report.assemble import Snapshot, module_of
+from codexray.report.line_shares import LineOrigin, share
 from codexray.repository import git
 
 Pair = tuple[str, str]
@@ -102,12 +103,17 @@ def build_map(
     findings: Sequence[c.Finding],
     cfg: Mapping[str, Any],
     blob_paths: dict[str, str],
+    origin: LineOrigin,
 ) -> c.MapFile:
     """`map.json`: the repo, its modules and files; links between modules; the numbers.
 
     `blob_paths` says under which path each cited blob is shown. Two files with the same
     content share one blob and one code file, so a cell keeps an evidence line only if it
     cites the blob under that path; the first path to cite a blob claims it.
+
+    `share_after_2025_03` comes from line origin (`line_shares`): a file's lines with a
+    recorded origin, and for a module all such lines of its files. Only production files
+    have one, so other files show 0.
     """
     rows = con.execute(
         "SELECT id, level, path, kind, loc FROM nodes WHERE repo = ? AND snapshot_sha = ? "
@@ -181,9 +187,15 @@ def build_map(
     changes = _changes_12m(con, repo, end.sha)
     files_in: dict[str, int] = defaultdict(int)
     changes_in: dict[str, int] = defaultdict(int)
+    after_in: dict[str, int] = defaultdict(int)  # lines after the sponsor date, by node
+    origin_in: dict[str, int] = defaultdict(int)  # lines with a recorded origin, by node
     for file_id, module in module_of_file.items():
         files_in[module] += 1
         changes_in[module] += changes.get(path_of[file_id], 0)
+        after, known = origin.path_lines(path_of[file_id])
+        for node_id in (file_id, module):
+            after_in[node_id] += after
+            origin_in[node_id] += known
     stats, descriptions = [], []
     using: dict[str, set[str]] = defaultdict(set)
     used_by: dict[str, set[str]] = defaultdict(set)
@@ -203,7 +215,7 @@ def build_map(
                 links_out=links_out[node.id],
                 changes_12m=changes_in[node.id] if is_module else changes.get(node.path, 0),
                 exceptions=exceptions[node.id],
-                share_after_2025_03=0.0,
+                share_after_2025_03=share(after_in[node.id], origin_in[node.id]),
             )
         )
         if is_module:
@@ -316,6 +328,7 @@ def build_report(
     manifest: c.Manifest,
     end: Snapshot,
     settings: Mapping[str, Any],
+    origin: LineOrigin,
 ) -> c.ReportFile:
     """`report.json`: yardsticks, weights, coverage, limits and the AI usage ledger.
 
@@ -361,10 +374,11 @@ def build_report(
             row["cached_calls"] += call.served_from_cache
             for key in ("input_tokens", "output_tokens", "cached_input_tokens", "cost_usd"):
                 row[key] += getattr(call, key)
-    limits = list(manifest.limits) + [
+    limits = [
+        *manifest.limits,
         "Report: imports counted as outside the project include the language's own library.",
-        "Report: the share of lines that arrived after 2025-03-01 is not collected in this run "
-        "yet and is shown as 0; exceptions per file count the evidence lines kept.",
+        *origin.limits(),
+        "Report: exceptions per file count the evidence lines kept.",
     ]
     return c.ReportFile(
         yardsticks=yardsticks,
