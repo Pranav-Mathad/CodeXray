@@ -1,0 +1,204 @@
+# Commit and path labels (spec.md §5.3, §5.4). Lane: repository. Read by repository/labels.py.
+#
+# Ported from the Stage 1 starter kit (scripts/loc_snapshot.py and scripts/analyze_history.py).
+# Every entry here is an initial guess, to be tuned against the three repositories.
+
+# First match wins; no match means "production".
+# A glob matches the whole repository-relative path. `**/` is zero or more folders, `**` is
+# anything, `*` and `?` stay inside one folder. `ignore_case: true` matches in any case.
+path_classes:
+  # Binary and media files, by extension.
+  - { class: asset, glob: "**/*.png", ignore_case: true }
+  - { class: asset, glob: "**/*.jpg", ignore_case: true }
+  - { class: asset, glob: "**/*.jpeg", ignore_case: true }
+  - { class: asset, glob: "**/*.gif", ignore_case: true }
+  - { class: asset, glob: "**/*.webp", ignore_case: true }
+  - { class: asset, glob: "**/*.svg", ignore_case: true }
+  - { class: asset, glob: "**/*.ico", ignore_case: true }
+  - { class: asset, glob: "**/*.bmp", ignore_case: true }
+  - { class: asset, glob: "**/*.tif", ignore_case: true }
+  - { class: asset, glob: "**/*.tiff", ignore_case: true }
+  - { class: asset, glob: "**/*.woff", ignore_case: true }
+  - { class: asset, glob: "**/*.woff2", ignore_case: true }
+  - { class: asset, glob: "**/*.ttf", ignore_case: true }
+  - { class: asset, glob: "**/*.eot", ignore_case: true }
+  - { class: asset, glob: "**/*.otf", ignore_case: true }
+  - { class: asset, glob: "**/*.pdf", ignore_case: true }
+  - { class: asset, glob: "**/*.zip", ignore_case: true }
+  - { class: asset, glob: "**/*.jar", ignore_case: true }
+  - { class: asset, glob: "**/*.gz", ignore_case: true }
+  - { class: asset, glob: "**/*.tgz", ignore_case: true }
+  - { class: asset, glob: "**/*.tar", ignore_case: true }
+  - { class: asset, glob: "**/*.7z", ignore_case: true }
+  - { class: asset, glob: "**/*.mp4", ignore_case: true }
+  - { class: asset, glob: "**/*.mp3", ignore_case: true }
+  - { class: asset, glob: "**/*.wav", ignore_case: true }
+  - { class: asset, glob: "**/*.webm", ignore_case: true }
+  - { class: asset, glob: "**/*.mov", ignore_case: true }
+  - { class: asset, glob: "**/*.psd", ignore_case: true }
+  - { class: asset, glob: "**/*.ai", ignore_case: true }
+  - { class: asset, glob: "**/*.sketch", ignore_case: true }
+  - { class: asset, glob: "**/*.pem", ignore_case: true }
+  - { class: asset, glob: "**/*.p12", ignore_case: true }
+  - { class: asset, glob: "**/*.jks", ignore_case: true }
+  - { class: asset, glob: "**/*.keystore", ignore_case: true }
+  - { class: asset, glob: "**/*.class", ignore_case: true }
+  - { class: asset, glob: "**/*.bin", ignore_case: true }
+  - { class: asset, glob: "**/*.exe", ignore_case: true }
+  - { class: asset, glob: "**/*.dll", ignore_case: true }
+  - { class: asset, glob: "**/*.so", ignore_case: true }
+  - { class: asset, glob: "**/*.dylib", ignore_case: true }
+  - { class: asset, glob: "**/*.wasm", ignore_case: true }
+  - { class: asset, glob: "**/*.map", ignore_case: true }
+  - { class: asset, glob: "**/*.pptx", ignore_case: true }
+  - { class: asset, glob: "**/*.docx", ignore_case: true }
+  - { class: asset, glob: "**/*.xlsx", ignore_case: true }
+  - { class: asset, glob: "**/*.odt", ignore_case: true }
+  - { class: asset, glob: "**/*.ods", ignore_case: true }
+  - { class: asset, glob: "**/*.graphml", ignore_case: true }
+  - { class: asset, glob: "**/*.drawio", ignore_case: true }
+  - { class: asset, glob: "**/*.xcf", ignore_case: true }
+  - { class: asset, glob: "**/*.bpmn", ignore_case: true }
+  - { class: asset, glob: "**/*.snap", ignore_case: true }
+  - { class: asset, glob: "**/*.csv", ignore_case: true }
+  - { class: asset, glob: "**/*.tsv", ignore_case: true }
+
+  # Dependency lock files.
+  - { class: lockfile, glob: "**/package-lock.json" }
+  - { class: lockfile, glob: "**/pnpm-lock.yaml" }
+  - { class: lockfile, glob: "**/yarn.lock" }
+  - { class: lockfile, glob: "**/npm-shrinkwrap.json" }
+  - { class: lockfile, glob: "**/Cargo.lock" }
+  - { class: lockfile, glob: "**/Gemfile.lock" }
+  - { class: lockfile, glob: "**/poetry.lock" }
+  - { class: lockfile, glob: "**/composer.lock" }
+  - { class: lockfile, glob: "**/go.sum" }
+  - { class: lockfile, glob: "**/gradle.lockfile" }
+  - { class: lockfile, glob: "**/Pipfile.lock" }
+  - { class: lockfile, glob: "**/uv.lock" }
+  - { class: lockfile, glob: "**/bun.lockb" }
+  - { class: lockfile, glob: "**/*.lock", ignore_case: true }
+
+  # Third-party code kept in the repository.
+  - { class: vendored, glob: "**/node_modules/**", ignore_case: true }
+  - { class: vendored, glob: "**/vendor/**", ignore_case: true }
+  - { class: vendored, glob: "**/vendored/**", ignore_case: true }
+  - { class: vendored, glob: "**/*third_party*/**", ignore_case: true }
+  - { class: vendored, glob: "**/*.min.*" }
+
+  # Translation strings.
+  - { class: translation, glob: "**/i18n/**/*.json" }
+  - { class: translation, glob: "**/i18n/**/*.properties" }
+  - { class: translation, glob: "**/i18n/**/*.yml" }
+  - { class: translation, glob: "**/i18n/**/*.yaml" }
+  - { class: translation, glob: "**/i18n/**/*.po" }
+  - { class: translation, glob: "**/snippet/**/*.json" }
+  - { class: translation, glob: "**/*.po" }
+  - { class: translation, glob: "**/*.xlf" }
+  - { class: translation, glob: "**/*.xliff" }
+
+  # Generated code recognised by path. The repository's own markers win over these
+  # (the `generated` argument of classify_path).
+  - { class: generated, glob: "**/openapi/**/model/**" }
+  - { class: generated, glob: "**/openapi/**/api/**" }
+  - { class: generated, glob: "**/openapi/**/.openapi-generator/**" }
+  - { class: generated, glob: "**/openapi.yaml" }
+  - { class: generated, glob: "**/openapi.yml" }
+  - { class: generated, glob: "**/openapi.json" }
+  - { class: generated, glob: "**/swagger.json" }
+  - { class: generated, glob: "**/swagger.yaml" }
+  - { class: generated, glob: "**/generated/**", ignore_case: true }
+
+  # Documentation and plain text.
+  - { class: docs, glob: "**/*.md", ignore_case: true }
+  - { class: docs, glob: "**/*.mdx", ignore_case: true }
+  - { class: docs, glob: "**/*.rst", ignore_case: true }
+  - { class: docs, glob: "**/*.adoc", ignore_case: true }
+  - { class: docs, glob: "**/*.txt", ignore_case: true }
+  - { class: docs, glob: "docs/**", ignore_case: true }
+  - { class: docs, glob: "documentation/**", ignore_case: true }
+
+  # Templates shipped as data rather than run as code.
+  - { class: template, glob: "src/main/resources/templates/**" }
+  - { class: template, glob: "**/*.tpl" }
+  - { class: template, glob: "**/*.tmpl" }
+  - { class: template, glob: "**/*.template" }
+
+  # Tests, by folder and file name.
+  - { class: test, glob: "**/src/test/**" }
+  - { class: test, glob: "**/__tests__/**" }
+  - { class: test, glob: "**/e2e/**" }
+  - { class: test, glob: "**/cypress/**" }
+  - { class: test, glob: "**/playwright/**" }
+  - { class: test, glob: "**/*.spec.ts" }
+  - { class: test, glob: "**/*.spec.tsx" }
+  - { class: test, glob: "**/*.spec.js" }
+  - { class: test, glob: "**/*.spec.jsx" }
+  - { class: test, glob: "**/*.spec.mjs" }
+  - { class: test, glob: "**/*.test.ts" }
+  - { class: test, glob: "**/*.test.tsx" }
+  - { class: test, glob: "**/*.test.js" }
+  - { class: test, glob: "**/*.test.jsx" }
+  - { class: test, glob: "**/*.test.mjs" }
+  - { class: test, glob: "**/*.test.py" }
+  - { class: test, glob: "**/test_*.py" }
+  # Production sources of a main/test layout: a package named "test" or a class named
+  # "...Test" under src/main is production, so the folder and suffix rules below skip it.
+  - { class: production, glob: "**/src/main/**" }
+  - { class: test, glob: "**/test/**" }
+  - { class: test, glob: "**/tests/**" }
+  - { class: test, glob: "**/Test/**" }
+  - { class: test, glob: "**/Tests/**" }
+  - { class: test, glob: "**/*Test.java" }
+  - { class: test, glob: "**/*Tests.java" }
+  - { class: test, glob: "**/*IT.java" }
+  - { class: test, glob: "**/*Spec.java" }
+  - { class: test, glob: "**/*Test.kt" }
+  - { class: test, glob: "**/*Tests.kt" }
+  - { class: test, glob: "**/*IT.kt" }
+  - { class: test, glob: "**/*Spec.kt" }
+  - { class: test, glob: "**/*Test.php" }
+
+# Explicit AI markers. Each entry: { pattern: <regex>, tool: <name> }. Patterns match case-
+# insensitively. Identities are searched in the author and committer name and email; the
+# others are searched line by line in the commit message. Never add style or keyword guesses.
+strong_markers:
+  # Coding agents that author or commit changes themselves.
+  identities:
+    - { pattern: 'copilot-swe-agent\[bot\]', tool: copilot }
+    - { pattern: 'claude\[bot\]', tool: claude }
+    - { pattern: 'devin-ai-integration\[bot\]', tool: devin }
+    - { pattern: 'google-labs-jules\[bot\]', tool: jules }
+    - { pattern: 'chatgpt-codex-connector\[bot\]', tool: codex }
+    - { pattern: 'cursoragent@cursor\.com', tool: cursor }
+    - { pattern: '\(aider\)$', tool: aider }
+  # Co-author lines written by coding agents.
+  coauthors:
+    - { pattern: '^co-authored-by:.*\b(claude|anthropic)\b', tool: claude }
+    - { pattern: '^co-authored-by:.*copilot-swe-agent', tool: copilot }
+    - { pattern: '^co-authored-by:.*(cursoragent|cursor\.com|\bcursor agent\b)', tool: cursor }
+    - { pattern: '^co-authored-by:.*\b(codex|openai)\b', tool: codex }
+    - { pattern: '^co-authored-by:.*\bgemini\b(?!-code-assist)', tool: gemini }
+    - { pattern: '^co-authored-by:.*\bjules\b', tool: jules }
+    - { pattern: '^co-authored-by:.*\bdevin\b', tool: devin }
+    - { pattern: '^co-authored-by:.*\baider\b', tool: aider }
+    - { pattern: '^co-authored-by:.*ampcode\.com', tool: amp }
+  # Footers and trailers that agents add to the commits they write.
+  trailers:
+    - { pattern: 'generated with \[?claude', tool: claude }
+    - { pattern: 'generated with \[?copilot', tool: copilot }
+    - { pattern: 'generated with \[?cursor', tool: cursor }
+    - { pattern: 'generated with \[?codex', tool: codex }
+    - { pattern: 'generated with \[?gemini', tool: gemini }
+    - { pattern: 'generated with \[?aider', tool: aider }
+    - { pattern: 'generated with \[?devin', tool: devin }
+    - { pattern: '^amp-thread(-id)?:', tool: amp }
+
+weak_markers:
+  # Co-author lines that also appear when a person accepts a review suggestion, so the
+  # change may or may not have been written by the tool.
+  coauthors:
+    - { pattern: '^co-authored-by:\s*copilot\s*<', tool: copilot }
+    - { pattern: '^co-authored-by:.*copilot-pull-request-reviewer', tool: copilot }
+    - { pattern: '^co-authored-by:.*coderabbit', tool: coderabbit }
+    - { pattern: '^co-authored-by:.*gemini-code-assist', tool: gemini }

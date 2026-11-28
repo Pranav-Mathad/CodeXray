@@ -11,7 +11,9 @@ from codexray.core.errors import CodeXrayError
 
 def test_one_settings_file_per_stage() -> None:
     loaded = settings.load()
-    assert set(loaded) == {"repository", "grammars", "parse", "model", "analyze", "judge", "report"}
+    assert set(loaded) == {
+        "repository", "labels", "grammars", "parse", "model", "analyze", "judge", "report"
+    }
     assert all(isinstance(value, dict) and value for value in loaded.values())
 
 
