@@ -1,0 +1,375 @@
+/* Structure grid. The matrix leads; details sit in a quiet column beside it. */
+
+.screen-title {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.grid-screen__lede {
+  max-width: 78ch;
+  margin-top: 6px;
+}
+
+.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* The open finding, carried over from the Decisions screen. */
+
+.finding-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.finding-strip__rank {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.finding-strip__title {
+  flex: 1 1 320px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.finding-strip__links {
+  display: inline-flex;
+  gap: var(--space-4);
+  font-size: 0.875rem;
+}
+
+.grid-screen__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-8) var(--space-10);
+  margin-top: var(--space-8);
+}
+
+.grid-screen__matrix {
+  flex: 999 1 640px;
+  min-width: 0;
+}
+
+.grid-screen__side {
+  flex: 1 1 320px;
+  max-width: 420px;
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .grid-screen__side {
+    max-width: none;
+  }
+}
+
+/* The matrix: a canvas for cells, real buttons for the axis labels. */
+
+.matrix {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.matrix__stage {
+  position: relative;
+}
+
+.matrix__canvas {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+}
+
+.matrix__row,
+.matrix__col {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: inherit;
+  line-height: 1;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.matrix__row {
+  left: 0;
+  padding-right: var(--space-2);
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+}
+
+.matrix__col {
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: var(--space-2);
+}
+
+.matrix__col span {
+  max-height: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.matrix__row:hover,
+.matrix__col:hover,
+.matrix__row.is-lit,
+.matrix__col.is-lit {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.matrix__row:focus-visible,
+.matrix__col:focus-visible {
+  outline-offset: -2px;
+}
+
+.matrix__tip,
+.matrix__label-tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+}
+
+.matrix__tip strong,
+.matrix__label-tip strong {
+  font-weight: 600;
+}
+
+.matrix__tip {
+  white-space: nowrap;
+}
+
+.matrix__tip-count {
+  display: block;
+  color: #cbd0d6;
+}
+
+.matrix__tip-grain {
+  color: #f6c4a2;
+}
+
+.matrix__label-tip {
+  width: 300px;
+  background: var(--ground);
+  color: var(--text);
+  border: 1px solid var(--hairline-strong);
+}
+
+.matrix__label-tip p {
+  margin-top: var(--space-1);
+}
+
+.grid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.grid-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The same cividis stops the canvas draws with, few links to many. */
+.grid-legend__ramp {
+  width: 72px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    rgb(239, 214, 82),
+    rgb(173, 164, 118),
+    rgb(123, 120, 116),
+    rgb(64, 79, 110),
+    rgb(0, 39, 95)
+  );
+}
+
+.grid-legend__swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.grid-legend__swatch--against {
+  background: rgb(173, 164, 118);
+  box-shadow: inset 0 0 0 2px var(--against-decision);
+}
+
+.grid-legend__swatch--finding {
+  background: rgb(173, 164, 118);
+  box-shadow:
+    0 0 0 1px #fff,
+    0 0 0 3px var(--ink);
+}
+
+.grid-legend__swatch--empty {
+  background: var(--shell);
+}
+
+/* The side column. */
+
+.cell-hint {
+  padding: var(--space-4);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+}
+
+.cell-panel {
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cell-panel__title {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.cell-panel__count {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.cell-panel__count b {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cell-panel__count b.exceptions--some {
+  color: var(--against-decision-text);
+}
+
+.cell-panel__head {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.cell-panel__more {
+  margin-top: var(--space-2);
+}
+
+.cell-panel__modules p {
+  max-width: 60ch;
+}
+
+.cell-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.cell-links__row {
+  display: block;
+  padding: var(--space-2) var(--space-2);
+  border-bottom: 1px solid var(--hairline);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+.cell-links__row:hover {
+  background: var(--shell-hover);
+}
+
+.cell-links__loc {
+  display: block;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.grain-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.grain-list__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-2) var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.grain-list__row:hover {
+  background: var(--shell-hover);
+}
+
+.grain-list__row.is-on {
+  background: var(--shell);
+  font-weight: 600;
+}
+
+.grain-list__row.is-finding > span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--ink);
+  vertical-align: 2px;
+}
+
+.grain-list__row:focus-visible {
+  outline-offset: -2px;
+}
