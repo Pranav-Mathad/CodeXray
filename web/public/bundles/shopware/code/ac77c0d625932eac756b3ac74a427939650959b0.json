@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ac77c0d625932eac756b3ac74a427939650959b0",
+  "language": "php",
+  "path": "src/Core/Checkout/Checkout.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout;\n\nuse Shopware\\Core\\Checkout\\DependencyInjection\\CompilerPass\\CartStorageCompilerPass;\nuse Shopware\\Core\\Framework\\Bundle;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\Config\\FileLocator;\nuse Symfony\\Component\\DependencyInjection\\ContainerBuilder;\nuse Symfony\\Component\\DependencyInjection\\Loader\\PhpFileLoader;\n\n/**\n * @internal\n */\n#[Package('checkout')]\nclass Checkout extends Bundle\n{\n    private const DEPENDENCY_LOCATION = __DIR__ . '/DependencyInjection/';\n\n    /**\n     * {@inheritdoc}\n     */\n    public function build(ContainerBuilder $container): void\n    {\n        parent::build($container);\n\n        $container->addCompilerPass(new CartStorageCompilerPass());\n\n        $locator = new FileLocator(self::DEPENDENCY_LOCATION);\n\n        $phpLoader = new PhpFileLoader($container, $locator);\n        $phpLoader->load('cart.php');\n        $phpLoader->load('customer.php');\n        $phpLoader->load('document.php');\n        $phpLoader->load('order.php');\n        $phpLoader->load('payment.php');\n        $phpLoader->load('rule.php');\n        $phpLoader->load('promotion.php');\n        $phpLoader->load('shipping.php');\n\n        $phpLoader->load('documentV2.php');\n    }\n}\n"
+}

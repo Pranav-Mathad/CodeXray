@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e086b925ba6dc8319cb865f48686602fd7939bae",
+  "language": "php",
+  "path": "src/Core/Checkout/Document/DocumentIdCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Document;\n\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\ExperimentalReplacement;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<DocumentIdStruct>\n *\n * @codeCoverageIgnore\n */\n#[Package('after-sales')]\n#[ExperimentalReplacement(\n    version: 'v6.9.0',\n    feature: 'DOCUMENT_GENERATION_REWORK',\n    description: 'Part of the legacy document generation pipeline. DocumentV2 handles this concern internally and exposes no counterpart.',\n)]\nclass DocumentIdCollection extends Collection\n{\n    public function getApiAlias(): string\n    {\n        return 'document_id_collection';\n    }\n\n    protected function getExpectedClass(): ?string\n    {\n        return DocumentIdStruct::class;\n    }\n}\n"
+}

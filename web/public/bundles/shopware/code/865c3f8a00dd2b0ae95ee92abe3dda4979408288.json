@@ -1,0 +1,7 @@
+{
+  "blob_sha": "865c3f8a00dd2b0ae95ee92abe3dda4979408288",
+  "language": "php",
+  "path": "src/Core/Content/Shared/MailFlow/DataProvider/CustomerProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Shared\\MailFlow\\DataProvider;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerCollection;\nuse Shopware\\Core\\Checkout\\Customer\\CustomerDefinition;\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n *\n * @extends AbstractProvider<CustomerEntity, CustomerCollection>\n */\n#[Package('after-sales')]\nclass CustomerProvider extends AbstractProvider\n{\n    public function getEntityName(): string\n    {\n        return CustomerDefinition::ENTITY_NAME;\n    }\n\n    protected function constructCriteria(string $entityId): Criteria\n    {\n        $criteria = new Criteria([$entityId]);\n\n        $criteria->addAssociations([\n            'salutation',\n            'defaultBillingAddress.country',\n            'defaultBillingAddress.countryState',\n            'defaultBillingAddress.salutation',\n            'defaultShippingAddress.country',\n            'defaultShippingAddress.countryState',\n            'defaultShippingAddress.salutation',\n        ]);\n\n        return $criteria;\n    }\n}\n"
+}

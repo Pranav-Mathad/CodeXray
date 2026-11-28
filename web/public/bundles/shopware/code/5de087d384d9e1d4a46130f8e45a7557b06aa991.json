@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5de087d384d9e1d4a46130f8e45a7557b06aa991",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-extension/store/index.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { ShopwareClass } from 'src/core/shopware';\nimport useSession from '../../../app/composables/use-session';\nimport './extensions.store';\n\nlet initialLoad = false;\n\n/**\n * @sw-package checkout\n * @private\n */\nexport default function initState(Shopware: ShopwareClass): void {\n    Shopware.Vue.watch(useSession().languageId, async () => {\n        if (!Shopware.Service('acl').can('system.plugin_maintain')) {\n            return;\n        }\n\n        // Always on page load setAdminLocale will be called once. Catch it to not load refresh extensions\n        if (!initialLoad) {\n            initialLoad = true;\n            return;\n        }\n\n        await Shopware.Service('shopwareExtensionService').updateExtensionData(false);\n    });\n}\n"
+}

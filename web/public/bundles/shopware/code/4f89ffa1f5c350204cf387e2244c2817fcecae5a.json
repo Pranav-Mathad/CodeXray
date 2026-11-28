@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4f89ffa1f5c350204cf387e2244c2817fcecae5a",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/AppUrlFailedVerificationException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nclass AppUrlFailedVerificationException extends AppException\n{\n}\n"
+}

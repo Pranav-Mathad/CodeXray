@@ -1,0 +1,7 @@
+{
+  "blob_sha": "408627f79a7b2cfdc3f0325365ed86dae6655557",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/LineItem/CartDataCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\LineItem;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<mixed>\n *\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass CartDataCollection extends Collection\n{\n    public function getApiAlias(): string\n    {\n        return 'cart_data_collection';\n    }\n}\n"
+}

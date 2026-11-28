@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0ac77f2ec3f79abbde8266b933f16e94e294824c",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/dto/FileUploadAssessmentInputDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.fileupload.dto;\n\nimport java.util.List;\n\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.NotNull;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.assessment.domain.Feedback;\n\n/**\n * DTO for saving or submitting a file upload assessment.\n *\n * @param feedbacks      the feedback items of the assessment\n * @param assessmentNote the optional private assessment note\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record FileUploadAssessmentInputDTO(@Nullable List<@NotNull @Valid FileUploadFeedbackInputDTO> feedbacks, @Nullable String assessmentNote) {\n\n    /**\n     * Creates detached feedback entity state for the existing assessment service.\n     *\n     * @return the detached feedback entities, or {@code null} if no feedback list was provided\n     */\n    public @Nullable List<Feedback> feedbackEntities() {\n        return feedbacks != null ? feedbacks.stream().map(FileUploadFeedbackInputDTO::toEntity).toList() : null;\n    }\n}\n"
+}

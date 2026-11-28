@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cc071fae0d1039369ac175c45f3f042278ebdd45",
+  "language": "typescript",
+  "path": "src/main/webapp/app/tutorialgroup/shared/entities/tutorial-group-registration.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { BaseEntity } from 'app/foundation/model/base-entity';\nimport { User } from 'app/account/user/user.model';\nimport { TutorialGroup } from 'app/tutorialgroup/shared/entities/tutorial-group.model';\n\nexport enum TutorialGroupRegistrationType {\n    SELF_REGISTRATION = 'SELF_REGISTRATION',\n    INSTRUCTOR_REGISTRATION = 'INSTRUCTOR_REGISTRATION',\n}\n\nexport class TutorialGroupRegistration implements BaseEntity {\n    public id?: number;\n    public student?: User;\n    public tutorialGroup?: TutorialGroup;\n    public type?: TutorialGroupRegistrationType;\n}\n"
+}

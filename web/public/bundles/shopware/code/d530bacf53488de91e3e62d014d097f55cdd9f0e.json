@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d530bacf53488de91e3e62d014d097f55cdd9f0e",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Tracking/Extension/OrderSalesChannelTrackingExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Tracking\\Extension;\n\nuse Shopware\\Core\\Checkout\\Order\\OrderDefinition;\nuse Shopware\\Core\\Content\\ProductExport\\Tracking\\SalesChannelTrackingOrderDefinition;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityExtension;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToOneAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\FieldCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @experimental stableVersion:v6.8.0 feature:AGENTIC_AI_SALES_CHANNEL\n */\n#[Package('discovery')]\nclass OrderSalesChannelTrackingExtension extends EntityExtension\n{\n    public function extendFields(FieldCollection $collection): void\n    {\n        $collection->add(\n            new OneToOneAssociationField(\n                'salesChannelTracking',\n                'id',\n                'order_id',\n                SalesChannelTrackingOrderDefinition::class,\n                false,\n            ),\n        );\n    }\n\n    public function getEntityName(): string\n    {\n        return OrderDefinition::ENTITY_NAME;\n    }\n}\n"
+}

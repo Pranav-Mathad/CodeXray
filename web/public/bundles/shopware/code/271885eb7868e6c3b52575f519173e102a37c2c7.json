@@ -1,0 +1,7 @@
+{
+  "blob_sha": "271885eb7868e6c3b52575f519173e102a37c2c7",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Dbal/FieldAccessorBuilder/DefaultFieldAccessorBuilder.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Dbal\\FieldAccessorBuilder;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Dbal\\EntityDefinitionQueryHelper;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Dbal\\Exception\\FieldNotStorageAwareException;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Field;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\StorageAware;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass DefaultFieldAccessorBuilder implements FieldAccessorBuilderInterface\n{\n    public function buildAccessor(string $root, Field $field, Context $context, string $accessor): string\n    {\n        if (!$field instanceof StorageAware) {\n            throw new FieldNotStorageAwareException($root . '.' . $field->getPropertyName());\n        }\n\n        return EntityDefinitionQueryHelper::escape($root) . '.' . EntityDefinitionQueryHelper::escape($field->getStorageName());\n    }\n}\n"
+}

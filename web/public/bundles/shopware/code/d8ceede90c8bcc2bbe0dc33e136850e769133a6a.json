@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d8ceede90c8bcc2bbe0dc33e136850e769133a6a",
+  "language": "php",
+  "path": "src/Core/Checkout/Document/FileGenerator/FileGeneratorInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Document\\FileGenerator;\n\nuse Shopware\\Core\\Checkout\\DocumentV2\\Renderer\\AbstractDocumentRenderer;\nuse Shopware\\Core\\Checkout\\DocumentV2\\Struct\\RenderedDocument;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\ExperimentalReplacement;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('after-sales')]\n#[ExperimentalReplacement(\n    version: 'v6.9.0',\n    feature: 'DOCUMENT_GENERATION_REWORK',\n    replacement: AbstractDocumentRenderer::class,\n    description: 'DocumentV2 ships its own HTML, PDF and ZUGFeRD renderers. Implement AbstractDocumentRenderer to add a custom output format.',\n)]\ninterface FileGeneratorInterface\n{\n    public function supports(): string;\n\n    public function generate(RenderedDocument $html): string;\n\n    public function getExtension(): string;\n\n    public function getContentType(): string;\n}\n"
+}

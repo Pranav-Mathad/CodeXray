@@ -1,0 +1,7 @@
+{
+  "blob_sha": "19bb07df0c8816234cabbf47d4d15f7984a3f5b5",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/Extension/SwitchDefaultAddressRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\Extension;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\NoContentResponse;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<NoContentResponse>\n */\n#[Package('checkout')]\nfinal class SwitchDefaultAddressRouteExtension extends Extension\n{\n    public const NAME = 'switch-default-address-route.swap';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly string $addressId,\n        public readonly string $type,\n        public readonly SalesChannelContext $context,\n        public readonly CustomerEntity $customer,\n    ) {\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bd5c68f7a953d9fa30e44f941d0bbe2537b2f873",
+  "language": "typescript",
+  "path": "src/main/webapp/app/programming/manage/services/programming-exercise-resolve.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { isExamExerciseRoute } from 'app/exercise/util/exercise-detail-route-context';\nimport { ActivatedRouteSnapshot, Resolve } from '@angular/router';\nimport { Service, inject } from '@angular/core';\n\nimport { ProgrammingExercise } from 'app/programming/shared/entities/programming-exercise.model';\nimport { ProgrammingExerciseService } from 'app/programming/manage/services/programming-exercise.service';\nimport { map } from 'rxjs/operators';\nimport { HttpResponse } from '@angular/common/http';\nimport { of } from 'rxjs';\n\n@Service()\nexport class ProgrammingExerciseResolve implements Resolve<ProgrammingExercise> {\n    private service = inject(ProgrammingExerciseService);\n\n    resolve(route: ActivatedRouteSnapshot) {\n        const exerciseId = route.params['exerciseId'] ? route.params['exerciseId'] : undefined;\n        if (exerciseId) {\n            return (isExamExerciseRoute(route) ? this.service.findForExam(exerciseId, true) : this.service.find(exerciseId, true)).pipe(\n                map((programmingExercise: HttpResponse<ProgrammingExercise>) => programmingExercise.body!),\n            );\n        }\n        return of(new ProgrammingExercise(undefined, undefined));\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1c4e4f8a97813b253e445234b3e7f73e96956d01",
+  "language": "php",
+  "path": "src/Core/Framework/App/Lifecycle/Context/AppPersistContext.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Lifecycle\\Context;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\Filesystem;\n\n/**\n * @codeCoverageIgnore\n *\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nfinal readonly class AppPersistContext\n{\n    public function __construct(\n        public Manifest $manifest,\n        public AppEntity $app,\n        public Context $context,\n        /**\n         * A filesystem scoped to the root of the extracted app\n         */\n        public Filesystem $appFilesystem,\n        public string $defaultLocale,\n    ) {\n    }\n\n    public function hasAppSecret(): bool\n    {\n        return (bool) $this->app->getAppSecret();\n    }\n}\n"
+}

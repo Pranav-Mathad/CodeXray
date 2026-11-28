@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f042694df18d7d3f0bfb6909573a0bf2cd4d13c5",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Cache/Script/Facade/CacheInvalidatorFacade.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Cache\\Script\\Facade;\n\nuse Shopware\\Core\\Framework\\Adapter\\Cache\\CacheInvalidator;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * The `cache` service allows you to invalidate the cache if some entity is updated.\n *\n * @script-service custom_endpoint\n **/\n#[Package('framework')]\nclass CacheInvalidatorFacade\n{\n    /**\n     * @internal\n     */\n    public function __construct(private readonly CacheInvalidator $cacheInvalidator)\n    {\n    }\n\n    /**\n     * `invalidate()` allows you to invalidate all cache entries with the given tag.\n     *\n     * @param array<string> $tags The tags for which all cache entries should be invalidated as array.\n     *\n     * @example cache-invalidation/simple-script.twig Invalidate a hard coded tag.\n     * @example cache-invalidation/filter-by-entity.twig Build tags based on written entities and invalidate those tags.\n     * @example cache-invalidation/complex-invalidation.twig Build tags if products with a specific property is created and invalidate those tags.\n     */\n    public function invalidate(array $tags): void\n    {\n        $this->cacheInvalidator->invalidate($tags);\n    }\n}\n"
+}

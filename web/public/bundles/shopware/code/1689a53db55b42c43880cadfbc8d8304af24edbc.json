@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1689a53db55b42c43880cadfbc8d8304af24edbc",
+  "language": "php",
+  "path": "src/Core/Content/Category/SalesChannel/CategoryListRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Category\\SalesChannel;\n\nuse Shopware\\Core\\Content\\Category\\CategoryCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<CategoryCollection>>\n */\n#[Package('discovery')]\nclass CategoryListRouteResponse extends StoreApiResponse\n{\n    public function getCategories(): CategoryCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

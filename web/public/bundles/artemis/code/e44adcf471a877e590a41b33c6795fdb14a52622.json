@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e44adcf471a877e590a41b33c6795fdb14a52622",
+  "language": "typescript",
+  "path": "src/main/webapp/app/assessment/manage/unreferenced-feedback-detail/assessment-correction-round-badge/assessment-correction-round-badge.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { TumAetUiTagComponent } from '@tumaet/ui-angular/tag';\nimport { Component, input } from '@angular/core';\nimport { Feedback } from 'app/assessment/shared/entities/feedback.model';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\n\n@Component({\n    selector: 'jhi-assessment-correction-round-badge',\n    templateUrl: './assessment-correction-round-badge.component.html',\n    imports: [ArtemisTranslatePipe, TumAetUiTagComponent],\n})\nexport class AssessmentCorrectionRoundBadgeComponent {\n    readonly feedback = input.required<Feedback>();\n    readonly highlightDifferences = input(false);\n}\n"
+}

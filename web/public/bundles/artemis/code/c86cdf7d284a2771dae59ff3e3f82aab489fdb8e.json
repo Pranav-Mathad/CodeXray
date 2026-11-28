@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c86cdf7d284a2771dae59ff3e3f82aab489fdb8e",
+  "language": "typescript",
+  "path": "src/main/webapp/app/programming/shared/services/build-log.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { Observable } from 'rxjs';\nimport { HttpClient, HttpParams } from '@angular/common/http';\nimport { BuildLogEntry } from 'app/localci/shared/entities/build-log.model';\n\nexport interface IBuildLogService {\n    getBuildLogs: (participationId: number, resultId?: number) => Observable<BuildLogEntry[]>;\n}\n\n@Service()\nexport class BuildLogService implements IBuildLogService {\n    private http = inject(HttpClient);\n\n    private participationsResourceUrl = 'api/programming/participations';\n\n    /**\n     * Retrieves the build logs for a given participation and optionally, a given result.\n     * @param participationId The identifier of the participation.\n     * @param resultId The identifier of an optional result to specify which submission to use\n     */\n    getBuildLogs(participationId: number, resultId?: number): Observable<BuildLogEntry[]> {\n        let params = new HttpParams();\n        if (resultId) {\n            params = params.set('resultId', resultId);\n        }\n        return this.http.get<BuildLogEntry[]>(`${this.participationsResourceUrl}/${participationId}/buildlogs`, { params });\n    }\n}\n"
+}

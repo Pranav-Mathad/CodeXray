@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1de8305cb2319ae0c88afef24bac20bcd1488799",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Event/AfterLineItemQuantityChangedEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Event;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Event\\ShopwareSalesChannelEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass AfterLineItemQuantityChangedEvent implements ShopwareSalesChannelEvent, CartEvent\n{\n    /**\n     * @param array<array<string, mixed>> $items\n     */\n    public function __construct(\n        protected Cart $cart,\n        protected array $items,\n        protected SalesChannelContext $salesChannelContext\n    ) {\n    }\n\n    public function getCart(): Cart\n    {\n        return $this->cart;\n    }\n\n    /**\n     * @return array<array<string, mixed>>\n     */\n    public function getItems(): array\n    {\n        return $this->items;\n    }\n\n    public function getContext(): Context\n    {\n        return $this->salesChannelContext->getContext();\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->salesChannelContext;\n    }\n}\n"
+}

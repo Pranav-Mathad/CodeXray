@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0c5a85c87b835a7081bfc85324a2e449112daa0d",
+  "language": "php",
+  "path": "src/Core/Content/Media/Thumbnail/ExternalThumbnailData.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media\\Thumbnail;\n\nuse Shopware\\Core\\Content\\Media\\MediaException;\nuse Shopware\\Core\\Content\\Media\\Upload\\MediaUploadService;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @final\n */\n#[Package('discovery')]\nreadonly class ExternalThumbnailData\n{\n    public function __construct(\n        public string $url,\n        /**\n         * @var int<1, max> $width\n         */\n        public int $width,\n        /**\n         * @var int<1, max> $height\n         */\n        public int $height\n    ) {\n        $this->validate();\n    }\n\n    private function validate(): void\n    {\n        if (!MediaUploadService::isExternalUrl($this->url)) {\n            throw MediaException::invalidUrl($this->url);\n        }\n\n        if ($this->width <= 0) {\n            throw MediaException::invalidDimension('width', $this->width);\n        }\n\n        if ($this->height <= 0) {\n            throw MediaException::invalidDimension('height', $this->height);\n        }\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2cd0fd17a8ddb150f4d05fd3cf19d39ad086a375",
+  "language": "php",
+  "path": "src/Core/Framework/Plugin/Exception/PluginComposerJsonInvalidException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Plugin\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\PluginException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass PluginComposerJsonInvalidException extends PluginException\n{\n    /**\n     * @param list<string> $errors\n     */\n    public function __construct(\n        string $composerJsonPath,\n        array $errors\n    ) {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            'FRAMEWORK__PLUGIN_COMPOSER_JSON_INVALID',\n            'The file \"{{ composerJsonPath }}\" is invalid. Errors:' . \\PHP_EOL . '{{ errorsString }}',\n            ['composerJsonPath' => $composerJsonPath, 'errorsString' => implode(\\PHP_EOL, $errors), 'errors' => $errors]\n        );\n    }\n}\n"
+}

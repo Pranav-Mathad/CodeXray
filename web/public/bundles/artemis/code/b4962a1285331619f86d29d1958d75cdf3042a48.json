@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b4962a1285331619f86d29d1958d75cdf3042a48",
+  "language": "typescript",
+  "path": "src/main/webapp/app/iris/shared/entities/iris-session-dto.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { ChatServiceMode } from 'app/iris/shared/entities/iris-session-context.model';\n\nexport interface IrisSessionDTO {\n    id: number;\n    title?: string;\n    creationDate: Date;\n    mode: ChatServiceMode;\n    entityId: number;\n    entityName?: string;\n}\n"
+}

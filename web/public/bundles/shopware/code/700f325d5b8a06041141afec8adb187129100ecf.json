@@ -1,0 +1,7 @@
+{
+  "blob_sha": "700f325d5b8a06041141afec8adb187129100ecf",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Extension/CartItemRemoveRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Extension;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Checkout\\Cart\\SalesChannel\\CartResponse;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<CartResponse>\n */\n#[Package('checkout')]\nfinal class CartItemRemoveRouteExtension extends Extension\n{\n    public const NAME = 'cart-item-remove-route.remove';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly Request $request,\n        public readonly Cart $cart,\n        public readonly SalesChannelContext $context,\n    ) {\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8f3c0e228084bba24d646c8eebfad917785f27d3",
+  "language": "php",
+  "path": "src/Core/Content/Media/Exception/IllegalFileNameException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media\\Exception;\n\nuse Shopware\\Core\\Content\\Media\\MediaException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass IllegalFileNameException extends MediaException\n{\n    public function __construct(string $filename, string $cause)\n    {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            self::MEDIA_ILLEGAL_FILE_NAME,\n            'Provided filename \"{{ fileName }}\" is not permitted: {{ cause }}',\n            ['fileName' => $filename, 'cause' => $cause]\n        );\n    }\n}\n"
+}

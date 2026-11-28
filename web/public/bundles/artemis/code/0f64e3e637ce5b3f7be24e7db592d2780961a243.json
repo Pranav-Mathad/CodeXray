@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0f64e3e637ce5b3f7be24e7db592d2780961a243",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/calendar/util/CalendarEventType.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.calendar.util;\n\nimport de.tum.cit.aet.artemis.calendar.dto.CalendarEventDTO;\nimport de.tum.cit.aet.artemis.exam.domain.Exam;\nimport de.tum.cit.aet.artemis.exercise.domain.Exercise;\nimport de.tum.cit.aet.artemis.lecture.domain.Lecture;\nimport de.tum.cit.aet.artemis.tutorialgroup.domain.TutorialGroupSession;\n\n/**\n * {@link CalendarEventDTO}s represent events displayed in the calendar feature and are derived from either a {@link Lecture},\n * a {@link TutorialGroupSession}, an {@link Exam}, or one of the {@link Exercise} subtypes. This enum indicates from which\n * entity a given DTO was derived. The value is used for filtering and coloring of events in the calendar feature.\n */\npublic enum CalendarEventType {\n    LECTURE, TUTORIAL, EXAM, QUIZ_EXERCISE, TEXT_EXERCISE, MODELING_EXERCISE, PROGRAMMING_EXERCISE, FILE_UPLOAD_EXERCISE\n}\n"
+}

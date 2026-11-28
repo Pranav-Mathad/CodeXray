@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3cffeb7a98e04d205644006e1d4e874aee3d90de",
+  "language": "typescript",
+  "path": "src/main/webapp/app/core/layouts/profiles/page-ribbon.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, OnInit, inject, signal } from '@angular/core';\nimport { PROFILE_DEV, PROFILE_TEST } from 'app/app.constants';\nimport { ProfileService } from 'app/core/layouts/profiles/shared/profile.service';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\n\n@Component({\n    selector: 'jhi-page-ribbon',\n    template: `\n        <div class=\"box\">\n            @if (ribbonEnv()) {\n                <div class=\"ribbon ribbon-top-left ribbon-rotate\">\n                    <span jhiTranslate=\"global.ribbon.{{ ribbonEnv() }}\">{{ ribbonEnv() }}</span>\n                </div>\n            }\n        </div>\n    `,\n    styleUrls: ['page-ribbon.css'],\n    imports: [TranslateDirective],\n})\nexport class PageRibbonComponent implements OnInit {\n    private profileService = inject(ProfileService);\n\n    readonly ribbonEnv = signal<string>(undefined!);\n\n    ngOnInit() {\n        if (this.profileService.isDevelopment()) {\n            this.ribbonEnv.set(PROFILE_DEV);\n        }\n        if (this.profileService.isProduction() && this.profileService.isTestServer()) {\n            this.ribbonEnv.set(PROFILE_TEST);\n        }\n    }\n}\n"
+}

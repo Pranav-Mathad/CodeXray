@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9ad459ef46948392ee64f5bcbe1ae23c687042f9",
+  "language": "php",
+  "path": "src/Core/Content/DependencyInjection/media_test.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\DependencyInjection;\n\nuse Shopware\\Core\\Content\\Media\\File\\FileUrlValidatorInterface;\nuse Shopware\\Core\\Content\\Test\\Media\\File\\FileUrlValidatorStub;\nuse Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator;\n\nreturn static function (ContainerConfigurator $containerConfigurator): void {\n    $services = $containerConfigurator->services();\n\n    $services->set(FileUrlValidatorInterface::class, FileUrlValidatorStub::class);\n};\n"
+}

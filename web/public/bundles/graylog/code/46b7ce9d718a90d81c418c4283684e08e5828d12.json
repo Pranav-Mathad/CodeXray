@@ -1,0 +1,7 @@
+{
+  "blob_sha": "46b7ce9d718a90d81c418c4283684e08e5828d12",
+  "language": "java",
+  "path": "graylog2-server/src/main/java/org/graylog/aws/AWSPlugin.java",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\npackage org.graylog.aws;\n\nimport org.graylog2.Configuration;\nimport org.graylog2.plugin.Plugin;\nimport org.graylog2.plugin.PluginMetaData;\nimport org.graylog2.plugin.PluginModule;\n\nimport jakarta.inject.Inject;\n\nimport java.util.Collection;\nimport java.util.Collections;\n\npublic class AWSPlugin implements Plugin {\n    @Inject\n    private Configuration configuration;\n\n    @Override\n    public Collection<PluginModule> modules() {\n        return Collections.singleton(new AWSModule(configuration));\n    }\n\n    @Override\n    public PluginMetaData metadata() {\n        return new AWSPluginMetadata();\n    }\n}\n"
+}

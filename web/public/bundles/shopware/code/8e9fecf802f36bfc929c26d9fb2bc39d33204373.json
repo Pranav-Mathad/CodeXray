@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8e9fecf802f36bfc929c26d9fb2bc39d33204373",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Database/ReplicaConnection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Database;\n\nuse Doctrine\\DBAL\\Connections\\PrimaryReadReplicaConnection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Kernel;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass ReplicaConnection\n{\n    public static function ensurePrimary(): void\n    {\n        $connection = Kernel::getConnection();\n\n        if ($connection instanceof PrimaryReadReplicaConnection) {\n            $connection->ensureConnectedToPrimary();\n        }\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "85bad89a9ba001f88795bdabfc369b961a383198",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggle.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.service.feature;\n\nimport java.lang.annotation.ElementType;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.RetentionPolicy;\nimport java.lang.annotation.Target;\n\n/**\n * All classes or methods annotated with this will check (used for controller classes) if the specified feature\n * is enabled. This is done using a custom aspect\n *\n * @see FeatureToggleAspect\n */\n@Retention(RetentionPolicy.RUNTIME)\n@Target({ ElementType.METHOD, ElementType.TYPE })\npublic @interface FeatureToggle {\n\n    /**\n     * Set a list of features that should get checked before the endpoint is activated\n     *\n     * @return All features that should be active for the annotated endpoint\n     */\n    Feature[] value();\n}\n"
+}

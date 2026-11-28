@@ -42,8 +42,9 @@ titles:
 
 bundle:
   # Evidence lines kept per grid cell (one module using another). Every cited file is
-  # copied into the bundle, so this bounds its size.
-  max_refs_per_cell: 10
+  # copied into the bundle, so this bounds its size. 3, as for a link change below: the
+  # count stays exact, and 10 cost 3.2, 1.1 and 3.1 MB more on Artemis, Shopware, Graylog.
+  max_refs_per_cell: 3
   # Evidence roles that mark a line as going against a decision, by their first word.
   offending_role_prefix: "offending"
   # Finding types whose offending lines count as exceptions in the node numbers.

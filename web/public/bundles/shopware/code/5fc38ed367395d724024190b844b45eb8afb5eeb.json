@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5fc38ed367395d724024190b844b45eb8afb5eeb",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/TranslationEntity.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Language\\LanguageEntity;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass TranslationEntity extends Entity\n{\n    protected string $languageId;\n\n    protected ?LanguageEntity $language = null;\n\n    public function getLanguageId(): string\n    {\n        return $this->languageId;\n    }\n\n    public function setLanguageId(string $languageId): void\n    {\n        $this->languageId = $languageId;\n    }\n\n    public function getLanguage(): ?LanguageEntity\n    {\n        return $this->language;\n    }\n\n    public function setLanguage(LanguageEntity $language): void\n    {\n        $this->language = $language;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cf4906969918144f097037d2af7593b01beb6b0b",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/core/consent/consent.api.service.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework:fundamentals\n */\nimport type { HttpClient } from 'src/core/factory/http-client.types';\nimport type { LoginService } from 'src/core/service/login.service';\nimport ApiService from 'src/core/service/api.service';\nimport type { ConsentDTO } from './consent.store';\n\n/**\n * @private\n */\nexport default class ConsentApiService extends ApiService {\n    constructor(httpClient: HttpClient, loginService: LoginService) {\n        super(httpClient, loginService, 'consents', 'application/json');\n    }\n\n    list() {\n        return this.httpClient.get<Record<string, ConsentDTO>>(this.getApiBasePath(), {\n            headers: this.getBasicHeaders(),\n        });\n    }\n\n    accept(consent: string, revision?: string | null) {\n        return this.httpClient.post<ConsentDTO>(\n            `${this.getApiBasePath()}/accept`,\n            {\n                consent,\n                revision,\n            },\n            {\n                headers: this.getBasicHeaders(),\n            },\n        );\n    }\n\n    revoke(consent: string) {\n        return this.httpClient.post<ConsentDTO>(\n            `${this.getApiBasePath()}/revoke`,\n            {\n                consent,\n            },\n            {\n                headers: this.getBasicHeaders(),\n            },\n        );\n    }\n}\n"
+}

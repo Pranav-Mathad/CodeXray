@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1d27a4ed1fa6a27e299b5f8bf91df71b6f3f5e81",
+  "language": "typescript",
+  "path": "src/main/webapp/app/iris/shared/iris-guard.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { CanActivate, Router, UrlTree } from '@angular/router';\n\nimport { ProfileService } from 'app/core/layouts/profiles/shared/profile.service';\nimport { MODULE_FEATURE_IRIS } from 'app/app.constants';\n\n@Service()\nexport class IrisGuard implements CanActivate {\n    private profileService = inject(ProfileService);\n    private router = inject(Router);\n\n    /**\n     * Check if the client can activate a route.\n     * @return true if Iris is enabled for this instance, otherwise a redirect to the start page\n     */\n    canActivate(): true | UrlTree {\n        if (!this.profileService.isModuleFeatureActive(MODULE_FEATURE_IRIS)) {\n            return this.router.createUrlTree(['/']);\n        }\n        return true;\n    }\n}\n"
+}

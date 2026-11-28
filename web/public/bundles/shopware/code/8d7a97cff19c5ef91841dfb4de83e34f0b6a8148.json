@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8d7a97cff19c5ef91841dfb4de83e34f0b6a8148",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Dbal/Exception/ParentAssociationCanNotBeFetched.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Dbal\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n#[Package('framework')]\nclass ParentAssociationCanNotBeFetched extends DataAbstractionLayerException\n{\n    public function __construct()\n    {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            'FRAMEWORK__PARENT_ASSOCIATION_CAN_NOT_BE_FETCHED',\n            'It is not possible to read the parent association directly. Please read the parents via a separate call over the repository'\n        );\n    }\n}\n"
+}

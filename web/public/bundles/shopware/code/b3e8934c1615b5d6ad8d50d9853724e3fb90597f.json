@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b3e8934c1615b5d6ad8d50d9853724e3fb90597f",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1648031636AddPositionFieldToShippingMethod.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1648031636AddPositionFieldToShippingMethod extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1648031636;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (!TableHelper::columnExists($connection, 'shipping_method', 'position')) {\n            $connection->executeStatement('ALTER TABLE `shipping_method` ADD `position` INT(11) NOT NULL DEFAULT 1 AFTER `active`;');\n        }\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "555f6c9a7bbc422ccdf1d656039e6983469238d0",
+  "language": "php",
+  "path": "src/Core/Checkout/DocumentV2/DocumentCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\DocumentV2;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityCollection;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\ClassMoved;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @extends EntityCollection<DocumentEntity>\n *\n * @codeCoverageIgnore\n */\n#[Package('after-sales')]\n#[ClassMoved(version: 'v6.9.0', previousClassName: 'Shopware\\Core\\Checkout\\Document\\DocumentCollection')]\nclass DocumentCollection extends EntityCollection\n{\n    public function getApiAlias(): string\n    {\n        return 'document_collection';\n    }\n\n    protected function getExpectedClass(): string\n    {\n        return DocumentEntity::class;\n    }\n}\n"
+}

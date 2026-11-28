@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c13a508109e64c6c61f918ceaeca2032275f77b1",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Exception/PropertyNotFoundException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\n\ndeclare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n#[Package('framework')]\nclass PropertyNotFoundException extends DataAbstractionLayerException\n{\n    public function __construct(string $property, string $entityClassName)\n    {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            self::PROPERTY_NOT_FOUND,\n            'Property \"{{ property }}\" does not exist in entity \"{{ entityClassName }}\".',\n            ['property' => $property, 'entityClassName' => $entityClassName]\n        );\n    }\n}\n"
+}

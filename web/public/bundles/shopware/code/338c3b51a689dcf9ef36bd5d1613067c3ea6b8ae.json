@@ -1,0 +1,7 @@
+{
+  "blob_sha": "338c3b51a689dcf9ef36bd5d1613067c3ea6b8ae",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-cms/default-search-configuration.ts",
+  "schema": "codexray.code/1",
+  "text": "import { searchRankingPoint } from 'src/app/service/search-ranking.service';\n\ntype SearchRankingPoint = {\n    HIGH_SEARCH_RANKING: number;\n    LOW_SEARCH_RANKING: number;\n    MIDDLE_SEARCH_RANKING: number;\n};\n\nconst defaultSearchConfiguration = {\n    _searchable: false,\n    name: {\n        _searchable: true,\n        _score: (searchRankingPoint as SearchRankingPoint).HIGH_SEARCH_RANKING,\n    },\n};\n\n/**\n * @sw-package discovery\n */\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default defaultSearchConfiguration;\n"
+}

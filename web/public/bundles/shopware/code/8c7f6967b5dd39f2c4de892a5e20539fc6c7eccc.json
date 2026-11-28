@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8c7f6967b5dd39f2c4de892a5e20539fc6c7eccc",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/scripts/generate-data-set-list/extract-data-set-ids.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @package admin\n * @private\n */\n\nimport { captures } from '../public-api-source-files';\n\n// May the regex god be with us: https://regex101.com/r/BM083Q/1\nconst DATA_SET_ID_REGEX = /\\.publishData\\(\\{[^}]*?\\bid\\s*:\\s*['\"]([^'\"]+)['\"]/gm;\n\nexport function extractDataSetIds(code: string): string[] {\n    return captures(code, DATA_SET_ID_REGEX);\n}\n"
+}

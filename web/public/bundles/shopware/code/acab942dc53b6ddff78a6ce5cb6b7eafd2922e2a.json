@@ -1,0 +1,7 @@
+{
+  "blob_sha": "acab942dc53b6ddff78a6ce5cb6b7eafd2922e2a",
+  "language": "php",
+  "path": "src/Core/Checkout/DocumentV2/Type/DeliveryNoteDocumentType.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\DocumentV2\\Type;\n\nuse Shopware\\Core\\Checkout\\DocumentV2\\DocumentFormat;\nuse Shopware\\Core\\Checkout\\DocumentV2\\DocumentType;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n *\n * @codeCoverageIgnore\n */\n#[Package('after-sales')]\nfinal readonly class DeliveryNoteDocumentType extends AbstractDocumentType\n{\n    public function getTechnicalName(): string\n    {\n        return DocumentType::DELIVERY_NOTE->value;\n    }\n\n    public function getSupportedFormats(): array\n    {\n        return [\n            DocumentFormat::HTML->value,\n            DocumentFormat::PDF->value,\n        ];\n    }\n}\n"
+}

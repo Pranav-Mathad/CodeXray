@@ -1,0 +1,7 @@
+{
+  "blob_sha": "27867e29c565bd4b4cb70858cddd770cf00cfed7",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-settings-services/composables/extract-error.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport type { HttpError } from 'src/core/factory/http-client.types';\n\n/**\n * @private\n */\nexport default function (exception: unknown): string {\n    let message: string = 'unknown error';\n\n    if (exception instanceof Error) {\n        message = exception.message;\n    }\n\n    if (isShopwareHttpErrorResponse(exception)) {\n        message = exception.response?.data.errors[0]?.detail ?? 'unknown error';\n    }\n\n    return message;\n}\n\nfunction isAxiosError(exception: unknown): exception is HttpError<unknown> {\n    return exception instanceof Error && exception.name === 'AxiosError';\n}\n\nfunction isShopwareHttpErrorResponse(exception: unknown): exception is HttpError<{ errors: ShopwareHttpError[] }> {\n    return isAxiosError(exception) && typeof exception.response !== 'undefined';\n}\n"
+}

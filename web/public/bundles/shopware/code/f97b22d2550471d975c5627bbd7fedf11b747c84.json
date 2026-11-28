@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f97b22d2550471d975c5627bbd7fedf11b747c84",
+  "language": "php",
+  "path": "src/Core/Maintenance/Maintenance.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Maintenance;\n\nuse Shopware\\Core\\Framework\\Bundle;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\Config\\FileLocator;\nuse Symfony\\Component\\DependencyInjection\\ContainerBuilder;\nuse Symfony\\Component\\DependencyInjection\\Loader\\PhpFileLoader;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Maintenance extends Bundle\n{\n    /**\n     * {@inheritdoc}\n     */\n    public function build(ContainerBuilder $container): void\n    {\n        parent::build($container);\n\n        $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/DependencyInjection'));\n        $loader->load('services.php');\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "94dc960cc0849b5f8c7dd983c9fadaacc77f4bcf",
+  "language": "php",
+  "path": "src/Storefront/Controller/WellKnownController.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Controller;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\PlatformRequest;\nuse Shopware\\Storefront\\Framework\\Routing\\StorefrontRouteScope;\nuse Symfony\\Component\\HttpFoundation\\Response;\nuse Symfony\\Component\\Routing\\Attribute\\Route;\n\n/**\n * @internal\n * Do not use direct or indirect repository calls in a controller. Always use a store-api route to get or put data\n */\n#[Package('discovery')]\n#[Route(path: '.well-known/', defaults: [PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [StorefrontRouteScope::ID]])]\nclass WellKnownController extends StorefrontController\n{\n    #[Route(path: 'change-password', name: 'frontend.well-known.change-password', methods: ['GET'])]\n    public function changePassword(): Response\n    {\n        return $this->redirectToRoute(\n            'frontend.account.profile.page',\n            ['_fragment' => '#profile-password-form'],\n        );\n    }\n}\n"
+}

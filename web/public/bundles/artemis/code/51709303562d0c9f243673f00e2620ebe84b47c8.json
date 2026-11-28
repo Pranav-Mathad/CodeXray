@@ -1,0 +1,7 @@
+{
+  "blob_sha": "51709303562d0c9f243673f00e2620ebe84b47c8",
+  "language": "typescript",
+  "path": "src/main/webapp/app/foundation/pipes/feedback-content.pipe.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Pipe, PipeTransform } from '@angular/core';\nimport { Feedback } from 'app/assessment/shared/entities/feedback.model';\n\n@Pipe({\n    name: 'feedbackContent',\n    // impure: we need to detect changes in attributes of the feedback\n    pure: false,\n})\nexport class FeedbackContentPipe implements PipeTransform {\n    /**\n     * Extracts the content from a feedback.\n     *\n     * Can be either the detail text if present, or the grading instruction text otherwise.\n     *\n     * @param feedback Some feedback.\n     */\n    transform(feedback: Feedback): string | undefined {\n        if (feedback.detailText) {\n            return feedback.detailText;\n        } else {\n            return feedback.gradingInstruction?.feedback;\n        }\n    }\n}\n"
+}

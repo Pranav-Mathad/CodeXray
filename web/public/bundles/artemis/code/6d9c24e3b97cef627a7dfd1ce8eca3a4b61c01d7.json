@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6d9c24e3b97cef627a7dfd1ce8eca3a4b61c01d7",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/dto/CourseInfoDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.dto;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.course.domain.Course;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseInfoDTO(Long id, String title, String semester) {\n\n    /**\n     * Maps a course to a course info DTO.\n     *\n     * @param course the course to map\n     * @return the DTO or null if the course is null\n     */\n    @Nullable\n    public static CourseInfoDTO of(@Nullable Course course) {\n        if (course == null) {\n            return null;\n        }\n        return new CourseInfoDTO(course.getId(), course.getTitle(), course.getSemester());\n    }\n}\n"
+}

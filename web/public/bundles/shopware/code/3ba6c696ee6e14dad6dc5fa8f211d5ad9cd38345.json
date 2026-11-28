@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3ba6c696ee6e14dad6dc5fa8f211d5ad9cd38345",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/build/vite-8/scripts/runNpmAudit.ts",
+  "schema": "codexray.code/1",
+  "text": "#!/usr/bin/env node\nimport { runNpmAudit } from '../../../../../../../../.github/bin/js/run-npm-audit.ts';\n\n/**\n * Run from the toolchain directory: node ./scripts/runNpmAudit.ts\n *\n * The toolchain is only build tooling of the Administration, so it shares the ignored advisories of\n * `src/Administration/Resources/app/administration/scripts/runNpmAudit.ts` for the same packages.\n */\nrunNpmAudit({\n    ignoredGHSAs: [\n        'https://github.com/advisories/GHSA-848j-6mx2-7j84', // elliptic ECDSA flaw, low severity, build tooling only (vite-plugin-node-polyfills/crypto-browserify), fix requires semver major\n        'https://github.com/advisories/GHSA-vfj7-8cjw-p6xm', // braces stack-exhaustion DoS on deeply nested patterns, build tooling only (chokidar/micromatch via vite-plugin-symfony), patterns are developer-controlled and never reach the shipped bundle; no patched braces release exists yet (<=3.0.3 is the latest)\n    ],\n});\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "69f5417812ca12b15e462d3ca8810b09a991dfb7",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/FieldCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Field;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<Field>\n */\n#[Package('framework')]\nclass FieldCollection extends Collection\n{\n    public function compile(DefinitionInstanceRegistry $registry): CompiledFieldCollection\n    {\n        foreach ($this->elements as $field) {\n            $field->compile($registry);\n        }\n\n        return new CompiledFieldCollection($registry, $this->elements);\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'dal_field_collection';\n    }\n\n    protected function getExpectedClass(): ?string\n    {\n        return Field::class;\n    }\n}\n"
+}

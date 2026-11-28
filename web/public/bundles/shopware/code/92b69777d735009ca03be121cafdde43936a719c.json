@@ -1,0 +1,7 @@
+{
+  "blob_sha": "92b69777d735009ca03be121cafdde43936a719c",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-flow/service/index.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { SubContainer } from 'src/global.types';\nimport FlowBuilderService from './flow-builder.service';\n\nconst { Application } = Shopware;\n\n/**\n * @private\n * @sw-package after-sales\n */\ndeclare global {\n    interface ServiceContainer extends SubContainer<'service'> {\n        flowBuilderService: FlowBuilderService;\n    }\n}\n\nApplication.addServiceProvider('flowBuilderService', () => {\n    return new FlowBuilderService();\n});\n"
+}

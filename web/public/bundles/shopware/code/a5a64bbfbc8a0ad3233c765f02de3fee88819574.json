@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a5a64bbfbc8a0ad3233c765f02de3fee88819574",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-newsletter-recipient/default-search-configuration.js",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package after-sales\n */\nimport { searchRankingPoint } from 'src/app/service/search-ranking.service';\n\nconst defaultSearchConfiguration = {\n    _searchable: false,\n    email: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n};\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default defaultSearchConfiguration;\n"
+}

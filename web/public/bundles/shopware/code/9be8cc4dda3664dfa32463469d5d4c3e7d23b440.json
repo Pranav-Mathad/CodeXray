@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9be8cc4dda3664dfa32463469d5d4c3e7d23b440",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Captcha/BasicCaptchaPagelet.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Captcha;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Storefront\\Framework\\Captcha\\BasicCaptcha\\BasicCaptchaImage;\nuse Shopware\\Storefront\\Pagelet\\Pagelet;\n\n#[Package('discovery')]\nclass BasicCaptchaPagelet extends Pagelet\n{\n    protected BasicCaptchaImage $captcha;\n\n    public function setCaptcha(BasicCaptchaImage $captcha): void\n    {\n        $this->captcha = $captcha;\n    }\n\n    public function getCaptcha(): BasicCaptchaImage\n    {\n        return $this->captcha;\n    }\n}\n"
+}

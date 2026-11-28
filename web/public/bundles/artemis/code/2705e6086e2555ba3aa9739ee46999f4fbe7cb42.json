@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2705e6086e2555ba3aa9739ee46999f4fbe7cb42",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/programming/theia/TheiaEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.programming.theia;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the Theia module is enabled.\n * Based on this condition, Spring components concerning Theia functionality can be enabled or disabled.\n */\npublic class TheiaEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public TheiaEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isTheiaEnabled(context.getEnvironment());\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f32babab05e11b757ce657871fa91908d335d079",
+  "language": "php",
+  "path": "src/Core/Content/Media/Util/ExternalMediaUrl.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media\\Util;\n\nuse Shopware\\Core\\Content\\Media\\Upload\\MediaUploadService;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nfinal class ExternalMediaUrl\n{\n    /**\n     * Stricter than MediaUploadService::isExternalUrl(): also rejects URLs that the filesystem would normalize onto\n     * a local path. It builds on isExternalUrl(), because that check is what makes the filesystem code skip external media.\n     */\n    public static function isStrict(string $url): bool\n    {\n        if (!MediaUploadService::isExternalUrl($url)) {\n            return false;\n        }\n\n        // Flysystem turns backslashes into separators and resolves dot segments\n        if (str_contains($url, '\\\\') || stripos($url, '%2e') !== false) {\n            return false;\n        }\n\n        foreach (explode('/', $url) as $segment) {\n            if ($segment === '.' || $segment === '..') {\n                return false;\n            }\n        }\n\n        $host = parse_url($url, \\PHP_URL_HOST);\n\n        return \\is_string($host) && $host !== '';\n    }\n}\n"
+}

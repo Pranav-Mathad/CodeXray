@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8d1bf0fc3e4393c19f75786c81000910e65983ce",
+  "language": "php",
+  "path": "src/Storefront/DependencyInjection/system.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\DependencyInjection;\n\nuse Shopware\\Storefront\\Event\\StorefrontRenderEvent;\nuse Shopware\\Storefront\\System\\SalesChannel\\SalesChannelAnalyticsLoader;\nuse Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator;\n\nuse function Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\service;\n\nreturn static function (ContainerConfigurator $containerConfigurator): void {\n    $services = $containerConfigurator->services();\n\n    $services->set(SalesChannelAnalyticsLoader::class)\n        ->args([\n            service('sales_channel_analytics.repository'),\n        ])\n        ->tag('kernel.event_listener', ['event' => StorefrontRenderEvent::class, 'method' => 'loadAnalytics', 'priority' => 2000]);\n};\n"
+}

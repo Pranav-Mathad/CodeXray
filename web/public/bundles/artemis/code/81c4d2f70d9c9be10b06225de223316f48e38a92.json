@@ -1,0 +1,7 @@
+{
+  "blob_sha": "81c4d2f70d9c9be10b06225de223316f48e38a92",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/account/api/dtos/DemoUsers.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.account.api.dtos;\n\nimport java.util.List;\nimport java.util.stream.Stream;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n/**\n * The users of the demo course.\n *\n * @param student    the demo student, the account visitors use to explore the student view.\n * @param tutor      the demo tutor, who assesses submissions and leads the tutorial groups.\n * @param editor     the demo editor.\n * @param instructor the demo instructor, who owns the demo content.\n * @param peers      the fictional classmates of the demo student.\n */\npublic record DemoUsers(User student, User tutor, User editor, User instructor, List<User> peers) {\n\n    /**\n     * @return the demo student followed by their classmates.\n     */\n    public List<User> students() {\n        return Stream.concat(Stream.of(student), peers.stream()).toList();\n    }\n}\n"
+}

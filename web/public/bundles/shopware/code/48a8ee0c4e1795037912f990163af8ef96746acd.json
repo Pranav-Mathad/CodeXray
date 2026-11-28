@@ -1,0 +1,7 @@
+{
+  "blob_sha": "48a8ee0c4e1795037912f990163af8ef96746acd",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/core/service/api/validation.api.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { HttpClient } from 'src/core/factory/http-client.types';\nimport type { LoginService } from '../login.service';\nimport ApiService from '../api.service';\n\n/**\n * Custom gateway for validation routes\n *\n * @class\n * @extends ApiService\n * @sw-package fundamentals@framework\n */\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default class ValidationApiService extends ApiService {\n    constructor(httpClient: HttpClient, loginService: LoginService, apiEndpoint = 'validation') {\n        super(httpClient, loginService, apiEndpoint);\n        this.name = 'validationApiService';\n    }\n\n    async validateEmailAddress(email: string) {\n        const apiRoute = `/${this.getApiBasePath('email', '_action')}`;\n        if (!/.+@.+\\..+/.test(email)) {\n            return Promise.resolve(false);\n        }\n\n        return this.httpClient\n            .post(apiRoute, { email: email }, { params: {}, headers: this.getBasicHeaders() })\n            .then((resp) => {\n                return resp.status === 204;\n            })\n            .catch(() => {\n                return false;\n            });\n    }\n}\n"
+}

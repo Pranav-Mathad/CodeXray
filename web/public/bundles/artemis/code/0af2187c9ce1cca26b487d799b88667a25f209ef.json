@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0af2187c9ce1cca26b487d799b88667a25f209ef",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/IBonusStrategy.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.assessment.domain;\n\nimport de.tum.cit.aet.artemis.assessment.dto.BonusExampleDTO;\nimport de.tum.cit.aet.artemis.assessment.repository.GradingScaleRepository;\n\npublic interface IBonusStrategy {\n\n    BonusExampleDTO calculateBonusForStrategy(GradingScaleRepository gradingScaleRepository, GradingScale bonusToGradingScale, Double bonusToAchievedPoints,\n            GradingScale sourceGradingScale, Double sourceAchievedPoints, Double sourceReachablePoints, double weight);\n}\n"
+}

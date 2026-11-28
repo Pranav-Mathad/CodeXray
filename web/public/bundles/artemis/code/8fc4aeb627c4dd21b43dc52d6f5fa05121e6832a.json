@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8fc4aeb627c4dd21b43dc52d6f5fa05121e6832a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/config/BeanInstantiationLogger.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.config;\n\nimport static de.tum.cit.aet.artemis.core.config.ArtemisConstants.SPRING_PROFILE_DEVELOPMENT;\n\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\nimport org.springframework.beans.BeansException;\nimport org.springframework.beans.factory.config.BeanPostProcessor;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\nimport org.springframework.stereotype.Component;\n\nimport de.tum.cit.aet.artemis.ArtemisApp;\nimport de.tum.cit.aet.artemis.core.util.TimeLogUtil;\n\n@Profile(SPRING_PROFILE_DEVELOPMENT)\n@Component\n@Lazy\npublic class BeanInstantiationLogger implements BeanPostProcessor {\n\n    private static final Logger log = LoggerFactory.getLogger(BeanInstantiationLogger.class);\n\n    @Override\n    public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {\n        String className = bean.getClass().getName();\n        if (log.isDebugEnabled() && className.startsWith(\"de.tum.cit.aet.artemis\")) {\n            log.debug(\"Instantiated at {}: {} - {}\", TimeLogUtil.formatDurationFrom(ArtemisApp.appStart), beanName, className);\n        }\n        return bean;\n    }\n}\n"
+}

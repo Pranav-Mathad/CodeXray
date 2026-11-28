@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f3183dab5094baf938e386a55b96b04dade0dc80",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/store/session.store.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport useSession from '../composables/use-session';\n\nconst sessionStore = Shopware.Store.register('session', useSession);\n\n/**\n * @private\n * @description\n * The context store holds information about the current context of the application.\n */\nexport default sessionStore;\n\n/**\n * @private\n */\nexport type SessionStore = ReturnType<typeof sessionStore>;\n"
+}

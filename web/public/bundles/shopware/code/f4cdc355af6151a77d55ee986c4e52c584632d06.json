@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f4cdc355af6151a77d55ee986c4e52c584632d06",
+  "language": "php",
+  "path": "src/Storefront/Theme/AbstractResolvedConfigLoader.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Theme;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('discovery')]\nabstract class AbstractResolvedConfigLoader\n{\n    abstract public function getDecorated(): AbstractResolvedConfigLoader;\n\n    /**\n     * @return array<string, mixed>\n     */\n    abstract public function load(string $themeId, SalesChannelContext $context): array;\n}\n"
+}

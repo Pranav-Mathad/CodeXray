@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7a272d023547db3175131a986fbe514338b8dc3e",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Extension/CartDeleteRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Extension;\n\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\NoContentResponse;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<NoContentResponse>\n */\n#[Package('checkout')]\nfinal class CartDeleteRouteExtension extends Extension\n{\n    public const NAME = 'cart-delete-route.delete';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly SalesChannelContext $context,\n    ) {\n    }\n}\n"
+}

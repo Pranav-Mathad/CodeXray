@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a996cc22cf85b6714808356969e0aca640a272f7",
+  "language": "php",
+  "path": "src/Storefront/Framework/Routing/StorefrontRouteEventSubscriber.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Framework\\Routing;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\PlatformRequest;\nuse Shopware\\Storefront\\Event\\StorefrontRenderEvent;\nuse Symfony\\Component\\EventDispatcher\\EventSubscriberInterface;\nuse Symfony\\Contracts\\EventDispatcher\\EventDispatcherInterface;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nreadonly class StorefrontRouteEventSubscriber implements EventSubscriberInterface\n{\n    public function __construct(private EventDispatcherInterface $dispatcher)\n    {\n    }\n\n    public static function getSubscribedEvents(): array\n    {\n        return [\n            StorefrontRenderEvent::class => ['render', -10],\n        ];\n    }\n\n    public function render(StorefrontRenderEvent $event): void\n    {\n        $request = $event->getRequest();\n        if ($request->attributes->has('_route')) {\n            $this->dispatcher->dispatch($event, $request->attributes->get('_route') . '.render');\n        }\n\n        foreach ($request->attributes->get(PlatformRequest::ATTRIBUTE_ROUTE_SCOPE, []) as $scope) {\n            $this->dispatcher->dispatch($event, $scope . '.scope.render');\n        }\n    }\n}\n"
+}

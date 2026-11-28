@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5b6d26a1f034f62d109961d157e4f632109441f4",
+  "language": "php",
+  "path": "src/Core/Content/Cookie/Struct/CookieEntryCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\n\ndeclare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Cookie\\Struct;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * Collection of {@see CookieEntry} indexed by the entry's cookie name\n *\n * @extends Collection<CookieEntry>\n */\n#[Package('discovery')]\nclass CookieEntryCollection extends Collection\n{\n    public function set($key, $element): void\n    {\n        parent::set($element->cookie, $element);\n    }\n\n    public function add($element): void\n    {\n        $this->validateType($element);\n\n        parent::set($element->cookie, $element);\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'cookie_entry_collection';\n    }\n\n    protected function getExpectedClass(): ?string\n    {\n        return CookieEntry::class;\n    }\n}\n"
+}

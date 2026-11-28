@@ -1,0 +1,7 @@
+{
+  "blob_sha": "647422283e5187127bbf3be7052a94f7864de998",
+  "language": "php",
+  "path": "src/Core/Framework/Plugin/Exception/PluginNotActivatedException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Plugin\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\PluginException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass PluginNotActivatedException extends PluginException\n{\n    public function __construct(string $pluginName)\n    {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            'FRAMEWORK__PLUGIN_NOT_ACTIVATED',\n            'Plugin \"{{ plugin }}\" is not activated.',\n            ['plugin' => $pluginName]\n        );\n    }\n}\n"
+}

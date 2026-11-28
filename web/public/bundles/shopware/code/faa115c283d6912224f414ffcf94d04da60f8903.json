@@ -1,0 +1,7 @@
+{
+  "blob_sha": "faa115c283d6912224f414ffcf94d04da60f8903",
+  "language": "php",
+  "path": "src/Core/Framework/Util/Base64.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\n\ndeclare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Util;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\Exception\\Base64DecodingException;\n\n/**\n * The standard base64 alphabet contains + and / which are not URL safe.\n * Base64url encoding replaces + with - and / with _ and removes padding characters, as described in\n * RFC 4648, Section 5 https://datatracker.ietf.org/doc/html/rfc4648#section-5.\n */\n#[Package('framework')]\nclass Base64\n{\n    /**\n     * Encodes a string in base64url format as described in RFC 4648, Section 5.\n     */\n    public static function urlEncode(string $data): string\n    {\n        return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');\n    }\n\n    /**\n     * Decodes a string in base64url format as described in RFC 4648, Section 5.\n     *\n     * @throws Base64DecodingException\n     */\n    public static function urlDecode(string $data): string\n    {\n        $decoded = base64_decode(\n            strtr($data, '-_', '+/'),\n            true,\n        );\n\n        if ($decoded === false) {\n            throw UtilException::base64DecodingFailed();\n        }\n\n        return $decoded;\n    }\n}\n"
+}

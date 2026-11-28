@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d961b8a4319619ce6268ef24d44709eea38dbeb5",
+  "language": "php",
+  "path": "src/Core/System/UsageData/Services/ShopIdProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\UsageData\\Services;\n\nuse Shopware\\Core\\Framework\\App\\ShopId\\ShopId;\nuse Shopware\\Core\\Framework\\App\\ShopId\\ShopIdProvider as AppSystemShopIdProvider;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SystemConfig\\SystemConfigService;\n\n/**\n * @internal\n */\n#[Package('data-services')]\nreadonly class ShopIdProvider\n{\n    public function __construct(\n        private AppSystemShopIdProvider $shopIdProvider,\n        private SystemConfigService $systemConfigService,\n    ) {\n    }\n\n    public function getShopId(): string\n    {\n        $shopId = $this->systemConfigService->get(AppSystemShopIdProvider::SHOP_ID_SYSTEM_CONFIG_KEY_V2)\n            ?? $this->systemConfigService->get(AppSystemShopIdProvider::SHOP_ID_SYSTEM_CONFIG_KEY);\n\n        if (\\is_array($shopId)) {\n            return ShopId::fromSystemConfig($shopId)->id;\n        }\n\n        return $this->shopIdProvider->getShopId()->id;\n    }\n}\n"
+}

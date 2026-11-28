@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f51f608c514061f7dc41377daa5cfb2308c90019",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-order/order-delivery.helper.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package checkout\n */\nimport type { CalculatedPrice } from './order.types';\n\ntype OrderDelivery = Entity<'order_delivery'>;\n\nfunction isShippingDiscount(delivery: OrderDelivery): boolean {\n    return (delivery.shippingCosts as CalculatedPrice).totalPrice < 0;\n}\n\n/**\n * @private\n */\nexport function getShipments(order: Entity<'order'>): OrderDelivery[] {\n    if (!Shopware.Feature.isActive('v6.8.0.0')) {\n        return Shopware.Utils.array.slice(order.deliveries, 0, 1);\n    }\n\n    const deliveries: OrderDelivery[] = order.deliveries ?? [];\n    const isPrimary = (delivery: OrderDelivery) => Number(delivery.id === order.primaryOrderDeliveryId);\n\n    return deliveries\n        .filter((delivery) => !isShippingDiscount(delivery))\n        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0) || isPrimary(b) - isPrimary(a));\n}\n\n/**\n * @private\n */\nexport function getDeliveryDiscounts(order: Entity<'order'>): OrderDelivery[] {\n    if (!Shopware.Feature.isActive('v6.8.0.0')) {\n        return Shopware.Utils.array.slice(order.deliveries, 1);\n    }\n\n    const deliveries: OrderDelivery[] = order.deliveries ?? [];\n\n    return deliveries.filter(isShippingDiscount);\n}\n"
+}

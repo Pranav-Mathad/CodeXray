@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4dd5b0dbcea3d73e189caae787ac00486d519c67",
+  "language": "php",
+  "path": "src/Core/Framework/Util/Database/TableHelperException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\n\ndeclare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Util\\Database;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\UtilException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @internal\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass TableHelperException extends UtilException\n{\n    public function __construct(string $executedAction, \\Throwable $previousException)\n    {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            self::DB_TABLE_HELPER_EXCEPTION,\n            'Could not execute \"{{ executedAction }}\". Reason: {{ message }}',\n            ['executedAction' => $executedAction, 'message' => $previousException->getMessage()],\n            $previousException,\n        );\n    }\n}\n"
+}

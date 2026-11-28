@@ -1,0 +1,7 @@
+{
+  "blob_sha": "631c09e424ed09471a7096eeef0ebc4806554390",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1643386819AddPreparedPaymentsToAppPaymentMethod.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1643386819AddPreparedPaymentsToAppPaymentMethod extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1643386819;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (!TableHelper::columnExists($connection, 'app_payment_method', 'validate_url')) {\n            $connection->executeStatement('ALTER TABLE `app_payment_method` ADD COLUMN `validate_url` VARCHAR(255) NULL AFTER `finalize_url`');\n        }\n\n        if (!TableHelper::columnExists($connection, 'app_payment_method', 'capture_url')) {\n            $connection->executeStatement('ALTER TABLE `app_payment_method` ADD COLUMN `capture_url` VARCHAR(255) NULL AFTER `validate_url`');\n        }\n    }\n}\n"
+}

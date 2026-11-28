@@ -1,0 +1,7 @@
+{
+  "blob_sha": "aa1b3a0008178ad713d4d988275625418b097f86",
+  "language": "php",
+  "path": "src/Core/Maintenance/Staging/Handler/StagingMailHandler.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Maintenance\\Staging\\Handler;\n\nuse Shopware\\Core\\Content\\Mail\\Service\\MailSender;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Maintenance\\Staging\\Event\\SetupStagingEvent;\nuse Shopware\\Core\\System\\SystemConfig\\SystemConfigService;\n\n/**\n * @internal\n */\n#[Package('framework')]\nreadonly class StagingMailHandler\n{\n    public function __construct(\n        private SystemConfigService $systemConfigService\n    ) {\n    }\n\n    public function __invoke(SetupStagingEvent $event): void\n    {\n        if (!$event->disableMailDelivery) {\n            return;\n        }\n\n        $this->systemConfigService->set(MailSender::DISABLE_MAIL_DELIVERY, true, null, true);\n\n        $event->io->info('Disabled mail delivery.');\n    }\n}\n"
+}

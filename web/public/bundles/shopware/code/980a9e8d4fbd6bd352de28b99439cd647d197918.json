@@ -1,0 +1,7 @@
+{
+  "blob_sha": "980a9e8d4fbd6bd352de28b99439cd647d197918",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/index.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport { ShopwareInstance } from 'src/core/shopware';\n\n// IIFE\nvoid (async () => {\n    // Set the global Shopware instance\n    window.Shopware = ShopwareInstance;\n\n    if (window._swLoginOverrides) {\n        window._swLoginOverrides.forEach((script) => {\n            script();\n        });\n    }\n\n    // Import the main file\n    await import('src/app/main');\n\n    // Start the main application\n    window.startApplication();\n})();\n"
+}

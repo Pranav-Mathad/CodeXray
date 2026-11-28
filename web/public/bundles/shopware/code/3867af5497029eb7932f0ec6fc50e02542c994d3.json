@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3867af5497029eb7932f0ec6fc50e02542c994d3",
+  "language": "php",
+  "path": "src/Core/Content/Product/Extension/ResolveListingExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product\\Extension;\n\nuse Shopware\\Core\\Content\\Product\\ProductCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @codeCoverageIgnore\n *\n * @extends Extension<EntitySearchResult<ProductCollection>>\n */\n#[Package('inventory')]\nfinal class ResolveListingExtension extends Extension\n{\n    public const NAME = 'listing-loader.resolve';\n\n    /**\n     * @internal shopware owns the __constructor, but the properties are public API\n     */\n    public function __construct(\n        /**\n         * @public\n         *\n         * @description The criteria which should be used to load the products. Is also containing the selected customer filter\n         */\n        public readonly Criteria $criteria,\n        /**\n         * @public\n         *\n         * @description Allows you to access to the current customer/sales-channel context\n         */\n        public readonly SalesChannelContext $context\n    ) {\n    }\n}\n"
+}

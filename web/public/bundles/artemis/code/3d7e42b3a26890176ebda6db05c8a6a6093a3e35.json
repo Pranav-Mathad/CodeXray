@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3d7e42b3a26890176ebda6db05c8a6a6093a3e35",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/quiz/dto/participation/StudentQuizParticipationBaseDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.quiz.dto.participation;\n\nimport java.time.ZonedDateTime;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\nimport de.tum.cit.aet.artemis.core.dto.DomainObjectDTO;\nimport de.tum.cit.aet.artemis.exercise.domain.InitializationState;\nimport de.tum.cit.aet.artemis.exercise.domain.participation.StudentParticipation;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\nrecord StudentQuizParticipationBaseDTO(Long id, String type, InitializationState initializationState, ZonedDateTime initializationDate, DomainObjectDTO student) {\n\n    public static StudentQuizParticipationBaseDTO of(final StudentParticipation studentParticipation) {\n        User student = studentParticipation.getStudent().orElse(null);\n        DomainObjectDTO domainObjectDTO = null;\n        if (student != null) {\n            domainObjectDTO = DomainObjectDTO.of(student);\n        }\n        return new StudentQuizParticipationBaseDTO(studentParticipation.getId(), studentParticipation.getType(), studentParticipation.getInitializationState(),\n                studentParticipation.getInitializationDate(), domainObjectDTO);\n    }\n\n}\n"
+}

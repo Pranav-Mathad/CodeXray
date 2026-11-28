@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0b089c8b3dc0cd0ae1f49a29a2257996ffa72705",
+  "language": "php",
+  "path": "src/Core/Framework/DependencyInjection/seo_test.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DependencyInjection;\n\nuse Shopware\\Core\\Content\\Test\\Seo\\Twig\\LastLetterBigTwigFilter;\nuse Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator;\n\nreturn static function (ContainerConfigurator $containerConfigurator): void {\n    $services = $containerConfigurator->services();\n\n    $services->set(LastLetterBigTwigFilter::class)\n        ->tag('shopware.seo_url.twig.extension');\n};\n"
+}

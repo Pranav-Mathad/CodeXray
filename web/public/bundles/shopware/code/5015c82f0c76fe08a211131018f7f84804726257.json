@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5015c82f0c76fe08a211131018f7f84804726257",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/store/context.store.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport useContext from '../composables/use-context';\n\nconst contextStore = Shopware.Store.register('context', useContext);\n\n/**\n * @private\n * @description\n * The context store holds information about the current context of the application.\n */\nexport default contextStore;\n\n/**\n * @private\n */\nexport type ContextStore = ReturnType<typeof contextStore>;\n"
+}

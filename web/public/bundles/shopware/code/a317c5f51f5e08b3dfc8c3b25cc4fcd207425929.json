@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a317c5f51f5e08b3dfc8c3b25cc4fcd207425929",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/core/data/index.js",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\nimport ChangesetGenerator from './changeset-generator.data';\nimport Criteria from './criteria.data';\nimport Entity from './entity.data';\nimport EntityCollection from './entity-collection.data';\nimport EntityDefinition from './entity-definition.data';\nimport EntityFactory from './entity-factory.data';\nimport EntityHydrator from './entity-hydrator.data';\nimport Repository from './repository.data';\nimport ErrorResolver from './error-resolver.data';\nimport FilterFactory from './filter-factory.data';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default {\n    ChangesetGenerator,\n    Criteria,\n    Entity,\n    EntityCollection,\n    EntityDefinition,\n    EntityFactory,\n    EntityHydrator,\n    Repository,\n    ErrorResolver,\n    FilterFactory,\n};\n"
+}

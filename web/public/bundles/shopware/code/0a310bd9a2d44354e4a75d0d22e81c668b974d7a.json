@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0a310bd9a2d44354e4a75d0d22e81c668b974d7a",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1656928097AddNewsletterRecipientEmailIndex.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1656928097AddNewsletterRecipientEmailIndex extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1656928097;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (TableHelper::indexExists($connection, 'newsletter_recipient', 'idx.newsletter_recipient.email')) {\n            return;\n        }\n\n        $connection->executeStatement('CREATE INDEX `idx.newsletter_recipient.email` ON `newsletter_recipient` (`email`)');\n    }\n\n    public function updateDestructive(Connection $connection): void\n    {\n    }\n}\n"
+}

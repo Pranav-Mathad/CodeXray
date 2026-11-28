@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6795439e4fa3b79a9456aa44c8c43b9040ce111f",
+  "language": "php",
+  "path": "src/Core/System/Language/SalesChannel/SalesChannelLanguageDefinition.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Language\\SalesChannel;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\EqualsFilter;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Language\\LanguageDefinition;\nuse Shopware\\Core\\System\\SalesChannel\\Entity\\SalesChannelDefinitionInterface;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('fundamentals@discovery')]\nclass SalesChannelLanguageDefinition extends LanguageDefinition implements SalesChannelDefinitionInterface\n{\n    public function processCriteria(Criteria $criteria, SalesChannelContext $context): void\n    {\n        $criteria->addFilter(new EqualsFilter('language.salesChannels.id', $context->getSalesChannelId()));\n    }\n}\n"
+}

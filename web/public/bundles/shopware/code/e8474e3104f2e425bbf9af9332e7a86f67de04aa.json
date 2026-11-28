@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e8474e3104f2e425bbf9af9332e7a86f67de04aa",
+  "language": "php",
+  "path": "src/Core/Checkout/Document/Event/StornoOrdersEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Document\\Event;\n\nuse Shopware\\Core\\Checkout\\DocumentV2\\Provider\\AbstractDocumentDataProvider;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\ExperimentalReplacement;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('after-sales')]\n#[ExperimentalReplacement(\n    version: 'v6.9.0',\n    feature: 'DOCUMENT_GENERATION_REWORK',\n    replacement: AbstractDocumentDataProvider::class,\n    description: 'Register a data provider for DocumentType::CANCELLATION_INVOICE. Enrich the order criteria via enrichOrderCriteria() and the render data via provideRenderingData().',\n)]\nfinal class StornoOrdersEvent extends DocumentOrderEvent\n{\n}\n"
+}

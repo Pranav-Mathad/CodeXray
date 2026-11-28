@@ -1,0 +1,7 @@
+{
+  "blob_sha": "392bf4054a427b278001e7bb3d4fcf7719e9d886",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/assessment/dto/BonusSourceResultDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.assessment.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.plagiarism.domain.PlagiarismVerdict;\n\n/**\n * Represents a grade result from a bonus source course or exam with plagiarism verdict.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record BonusSourceResultDTO(Double achievedPoints, PlagiarismVerdict mostSeverePlagiarismVerdict, Double achievedPresentationScore, Integer presentationScoreThreshold,\n        boolean hasParticipated) {\n}\n"
+}

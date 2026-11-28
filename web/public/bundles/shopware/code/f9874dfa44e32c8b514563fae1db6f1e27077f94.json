@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f9874dfa44e32c8b514563fae1db6f1e27077f94",
+  "language": "php",
+  "path": "src/Core/System/Salutation/SalesChannel/SalutationRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Salutation\\SalesChannel;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\nuse Shopware\\Core\\System\\Salutation\\SalutationCollection;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<SalutationCollection>>\n */\n#[Package('checkout')]\nclass SalutationRouteResponse extends StoreApiResponse\n{\n    public function getSalutations(): SalutationCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

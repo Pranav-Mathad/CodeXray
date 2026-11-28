@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e3232889ac7e53419b62f9e261c9a986b5d11da9",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/action-button.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n *\n * @private\n */\nimport '../store/action-buttons.store';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeActionButtons(): void {\n    Shopware.ExtensionAPI.handle('actionButtonAdd', (configuration) => {\n        Shopware.Store.get('actionButtons').add(configuration);\n    });\n}\n"
+}

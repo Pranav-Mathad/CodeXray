@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a85b86ffb32b4459d28bd9de048e20ab321bc84c",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/errors/ChannelNameDuplicateException.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.communication.service.conversation.errors;\n\nimport static de.tum.cit.aet.artemis.communication.service.conversation.ChannelService.CHANNEL_ENTITY_NAME;\n\nimport java.io.Serial;\nimport java.util.HashMap;\nimport java.util.Map;\n\nimport de.tum.cit.aet.artemis.core.exception.BadRequestAlertException;\nimport de.tum.cit.aet.artemis.core.exception.ErrorConstants;\n\npublic class ChannelNameDuplicateException extends BadRequestAlertException {\n\n    @Serial\n    private static final long serialVersionUID = 1L;\n\n    private static final String ERROR_KEY = \"channelNameDuplicate\";\n\n    public ChannelNameDuplicateException(String channelName) {\n        super(ErrorConstants.CHANNEL_NAME_DUPLICATE, \"Channel name already exists\", CHANNEL_ENTITY_NAME, ERROR_KEY, getParameters(channelName));\n    }\n\n    private static Map<String, Object> getParameters(String channelName) {\n        Map<String, String> params = new HashMap<>();\n        params.put(\"channelName\", channelName);\n        Map<String, Object> parameters = new HashMap<>();\n        parameters.put(\"message\", \"artemisApp.errors.\" + ERROR_KEY);\n        parameters.put(\"params\", params);\n        return parameters;\n    }\n\n}\n"
+}

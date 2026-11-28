@@ -1,0 +1,7 @@
+{
+  "blob_sha": "de0374c6591e88dff0418125e4ea5de9331bacfe",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/CartProcessorInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart;\n\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\CartDataCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\ninterface CartProcessorInterface\n{\n    public function process(CartDataCollection $data, Cart $original, Cart $toCalculate, SalesChannelContext $context, CartBehavior $behavior): void;\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "66e969cb5465d7a3b7ba18ee2b30d6408c732750",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1653385302AddHeadlineColumnToAppFlowActionTable.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1653385302AddHeadlineColumnToAppFlowActionTable extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1653385302;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (!TableHelper::columnExists($connection, 'app_flow_action_translation', 'headline')) {\n            $connection->executeStatement('ALTER TABLE `app_flow_action_translation` ADD `headline` VARCHAR(255) NULL AFTER `description`;');\n        }\n\n        $connection->executeStatement('\n            ALTER TABLE `app_flow_action_translation`\n                MODIFY COLUMN `description` LONGTEXT NULL;\n        ');\n    }\n\n    public function updateDestructive(Connection $connection): void\n    {\n        // implement update destructive\n    }\n}\n"
+}

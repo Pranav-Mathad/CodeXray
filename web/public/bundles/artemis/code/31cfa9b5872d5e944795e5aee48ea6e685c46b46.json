@@ -1,0 +1,7 @@
+{
+  "blob_sha": "31cfa9b5872d5e944795e5aee48ea6e685c46b46",
+  "language": "typescript",
+  "path": "src/main/webapp/app/core/navbar/global-search/services/lecture-search-result-normalization.util.ts",
+  "schema": "codexray.code/1",
+  "text": "import { LectureSearchResult } from 'app/core/navbar/global-search/models/lecture-search-result.model';\nimport { cloneWith } from 'app/foundation/util/deep-clone.util';\nimport { normalizeLectureDeepLinkQueryParams } from 'app/lecture/overview/course-lectures/lecture-deep-link.model';\n\n/** Validates a search result's lecture target without mutating the received result. */\nexport function normalizeLectureSearchResultQueryParams(result: LectureSearchResult): LectureSearchResult {\n    return cloneWith(result, {\n        lectureUnit: cloneWith(result.lectureUnit, {\n            queryParams: normalizeLectureDeepLinkQueryParams(result.lectureUnit.queryParams ?? {}),\n        }),\n    });\n}\n"
+}

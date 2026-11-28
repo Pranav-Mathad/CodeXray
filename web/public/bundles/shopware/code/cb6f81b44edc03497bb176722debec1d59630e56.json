@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cb6f81b44edc03497bb176722debec1d59630e56",
+  "language": "php",
+  "path": "src/Core/Content/Shared/MailFlow/DataProvider/ProductProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Shared\\MailFlow\\DataProvider;\n\nuse Shopware\\Core\\Content\\Product\\ProductCollection;\nuse Shopware\\Core\\Content\\Product\\ProductDefinition;\nuse Shopware\\Core\\Content\\Product\\ProductEntity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n *\n * @extends AbstractProvider<ProductEntity, ProductCollection>\n */\n#[Package('after-sales')]\nclass ProductProvider extends AbstractProvider\n{\n    public function getEntityName(): string\n    {\n        return ProductDefinition::ENTITY_NAME;\n    }\n\n    protected function constructCriteria(string $entityId): Criteria\n    {\n        return new Criteria([$entityId]);\n    }\n}\n"
+}

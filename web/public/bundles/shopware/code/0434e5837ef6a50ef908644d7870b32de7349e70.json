@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0434e5837ef6a50ef908644d7870b32de7349e70",
+  "language": null,
+  "path": "src/WebInstaller/Controller/IndexController.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\ndeclare(strict_types=1);\n\nnamespace Shopware\\WebInstaller\\Controller;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController;\nuse Symfony\\Component\\HttpFoundation\\Response;\nuse Symfony\\Component\\Routing\\Attribute\\Route;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass IndexController extends AbstractController\n{\n    #[Route('/', name: 'index', defaults: ['step' => 0])]\n    public function index(): Response\n    {\n        return $this->render('index.html.twig');\n    }\n}\n"
+}

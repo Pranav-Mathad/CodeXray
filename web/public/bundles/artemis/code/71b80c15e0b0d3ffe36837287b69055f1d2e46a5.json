@@ -1,0 +1,7 @@
+{
+  "blob_sha": "71b80c15e0b0d3ffe36837287b69055f1d2e46a5",
+  "language": "typescript",
+  "path": "src/main/webapp/app/assessment/shared/entities/rating-list-item.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { AssessmentType } from 'app/assessment/shared/entities/assessment-type.model';\nimport { ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\n\n/**\n * DTO for displaying ratings in the instructor dashboard rating list.\n * This is a flat structure matching the server-side RatingListItemDTO.\n */\nexport interface RatingListItem {\n    id: number;\n    rating: number;\n    assessmentType?: AssessmentType;\n    assessorLogin?: string;\n    assessorName?: string;\n    resultId: number;\n    submissionId: number;\n    participationId: number;\n    exerciseId: number;\n    exerciseTitle: string;\n    exerciseType: ExerciseType;\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "33bb45b2edb41b16e8f40fd2001a0822741a4e49",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/Event/CustomerWishlistLoaderCriteriaEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\Event;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Event\\NestedEvent;\nuse Shopware\\Core\\Framework\\Event\\ShopwareSalesChannelEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass CustomerWishlistLoaderCriteriaEvent extends NestedEvent implements ShopwareSalesChannelEvent\n{\n    final public const EVENT_NAME = 'checkout.customer.customer_wishlist_loader_criteria';\n\n    public function __construct(\n        private readonly Criteria $criteria,\n        private readonly SalesChannelContext $context\n    ) {\n    }\n\n    public function getName(): string\n    {\n        return self::EVENT_NAME;\n    }\n\n    public function getCriteria(): Criteria\n    {\n        return $this->criteria;\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->context;\n    }\n\n    public function getContext(): Context\n    {\n        return $this->context->getContext();\n    }\n}\n"
+}

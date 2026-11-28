@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7d88ad143db204b5e71a310228f920752d7e2747",
+  "language": "typescript",
+  "path": "src/main/webapp/app/shared-ui/textarea/textarea-counter.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, inject, input } from '@angular/core';\nimport { StringCountService } from 'app/text/overview/service/string-count.service';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\n\n@Component({\n    selector: 'jhi-textarea-counter',\n    templateUrl: './textarea-counter.component.html',\n    providers: [],\n    imports: [ArtemisTranslatePipe],\n})\nexport class TextareaCounterComponent {\n    private stringCountService = inject(StringCountService);\n\n    maxLength = input<number>(0);\n    content = input<string>();\n    visible = input<boolean>();\n\n    get characterCount(): number {\n        return this.stringCountService.countCharacters(this.content());\n    }\n}\n"
+}

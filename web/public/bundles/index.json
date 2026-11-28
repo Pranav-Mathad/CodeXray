@@ -9,6 +9,21 @@
       "label": "Synthetic fixture, wide",
       "path": "fixture-wide/index.json",
       "repo_id": "fixture-wide"
+    },
+    {
+      "label": "ls1intum/Artemis",
+      "path": "artemis/index.json",
+      "repo_id": "artemis"
+    },
+    {
+      "label": "Graylog2/graylog2-server",
+      "path": "graylog/index.json",
+      "repo_id": "graylog"
+    },
+    {
+      "label": "shopware/shopware",
+      "path": "shopware/index.json",
+      "repo_id": "shopware"
     }
   ],
   "schema": "codexray.bundles/1"

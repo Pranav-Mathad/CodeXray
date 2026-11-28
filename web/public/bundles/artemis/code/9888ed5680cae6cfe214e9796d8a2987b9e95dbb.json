@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9888ed5680cae6cfe214e9796d8a2987b9e95dbb",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/modeling/config/ModelingWithApollonEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.modeling.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if both the modeling module and the Apollon module are enabled.\n * Used for beans that bridge modeling exercises with the Apollon conversion service.\n */\npublic class ModelingWithApollonEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public ModelingWithApollonEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isModelingEnabled(context.getEnvironment()) && artemisConfigHelper.isApollonEnabled(context.getEnvironment());\n    }\n}\n"
+}

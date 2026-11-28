@@ -1,0 +1,7 @@
+{
+  "blob_sha": "55dfdded551dd8b46e17b477f42d1ca0053f8684",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/InvalidAppConfigurationException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass InvalidAppConfigurationException extends AppException\n{\n}\n"
+}

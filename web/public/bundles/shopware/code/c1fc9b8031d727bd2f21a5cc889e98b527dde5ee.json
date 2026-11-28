@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c1fc9b8031d727bd2f21a5cc889e98b527dde5ee",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-media/default-search-configuration.js",
+  "schema": "codexray.code/1",
+  "text": "import { searchRankingPoint } from 'src/app/service/search-ranking.service';\n\nconst defaultSearchConfiguration = {\n    _searchable: false,\n    fileName: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n    path: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n    alt: {\n        _searchable: true,\n        _score: searchRankingPoint.MIDDLE_SEARCH_RANKING,\n    },\n    title: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n    tags: {\n        name: {\n            _searchable: true,\n            _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n        },\n    },\n    mediaFolder: {\n        name: {\n            _searchable: true,\n            _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n        },\n    },\n};\n\n/**\n * @sw-package discovery\n */\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default defaultSearchConfiguration;\n"
+}

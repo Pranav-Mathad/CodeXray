@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d803a908e755e865f88e7f9ec42e588a80d1d690",
+  "language": "typescript",
+  "path": "src/main/webapp/app/admin/admin-data-exports/data-export.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { BaseEntity } from 'app/foundation/model/base-entity';\nimport { User } from 'app/account/user/user.model';\nimport dayjs from 'dayjs/esm';\n\nexport class DataExport implements BaseEntity {\n    id?: number;\n    dataExportState?: DataExportState;\n    createdDate?: dayjs.Dayjs;\n    creationFinishedDate?: dayjs.Dayjs;\n    downloadDate?: dayjs.Dayjs;\n    nextRequestDate?: dayjs.Dayjs;\n    user?: User;\n}\n\nexport enum DataExportState {\n    REQUESTED = 'REQUESTED',\n    IN_CREATION = 'IN_CREATION',\n    EMAIL_SENT = 'EMAIL_SENT',\n    DOWNLOADED = 'DOWNLOADED',\n    DELETED = 'DELETED',\n    DOWNLOADED_DELETED = 'DOWNLOADED_DELETED',\n    FAILED = 'FAILED',\n    EMAIL_FAILED = 'EMAIL_FAILED',\n}\n\n/**\n * DTO for admin data export overview\n */\nexport interface AdminDataExport {\n    id: number;\n    userId?: number;\n    userLogin?: string;\n    userName?: string;\n    dataExportState: DataExportState;\n    createdDate?: dayjs.Dayjs;\n    creationFinishedDate?: dayjs.Dayjs;\n    downloadable: boolean;\n}\n"
+}

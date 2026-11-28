@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bc0fc81de701c340f4cd2d55d1b07a9e405d2b82",
+  "language": "typescript",
+  "path": "src/main/webapp/app/assessment/shared/entities/example-submission.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { BaseEntity } from 'app/foundation/model/base-entity';\nimport { Exercise } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { Submission } from 'app/exercise/shared/entities/submission/submission.model';\nimport { TutorParticipation } from 'app/exercise/shared/entities/participation/tutor-participation.model';\n\nexport class ExampleSubmission implements BaseEntity {\n    public id?: number;\n\n    public usedForTutorial?: boolean;\n    public exercise?: Exercise;\n    public submission?: Submission;\n    public tutorParticipations?: TutorParticipation[];\n    public assessmentExplanation?: string;\n}\n\nexport enum ExampleSubmissionMode {\n    READ_AND_CONFIRM = 'readConfirm',\n    ASSESS_CORRECTLY = 'assessCorrectly',\n}\n"
+}

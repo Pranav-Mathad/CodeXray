@@ -1,0 +1,7 @@
+{
+  "blob_sha": "23a3413e3b94f2f0771ef6b2409ef5a3561f66e5",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/deimos/config/DeimosLlmConfiguration.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.deimos.config;\n\nimport java.util.List;\n\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.context.annotation.Conditional;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.context.annotation.Lazy;\n\nimport de.tum.cit.aet.artemis.core.config.llm.LlmPresetAssignment;\nimport de.tum.cit.aet.artemis.core.config.llm.LlmPresetAssignments;\n\n/**\n * The LLM preset of Deimos under {@code artemis.deimos.llm-preset}. Deimos sends student code to this model, so the administrator always assigns\n * it explicitly; there is no {@code default}.\n */\n@Configuration\n@Conditional(DeimosEnabled.class)\n@Lazy\npublic class DeimosLlmConfiguration implements LlmPresetAssignments {\n\n    /** The key that assigns the preset of Deimos. */\n    public static final String KEY = \"artemis.deimos.llm-preset\";\n\n    private final String preset;\n\n    public DeimosLlmConfiguration(@Value(\"${\" + KEY + \":}\") String preset) {\n        this.preset = preset;\n    }\n\n    @Override\n    public List<LlmPresetAssignment> llmPresetAssignments() {\n        return List.of(LlmPresetAssignment.ofSingle(KEY, preset, LlmPresetAssignment.Usage.CHAT));\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b405523914ca93e63b8a7e33e4c12a13aa27dc77",
+  "language": "php",
+  "path": "src/Core/Framework/Plugin/Exception/PluginNotInstalledException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Plugin\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\PluginException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass PluginNotInstalledException extends PluginException\n{\n    public function __construct(string $pluginName)\n    {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            'FRAMEWORK__PLUGIN_NOT_INSTALLED',\n            'Plugin \"{{ plugin }}\" is not installed.',\n            ['plugin' => $pluginName]\n        );\n    }\n}\n"
+}

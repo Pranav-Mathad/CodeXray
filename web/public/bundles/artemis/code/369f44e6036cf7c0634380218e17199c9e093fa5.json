@@ -1,0 +1,7 @@
+{
+  "blob_sha": "369f44e6036cf7c0634380218e17199c9e093fa5",
+  "language": "typescript",
+  "path": "src/main/webapp/app/course/manage/services/course-management-resolve.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Course } from 'app/course/shared/entities/course.model';\nimport { CourseManagementService } from 'app/course/manage/services/course-management.service';\nimport { ActivatedRouteSnapshot, Resolve } from '@angular/router';\nimport { Service, inject } from '@angular/core';\nimport { Observable, filter, map, of } from 'rxjs';\nimport { HttpResponse } from '@angular/common/http';\n\n@Service()\nexport class CourseManagementResolve implements Resolve<Course> {\n    private courseManagementService = inject(CourseManagementService);\n\n    /**\n     * Resolves the route by extracting the courseId and returns the course with that Id if it exists\n     * and creates a new course otherwise\n     * @param route - contains the information about the route to be resolved\n     */\n    resolve(route: ActivatedRouteSnapshot): Observable<Course> {\n        if (route.params['courseId']) {\n            return this.courseManagementService.findForManagement(route.params['courseId']).pipe(\n                filter((response: HttpResponse<Course>) => response.ok),\n                map((course: HttpResponse<Course>) => course.body!),\n            );\n        }\n        return of(new Course());\n    }\n}\n"
+}

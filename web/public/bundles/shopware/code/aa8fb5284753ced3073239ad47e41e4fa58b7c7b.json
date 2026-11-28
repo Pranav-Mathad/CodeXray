@@ -1,0 +1,7 @@
+{
+  "blob_sha": "aa8fb5284753ced3073239ad47e41e4fa58b7c7b",
+  "language": "php",
+  "path": "src/Core/Framework/Api/Context/Exception/InvalidContextSourceException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Api\\Context\\Exception;\n\nuse Shopware\\Core\\Framework\\Api\\ApiException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass InvalidContextSourceException extends ApiException\n{\n    public function __construct(\n        string $expected,\n        string $actual\n    ) {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            self::API_INVALID_CONTEXT_SOURCE,\n            'Expected ContextSource of \"{{expected}}\", but got \"{{actual}}\".',\n            ['expected' => $expected, 'actual' => $actual]\n        );\n    }\n}\n"
+}

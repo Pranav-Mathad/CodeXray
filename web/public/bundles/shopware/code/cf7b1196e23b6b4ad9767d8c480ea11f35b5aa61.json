@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cf7b1196e23b6b4ad9767d8c480ea11f35b5aa61",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-flow/default-search-configuration.js",
+  "schema": "codexray.code/1",
+  "text": "import { searchRankingPoint } from 'src/app/service/search-ranking.service';\n\nconst defaultSearchConfiguration = {\n    _searchable: true,\n    name: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n    description: {\n        _searchable: true,\n        _score: searchRankingPoint.LOW_SEARCH_RANKING,\n    },\n};\n\n/*\n * @sw-package after-sales\n * @private\n */\nexport default defaultSearchConfiguration;\n"
+}

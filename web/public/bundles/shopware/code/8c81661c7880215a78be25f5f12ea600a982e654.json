@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8c81661c7880215a78be25f5f12ea600a982e654",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Filesystem/Exception/DuplicateFilesystemFactoryException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Filesystem\\Exception;\n\nuse Shopware\\Core\\Framework\\Adapter\\AdapterException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass DuplicateFilesystemFactoryException extends AdapterException\n{\n    public function __construct(string $type)\n    {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            'FRAMEWORK__DUPLICATE_FILESYSTEM_FACTORY',\n            'The type of factory \"{{ type }}\" must be unique.',\n            ['type' => $type]\n        );\n    }\n}\n"
+}

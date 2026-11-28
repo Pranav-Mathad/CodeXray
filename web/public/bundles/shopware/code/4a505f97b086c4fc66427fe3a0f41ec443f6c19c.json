@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4a505f97b086c4fc66427fe3a0f41ec443f6c19c",
+  "language": "php",
+  "path": "src/Core/Content/Media/Core/Strategy/PathStrategyFactory.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media\\Core\\Strategy;\n\nuse Shopware\\Core\\Content\\Media\\Core\\Application\\AbstractMediaPathStrategy;\nuse Shopware\\Core\\Content\\Media\\MediaException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal Factory is only used for DI container construction to find configured strategy\n */\n#[Package('discovery')]\nclass PathStrategyFactory\n{\n    /**\n     * @internal\n     *\n     * @param AbstractMediaPathStrategy[] $strategies\n     */\n    public function __construct(private readonly iterable $strategies)\n    {\n    }\n\n    public function factory(string $strategyName): AbstractMediaPathStrategy\n    {\n        return $this->findStrategyByName($strategyName);\n    }\n\n    /**\n     * @throws MediaException\n     */\n    private function findStrategyByName(string $strategyName): AbstractMediaPathStrategy\n    {\n        foreach ($this->strategies as $strategy) {\n            if ($strategy->name() === $strategyName) {\n                return $strategy;\n            }\n        }\n\n        throw MediaException::strategyNotFound($strategyName);\n    }\n}\n"
+}

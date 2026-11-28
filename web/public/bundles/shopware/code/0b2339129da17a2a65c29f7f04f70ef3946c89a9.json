@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0b2339129da17a2a65c29f7f04f70ef3946c89a9",
+  "language": "php",
+  "path": "src/Core/Framework/Plugin/Command/Scaffolding/StubCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Plugin\\Command\\Scaffolding;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @internal\n *\n * @extends Collection<Stub>\n */\n#[Package('framework')]\nclass StubCollection extends Collection\n{\n    /**\n     * @param Stub[] $stubs\n     */\n    public function __construct(array $stubs = [])\n    {\n        foreach ($stubs as $stub) {\n            $this->set($stub->getPath(), $stub);\n        }\n    }\n\n    /**\n     * @param Stub $element\n     */\n    public function add($element): void\n    {\n        $this->set($element->getPath(), $element);\n    }\n\n    /**\n     * If the stub already exists, the content will be appended.\n     * If the stub does not exist, it will be created.\n     */\n    public function append(string $path, string $content): self\n    {\n        if ($this->has($path)) {\n            $existing = $this->get($path);\n\n            $content = $existing->getContent() . $content;\n        }\n\n        $this->set($path, Stub::raw($path, $content));\n\n        return $this;\n    }\n}\n"
+}

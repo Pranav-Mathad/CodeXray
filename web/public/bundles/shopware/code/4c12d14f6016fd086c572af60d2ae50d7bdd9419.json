@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4c12d14f6016fd086c572af60d2ae50d7bdd9419",
+  "language": "php",
+  "path": "src/Core/Framework/App/Lifecycle/Context/AppRemovalContext.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Lifecycle\\Context;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n *\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nfinal readonly class AppRemovalContext\n{\n    public function __construct(\n        public AppEntity $app,\n        public Context $context,\n        public bool $keepUserData = false,\n    ) {\n    }\n}\n"
+}

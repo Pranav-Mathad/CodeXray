@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6e7d77dae267579cc16b8cdeccc849a266a08218",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/account/dto/UserDeletionImpactCategoryDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.account.dto;\n\nimport de.tum.cit.aet.artemis.account.service.user.deletion.UserDeletionAction;\nimport de.tum.cit.aet.artemis.account.service.user.deletion.UserDeletionDataCategory;\n\npublic record UserDeletionImpactCategoryDTO(UserDeletionDataCategory category, UserDeletionAction action, long count) {\n}\n"
+}

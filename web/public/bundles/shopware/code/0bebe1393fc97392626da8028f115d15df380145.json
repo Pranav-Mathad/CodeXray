@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0bebe1393fc97392626da8028f115d15df380145",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/ShopIdChangeSuggestedException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\App\\ShopId\\FingerprintComparisonResult;\nuse Shopware\\Core\\Framework\\App\\ShopId\\ShopId;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass ShopIdChangeSuggestedException extends AppException\n{\n    public function __construct(\n        public readonly ShopId $shopId,\n        public readonly FingerprintComparisonResult $comparisonResult,\n    ) {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            AppException::SHOP_ID_CHANGE_SUGGESTED,\n            'Changes in your system were detected that suggest a change of the shop ID.'\n        );\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fecf189ca663ad6ebb07a6daa59e2ee123623661",
+  "language": "php",
+  "path": "src/Storefront/Page/Product/QuickView/MinimalQuickViewPage.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Page\\Product\\QuickView;\n\nuse Shopware\\Core\\Content\\Product\\ProductEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Struct;\n\n#[Package('discovery')]\nclass MinimalQuickViewPage extends Struct\n{\n    /**\n     * @internal\n     */\n    public function __construct(\n        protected ProductEntity $product,\n    ) {\n    }\n\n    public function getProduct(): ProductEntity\n    {\n        return $this->product;\n    }\n}\n"
+}

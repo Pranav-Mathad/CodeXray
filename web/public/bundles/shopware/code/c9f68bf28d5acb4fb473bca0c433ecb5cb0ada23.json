@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c9f68bf28d5acb4fb473bca0c433ecb5cb0ada23",
+  "language": "php",
+  "path": "src/Core/Framework/App/ActionButton/Response/ActionButtonResponseFactory.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\ActionButton\\Response;\n\nuse Shopware\\Core\\Framework\\App\\ActionButton\\AppAction;\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nclass ActionButtonResponseFactory\n{\n    /**\n     * @param ActionButtonResponseFactoryInterface[] $factories\n     */\n    public function __construct(private readonly iterable $factories)\n    {\n    }\n\n    /**\n     * @param array<string, mixed> $payload\n     */\n    public function createFromResponse(AppAction $action, string $actionType, array $payload, Context $context): ActionButtonResponse\n    {\n        foreach ($this->factories as $factory) {\n            if ($factory->supports($actionType)) {\n                return $factory->create($action, $payload, $context);\n            }\n        }\n\n        throw AppException::actionButtonProcessException($action->getActionId(), \\sprintf('No factory found for action type \"%s\"', $actionType));\n    }\n}\n"
+}

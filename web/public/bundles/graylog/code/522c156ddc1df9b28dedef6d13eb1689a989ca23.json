@@ -1,0 +1,7 @@
+{
+  "blob_sha": "522c156ddc1df9b28dedef6d13eb1689a989ca23",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/components/collectors/hooks/useCollectorsConfig.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport { useQuery } from '@tanstack/react-query';\n\nimport { CollectorsConfig as CollectorsConfigApi } from '@graylog/server-api';\n\nimport { defaultOnError } from 'util/conditional/onError';\n\nimport type { CollectorsConfig } from '../types';\n\nexport const CONFIG_KEY_PREFIX = ['collectors', 'config'];\n\nexport const useCollectorsConfig = (): { data: CollectorsConfig | undefined; isLoading: boolean } =>\n  useQuery<CollectorsConfig>({\n    queryKey: CONFIG_KEY_PREFIX,\n    queryFn: () =>\n      defaultOnError(\n        CollectorsConfigApi.get(),\n        'Loading collectors config failed with status',\n        'Could not load collectors config.',\n      ),\n  });\n"
+}

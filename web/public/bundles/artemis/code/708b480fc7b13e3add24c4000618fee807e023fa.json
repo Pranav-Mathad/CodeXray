@@ -1,0 +1,7 @@
+{
+  "blob_sha": "708b480fc7b13e3add24c4000618fee807e023fa",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/quiz/dto/result/ResultAfterEvaluationDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.quiz.dto.result;\n\nimport java.time.ZonedDateTime;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.assessment.domain.AssessmentType;\nimport de.tum.cit.aet.artemis.assessment.domain.Result;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ResultAfterEvaluationDTO(Long id, ZonedDateTime completionDate, Boolean successful, Double score, Boolean rated, AssessmentType assessmentType) {\n\n    /**\n     * Creates a ResultAfterEvaluationDTO object from a Result object.\n     *\n     * @param result the Result object\n     * @return the created ResultAfterEvaluationDTO object\n     */\n    public static ResultAfterEvaluationDTO of(Result result) {\n        return new ResultAfterEvaluationDTO(result.getId(), result.getCompletionDate(), result.isSuccessful(), result.getScore(), result.isRated(), result.getAssessmentType());\n    }\n\n}\n"
+}

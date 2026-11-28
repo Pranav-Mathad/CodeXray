@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ad66c2b1d5992fdd76ab9e658466ac2f30629005",
+  "language": "typescript",
+  "path": "src/main/webapp/app/assessment/manage/assessment-locks/assessment-locks.route.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Routes } from '@angular/router';\nimport { UserRouteAccessService } from 'app/core/auth/user-route-access-service';\n\nimport { IS_AT_LEAST_INSTRUCTOR, IS_AT_LEAST_TUTOR } from 'app/foundation/constants/authority.constants';\nimport { CourseManagementResolve } from 'app/course/manage/services/course-management-resolve.service';\n\nexport const assessmentLocksRoute: Routes = [\n    {\n        path: 'exams/:examId/assessment-locks',\n        loadComponent: () => import('./assessment-locks.component').then((m) => m.AssessmentLocksComponent),\n        resolve: {\n            course: CourseManagementResolve,\n        },\n        data: {\n            authorities: IS_AT_LEAST_INSTRUCTOR,\n            pageTitle: 'artemisApp.assessment.locks.home.title',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n    {\n        path: 'assessment-locks',\n        loadComponent: () => import('./assessment-locks.component').then((m) => m.AssessmentLocksComponent),\n        resolve: {\n            course: CourseManagementResolve,\n        },\n        data: {\n            authorities: IS_AT_LEAST_TUTOR,\n            pageTitle: 'artemisApp.assessment.locks.home.title',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n];\n"
+}

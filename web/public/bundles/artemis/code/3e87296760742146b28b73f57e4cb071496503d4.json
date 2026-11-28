@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3e87296760742146b28b73f57e4cb071496503d4",
+  "language": "typescript",
+  "path": "src/main/webapp/app/core/alert/alert-overlay.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, OnDestroy, inject } from '@angular/core';\nimport { AlertService } from 'app/foundation/service/alert.service';\nimport { faTimes } from '@fortawesome/free-solid-svg-icons';\nimport { FaIconComponent } from '@fortawesome/angular-fontawesome';\nimport { TumAetUiButtonDirective } from '@tumaet/ui-angular/button';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { NgClass } from '@angular/common';\nimport { CloseCircleComponent } from 'app/shared-ui/close-circle/close-circle.component';\n\n@Component({\n    selector: 'jhi-alert-overlay',\n    templateUrl: './alert-overlay.component.html',\n    styleUrls: ['./alert-overlay.component.css'],\n    imports: [FaIconComponent, TranslateDirective, NgClass, CloseCircleComponent, TumAetUiButtonDirective],\n})\nexport class AlertOverlayComponent implements OnDestroy {\n    alertService = inject(AlertService);\n\n    // Reactive view of the currently shown alerts. Binding to the signal lets the overlay update\n    // under zoneless change detection when alerts are added or (auto-)dismissed.\n    alerts = this.alertService.alerts;\n\n    times = faTimes;\n\n    /**\n     * call closeAll() for alertService on destroy\n     */\n    ngOnDestroy(): void {\n        this.alertService.closeAll();\n    }\n}\n"
+}

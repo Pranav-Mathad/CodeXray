@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ecab873e3821187a82feb33db032355ce90ba7bd",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/admin/config/AuditEventRetentionConfiguration.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.admin.config;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_CORE;\n\nimport org.springframework.boot.context.properties.EnableConfigurationProperties;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\n\n/**\n * Enables {@link AuditEventRetentionProperties} binding for the nightly audit log pruning.\n */\n@Configuration\n@Lazy\n@Profile(PROFILE_CORE)\n@EnableConfigurationProperties(AuditEventRetentionProperties.class)\npublic class AuditEventRetentionConfiguration {\n}\n"
+}

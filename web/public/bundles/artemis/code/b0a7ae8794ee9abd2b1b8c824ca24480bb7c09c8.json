@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b0a7ae8794ee9abd2b1b8c824ca24480bb7c09c8",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/api/AbstractIrisApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.api;\n\nimport de.tum.cit.aet.artemis.core.api.AbstractApi;\n\npublic abstract class AbstractIrisApi implements AbstractApi {\n}\n"
+}

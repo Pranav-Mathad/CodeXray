@@ -1,0 +1,7 @@
+{
+  "blob_sha": "38aef99aabfd0cd06492b2336d0345880fa5d20f",
+  "language": null,
+  "path": "src/main/webapp/app/overview/course-competencies/course-competencies-details.route.ts",
+  "schema": "codexray.code/1",
+  "text": "import { UserRouteAccessService } from 'app/core/auth/user-route-access-service';\nimport { Authority } from 'app/shared/constants/authority.constants';\nimport { Routes } from '@angular/router';\n\nconst routes: Routes = [\n    {\n        path: '',\n        loadComponent: () => import('app/overview/course-competencies/course-competencies-details.component').then((m) => m.CourseCompetenciesDetailsComponent),\n        data: {\n            authorities: [Authority.USER],\n            pageTitle: 'overview.competencies',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n];\nexport { routes };\n"
+}

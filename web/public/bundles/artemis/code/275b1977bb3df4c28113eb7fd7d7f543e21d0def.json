@@ -1,0 +1,7 @@
+{
+  "blob_sha": "275b1977bb3df4c28113eb7fd7d7f543e21d0def",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/modeling/api/AbstractModelingApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.modeling.api;\n\nimport de.tum.cit.aet.artemis.core.api.AbstractApi;\n\npublic abstract class AbstractModelingApi implements AbstractApi {\n}\n"
+}

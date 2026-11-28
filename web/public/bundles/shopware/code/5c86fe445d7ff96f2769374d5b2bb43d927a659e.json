@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5c86fe445d7ff96f2769374d5b2bb43d927a659e",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1642732351AddAppFlowActionId.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1642732351AddAppFlowActionId extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1642732351;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (!TableHelper::columnExists($connection, 'flow_sequence', 'app_flow_action_id')) {\n            $connection->executeStatement('ALTER TABLE `flow_sequence` ADD COLUMN `app_flow_action_id` BINARY(16) DEFAULT null AFTER `flow_id`');\n            $connection->executeStatement(\n                'ALTER TABLE `flow_sequence`\n                ADD CONSTRAINT `fk.flow_sequence.app_flow_action_id` FOREIGN KEY (`app_flow_action_id`) REFERENCES `app_flow_action` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;'\n            );\n        }\n    }\n}\n"
+}

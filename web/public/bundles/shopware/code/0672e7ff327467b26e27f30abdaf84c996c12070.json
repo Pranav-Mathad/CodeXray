@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0672e7ff327467b26e27f30abdaf84c996c12070",
+  "language": "php",
+  "path": "src/Core/Framework/App/Feature/AppFeatureException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Feature;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass AppFeatureException extends AppException\n{\n    public const APP_FEATURE_UNKNOWN_FEATURE = 'FRAMEWORK__APP_FEATURE_UNKNOWN_FEATURE';\n    public const APP_FEATURE_NOT_DECLARED = 'FRAMEWORK__APP_FEATURE_NOT_DECLARED';\n\n    public static function unknownFeature(string $featureClass): self\n    {\n        return new self(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            self::APP_FEATURE_UNKNOWN_FEATURE,\n            'No feature definition is registered for \"{{ featureClass }}\"',\n            ['featureClass' => $featureClass]\n        );\n    }\n\n    public static function notDeclared(string $appId, string $type, string $name): self\n    {\n        return new self(\n            Response::HTTP_NOT_FOUND,\n            self::APP_FEATURE_NOT_DECLARED,\n            'App \"{{ appId }}\" does not declare the \"{{ type }}\" feature \"{{ name }}\"',\n            ['appId' => $appId, 'type' => $type, 'name' => $name]\n        );\n    }\n}\n"
+}

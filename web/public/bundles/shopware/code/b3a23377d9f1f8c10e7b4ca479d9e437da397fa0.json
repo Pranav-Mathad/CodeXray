@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b3a23377d9f1f8c10e7b4ca479d9e437da397fa0",
+  "language": "php",
+  "path": "src/Core/Checkout/Gateway/Error/CheckoutGatewayError.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Gateway\\Error;\n\nuse Shopware\\Core\\Checkout\\Cart\\Error\\Error;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Uuid\\Uuid;\n\n#[Package('checkout')]\nclass CheckoutGatewayError extends Error\n{\n    private const KEY = 'checkout-gateway-error';\n\n    public function __construct(\n        protected readonly string $reason,\n        protected readonly int $level,\n        protected readonly bool $blockOrder,\n    ) {\n        parent::__construct($this->reason);\n    }\n\n    public function getId(): string\n    {\n        return Uuid::randomHex();\n    }\n\n    public function blockOrder(): bool\n    {\n        return $this->blockOrder;\n    }\n\n    public function getMessageKey(): string\n    {\n        return self::KEY;\n    }\n\n    public function getLevel(): int\n    {\n        return $this->level;\n    }\n\n    public function getParameters(): array\n    {\n        return ['reason' => $this->reason];\n    }\n\n    public function isPersistent(): bool\n    {\n        return false;\n    }\n}\n"
+}

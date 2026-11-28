@@ -1,0 +1,7 @@
+{
+  "blob_sha": "054d8dca77740cf61fda3ecea3a0d3f0e31415c7",
+  "language": "php",
+  "path": "src/Core/Framework/App/Delta/DomainsDeltaProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Delta;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nclass DomainsDeltaProvider extends AbstractAppDeltaProvider\n{\n    final public const DELTA_NAME = 'domains';\n\n    public function getDeltaName(): string\n    {\n        return self::DELTA_NAME;\n    }\n\n    /**\n     * @return array<string>\n     */\n    public function getReport(Manifest $manifest, AppEntity $app): array\n    {\n        return $manifest->getAllHosts();\n    }\n\n    public function hasDelta(Manifest $manifest, AppEntity $app): bool\n    {\n        $hosts = $manifest->getAllHosts();\n\n        if (\\count($hosts) < 1) {\n            return false;\n        }\n\n        if (!$app->getAllowedHosts()) {\n            return true;\n        }\n\n        return array_diff($hosts, $app->getAllowedHosts()) !== [];\n    }\n}\n"
+}

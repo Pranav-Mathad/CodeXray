@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1087c020850e9bce571bed9fae2ec514fef787e6",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/ExerciseDetailsDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.plagiarism.dto.PlagiarismCaseInfoDTO;\n\n/**\n * The response of the student exercise details route.\n *\n * @param exercise           the exercise with the participations of the requesting user\n * @param plagiarismCaseInfo the plagiarism case the requesting user was notified about, if any\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ExerciseDetailsDTO(ExerciseDetailsExerciseDTO exercise, @Nullable PlagiarismCaseInfoDTO plagiarismCaseInfo) {\n}\n"
+}

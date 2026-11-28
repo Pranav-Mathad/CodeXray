@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d63b66c95a9705c435c7c24a9d396399b0bb8c0c",
+  "language": "php",
+  "path": "src/Core/Checkout/Shipping/SalesChannel/ShippingMethodRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Shipping\\SalesChannel;\n\nuse Shopware\\Core\\Checkout\\Shipping\\ShippingMethodCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<ShippingMethodCollection>>\n */\n#[Package('checkout')]\nclass ShippingMethodRouteResponse extends StoreApiResponse\n{\n    public function getShippingMethods(): ShippingMethodCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

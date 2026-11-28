@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0f1a13e4fe0d42683616ef2a59ab8bdbe68b505a",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/components/users/usePasswordComplexityConfig.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport { ConfigurationType } from 'components/configurations/ConfigurationTypes';\nimport type { PasswordComplexityConfigType } from 'stores/configurations/ConfigurationsStore';\nimport useClusterConfig from 'hooks/useClusterConfig';\nimport { DEFAULT_PASSWORD_COMPLEXITY_CONFIG } from 'logic/users/passwordComplexity';\n\nconst usePasswordComplexityConfig = (): PasswordComplexityConfigType => {\n  const { data } = useClusterConfig<PasswordComplexityConfigType>(ConfigurationType.PASSWORD_COMPLEXITY_CONFIG);\n\n  return data ?? DEFAULT_PASSWORD_COMPLEXITY_CONFIG;\n};\n\nexport default usePasswordComplexityConfig;\n"
+}

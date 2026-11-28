@@ -1,0 +1,7 @@
+{
+  "blob_sha": "dca4334490c9f0f694b9ef3cf7d230c52e573298",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentUpdate.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.assessment.service;\n\nimport java.util.List;\n\nimport org.jspecify.annotations.Nullable;\n\nimport de.tum.cit.aet.artemis.assessment.domain.ComplaintResponse;\nimport de.tum.cit.aet.artemis.assessment.domain.Feedback;\nimport de.tum.cit.aet.artemis.assessment.dto.AssessmentUpdateBaseDTO;\n\n/**\n * Entity-shaped carrier the resources build from their request DTOs before delegating to\n * {@link AssessmentService#updateAssessmentAfterComplaint}. Internal only: it holds entities, so it is neither a REST body\n * nor a DTO.\n *\n * @param feedbacks         the updated feedback list\n * @param complaintResponse the corresponding complaint response\n * @param assessmentNote    the assessment note\n */\npublic record AssessmentUpdate(List<Feedback> feedbacks, ComplaintResponse complaintResponse, @Nullable String assessmentNote) implements AssessmentUpdateBaseDTO {\n}\n"
+}

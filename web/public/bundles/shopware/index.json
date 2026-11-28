@@ -1,0 +1,89 @@
+{
+  "end_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+  "files": {
+    "before_after": "before_after.json",
+    "decisions": "decisions.json",
+    "findings": "findings.json",
+    "layouts": "layouts.json",
+    "map": "map.json",
+    "report": "report.json"
+  },
+  "host_url": "https://github.com/shopware/shopware",
+  "params_hash": "80db6d3a01863978e1ff235f4d2f5bdd2a37fc93424cb17609af220fbaaf46e0",
+  "repo": "shopware/shopware",
+  "repo_id": "shopware",
+  "schema": "codexray.bundle/1",
+  "snapshots": [
+    {
+      "date": "2024-01-01",
+      "role": "quarter",
+      "sha": "a10dd2fb3345f2d49c326b83152f41415a705bad"
+    },
+    {
+      "date": "2024-04-01",
+      "role": "quarter",
+      "sha": "1e627c3478d679c08e6d0f6e03b88173604633dd"
+    },
+    {
+      "date": "2024-07-01",
+      "role": "quarter",
+      "sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82"
+    },
+    {
+      "date": "2024-10-01",
+      "role": "quarter",
+      "sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7"
+    },
+    {
+      "date": "2025-01-01",
+      "role": "quarter",
+      "sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71"
+    },
+    {
+      "date": "2025-03-01",
+      "role": "sponsor_date",
+      "sha": "0058d8d5830db46657115289e4d1f006fabcf62e"
+    },
+    {
+      "date": "2025-04-01",
+      "role": "quarter",
+      "sha": "45c5dda3c95d279f03e87798ebd26f87792541f0"
+    },
+    {
+      "date": "2025-07-01",
+      "role": "quarter",
+      "sha": "3a9820b25441407049841bf2bd8f9cc4d8738068"
+    },
+    {
+      "date": "2025-10-01",
+      "role": "quarter",
+      "sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572"
+    },
+    {
+      "date": "2026-01-01",
+      "role": "quarter",
+      "sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f"
+    },
+    {
+      "date": "2026-04-01",
+      "role": "quarter",
+      "sha": "6b36f40ed8fce780850eb635fe1e599037bcba15"
+    },
+    {
+      "date": "2026-07-01",
+      "role": "quarter",
+      "sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6"
+    },
+    {
+      "date": "2026-10-01",
+      "role": "quarter",
+      "sha": "293a0855364b0d97437ea160ed00adfa7a86fa88"
+    },
+    {
+      "date": "2026-11-27",
+      "role": "end",
+      "sha": "ec8b7141762457f03741e59f85cb1eeb852b062d"
+    }
+  ],
+  "synthetic": false
+}

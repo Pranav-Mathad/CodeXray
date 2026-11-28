@@ -1,0 +1,7 @@
+{
+  "blob_sha": "745227304a0d43e9a5771ac08f1f237805719691",
+  "language": "php",
+  "path": "src/Core/Content/DependencyInjection/breadcrumb.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\DependencyInjection;\n\nuse Shopware\\Core\\Content\\Breadcrumb\\SalesChannel\\BreadcrumbRoute;\nuse Shopware\\Core\\Content\\Category\\Service\\CategoryBreadcrumbBuilder;\nuse Shopware\\Core\\Framework\\Adapter\\Cache\\CacheTagCollector;\nuse Shopware\\Core\\Framework\\Extensions\\ExtensionDispatcher;\nuse Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator;\n\nuse function Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\service;\n\nreturn static function (ContainerConfigurator $containerConfigurator): void {\n    $services = $containerConfigurator->services();\n\n    $services->set(BreadcrumbRoute::class)\n        ->public()\n        ->args([\n            service(CategoryBreadcrumbBuilder::class),\n            service(CacheTagCollector::class),\n            service(ExtensionDispatcher::class),\n        ]);\n};\n"
+}

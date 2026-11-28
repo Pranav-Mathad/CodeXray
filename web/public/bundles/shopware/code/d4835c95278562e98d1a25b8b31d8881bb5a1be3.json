@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d4835c95278562e98d1a25b8b31d8881bb5a1be3",
+  "language": "php",
+  "path": "src/Core/Framework/Util/Exception/JsonDecodingException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Util\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\UtilException;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass JsonDecodingException extends UtilException\n{\n}\n"
+}

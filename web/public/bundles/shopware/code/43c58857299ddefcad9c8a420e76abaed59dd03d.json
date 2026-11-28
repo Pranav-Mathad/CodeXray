@@ -1,0 +1,7 @@
+{
+  "blob_sha": "43c58857299ddefcad9c8a420e76abaed59dd03d",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-settings-search/init/services.init.js",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package inventory\n */\nimport ProductIndexService from '../service/productIndex.api.service';\nimport LiveSearchApiService from '../service/livesearch.api.service';\nimport ExcludedSearchTermService from '../../../core/service/api/excludedSearchTerm.api.service';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nShopware.Service().register('productIndexService', () => {\n    return new ProductIndexService(Shopware.Application.getContainer('init').httpClient, Shopware.Service('loginService'));\n});\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nShopware.Service().register('liveSearchService', () => {\n    return new LiveSearchApiService(Shopware.Application.getContainer('init').httpClient, Shopware.Service('loginService'));\n});\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nShopware.Service().register('excludedSearchTermService', () => {\n    return new ExcludedSearchTermService(\n        Shopware.Application.getContainer('init').httpClient,\n        Shopware.Service('loginService'),\n    );\n});\n"
+}

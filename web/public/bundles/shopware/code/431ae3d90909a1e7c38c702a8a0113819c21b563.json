@@ -1,0 +1,7 @@
+{
+  "blob_sha": "431ae3d90909a1e7c38c702a8a0113819c21b563",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/scripts/generate-public-api/source/checkout.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n *\n * The Administration checkout this script runs in: where it is, and which of its feature flags are major flags.\n */\nimport path from 'node:path';\nimport { loadFeatureConfig, majorFlagsOf } from '../../feature-flags';\n\n/** @private */\nexport const ADMINISTRATION_ROOT = path.resolve(__dirname, '../../..');\n\n/** @private */\nexport function currentMajorFlags(): string[] {\n    return majorFlagsOf(loadFeatureConfig());\n}\n"
+}

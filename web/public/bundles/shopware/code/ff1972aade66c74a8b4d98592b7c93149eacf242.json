@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ff1972aade66c74a8b4d98592b7c93149eacf242",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Redis/RedisConnectionProvider.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Redis;\n\nuse Psr\\Container\\ContainerInterface;\nuse Shopware\\Core\\Framework\\Adapter\\AdapterException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * RedisConnection corresponds to a return type of symfony's RedisAdapter::createConnection and may change with symfony update.\n *\n * @phpstan-type RedisConnection \\Redis|\\RedisArray|\\RedisCluster|\\Predis\\ClientInterface|\\Relay\\Relay\n */\n#[Package('framework')]\nclass RedisConnectionProvider\n{\n    /**\n     * @internal\n     */\n    public function __construct(\n        private readonly ContainerInterface $serviceLocator,\n    ) {\n    }\n\n    /**\n     * @return RedisConnection\n     */\n    public function getConnection(string $connectionName)\n    {\n        if (!$this->hasConnection($connectionName)) {\n            throw AdapterException::unknownRedisConnection($connectionName);\n        }\n\n        return $this->serviceLocator->get($this->getServiceName($connectionName));\n    }\n\n    public function hasConnection(string $connectionName): bool\n    {\n        return $this->serviceLocator->has($this->getServiceName($connectionName));\n    }\n\n    private function getServiceName(string $connectionName): string\n    {\n        return 'shopware.redis.connection.' . $connectionName;\n    }\n}\n"
+}
