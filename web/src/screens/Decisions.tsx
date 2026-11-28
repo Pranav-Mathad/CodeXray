@@ -1,14 +1,16 @@
 // Screen 1, the opening screen (spec.md §10.2): the verdict, the decisions with their
 // status, and the ranked exceptions to fix first.
 import "./decisions/decisions.css";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { formatDate } from "../components/Shell";
 import { STATUSES, StatusGlyph } from "../components/Status";
 import type { Decision, DecisionCheck } from "../contracts/generated";
 import type { Bundle } from "../data/bundle";
+import { useView, viewLink } from "../data/view";
 import { DecisionsTable, Healthy } from "./decisions/DecisionsTable";
 import { FixFirst } from "./decisions/FixFirst";
 import { TYPE_LABEL } from "./decisions/words";
+import { Yardsticks } from "./decisions/Yardsticks";
 
 export function verdictSentence(decisions: Decision[], checksAtEnd: DecisionCheck[]): string {
   const checkable = decisions.filter((decision) => decision.shape !== null).length;
@@ -19,6 +21,8 @@ export function verdictSentence(decisions: Decision[], checksAtEnd: DecisionChec
 
 export function Decisions({ bundle }: { bundle: Bundle }) {
   const [params, setParams] = useSearchParams();
+  const view = useView();
+  const aiOff = view.ai === "off";
   const selectedId = params.get("finding");
 
   const { index } = bundle;
@@ -76,6 +80,27 @@ export function Decisions({ bundle }: { bundle: Bundle }) {
             {endDate && <>, {formatDate(endDate)}</>}. {decisions.length} decisions found,{" "}
             {decisions.length - notCheckable} of them checkable by machine.
           </p>
+          <ul className="status-row" aria-label="Decisions by status at the newest snapshot">
+            {STATUSES.map((status) => {
+              const count = [...atEnd.values()].filter((c) => c.status === status.key).length;
+              return (
+                <li key={status.key} className={count === 0 ? "is-zero" : undefined}>
+                  <span className="status">
+                    <StatusGlyph status={status.key} />
+                    {status.label}
+                  </span>
+                  <b>{count}</b>
+                </li>
+              );
+            })}
+            {notCheckable > 0 && (
+              <li>
+                <span className="muted">Not machine-checkable</span>
+                <b>{notCheckable}</b>
+              </li>
+            )}
+          </ul>
+
           {top && (
             <div className="start">
               <button type="button" className="button button--primary" onClick={openTop}>
@@ -91,26 +116,7 @@ export function Decisions({ bundle }: { bundle: Bundle }) {
             </div>
           )}
         </div>
-        <ul className="status-list" aria-label="Decisions by status at the newest snapshot">
-          {STATUSES.map((status) => {
-            const count = [...atEnd.values()].filter((c) => c.status === status.key).length;
-            return (
-              <li key={status.key} className={count === 0 ? "is-zero" : undefined}>
-                <span className="status">
-                  <StatusGlyph status={status.key} />
-                  {status.label}
-                </span>
-                <b>{count}</b>
-              </li>
-            );
-          })}
-          {notCheckable > 0 && (
-            <li>
-              <span className="muted">Written, not machine-checkable</span>
-              <b>{notCheckable}</b>
-            </li>
-          )}
-        </ul>
+        <Yardsticks yardsticks={bundle.report.yardsticks} />
       </div>
 
       <section aria-labelledby="decisions-title">
@@ -135,11 +141,25 @@ export function Decisions({ bundle }: { bundle: Bundle }) {
             {findings.length} {findings.length === 1 ? "finding" : "findings"}, ranked by priority
           </span>
         </div>
+        {bundle.report.batch_simulation && (
+          <div className="batch-line">
+            <p>
+              Applying all {bundle.report.batch_simulation.fixes_applied} cheap-loop fixes: loops{" "}
+              {bundle.report.batch_simulation.loops_before} to{" "}
+              {bundle.report.batch_simulation.loops_after}
+            </p>
+            <Link className="button" to={viewLink(index.repo_id, "grid", { fix: "all" })}>
+              See it on the grid
+            </Link>
+          </div>
+        )}
         <FixFirst
           findings={findings}
           decisions={decisions}
           selectedId={selectedId}
           onSelect={select}
+          repoId={index.repo_id}
+          aiOff={aiOff}
         />
       </section>
 

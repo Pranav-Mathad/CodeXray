@@ -1,7 +1,9 @@
-import { type KeyboardEvent, type ReactNode, useEffect, useRef } from "react";
+import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { Badge } from "../../components/Badge";
 import { formatDate } from "../../components/Shell";
 import type { Decision, Finding, Simulation } from "../../contracts/generated";
+import { viewLink } from "../../data/view";
 import {
   ACTION_LABEL,
   TREND_LABEL,
@@ -18,9 +20,26 @@ interface Props {
   decisions: Decision[];
   selectedId: string | null;
   onSelect: (id: string | null) => void;
+  repoId: string;
+  /** The reader switched AI text off: show the computed summary everywhere. */
+  aiOff: boolean;
 }
 
-export function FixFirst({ findings, decisions, selectedId, onSelect }: Props) {
+/** How many findings the list shows before "show all" (spec.md §11.1: the top 10). */
+export const TOP = 10;
+
+/** The code pane's address for a finding's first cited lines, if it has any. */
+export function firstAt(finding: Finding): string | undefined {
+  const e = finding.evidence.find(
+    (x) => x.kind === "lines" && x.blob_sha && x.start_line !== null && x.end_line !== null,
+  );
+  return e ? `${e.blob_sha}:${e.start_line}-${e.end_line}` : undefined;
+}
+
+export function FixFirst({ findings, decisions, selectedId, onSelect, repoId, aiOff }: Props) {
+  const selectedRank = findings.findIndex((f) => f.id === selectedId);
+  const [showAll, setShowAll] = useState(selectedRank >= TOP);
+  const shown = showAll ? findings : findings.slice(0, TOP);
   const listRef = useRef<HTMLOListElement>(null);
   const statementOf = new Map(decisions.map((d) => [d.id, d.statement]));
 
@@ -75,7 +94,7 @@ export function FixFirst({ findings, decisions, selectedId, onSelect }: Props) {
         <span />
       </div>
       <ol className="fix-list" ref={listRef} aria-label="Findings to fix first, in rank order">
-        {findings.map((finding) => {
+        {shown.map((finding) => {
           const open = finding.id === selectedId;
           const detailId = `finding-${finding.priority.rank}`;
           return (
@@ -100,7 +119,7 @@ export function FixFirst({ findings, decisions, selectedId, onSelect }: Props) {
                   </span>
                 </span>
                 <span className="fix__verdict">
-                  {finding.judgement?.status === "ai" ? (
+                  {!aiOff && finding.judgement?.status === "ai" ? (
                     <>
                       <Badge origin="ai" />
                       {VERDICT_LABEL[finding.judgement.verdict]}
@@ -123,12 +142,24 @@ export function FixFirst({ findings, decisions, selectedId, onSelect }: Props) {
                   id={detailId}
                   finding={finding}
                   decision={finding.decision_id ? statementOf.get(finding.decision_id) : undefined}
+                  repoId={repoId}
+                  aiOff={aiOff}
                 />
               )}
             </li>
           );
         })}
       </ol>
+      {findings.length > TOP && (
+        <p className="fix-more">
+          <span className="muted small">
+            {showAll ? `All ${findings.length} shown` : `${TOP} of ${findings.length} shown`}
+          </span>
+          <button type="button" className="text-link small" onClick={() => setShowAll(!showAll)}>
+            {showAll ? `Show the top ${TOP}` : `Show all ${findings.length}`}
+          </button>
+        </p>
+      )}
     </div>
   );
 }
@@ -143,13 +174,20 @@ function FindingDetail({
   id,
   finding,
   decision,
+  repoId,
+  aiOff,
 }: {
   id: string;
   finding: Finding;
   decision: string | undefined;
+  repoId: string;
+  aiOff: boolean;
 }) {
   const { judgement, simulation, origin, trend, priority } = finding;
-  const ai = judgement?.status === "ai";
+  const ai = !aiOff && judgement?.status === "ai";
+  // Without AI text, or without a judgement at all, the computed template sentence stands in.
+  const claimFromModel = judgement && (ai || judgement.status === "template");
+  const at = firstAt(finding);
   return (
     <section id={id} className="detail" aria-label="Selected finding">
       <div className="detail__col">
@@ -161,8 +199,25 @@ function FindingDetail({
           )}
         </p>
 
+        <nav className="detail__links" aria-label="Open this finding">
+          <Link className="button" to={viewLink(repoId, "grid", { finding: finding.id })}>
+            Show on grid
+          </Link>
+          <Link className="button" to={viewLink(repoId, "close-up", { finding: finding.id })}>
+            Close-up
+          </Link>
+          {at && (
+            <Link
+              className="button button--primary"
+              to={viewLink(repoId, "code", { finding: finding.id, at })}
+            >
+              Open code
+            </Link>
+          )}
+        </nav>
+
         <h3>Why it matters</h3>
-        {judgement ? (
+        {judgement && claimFromModel ? (
           <>
             <p>
               <Badge origin={ai ? "ai" : "computed"} />
@@ -181,7 +236,7 @@ function FindingDetail({
         ) : (
           <p>
             <Badge origin="computed" />
-            No sentence was written for this finding. The facts below say what was measured.
+            <Prose text={finding.summary} />
           </p>
         )}
 
@@ -199,11 +254,20 @@ function FindingDetail({
 
         <h3>Proposed fix</h3>
         {judgement && judgement.fix.action !== "none" ? (
-          <p>
-            <Badge origin={ai ? "ai" : "computed"} />
-            <Prose text={judgement.fix.text} />
-            <span className="muted small detail__action">{ACTION_LABEL[judgement.fix.action]}</span>
-          </p>
+          claimFromModel ? (
+            <p>
+              <Badge origin={ai ? "ai" : "computed"} />
+              <Prose text={judgement.fix.text} />
+              <span className="muted small detail__action">
+                {ACTION_LABEL[judgement.fix.action]}
+              </span>
+            </p>
+          ) : (
+            <p>
+              <Badge origin="computed" />
+              {ACTION_LABEL[judgement.fix.action]}
+            </p>
+          )
         ) : (
           <p className="muted">No fix proposed.</p>
         )}
@@ -219,10 +283,26 @@ function FindingDetail({
           {finding.evidence.map((evidence) => (
             <li key={evidence.id}>
               <span className="mono evidence__id">{evidence.id}</span>
-              <span className="evidence__body">
-                <span className="mono evidence__loc">{evidenceLocation(evidence)}</span>
-                <span className="muted small">{evidence.role}</span>
-              </span>
+              {evidence.kind === "lines" &&
+              evidence.blob_sha &&
+              evidence.start_line !== null &&
+              evidence.end_line !== null ? (
+                <Link
+                  className="evidence__body evidence__link"
+                  to={viewLink(repoId, "code", {
+                    finding: finding.id,
+                    at: `${evidence.blob_sha}:${evidence.start_line}-${evidence.end_line}`,
+                  })}
+                >
+                  <span className="mono evidence__loc">{evidenceLocation(evidence)}</span>
+                  <span className="muted small">{evidence.role}</span>
+                </Link>
+              ) : (
+                <span className="evidence__body">
+                  <span className="mono evidence__loc">{evidenceLocation(evidence)}</span>
+                  <span className="muted small">{evidence.role}</span>
+                </span>
+              )}
             </li>
           ))}
         </ul>

@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { NavLink } from "react-router";
 import type { BundleIndex } from "../contracts/generated";
+import { useView, viewLink } from "../data/view";
 import { SCREENS } from "../screens";
+import { AiSwitch } from "./AiSwitch";
 import { Badge } from "./Badge";
+import { RepoSwitcher } from "./RepoSwitcher";
 import { STATUSES, StatusGlyph } from "./Status";
 
 // The tabs, in order. Close-up and Code open from a finding and are not tabs. A path that
@@ -23,26 +26,26 @@ export const tabs = () =>
     return screen ? [{ path, label: TAB_LABELS[path] ?? screen.label }] : [];
   });
 
-const shortSha = (sha: string) => sha.slice(0, 7);
-
 const snapshotDate = (index: BundleIndex) =>
   index.snapshots.find((snapshot) => snapshot.sha === index.end_sha)?.date ??
   index.snapshots[index.snapshots.length - 1]?.date;
 
 export function Shell({ index, children }: { index: BundleIndex; children: ReactNode }) {
   const date = snapshotDate(index);
+  const aiOff = useView().ai === "off";
   return (
     <div className="app">
       <header className="topbar">
         <span className="topbar__name">CodeXray</span>
-        <span className="topbar__repo" title={`Pinned at ${index.end_sha}`}>
-          <span className="topbar__repo-name">{index.repo}</span>
-          <span className="mono muted">{shortSha(index.end_sha)}</span>
-        </span>
+        <RepoSwitcher index={index} />
         {date && <span className="topbar__date muted">Snapshot {formatDate(date)}</span>}
         <nav className="tabs" aria-label="Screens">
           {tabs().map((tab) => (
-            <NavLink key={tab.path} to={`/${index.repo_id}/${tab.path}`} className="tab">
+            <NavLink
+              key={tab.path}
+              to={viewLink(index.repo_id, tab.path, { ai: aiOff ? "off" : undefined })}
+              className="tab"
+            >
               {tab.label}
             </NavLink>
           ))}
@@ -64,12 +67,19 @@ export function Shell({ index, children }: { index: BundleIndex; children: React
               <Badge origin="computed" />
               <span className="legend__desc">every number, the ranking and template text</span>
             </span>
-            <span className="legend__item">
-              <Badge origin="ai" />
-              <span className="legend__desc">
-                sentence written by a model, checked against the facts
+            {aiOff ? (
+              <span className="legend__item legend__ai-off">
+                AI text is off: every sentence is a computed summary
               </span>
-            </span>
+            ) : (
+              <span className="legend__item">
+                <Badge origin="ai" />
+                <span className="legend__desc">
+                  sentence written by a model, checked against the facts
+                </span>
+              </span>
+            )}
+            <AiSwitch />
           </span>
         </div>
         {index.synthetic && (
