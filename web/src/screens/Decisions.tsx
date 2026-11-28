@@ -8,6 +8,7 @@ import type { Decision, DecisionCheck } from "../contracts/generated";
 import type { Bundle } from "../data/bundle";
 import { DecisionsTable, Healthy } from "./decisions/DecisionsTable";
 import { FixFirst } from "./decisions/FixFirst";
+import { TYPE_LABEL } from "./decisions/words";
 
 export function verdictSentence(decisions: Decision[], checksAtEnd: DecisionCheck[]): string {
   const checkable = decisions.filter((decision) => decision.shape !== null).length;
@@ -50,6 +51,20 @@ export function Decisions({ bundle }: { bundle: Bundle }) {
       { replace: true },
     );
 
+  const top = findings[0];
+  const openTop = () => {
+    if (!top) return;
+    select(top.id);
+    // Wait for the row to open, then bring it into view and give it keyboard focus.
+    requestAnimationFrame(() => {
+      const row = [...document.querySelectorAll<HTMLElement>("[data-finding]")].find(
+        (element) => element.dataset.finding === top.id,
+      );
+      row?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      row?.focus({ preventScroll: true });
+    });
+  };
+
   return (
     <div className="decisions">
       <div className="decisions__top">
@@ -61,6 +76,20 @@ export function Decisions({ bundle }: { bundle: Bundle }) {
             {endDate && <>, {formatDate(endDate)}</>}. {decisions.length} decisions found,{" "}
             {decisions.length - notCheckable} of them checkable by machine.
           </p>
+          {top && (
+            <div className="start">
+              <button type="button" className="button button--primary" onClick={openTop}>
+                Open the top exception
+                <svg className="button__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+              <span className="start__title">
+                <span className="start__rank">Rank 1</span>
+                {TYPE_LABEL[top.type]}, priority {top.priority.score.toFixed(2)}
+              </span>
+            </div>
+          )}
         </div>
         <ul className="status-list" aria-label="Decisions by status at the newest snapshot">
           {STATUSES.map((status) => {

@@ -49,7 +49,7 @@ export function DecisionsTable({ decisions, atEnd, series, marks }: Props) {
                     </span>
                   )}
                 </td>
-                <td>
+                <td className="dtable__decision">
                   <span className="dtable__statement">{decision.statement}</span>
                   {checkable && (
                     <span className="mono muted dtable__rule">
@@ -57,12 +57,21 @@ export function DecisionsTable({ decisions, atEnd, series, marks }: Props) {
                     </span>
                   )}
                 </td>
-                <td>
+                <td className="dtable__source">
                   <span className="dtable__source-kind">{SOURCE_LABEL[decision.source.kind]}</span>
-                  {location && <span className="mono muted dtable__source-path">{location}</span>}
+                  {location && (
+                    <span className="mono muted dtable__source-path" title={location}>
+                      {location}
+                    </span>
+                  )}
                 </td>
-                <td className="num strong">{check ? percent(check.conformance) : ""}</td>
-                <td>
+                <td
+                  className="num strong dtable__conf"
+                  data-label={check ? "conformance" : undefined}
+                >
+                  {check ? percent(check.conformance) : ""}
+                </td>
+                <td className="dtable__trend">
                   {check && points.length > 0 && (
                     <Sparkline
                       points={points}
@@ -72,7 +81,10 @@ export function DecisionsTable({ decisions, atEnd, series, marks }: Props) {
                   )}
                 </td>
                 <td
-                  className={`num ${check && check.exceptions > 0 ? "exceptions--some" : "muted"}`}
+                  className={`num dtable__ex ${check && check.exceptions > 0 ? "exceptions--some" : "muted"}`}
+                  data-label={
+                    check ? (check.exceptions === 1 ? "exception" : "exceptions") : undefined
+                  }
                 >
                   {check ? num(check.exceptions) : ""}
                 </td>

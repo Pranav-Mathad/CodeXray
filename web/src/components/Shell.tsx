@@ -35,12 +35,11 @@ export function Shell({ index, children }: { index: BundleIndex; children: React
     <div className="app">
       <header className="topbar">
         <span className="topbar__name">CodeXray</span>
-        <span className="topbar__repo">
+        <span className="topbar__repo" title={`Pinned at ${index.end_sha}`}>
           <span className="topbar__repo-name">{index.repo}</span>
-          <span className="mono muted" title={`Pinned at ${index.end_sha}`}>
-            {shortSha(index.end_sha)}
-          </span>
+          <span className="mono muted">{shortSha(index.end_sha)}</span>
         </span>
+        {date && <span className="topbar__date muted">Snapshot {formatDate(date)}</span>}
         <nav className="tabs" aria-label="Screens">
           {tabs().map((tab) => (
             <NavLink key={tab.path} to={`/${index.repo_id}/${tab.path}`} className="tab">
@@ -48,30 +47,37 @@ export function Shell({ index, children }: { index: BundleIndex; children: React
             </NavLink>
           ))}
         </nav>
-        {date && <span className="topbar__date muted">Snapshot {formatDate(date)}</span>}
       </header>
 
       <div className="subbar">
         <div className="legend" aria-label="Legend">
-          {STATUSES.map((status) => (
-            <span key={status.key} className="legend__item">
-              <StatusGlyph status={status.key} />
-              {status.label}
-            </span>
-          ))}
-          <span className="legend__item">
-            <Badge origin="computed" />
-            every number, the ranking and template text
+          <span className="legend__group">
+            {STATUSES.map((status) => (
+              <span key={status.key} className="legend__item">
+                <StatusGlyph status={status.key} />
+                {status.label}
+              </span>
+            ))}
           </span>
-          <span className="legend__item">
-            <Badge origin="ai" />
-            sentence written by a model, checked against the facts
+          <span className="legend__group">
+            <span className="legend__item">
+              <Badge origin="computed" />
+              <span className="legend__desc">every number, the ranking and template text</span>
+            </span>
+            <span className="legend__item">
+              <Badge origin="ai" />
+              <span className="legend__desc">
+                sentence written by a model, checked against the facts
+              </span>
+            </span>
           </span>
         </div>
         {index.synthetic && (
           <p className="notice" role="note">
-            Synthetic fixture data, made by hand for building the app. Nothing here was measured on
-            a real repository.
+            <strong>Synthetic fixture data.</strong>{" "}
+            <span className="notice__more">
+              Made by hand for building the app. Nothing here was measured on a real repository.
+            </span>
           </p>
         )}
       </div>
