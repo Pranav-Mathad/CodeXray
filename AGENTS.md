@@ -2,7 +2,10 @@
 
 CodeXray reads a large codebase and reports whether its architecture decisions are being
 kept. The specification is `spec.md`; it wins over anything you assume. `CONTRIBUTING.md`
-lists the lanes and the shared files.
+lists the lanes and the shared files. The team's working rules are in `TEAM_RULES.md` and
+apply to you:
+
+@TEAM_RULES.md
 
 ## Commands
 
