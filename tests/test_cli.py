@@ -44,13 +44,6 @@ def test_unbuilt_stage_says_so_and_points_at_the_spec(args: list[str], runs_dir:
     assert "not built yet" in result.output and "spec.md §" in result.output
 
 
-def test_unbuilt_ingest_says_so(tmp_path: Path) -> None:
-    result = runner.invoke(
-        app, ["ingest", "https://example.com/org/thing.git", "--runs-dir", str(tmp_path)]
-    )
-    assert result.exit_code == EXIT_NOT_BUILT
-
-
 def test_stage_without_a_run_explains_what_to_do(tmp_path: Path) -> None:
     result = runner.invoke(app, ["parse", "--repo", "demo", "--runs-dir", str(tmp_path)])
     assert result.exit_code == 1

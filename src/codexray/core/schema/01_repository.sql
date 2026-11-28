@@ -78,6 +78,7 @@ CREATE TABLE IF NOT EXISTS ai_events (
     repo          VARCHAR NOT NULL,
     subject_kind  VARCHAR NOT NULL,   -- commit | file
     subject_id    VARCHAR NOT NULL,   -- commit sha, or path
+    sha           VARCHAR NOT NULL,   -- the commit that shows the event (evidence, spec.md §4.4)
     event         VARCHAR NOT NULL,
     tool          VARCHAR,
     strength      VARCHAR,
