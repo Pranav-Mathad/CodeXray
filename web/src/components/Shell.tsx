@@ -2,47 +2,90 @@ import type { ReactNode } from "react";
 import { NavLink } from "react-router";
 import type { BundleIndex } from "../contracts/generated";
 import { SCREENS } from "../screens";
-import { STATUSES } from "./Status";
+import { Badge } from "./Badge";
+import { STATUSES, StatusGlyph } from "./Status";
+
+// The tabs, in order. Close-up and Code open from a finding and are not tabs. A path that
+// is not in SCREENS yet is simply not shown.
+export const TAB_PATHS = ["decisions", "grid", "before-after", "size", "report"];
+
+const TAB_LABELS: Record<string, string> = {
+  decisions: "Decisions",
+  grid: "Map",
+  "before-after": "Before and after",
+  size: "Size",
+  report: "Report",
+};
+
+export const tabs = () =>
+  TAB_PATHS.flatMap((path) => {
+    const screen = SCREENS.find((candidate) => candidate.path === path);
+    return screen ? [{ path, label: TAB_LABELS[path] ?? screen.label }] : [];
+  });
+
+const shortSha = (sha: string) => sha.slice(0, 7);
+
+const snapshotDate = (index: BundleIndex) =>
+  index.snapshots.find((snapshot) => snapshot.sha === index.end_sha)?.date ??
+  index.snapshots[index.snapshots.length - 1]?.date;
 
 export function Shell({ index, children }: { index: BundleIndex; children: ReactNode }) {
+  const date = snapshotDate(index);
   return (
-    <>
+    <div className="app">
       <header className="topbar">
         <span className="topbar__name">CodeXray</span>
         <span className="topbar__repo">
-          {index.repo} <span className="mono">@ {index.end_sha.slice(0, 10)}</span>
+          <span className="topbar__repo-name">{index.repo}</span>
+          <span className="mono muted" title={`Pinned at ${index.end_sha}`}>
+            {shortSha(index.end_sha)}
+          </span>
         </span>
         <nav className="tabs" aria-label="Screens">
-          {SCREENS.map((screen) => (
-            <NavLink key={screen.path} to={`/${index.repo_id}/${screen.path}`}>
-              {screen.label}
+          {tabs().map((tab) => (
+            <NavLink key={tab.path} to={`/${index.repo_id}/${tab.path}`} className="tab">
+              {tab.label}
             </NavLink>
           ))}
         </nav>
+        {date && <span className="topbar__date muted">Snapshot {formatDate(date)}</span>}
       </header>
-      {index.synthetic && (
-        <p className="notice" role="note">
-          Synthetic fixture data, made by hand for building the app. Nothing here was measured on a
-          real repository.
-        </p>
-      )}
-      <main>{children}</main>
-      <footer className="legend" aria-label="Legend">
-        {STATUSES.map((status) => (
-          <span key={status.key}>
-            <span className="status__glyph" style={{ color: status.colour }} aria-hidden="true">
-              {status.glyph}
+
+      <div className="subbar">
+        <div className="legend" aria-label="Legend">
+          {STATUSES.map((status) => (
+            <span key={status.key} className="legend__item">
+              <StatusGlyph status={status.key} />
+              {status.label}
             </span>
-            {status.label}
+          ))}
+          <span className="legend__item">
+            <Badge origin="computed" />
+            every number, the ranking and template text
           </span>
-        ))}
-        <span>
-          <span className="badge">Computed</span>worked out by ordinary code
-        </span>
-        <span>
-          <span className="badge">AI</span>written by an AI model from those facts
-        </span>
-      </footer>
-    </>
+          <span className="legend__item">
+            <Badge origin="ai" />
+            sentence written by a model, checked against the facts
+          </span>
+        </div>
+        {index.synthetic && (
+          <p className="notice" role="note">
+            Synthetic fixture data, made by hand for building the app. Nothing here was measured on
+            a real repository.
+          </p>
+        )}
+      </div>
+
+      <main className="page">{children}</main>
+    </div>
   );
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-11-27" to "27 Nov 2026". Parsed by hand so the time zone never shifts the day. */
+export function formatDate(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!year || !month || !day) return iso;
+  return `${day} ${MONTHS[month - 1]} ${year}`;
 }

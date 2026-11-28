@@ -7,19 +7,25 @@
  */
 :root {
   --ground: #ffffff;
-  --shell: #f3f4f6;
-  --hairline: #d9dce1;
-  --ink: #0b0c0e;
-  --ink-muted: #5b616b;
+  --shell: #f4f5f7;
+  --shell-hover: #f8f9fa;
+  --hairline: #e3e6ea;
+  --hairline-strong: #cbd0d6;
+  --ink: #000000;
+  --text: #1f2328;
+  --ink-muted: #5b636d;
 
   --against-decision: #d55e00;
+  --against-decision-text: #a84300;
+  --against-decision-wash: #fdf1e7;
 
   /* Okabe-Ito, safe for colour-blind viewers. Each status also has its own glyph shape,
-     so colour is never the only signal. The mapping below is a first pass. */
+     so colour is never the only signal. Slipping and mostly holding are darkened from the
+     pure palette so the glyphs keep their contrast on a washed-out projector. */
   --status-holding: #009e73;
-  --status-mostly-holding: #56b4e9;
+  --status-mostly-holding: #3a9bd9;
   --status-spreading: #0072b2;
-  --status-slipping: #e69f00;
+  --status-slipping: #b97f00;
   --status-broken: #d55e00;
 
   --font-text: "Hanken Grotesk Variable", system-ui, sans-serif;
@@ -29,7 +35,13 @@
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-10: 40px;
   --space-12: 48px;
+  --space-16: 64px;
+
+  --radius: 8px;
+  --page-max: 1344px;
 }
