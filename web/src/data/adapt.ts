@@ -51,6 +51,12 @@ const byText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 const plural = (n: number, one: string, many: string): string =>
   `${fmt(n)} ${n === 1 ? one : many}`;
 
+// Only changes the grammar of template text: "1 link(s)" -> "1 link", "3 link(s)" -> "3 links".
+const settlePlurals = (text: string): string =>
+  text.replace(/\b(\d[\d,]*)(\s+)([A-Za-z]+)\(s\)/g, (_, n: string, gap: string, word: string) =>
+    n === "1" ? `${n}${gap}${word}` : `${n}${gap}${word}s`,
+  );
+
 function evidenceOf(e: C.Evidence): Evidence {
   return {
     id: e.id,
@@ -279,7 +285,7 @@ export function fixFirstOf(
   const top = file.findings.find((f) => f.priority.rank === 1);
   if (!top) return null;
   const slug = findingSlugs(file.findings.map((f) => f.id)).get(top.id)!;
-  return { rank: top.priority.rank, title: top.title, slug };
+  return { rank: top.priority.rank, title: settlePlurals(top.title), slug };
 }
 
 export function adaptBundle(bundle: Bundle): RepoBundle {
@@ -387,8 +393,8 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
       rank: f.priority.rank,
       type: f.type,
       decisionId: f.decision_id,
-      title: f.title,
-      summary: f.summary,
+      title: settlePlurals(f.title),
+      summary: settlePlurals(f.summary),
       targets: f.targets.map((t) => ({ nodeId: t.node_id, role: t.role })),
       modules: [...targetModules].sort(byGrid),
       facts: f.facts.map((x) => ({ key: x.key, value: x.value, unit: x.unit, source: x.source })),

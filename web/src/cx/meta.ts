@@ -42,14 +42,43 @@ export const STATUS_ORDER: Status[] = [
   "holding",
 ];
 
-export const TYPE: Record<FindingType, { label: string; group: string }> = {
-  broken_rule: { label: "Broken rule", group: "Decision exception" },
-  cheap_loop: { label: "Cheap loop to cut", group: "Decision exception" },
-  foundation_on_features: { label: "Foundation on features", group: "Decision exception" },
-  shaky_foundation: { label: "Shaky foundation", group: "Pressure point" },
-  hidden_partners: { label: "Hidden partners", group: "Pressure point" },
-  overloaded_class: { label: "Overloaded class", group: "Inside a file" },
-  large_complex_changed: { label: "Large, complex, often changed", group: "Supporting detail" },
+/** Label, group and a fixed "why it matters" sentence per finding type (not AI text). */
+export const TYPE: Record<FindingType, { label: string; group: string; why: string }> = {
+  broken_rule: {
+    label: "Broken rule",
+    group: "Decision exception",
+    why: "The code goes against a recorded decision about which code may use which. Each exception makes the decision harder to rely on.",
+  },
+  cheap_loop: {
+    label: "Cheap loop to cut",
+    group: "Decision exception",
+    why: "Two modules use each other, so neither is easy to change or test on its own. One direction rests on only a few links, so the loop is cheap to cut.",
+  },
+  foundation_on_features: {
+    label: "Foundation on features",
+    group: "Decision exception",
+    why: "A module that most others in its area build on itself uses a feature module, so a change to that feature can reach everything built on the foundation.",
+  },
+  shaky_foundation: {
+    label: "Shaky foundation",
+    group: "Pressure point",
+    why: "Many files use this one directly and it changes often, so each change to it can reach any of the files that use it.",
+  },
+  hidden_partners: {
+    label: "Hidden partners",
+    group: "Pressure point",
+    why: "These files keep changing in the same commits, but no link in the code connects them. Nothing in the code tells someone who changes one that the other may need to change too.",
+  },
+  overloaded_class: {
+    label: "Overloaded class",
+    group: "Inside a file",
+    why: "This class is among the largest in the project, uses many other project files and is used by many. A class like this is harder to understand and test, and a change to it can reach every file that uses it.",
+  },
+  large_complex_changed: {
+    label: "Large, complex, often changed",
+    group: "Supporting detail",
+    why: "Code with many branches that changes often takes longer to review and is harder to change safely.",
+  },
 };
 
 export const SHAPE: Record<Shape, string> = {

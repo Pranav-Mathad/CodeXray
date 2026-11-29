@@ -175,6 +175,11 @@ function factValue(v: number | string | boolean): string {
   return v;
 }
 
+/** Grammar only: a plural unit after the number 1 reads singular ("1 link"); the stored unit is unchanged. */
+function factUnit(v: number | string | boolean, unit: string): string {
+  return v === 1 && unit.length > 1 && unit.endsWith("s") ? unit.slice(0, -1) : unit;
+}
+
 export function FactsPanel({ f }: { f: Finding }) {
   return (
     <Panel className="p-4">
@@ -192,7 +197,12 @@ export function FactsPanel({ f }: { f: Finding }) {
             <dt className="shrink-0 text-muted-foreground">{x.key}</dt>
             <dd className="min-w-0 text-right font-semibold tabular [overflow-wrap:anywhere]">
               {factValue(x.value)}
-              {x.unit && <span className="font-normal text-muted-foreground"> {x.unit}</span>}
+              {x.unit && (
+                <span className="font-normal text-muted-foreground">
+                  {" "}
+                  {factUnit(x.value, x.unit)}
+                </span>
+              )}
             </dd>
           </div>
         ))}

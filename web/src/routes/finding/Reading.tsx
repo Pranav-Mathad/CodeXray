@@ -76,14 +76,13 @@ export function Reading({ repo, f }: { repo: RepoBundle; f: Finding }) {
             </div>
             <span className="font-mono text-[11px] text-muted-foreground">no AI reading</span>
           </div>
-          <div className="flex flex-col gap-4 p-5">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              The summary above is the fixed sentence for this finding type, filled in with the
-              stored facts. This finding has no AI reading that passed every check: the model does
-              not read pressure points or supporting detail, and a reading that fails a check is not
-              shown. Every sentence on this page is computed.
-            </p>
+          <div className="flex flex-col gap-3 p-5">
             {fix ? <FixBlock repo={repo} fix={fix} /> : <NoFix note={null} />}
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Every sentence here is computed from the stored facts. The model reads only the
+              highest-ranked decision exceptions and overloaded classes, and a reading that fails a
+              check is not shown.
+            </p>
           </div>
         </>
       )}

@@ -56,9 +56,8 @@ export function Findings() {
             One list, ranked by what pays back first.
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            The order is arithmetic on stored numbers: how large the problem is, how far it reaches,
-            how much change pressure sits on it, how firmly the rule is held and how cheap the fix
-            is. No AI model changes the order. Each finding carries its own evidence and caveats.
+            The order is arithmetic on stored numbers, explained below the list. No AI model changes
+            the order. Each finding carries its own evidence and caveats.
           </p>
         </div>
         {groups.length > 0 && (
@@ -74,8 +73,6 @@ export function Findings() {
           </ul>
         )}
       </div>
-
-      <Formula repo={repo} />
 
       <section className="flex flex-col gap-3" aria-labelledby="top-ten">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -107,7 +104,6 @@ export function Findings() {
             </span>
           </div>
         </div>
-        <BatchStrip batch={repo.batch} />
         {repo.findings.length === 0 ? (
           <p className="py-4 text-sm text-muted-foreground">No finding was ranked in this run.</p>
         ) : top.length === 0 ? (
@@ -122,6 +118,11 @@ export function Findings() {
           </ol>
         )}
       </section>
+
+      <div className="flex flex-col gap-4">
+        <BatchStrip batch={repo.batch} />
+        <Formula repo={repo} />
+      </div>
 
       {repo.supporting.length > 0 && (
         <section className="flex flex-col gap-2" aria-labelledby="ranked-below">

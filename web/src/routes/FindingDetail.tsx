@@ -7,8 +7,9 @@ import { FOCUS, cn } from "../components/cx/cn";
 import { Chip, Eyebrow, Prose } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
 import { findingPath, repoPath } from "../cx/address";
-import { TYPE } from "../cx/meta";
+import { TYPE, fmt } from "../cx/meta";
 import type { Finding, RepoBundle } from "../cx/types";
+import { ShowMoreButton, useShowMore } from "./decisions/show-more";
 import { Reading } from "./finding/Reading";
 import { CloseupPanel, DecisionCard, FactsPanel, PriorityPanel, TrendPanel } from "./finding/Rail";
 import { NotFound } from "./NotFound";
@@ -100,6 +101,18 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
             <Prose text={f.summary} className="text-muted-foreground [overflow-wrap:anywhere]" />
             <ComputedMark className="self-start" />
           </div>
+          <section className="flex max-w-3xl flex-col gap-1.5" aria-labelledby="why-it-matters">
+            <p className="flex items-center gap-2">
+              <span
+                id="why-it-matters"
+                className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
+              >
+                Why it matters
+              </span>
+              <ComputedMark />
+            </p>
+            <p className="text-sm leading-relaxed text-pretty">{TYPE[f.type].why}</p>
+          </section>
         </div>
       </header>
 
@@ -130,37 +143,7 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
             </section>
           )}
 
-          {related.length > 0 && (
-            <section className="flex flex-col gap-3" aria-labelledby="related">
-              <h3 id="related" className="text-lg font-semibold tracking-tight">
-                Related findings
-              </h3>
-              <p className="-mt-1 text-xs text-muted-foreground">Findings that share a target.</p>
-              <ul className="-mx-2 flex flex-col">
-                {related.map((r) => (
-                  <li key={r.id}>
-                    <Link
-                      to={findingPath(repo.id, r.slug)}
-                      className={cn(
-                        "grid grid-cols-[3rem_1fr] items-baseline gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-card",
-                        FOCUS,
-                      )}
-                    >
-                      <span className="font-mono text-xs text-muted-foreground tabular">
-                        #{r.rank}
-                      </span>
-                      <span className="min-w-0 text-pretty [overflow-wrap:anywhere]">
-                        <span className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
-                          {TYPE[r.type].label}
-                        </span>{" "}
-                        {r.title}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          {related.length > 0 && <Related repo={repo} related={related} />}
         </div>
 
         <aside className="flex min-w-0 flex-col gap-5">
@@ -172,5 +155,53 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
         </aside>
       </div>
     </article>
+  );
+}
+
+/** Related findings shown before "Show all". */
+const RELATED_SHOWN = 6;
+
+function Related({ repo, related }: { repo: RepoBundle; related: Finding[] }) {
+  const { shown, all, toggle } = useShowMore(related, RELATED_SHOWN);
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="related">
+      <h3 id="related" className="text-lg font-semibold tracking-tight">
+        Related findings
+      </h3>
+      <p className="-mt-1 text-xs text-muted-foreground">
+        {related.length === 1
+          ? "One finding shares a target with this one."
+          : `${fmt(related.length)} findings share a target with this one.`}
+      </p>
+      <ul id="related-list" className="-mx-2 flex flex-col">
+        {shown.map((r) => (
+          <li key={r.id}>
+            <Link
+              to={findingPath(repo.id, r.slug)}
+              className={cn(
+                "grid grid-cols-[3rem_1fr] items-baseline gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-card",
+                FOCUS,
+              )}
+            >
+              <span className="font-mono text-xs text-muted-foreground tabular">#{r.rank}</span>
+              <span className="min-w-0 text-pretty [overflow-wrap:anywhere]">
+                <span className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+                  {TYPE[r.type].label}
+                </span>{" "}
+                {r.title}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <ShowMoreButton
+        total={related.length}
+        first={RELATED_SHOWN}
+        all={all}
+        onToggle={toggle}
+        noun="related findings"
+        controls="related-list"
+      />
+    </section>
   );
 }
