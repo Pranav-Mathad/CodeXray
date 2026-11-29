@@ -94,9 +94,13 @@ export function EvidencePane({ repo, evidence }: { repo: RepoBundle; evidence: E
   const [root, setRoot] = useState<string | null>(() => readCloneRoot(repo.id));
   const [editing, setEditing] = useState(false);
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set());
-  const askRoot = () => setEditing(true);
+  const [moreFiles, setMoreFiles] = useState(false);
+  const [showCommits, setShowCommits] = useState(false);
   const shown = files.slice(0, OPEN_FILES);
   const listed = files.slice(OPEN_FILES);
+  const commitCount = commits.reduce((n, ev) => n + ev.commits.length, 0);
+  const listId = useId();
+  const commitsId = useId();
 
   return (
     <section className="flex flex-col gap-3" aria-labelledby="evidence">
@@ -126,13 +130,24 @@ export function EvidencePane({ repo, evidence }: { repo: RepoBundle; evidence: E
         <p className="text-sm text-muted-foreground">This finding holds no evidence record.</p>
       )}
       {shown.map((g) => (
-        <FileBlock key={g.key} repo={repo} group={g} root={root} onAskRoot={askRoot} />
+        <FileBlock key={g.key} repo={repo} group={g} root={root} />
       ))}
       {listed.length > 0 && (
-        <div className="overflow-hidden rounded-lg border bg-card">
+        <Disclosure
+          open={moreFiles}
+          onToggle={() => setMoreFiles((on) => !on)}
+          controls={listId}
+          label={
+            moreFiles
+              ? `Hide the ${fmtCount(listed.length, "other file", "other files")}`
+              : `Show ${fmtCount(listed.length, "more file", "more files")}`
+          }
+        />
+      )}
+      {listed.length > 0 && moreFiles && (
+        <div id={listId} className="overflow-hidden rounded-lg border bg-card">
           <p className="border-b bg-muted/50 px-3 py-2 font-mono text-[11px] text-muted-foreground">
-            {listed.length} more {listed.length === 1 ? "file" : "files"} · open one to read its
-            lines
+            Open a file to read its lines.
           </p>
           <ul className="divide-y">
             {listed.map((g) => {
@@ -173,7 +188,7 @@ export function EvidencePane({ repo, evidence }: { repo: RepoBundle; evidence: E
                   </button>
                   {open && (
                     <div className="px-3 pb-3">
-                      <FileBlock repo={repo} group={g} root={root} onAskRoot={askRoot} />
+                      <FileBlock repo={repo} group={g} root={root} />
                     </div>
                   )}
                 </li>
@@ -182,10 +197,61 @@ export function EvidencePane({ repo, evidence }: { repo: RepoBundle; evidence: E
           </ul>
         </div>
       )}
-      {commits.map((ev) => (
-        <CommitsBlock key={ev.id} repo={repo} ev={ev} />
-      ))}
+      {commitCount > 0 && (
+        <Disclosure
+          open={showCommits}
+          onToggle={() => setShowCommits((on) => !on)}
+          controls={commitsId}
+          label={
+            showCommits
+              ? "Hide the commits"
+              : `Show the ${fmtCount(commitCount, "commit", "commits")}`
+          }
+        />
+      )}
+      {commitCount > 0 && showCommits && (
+        <div id={commitsId} className="flex flex-col gap-3">
+          {commits.map((ev) => (
+            <CommitsBlock key={ev.id} repo={repo} ev={ev} />
+          ))}
+        </div>
+      )}
     </section>
+  );
+}
+
+const fmtCount = (n: number, one: string, many: string) =>
+  `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+
+/** One closed control that opens the rest of the evidence. */
+function Disclosure({
+  open,
+  onToggle,
+  controls,
+  label,
+}: {
+  open: boolean;
+  onToggle: () => void;
+  controls: string;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={controls}
+      onClick={onToggle}
+      className={cn(
+        "inline-flex items-center gap-1.5 self-start rounded-md border bg-card px-3 py-1.5 text-sm hover:bg-muted",
+        FOCUS,
+      )}
+    >
+      <ChevronRight
+        className={cn("size-3.5 text-muted-foreground transition-transform", open && "rotate-90")}
+        aria-hidden
+      />
+      {label}
+    </button>
   );
 }
 
@@ -279,12 +345,10 @@ function FileBlock({
   repo,
   group,
   root,
-  onAskRoot,
 }: {
   repo: RepoBundle;
   group: FileGroup;
   root: string | null;
-  onAskRoot: () => void;
 }) {
   const first = group.records.find((r) => r.startLine !== null) ?? group.records[0]!;
   const file = group.path.split("/").pop() ?? group.path;
@@ -309,16 +373,11 @@ function FileBlock({
               {hostName(repo.host)} @ {repo.endSha.slice(0, 7)}
             </a>
           )}
-          {editor ? (
+          {editor && (
             <a href={editor} className={linkCls}>
               <SquareCode className="size-3.5" aria-hidden />
               Editor
             </a>
-          ) : (
-            <button type="button" onClick={onAskRoot} className={linkCls}>
-              <SquareCode className="size-3.5" aria-hidden />
-              Set clone folder
-            </button>
           )}
         </div>
       </figcaption>

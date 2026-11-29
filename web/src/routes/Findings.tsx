@@ -1,13 +1,12 @@
-import { EyeOff } from "lucide-react";
-import { useSearchParams } from "react-router";
-import { ComputedMark } from "../components/cx/badges";
+import { ArrowRight, ChevronRight, EyeOff } from "lucide-react";
+import { Link, useSearchParams } from "react-router";
 import { FOCUS, cn } from "../components/cx/cn";
-import { weightOf } from "../components/cx/finding-fix";
 import { FindingCompactRow, FindingListRow } from "../components/cx/finding-list-row";
-import { Eyebrow, Panel, SectionHead } from "../components/cx/primitives";
+import { Eyebrow, SectionHead } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
-import { BATCH_LOOPS_NOTE, TYPE, fmt } from "../cx/meta";
-import type { Batch, Finding, RepoBundle } from "../cx/types";
+import { repoPath } from "../cx/address";
+import { BATCH_LOOPS_NOTE, fmt } from "../cx/meta";
+import type { Batch, Finding } from "../cx/types";
 import { useRepo } from "./RepoLayout";
 
 /** Findings below the top 10 shown before "Show all". */
@@ -16,6 +15,7 @@ const SUPPORTING_SHOWN = 25;
 const HIDE_PARAM = "hide";
 const HIDE_VALUE = "legitimate-wiring";
 const ALL_PARAM = "all";
+const BELOW_PARAM = "below";
 
 const isLegitimate = (f: Finding) => f.judgement?.verdict === "legitimate_wiring";
 
@@ -31,6 +31,7 @@ export function Findings() {
   const [params, setParams] = useSearchParams();
   const hideLegit = params.get(HIDE_PARAM) === HIDE_VALUE;
   const showAll = params.get(ALL_PARAM) === "1";
+  const showBelow = showAll || params.get(BELOW_PARAM) === "1";
   const compareDate = repo.sponsorDate ?? repo.beforeDate;
 
   const setParam = (key: string, value: string | null) => {
@@ -45,34 +46,19 @@ export function Findings() {
   const restAll = hideLegit ? repo.supporting.filter((f) => !isLegitimate(f)) : repo.supporting;
   const rest = showAll ? restAll : restAll.slice(0, SUPPORTING_SHOWN);
   const legitCount = [...repo.findings, ...repo.supporting].filter(isLegitimate).length;
-  const groups = Array.from(new Set(repo.findings.map((f) => TYPE[f.type].group)));
+  const rankedCount = repo.findings.length + repo.supporting.length;
 
   return (
     <div className="flex flex-col gap-12">
-      <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div className="flex max-w-3xl flex-col gap-3">
-          <Eyebrow>Findings · {repo.findings.length} ranked</Eyebrow>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance">
-            One list, ranked by what pays back first.
-          </h2>
-          <p className="leading-relaxed text-muted-foreground">
-            The order is arithmetic on stored numbers, explained below the list. No AI model changes
-            the order. Each finding carries its own evidence and caveats.
-          </p>
-        </div>
-        {groups.length > 0 && (
-          <ul className="flex flex-wrap gap-2 font-mono text-[11px] text-muted-foreground">
-            {groups.map((g) => (
-              <li key={g} className="rounded-sm border px-2 py-1">
-                {g}{" "}
-                <span className="text-foreground">
-                  {repo.findings.filter((f) => TYPE[f.type].group === g).length}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
+      <div className="flex max-w-3xl flex-col gap-2">
+        <h2 className="text-3xl font-semibold tracking-tight">Findings</h2>
+        <p className="leading-relaxed text-muted-foreground">
+          {rankedCount === 1 ? "1 finding is ranked" : `${fmt(rankedCount)} findings are ranked`},
+          in an order computed from stored numbers with no AI model.
+        </p>
       </div>
+
+      <BatchStrip batch={repo.batch} />
 
       <section className="flex flex-col gap-3" aria-labelledby="top-ten">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -119,10 +105,18 @@ export function Findings() {
         )}
       </section>
 
-      <div className="flex flex-col gap-4">
-        <BatchStrip batch={repo.batch} />
-        <Formula repo={repo} />
-      </div>
+      <p className="-mt-8 text-sm text-muted-foreground">
+        <Link
+          to={repoPath(repo.id, "trust")}
+          className={cn(
+            "inline-flex items-center gap-1 rounded-sm underline-offset-2 hover:text-foreground hover:underline",
+            FOCUS,
+          )}
+        >
+          How the rank is computed, under Approach
+          <ArrowRight className="size-3.5" aria-hidden />
+        </Link>
+      </p>
 
       {repo.supporting.length > 0 && (
         <section className="flex flex-col gap-2" aria-labelledby="ranked-below">
@@ -131,80 +125,70 @@ export function Findings() {
             title="Ranked below the top 10"
             id="ranked-below"
             aside={
-              <span className="font-mono text-[11px]">
-                {rest.length} of {restAll.length} shown
-              </span>
+              showBelow ? (
+                <span className="font-mono text-[11px]">
+                  {fmt(rest.length)} of {fmt(restAll.length)} shown
+                </span>
+              ) : undefined
             }
           />
-          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            The same ranking continues here. The top 10 is limited to a few findings per type and
-            per module, so some of these have a higher score than a finding above them.
-          </p>
-          <ol className="-mx-4 divide-y">
-            {rest.map((f) => (
-              <FindingCompactRow key={f.id} repoId={repo.id} f={f} />
-            ))}
-          </ol>
-          {restAll.length > SUPPORTING_SHOWN && (
-            <div className="pt-2">
+          {showBelow ? (
+            <>
+              <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                The top 10 holds at most a few findings per type and per module, so some of these
+                score higher than a finding above them.
+              </p>
+              <ol className="-mx-4 divide-y">
+                {rest.map((f) => (
+                  <FindingCompactRow key={f.id} repoId={repo.id} f={f} />
+                ))}
+              </ol>
+              <div className="flex flex-wrap gap-2 pt-2">
+                {restAll.length > SUPPORTING_SHOWN && (
+                  <button
+                    type="button"
+                    aria-expanded={showAll}
+                    onClick={() => setParam(ALL_PARAM, showAll ? null : "1")}
+                    className={buttonCls}
+                  >
+                    {showAll
+                      ? `Show the first ${SUPPORTING_SHOWN}`
+                      : `Show all ${fmt(restAll.length)}`}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-expanded
+                  onClick={() => {
+                    const next = new URLSearchParams(params);
+                    next.delete(BELOW_PARAM);
+                    next.delete(ALL_PARAM);
+                    setParams(next, { replace: true });
+                  }}
+                  className={buttonCls}
+                >
+                  Hide the lower-ranked findings
+                </button>
+              </div>
+            </>
+          ) : (
+            <div>
               <button
                 type="button"
-                aria-expanded={showAll}
-                onClick={() => setParam(ALL_PARAM, showAll ? null : "1")}
-                className={buttonCls}
+                aria-expanded={false}
+                onClick={() => setParam(BELOW_PARAM, "1")}
+                className={cn(buttonCls, "px-3 py-1.5 text-sm")}
               >
-                {showAll ? `Show the first ${SUPPORTING_SHOWN}` : `Show all ${restAll.length}`}
+                <ChevronRight className="size-3.5" aria-hidden />
+                {restAll.length === 1
+                  ? "Show 1 lower-ranked finding"
+                  : `Show ${fmt(restAll.length)} lower-ranked findings`}
               </button>
             </div>
           )}
         </section>
       )}
     </div>
-  );
-}
-
-/** One decimal, or a dash when the weight is not stored. */
-const w = (v: number | null) => (v === null ? "–" : v.toFixed(1));
-
-const LETTERS = [
-  ["S", "Size"],
-  ["R", "Reach"],
-  ["P", "Change pressure"],
-  ["A", "Authority"],
-  ["ease", "Ease"],
-] as const;
-
-function Formula({ repo }: { repo: RepoBundle }) {
-  return (
-    <Panel className="grid gap-4 p-5 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
-      <div className="flex flex-col gap-1.5">
-        <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-          How the rank is computed <ComputedMark className="tracking-normal normal-case" />
-        </p>
-        <div className="flex flex-col gap-0.5 font-mono text-sm">
-          <p>
-            impact = A × ({w(weightOf(repo, "S"))}·S + {w(weightOf(repo, "R"))}·R +{" "}
-            {w(weightOf(repo, "P"))}·P)
-          </p>
-          <p>priority = impact × ease, rounded to 2 places</p>
-          <p className="text-muted-foreground">order: priority, then finding id</p>
-        </div>
-      </div>
-      <div className="flex flex-col gap-2 text-xs text-muted-foreground">
-        <dl className="flex flex-wrap gap-x-5 gap-y-1">
-          {LETTERS.map(([k, label]) => (
-            <div key={k} className="flex gap-1.5">
-              <dt className="font-mono text-foreground">{k}</dt>
-              <dd>{label}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="leading-relaxed">
-          The weights are stored with the run; they are a judgement, not a standard. The top 10 then
-          holds at most 3 findings of one type and 2 from one module.
-        </p>
-      </div>
-    </Panel>
   );
 }
 
@@ -219,25 +203,25 @@ function BatchStrip({ batch }: { batch: Batch | null }) {
           <dl className="flex flex-wrap gap-x-6 gap-y-1 font-mono">
             {(
               [
-                ["loops", `${fmt(batch.loopsBefore)} → ${fmt(batch.loopsAfter)}`],
-                ["links cut", fmt(batch.linksRemoved)],
-                ["links added", fmt(batch.linksAdded)],
-                ["applied", fmt(batch.fixesApplied)],
-                ["skipped", fmt(batch.fixesSkipped)],
+                ["loops", `${fmt(batch.loopsBefore)} → ${fmt(batch.loopsAfter)}`, BATCH_LOOPS_NOTE],
+                ["links cut", fmt(batch.linksRemoved), undefined],
+                ["links added", fmt(batch.linksAdded), undefined],
+                ["applied", fmt(batch.fixesApplied), undefined],
+                ["skipped", fmt(batch.fixesSkipped), undefined],
+                ...(batch.newExceptions.length > 0
+                  ? ([["new exceptions", fmt(batch.newExceptions.length), undefined]] as const)
+                  : []),
               ] as const
-            ).map(([k, v]) => (
-              <div key={k} className="flex items-baseline gap-2 whitespace-nowrap">
+            ).map(([k, v, hint]) => (
+              <div key={k} className="flex items-baseline gap-2 whitespace-nowrap" title={hint}>
                 <dt className="text-[11px] opacity-60">{k}</dt>
                 <dd className="text-base font-semibold tabular">{v}</dd>
               </div>
             ))}
           </dl>
           <p className="text-xs leading-relaxed opacity-70 lg:ml-auto lg:max-w-xs">
-            Every cheap-loop fix whose own simulation succeeded with no new exception, applied
-            together on a copy of the map. Nothing is applied to the code.
-            {batch.newExceptions.length > 0 &&
-              ` The batch creates ${fmt(batch.newExceptions.length)} new ${batch.newExceptions.length === 1 ? "exception" : "exceptions"}.`}{" "}
-            {BATCH_LOOPS_NOTE}
+            Every cheap-loop fix that simulated cleanly, applied together on a copy of the map, not
+            to the code.
           </p>
         </>
       ) : (

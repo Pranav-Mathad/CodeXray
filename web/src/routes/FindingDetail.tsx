@@ -97,27 +97,18 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
           <h2 className="max-w-4xl text-3xl leading-tight font-semibold tracking-tight text-balance [overflow-wrap:anywhere] md:text-4xl">
             {f.title}
           </h2>
-          <div className="flex max-w-3xl flex-col gap-1.5">
-            <Prose text={f.summary} className="text-muted-foreground [overflow-wrap:anywhere]" />
-            <ComputedMark className="self-start" />
-          </div>
-          <section className="flex max-w-3xl flex-col gap-1.5" aria-labelledby="why-it-matters">
-            <p className="flex items-center gap-2">
-              <span
-                id="why-it-matters"
-                className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
-              >
-                Why it matters
-              </span>
-              <ComputedMark />
-            </p>
-            <p className="text-sm leading-relaxed text-pretty">{TYPE[f.type].why}</p>
-          </section>
+          {f.judgement && (
+            <div className="flex max-w-3xl flex-col gap-1.5">
+              <Prose text={f.summary} className="text-muted-foreground [overflow-wrap:anywhere]" />
+              <ComputedMark className="self-start" />
+            </div>
+          )}
         </div>
       </header>
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-8">
+          <FactsPanel f={f} />
           <Reading repo={repo} f={f} />
           <EvidencePane repo={repo} evidence={f.evidence} />
 
@@ -150,7 +141,6 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
           <CloseupPanel repo={repo} f={f} />
           <PriorityPanel repo={repo} f={f} />
           <TrendPanel repo={repo} f={f} />
-          <FactsPanel f={f} />
           {decision && <DecisionCard repo={repo} decision={decision} />}
         </aside>
       </div>
