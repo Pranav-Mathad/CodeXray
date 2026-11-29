@@ -36,8 +36,6 @@ from codexray.analyze.snapshot import SnapshotMap
 from codexray.analyze.trends import emerging_hotspots
 from codexray.core.contracts import Evidence, Fact, Target
 
-MAX_COMMITS_IN_EVIDENCE = 100
-
 
 @dataclass(frozen=True)
 class Change:
@@ -68,10 +66,11 @@ def history_findings(
     production = {f.id.removeprefix("F:"): f for f in smap.files.values() if f.kind == "production"}
     before = smap.snapshot_date
     counted = [c for c in changes if c.counted and c.when.date() < before]
+    max_commits = int(analyze["evidence"]["max_commits_per_record"])
 
     rows = (
-        _shaky(ctx, gates["shaky_foundation"], production, counted)
-        + _partners(ctx, gates["hidden_partners"], production, counted)
+        _shaky(ctx, gates["shaky_foundation"], production, counted, max_commits)
+        + _partners(ctx, gates["hidden_partners"], production, counted, max_commits)
         + _large_complex(ctx, gates["large_complex_changed"], production, counted)
     )
     hotspots = _hotspots(smap, analyze["emerging_hotspots"], production, changes, counted)
@@ -90,7 +89,8 @@ def _commits_by_path(changes: Sequence[Change]) -> dict[str, set[str]]:
     return by_path
 
 
-def _commit_evidence(builder: _Builder, role: str, commits: set[str]) -> None:
+def _commit_evidence(builder: _Builder, role: str, commits: set[str], limit: int) -> None:
+    """One record citing the commits, the first `limit` by id."""
     if not commits:
         return
     builder.items.append(
@@ -100,12 +100,14 @@ def _commit_evidence(builder: _Builder, role: str, commits: set[str]) -> None:
             snapshot_sha=builder.smap.sha,
             kind="commits",
             role=role,
-            commits=sorted(commits)[:MAX_COMMITS_IN_EVIDENCE],
+            commits=sorted(commits)[:limit],
         )
     )
 
 
-def _shaky(ctx: _Context, gate: dict, production: dict, counted: Sequence[Change]) -> list[dict]:
+def _shaky(
+    ctx: _Context, gate: dict, production: dict, counted: Sequence[Change], max_commits: int
+) -> list[dict]:
     smap = ctx.smap
     window = _commits_by_path(_in_window(counted, smap.snapshot_date, gate["window_months"]))
     users: dict[str, list] = defaultdict(list)
@@ -133,7 +135,7 @@ def _shaky(ctx: _Context, gate: dict, production: dict, counted: Sequence[Change
             evidence.add(
                 "direct user", ref["path"], ref["start_line"], ref["end_line"], ref.get("blob_sha")
             )
-        _commit_evidence(evidence, "changes", window.get(path, set()))
+        _commit_evidence(evidence, "changes", window.get(path, set()), max_commits)
         facts = [
             Fact(key="direct_users", value=user_count[path], unit="files", source="stage3.edges"),
             Fact(
@@ -153,7 +155,9 @@ def _shaky(ctx: _Context, gate: dict, production: dict, counted: Sequence[Change
     return rows
 
 
-def _partners(ctx: _Context, gate: dict, production: dict, counted: Sequence[Change]) -> list[dict]:
+def _partners(
+    ctx: _Context, gate: dict, production: dict, counted: Sequence[Change], max_commits: int
+) -> list[dict]:
     smap = ctx.smap
     window = _in_window(counted, smap.snapshot_date, gate["window_months"])
     by_commit: dict[str, list[str]] = defaultdict(list)
@@ -176,7 +180,7 @@ def _partners(ctx: _Context, gate: dict, production: dict, counted: Sequence[Cha
         evidence = _Builder(smap)
         for path in (p.a, p.b):
             evidence.whole_file("partner file", f"F:{path}")
-        _commit_evidence(evidence, "shared commits", set(p.shared_commits))
+        _commit_evidence(evidence, "shared commits", set(p.shared_commits), max_commits)
         facts = [
             Fact(
                 key="shared_commits",

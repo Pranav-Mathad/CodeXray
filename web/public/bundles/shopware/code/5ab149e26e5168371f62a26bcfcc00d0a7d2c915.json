@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5ab149e26e5168371f62a26bcfcc00d0a7d2c915",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Cache/Http/Extension/ResolveCacheRelevantRuleIdsExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Cache\\Http\\Extension;\n\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @extends Extension<array<string>>\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nfinal class ResolveCacheRelevantRuleIdsExtension extends Extension\n{\n    public const NAME = 'cache-response.resolve-rule-areas';\n\n    /**\n     * @internal Shopware owns the __constructor, but the properties are public API\n     */\n    public function __construct(\n        /**\n         * @public\n         *\n         * @description The HTTP request object\n         */\n        public readonly Request $request,\n\n        /**\n         * @public\n         *\n         * @description RuleAreas which should be considered for the HTTP Cache in the context cookie\n         *\n         * @var list<string>\n         */\n        public array $ruleAreas,\n\n        /**\n         * @public\n         *\n         * @description The sales channel context\n         */\n        public readonly SalesChannelContext $salesChannelContext,\n    ) {\n    }\n}\n"
+}

@@ -1,12 +1,10 @@
 // Conformance per decision and the project yardsticks at every snapshot date, with the
 // sponsor date and the repository's own adoption date marked (spec.md §12.1, §12.2).
-import { formatDate } from "../../components/Shell";
+import { formatDate, formatSponsorDate } from "../../components/Shell";
 import { StatusGlyph } from "../../components/Status";
 import type { Decision, DecisionCheck, YardstickSeries } from "../../contracts/generated";
 import { percent } from "../decisions/words";
 import { yardstickLabel, yardstickValue } from "./compare";
-
-export const SPONSOR_DATE = "2025-03-01";
 
 interface Point {
   date: string;
@@ -20,10 +18,12 @@ const PAD = 6;
 /** One series over time with the two date markers, drawn only inside the series' range. */
 function SeriesLine({
   points,
+  sponsor,
   adoption,
   label,
 }: {
   points: Point[];
+  sponsor: string | null;
   adoption: string | null;
   label: string;
 }) {
@@ -44,7 +44,7 @@ function SeriesLine({
     const t = Date.parse(date);
     return t >= t0 && t <= t1 ? x(t) : null;
   };
-  const sponsor = marker(SPONSOR_DATE);
+  const sponsorAt = marker(sponsor);
   const adopted = marker(adoption);
   const last = points[points.length - 1]!;
 
@@ -57,8 +57,8 @@ function SeriesLine({
       role="img"
       aria-label={label}
     >
-      {sponsor !== null && (
-        <line className="series__sponsor" x1={sponsor} x2={sponsor} y1={1} y2={H - 1} />
+      {sponsorAt !== null && (
+        <line className="series__sponsor" x1={sponsorAt} x2={sponsorAt} y1={1} y2={H - 1} />
       )}
       {adopted !== null && (
         <line className="series__adoption" x1={adopted} x2={adopted} y1={1} y2={H - 1} />
@@ -84,13 +84,22 @@ function SeriesLine({
   );
 }
 
-export function SeriesKey({ adoption }: { adoption: string | null }) {
+/** `sponsor` and `adoption` are ISO dates from the bundle, or null when it has none. */
+export function SeriesKey({
+  sponsor,
+  adoption,
+}: {
+  sponsor: string | null;
+  adoption: string | null;
+}) {
   return (
     <p className="series-key small muted">
-      <span>
-        <i className="series-key__sponsor" aria-hidden="true" />
-        {formatDate(SPONSOR_DATE)}, the sponsor date
-      </span>
+      {sponsor && (
+        <span>
+          <i className="series-key__sponsor" aria-hidden="true" />
+          {formatSponsorDate(sponsor)}, the sponsor date
+        </span>
+      )}
       {adoption && (
         <span>
           <i className="series-key__adoption" aria-hidden="true" />
@@ -105,11 +114,13 @@ export function DecisionSeries({
   decisions,
   checks,
   order,
+  sponsor,
   adoption,
 }: {
   decisions: Decision[];
   checks: DecisionCheck[];
   order: Map<string, number>;
+  sponsor: string | null;
   adoption: string | null;
 }) {
   const rows = decisions.flatMap((decision) => {
@@ -134,6 +145,7 @@ export function DecisionSeries({
             </span>
             <SeriesLine
               points={series.map((c) => ({ date: c.snapshot_date, value: c.conformance }))}
+              sponsor={sponsor}
               adoption={adoption}
               label={`Conformance of "${decision.statement}": ${series
                 .map((c) => `${percent(c.conformance)} on ${c.snapshot_date}`)
@@ -156,9 +168,11 @@ export function DecisionSeries({
 
 export function YardstickSeriesList({
   yardsticks,
+  sponsor,
   adoption,
 }: {
   yardsticks: YardstickSeries[];
+  sponsor: string | null;
   adoption: string | null;
 }) {
   if (yardsticks.length === 0) return null;
@@ -173,6 +187,7 @@ export function YardstickSeriesList({
             <span className="series-row__name">{yardstickLabel(y.name)}</span>
             <SeriesLine
               points={points}
+              sponsor={sponsor}
               adoption={adoption}
               label={`${yardstickLabel(y.name)}: ${points
                 .map((p) => `${yardstickValue(y.name, p.value)} on ${p.date}`)

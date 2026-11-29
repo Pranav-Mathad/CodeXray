@@ -24,6 +24,14 @@ export interface Bundle {
   folder: string;
 }
 
+/**
+ * The sponsor date of spec.md §12.1 as an ISO date, read from the bundle's own snapshot
+ * list, or null when the bundle has no snapshot with that role.
+ */
+export function sponsorDate(index: BundleIndex): string | null {
+  return index.snapshots.find((snapshot) => snapshot.role === "sponsor_date")?.date ?? null;
+}
+
 type FetchJson = (url: string) => Promise<unknown>;
 
 const fetchJson: FetchJson = async (url) => {

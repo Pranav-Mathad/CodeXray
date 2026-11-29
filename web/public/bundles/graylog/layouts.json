@@ -91,6 +91,51 @@
       ]
     },
     {
+      "finding_id": "graylog/broken_rule/M:graylog2-web-interface/src/hooks|M:graylog2-web-interface/src/util",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2009,
+          "y": 149
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 150
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2945,
+          "y": 193
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 109
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2488,
+          "y": 317
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1543,
+          "y": 281
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3393,
+          "y": 190
+        }
+      ]
+    },
+    {
       "finding_id": "graylog/cheap_loop/M:graylog2-server/src/main/java/org/graylog/collectors|M:graylog2-server/src/main/java/org/graylog2/indexer",
       "positions": [
         {
@@ -1355,43 +1400,43 @@
       "positions": [
         {
           "node_id": "M:graylog2-web-interface/src/components",
-          "x": 2009,
-          "y": 97
+          "x": 2905,
+          "y": 112
         },
         {
           "node_id": "M:graylog2-web-interface/src/hooks",
-          "x": 1538,
-          "y": 226
+          "x": 1986,
+          "y": 171
         },
         {
           "node_id": "M:graylog2-web-interface/src/logic",
-          "x": 2918,
-          "y": 161
+          "x": 2434,
+          "y": 255
         },
         {
           "node_id": "M:graylog2-web-interface/src/pages",
           "x": 176,
-          "y": 353
+          "y": 282
         },
         {
           "node_id": "M:graylog2-web-interface/src/routing",
           "x": 633,
-          "y": 317
+          "y": 246
         },
         {
           "node_id": "M:graylog2-web-interface/src/theme",
-          "x": 1090,
-          "y": 130
+          "x": 1538,
+          "y": 102
         },
         {
           "node_id": "M:graylog2-web-interface/src/util",
-          "x": 2475,
-          "y": 199
+          "x": 3371,
+          "y": 313
         },
         {
           "node_id": "M:graylog2-web-interface/src/views",
-          "x": 3366,
-          "y": 213
+          "x": 1090,
+          "y": 209
         }
       ]
     },
@@ -1846,6 +1891,51 @@
       ]
     },
     {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog/grn|M:graylog2-server/src/main/java/org/graylog2/database",
+      "positions": [
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
+          "x": 885,
+          "y": 118
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/grn",
+          "x": 3868,
+          "y": 62
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 2065,
+          "y": 100
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/security",
+          "x": 3280,
+          "y": 225
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 4460,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+          "x": 271,
+          "y": 152
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 1473,
+          "y": 220
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/streams",
+          "x": 2670,
+          "y": 180
+        }
+      ]
+    },
+    {
       "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog/grn|M:graylog2-server/src/main/java/org/graylog2/plugin",
       "positions": [
         {
@@ -1932,6 +2022,51 @@
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
           "x": 2693,
           "y": 150
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog/plugins|M:graylog2-server/src/main/java/org/graylog2/database",
+      "positions": [
+        {
+          "node_id": "M:graylog-storage-elasticsearch7",
+          "x": 392,
+          "y": 324
+        },
+        {
+          "node_id": "M:graylog-storage-opensearch2",
+          "x": 406,
+          "y": 132
+        },
+        {
+          "node_id": "M:graylog-storage-opensearch3",
+          "x": 406,
+          "y": 228
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 938,
+          "y": 249
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/contentpacks",
+          "x": 280,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 2149,
+          "y": 255
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+          "x": 1539,
+          "y": 214
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 2750,
+          "y": 247
         }
       ]
     },
@@ -2067,6 +2202,51 @@
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
           "x": 3886,
           "y": 149
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog/security|M:graylog2-server/src/main/java/org/graylog2/database",
+      "positions": [
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/collectors",
+          "x": 266,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 1518,
+          "y": 91
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/security",
+          "x": 2706,
+          "y": 139
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 3922,
+          "y": 157
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+          "x": 899,
+          "y": 74
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+          "x": 3312,
+          "y": 268
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 2110,
+          "y": 230
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
+          "x": 4532,
+          "y": 193
         }
       ]
     },
@@ -2251,6 +2431,51 @@
       ]
     },
     {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/bindings|M:graylog2-server/src/main/java/org/graylog2/database",
+      "positions": [
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 2140,
+          "y": 107
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+          "x": 280,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 3351,
+          "y": 108
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/indexer",
+          "x": 924,
+          "y": 209
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+          "x": 271,
+          "y": 134
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+          "x": 2741,
+          "y": 206
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 3952,
+          "y": 213
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/streams",
+          "x": 1534,
+          "y": 254
+        }
+      ]
+    },
+    {
       "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/bindings|M:graylog2-server/src/main/java/org/graylog2/plugin",
       "positions": [
         {
@@ -2292,6 +2517,51 @@
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
           "x": 2693,
           "y": 96
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/bootstrap|M:graylog2-server/src/main/java/org/graylog2/database",
+      "positions": [
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
+          "x": 1486,
+          "y": 119
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 890,
+          "y": 264
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/bootstrap",
+          "x": 2096,
+          "y": 47
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 3321,
+          "y": 153
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+          "x": 271,
+          "y": 311
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+          "x": 2711,
+          "y": 199
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 3922,
+          "y": 212
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/streams",
+          "x": 2096,
+          "y": 239
         }
       ]
     },
@@ -2386,6 +2656,51 @@
       ]
     },
     {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/configuration|M:graylog2-server/src/main/java/org/graylog2/database",
+      "positions": [
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
+          "x": 885,
+          "y": 118
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 2065,
+          "y": 100
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/configuration",
+          "x": 3307,
+          "y": 231
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 3949,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/indexer",
+          "x": 2670,
+          "y": 191
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+          "x": 271,
+          "y": 154
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 1473,
+          "y": 231
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/streams",
+          "x": 3285,
+          "y": 62
+        }
+      ]
+    },
+    {
       "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/configuration|M:graylog2-server/src/main/java/org/graylog2/plugin",
       "positions": [
         {
@@ -2476,47 +2791,182 @@
       ]
     },
     {
-      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/database|M:graylog2-server/src/main/java/org/graylog2/plugin",
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/database|M:graylog2-server/src/main/java/org/graylog2/rest",
       "positions": [
         {
-          "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
-          "x": 1495,
-          "y": 108
-        },
-        {
-          "node_id": "M:graylog2-server/src/main/java/org/graylog/integrations",
-          "x": 275,
-          "y": 100
-        },
-        {
           "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
-          "x": 3913,
-          "y": 182
+          "x": 1464,
+          "y": 123
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/audit",
+          "x": 2685,
+          "y": 58
         },
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
-          "x": 2702,
-          "y": 119
+          "x": 2684,
+          "y": 154
         },
         {
-          "node_id": "M:graylog2-server/src/main/java/org/graylog2/inputs",
-          "x": 899,
-          "y": 256
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/indexer",
+          "x": 257,
+          "y": 364
         },
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
-          "x": 2092,
-          "y": 262
+          "x": 3294,
+          "y": 208
         },
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
-          "x": 4515,
-          "y": 330
+          "x": 3886,
+          "y": 202
         },
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
-          "x": 3312,
-          "y": 273
+          "x": 863,
+          "y": 251
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/streams",
+          "x": 2069,
+          "y": 256
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/database|M:graylog2-server/src/main/java/org/graylog2/search",
+      "positions": [
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/collectors",
+          "x": 266,
+          "y": 174
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
+          "x": 1513,
+          "y": 172
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 3339,
+          "y": 86
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 2729,
+          "y": 248
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+          "x": 899,
+          "y": 174
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 3931,
+          "y": 113
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/search",
+          "x": 4523,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/streams",
+          "x": 2114,
+          "y": 135
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/database|M:graylog2-server/src/main/java/org/graylog2/shared",
+      "positions": [
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/collectors",
+          "x": 266,
+          "y": 185
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
+          "x": 284,
+          "y": 330
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 3334,
+          "y": 146
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 2123,
+          "y": 134
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/indexer",
+          "x": 925,
+          "y": 169
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+          "x": 2733,
+          "y": 177
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 1522,
+          "y": 249
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
+          "x": 3935,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-server/src/main/java/org/graylog2/database|M:graylog2-server/src/main/java/org/graylog2/users",
+      "positions": [
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
+          "x": 885,
+          "y": 105
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
+          "x": 2092,
+          "y": 102
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
+          "x": 3303,
+          "y": 113
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+          "x": 271,
+          "y": 160
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+          "x": 2693,
+          "y": 228
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
+          "x": 3914,
+          "y": 55
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/streams",
+          "x": 1486,
+          "y": 193
+        },
+        {
+          "node_id": "M:graylog2-server/src/main/java/org/graylog2/users",
+          "x": 885,
+          "y": 284
         }
       ]
     },
@@ -3327,6 +3777,996 @@
           "node_id": "M:graylog2-web-interface/src/views",
           "x": 1581,
           "y": 127
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/packages/graylog-web-plugin|M:graylog2-web-interface/src/logic",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/packages/graylog-web-plugin",
+          "x": 3456,
+          "y": 202
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2466,
+          "y": 80
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 248
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 1547,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 53
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 2932,
+          "y": 202
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 1995,
+          "y": 285
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/packages/graylog-web-plugin|M:graylog2-web-interface/src/routing",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/packages/graylog-web-plugin",
+          "x": 3447,
+          "y": 101
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2457,
+          "y": 113
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 624,
+          "y": 197
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 1538,
+          "y": 152
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 338
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 1081,
+          "y": 302
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 2923,
+          "y": 268
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 1986,
+          "y": 265
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/packages/graylog-web-plugin|M:graylog2-web-interface/src/util",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/packages/graylog-web-plugin",
+          "x": 3017,
+          "y": 92
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2027,
+          "y": 110
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 656,
+          "y": 192
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 1108,
+          "y": 144
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 195
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/preflight",
+          "x": 642,
+          "y": 58
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 2493,
+          "y": 132
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 1556,
+          "y": 224
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/actions|M:graylog2-web-interface/src/logic",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/actions",
+          "x": 2945,
+          "y": 258
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1570,
+          "y": 193
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 183
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 145
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2488,
+          "y": 192
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 264
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 2932,
+          "y": 78
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 2040,
+          "y": 86
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/actions|M:graylog2-web-interface/src/routing",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/actions",
+          "x": 2963,
+          "y": 102
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1588,
+          "y": 97
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 1104,
+          "y": 180
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 2058,
+          "y": 180
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 3420,
+          "y": 99
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 633,
+          "y": 188
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 2506,
+          "y": 238
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/api|M:graylog2-web-interface/src/logic",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/api",
+          "x": 2479,
+          "y": 128
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1570,
+          "y": 93
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 173
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 247
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2918,
+          "y": 113
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 261
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 3362,
+          "y": 54
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 2040,
+          "y": 241
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/brand-customization|M:graylog2-web-interface/src/logic",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/brand-customization",
+          "x": 2999,
+          "y": 91
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1570,
+          "y": 160
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 168
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 255
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2040,
+          "y": 251
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 168
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 3506,
+          "y": 76
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 2488,
+          "y": 171
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/brand-customization|M:graylog2-web-interface/src/routing",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/brand-customization",
+          "x": 2625,
+          "y": 87
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1178,
+          "y": 149
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 707,
+          "y": 192
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/integrations",
+          "x": 208,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 239,
+          "y": 132
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 1657,
+          "y": 238
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 3132,
+          "y": 89
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 2114,
+          "y": 205
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/components|M:graylog2-web-interface/src/logic",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1991,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 624,
+          "y": 124
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2927,
+          "y": 180
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 98
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2470,
+          "y": 338
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/stores",
+          "x": 1077,
+          "y": 259
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1525,
+          "y": 293
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3375,
+          "y": 345
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/components|M:graylog2-web-interface/src/routing",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1991,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 624,
+          "y": 124
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2927,
+          "y": 180
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 98
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2470,
+          "y": 338
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/stores",
+          "x": 1077,
+          "y": 259
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1525,
+          "y": 293
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3375,
+          "y": 345
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/components|M:graylog2-web-interface/src/util",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1991,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 624,
+          "y": 124
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2927,
+          "y": 180
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 98
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2470,
+          "y": 338
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/stores",
+          "x": 1077,
+          "y": 259
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1525,
+          "y": 293
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3375,
+          "y": 345
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/contexts|M:graylog2-web-interface/src/routing",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2009,
+          "y": 149
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 150
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2945,
+          "y": 193
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 109
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2488,
+          "y": 317
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1543,
+          "y": 281
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3393,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/hooks|M:graylog2-web-interface/src/logic",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2009,
+          "y": 149
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 150
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2945,
+          "y": 193
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 109
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2488,
+          "y": 317
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1543,
+          "y": 281
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3393,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/hooks|M:graylog2-web-interface/src/routing",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2009,
+          "y": 149
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 150
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2945,
+          "y": 193
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 109
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2488,
+          "y": 317
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1543,
+          "y": 281
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3393,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/logic|M:graylog2-web-interface/src/stores",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2027,
+          "y": 97
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 121
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 285
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2936,
+          "y": 155
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 333
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/stores",
+          "x": 1552,
+          "y": 215
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 2493,
+          "y": 188
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3384,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/logic|M:graylog2-web-interface/src/types",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2466,
+          "y": 246
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 131
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 167
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 1547,
+          "y": 199
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 36
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/types",
+          "x": 2936,
+          "y": 315
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 2932,
+          "y": 61
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 1995,
+          "y": 108
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/logic|M:graylog2-web-interface/src/views",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2009,
+          "y": 149
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 150
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2945,
+          "y": 193
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 109
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2488,
+          "y": 317
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1543,
+          "y": 281
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3393,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/pages|M:graylog2-web-interface/src/routing",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1991,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 624,
+          "y": 124
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2927,
+          "y": 180
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 98
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2470,
+          "y": 338
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/stores",
+          "x": 1077,
+          "y": 259
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1525,
+          "y": 293
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3375,
+          "y": 345
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/routing|M:graylog2-web-interface/src/theme",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2036,
+          "y": 121
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 1552,
+          "y": 212
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 2954,
+          "y": 157
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2506,
+          "y": 311
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 65
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 633,
+          "y": 247
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/theme",
+          "x": 1090,
+          "y": 113
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3402,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/routing|M:graylog2-web-interface/src/views",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1991,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 624,
+          "y": 124
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2927,
+          "y": 180
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 98
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2470,
+          "y": 338
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/stores",
+          "x": 1077,
+          "y": 259
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1525,
+          "y": 293
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3375,
+          "y": 345
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/theme|M:graylog2-web-interface/src/util",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2475,
+          "y": 169
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1556,
+          "y": 217
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2004,
+          "y": 277
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 231
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/preflight",
+          "x": 642,
+          "y": 80
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/theme",
+          "x": 1108,
+          "y": 115
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 2941,
+          "y": 313
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 653,
+          "y": 231
+        }
+      ]
+    },
+    {
+      "finding_id": "graylog/foundation_on_features/M:graylog2-web-interface/src/util|M:graylog2-web-interface/src/views",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 1991,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 624,
+          "y": 124
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2927,
+          "y": 180
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 98
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2470,
+          "y": 338
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/stores",
+          "x": 1077,
+          "y": 259
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1525,
+          "y": 293
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3375,
+          "y": 345
         }
       ]
     },
@@ -8194,44 +9634,44 @@
       "finding_id": "graylog/shaky_foundation/F:graylog2-web-interface/src/theme/z-indices.ts",
       "positions": [
         {
-          "node_id": "M:graylog2-web-interface/docs/graylog-luma",
-          "x": 1135,
-          "y": 47
+          "node_id": "M:graylog2-web-interface/src/@types",
+          "x": 208,
+          "y": 51
         },
         {
-          "node_id": "M:graylog2-web-interface/src/@types",
-          "x": 181,
-          "y": 204
+          "node_id": "M:graylog2-web-interface/src/api",
+          "x": 1144,
+          "y": 102
         },
         {
           "node_id": "M:graylog2-web-interface/src/components",
-          "x": 1642,
-          "y": 164
+          "x": 683,
+          "y": 228
         },
         {
           "node_id": "M:graylog2-web-interface/src/contexts",
-          "x": 2126,
+          "x": 2063,
           "y": 254
         },
         {
           "node_id": "M:graylog2-web-interface/src/preflight",
-          "x": 1153,
-          "y": 127
+          "x": 194,
+          "y": 268
         },
         {
           "node_id": "M:graylog2-web-interface/src/routing",
-          "x": 642,
-          "y": 209
+          "x": 1592,
+          "y": 141
         },
         {
           "node_id": "M:graylog2-web-interface/src/theme",
-          "x": 2587,
-          "y": 243
+          "x": 2524,
+          "y": 291
         },
         {
           "node_id": "M:graylog2-web-interface/src/views",
-          "x": 1150,
-          "y": 207
+          "x": 212,
+          "y": 172
         }
       ]
     },

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f70306bf310c8b4c263b6fda24f715072a5aa13d",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Twig/Filter/EmailIdnTwigFilter.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Twig\\Filter;\n\nuse Shopware\\Core\\Checkout\\Customer\\Service\\EmailIdnConverter;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Twig\\Extension\\AbstractExtension;\nuse Twig\\TwigFilter;\n\n/**\n * @internal\n */\n#[Package('checkout')]\nclass EmailIdnTwigFilter extends AbstractExtension\n{\n    public function getFilters(): array\n    {\n        return [\n            new TwigFilter('decodeIdnEmail', EmailIdnConverter::decode(...)),\n            new TwigFilter('encodeIdnEmail', EmailIdnConverter::encode(...)),\n        ];\n    }\n}\n"
+}

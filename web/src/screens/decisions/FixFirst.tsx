@@ -1,18 +1,19 @@
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Badge } from "../../components/Badge";
-import { formatDate } from "../../components/Shell";
+import { formatDate, formatSponsorDate } from "../../components/Shell";
 import type { Decision, Finding, Simulation } from "../../contracts/generated";
 import { viewLink } from "../../data/view";
 import {
   ACTION_LABEL,
-  TREND_LABEL,
   TYPE_LABEL,
   VERDICT_LABEL,
   evidenceLocation,
   factLabel,
   num,
+  originMeasured,
   percent,
+  trendLabel,
 } from "./words";
 
 interface Props {
@@ -23,6 +24,8 @@ interface Props {
   repoId: string;
   /** The reader switched AI text off: show the computed summary everywhere. */
   aiOff: boolean;
+  /** The sponsor date from the bundle (ISO), or null when it has none. */
+  sponsor: string | null;
 }
 
 /** How many findings the list shows before "show all" (spec.md §11.1: the top 10). */
@@ -36,7 +39,15 @@ export function firstAt(finding: Finding): string | undefined {
   return e ? `${e.blob_sha}:${e.start_line}-${e.end_line}` : undefined;
 }
 
-export function FixFirst({ findings, decisions, selectedId, onSelect, repoId, aiOff }: Props) {
+export function FixFirst({
+  findings,
+  decisions,
+  selectedId,
+  onSelect,
+  repoId,
+  aiOff,
+  sponsor,
+}: Props) {
   const selectedRank = findings.findIndex((f) => f.id === selectedId);
   const [showAll, setShowAll] = useState(selectedRank >= TOP);
   const shown = showAll ? findings : findings.slice(0, TOP);
@@ -144,6 +155,7 @@ export function FixFirst({ findings, decisions, selectedId, onSelect, repoId, ai
                   decision={finding.decision_id ? statementOf.get(finding.decision_id) : undefined}
                   repoId={repoId}
                   aiOff={aiOff}
+                  sponsor={sponsor}
                 />
               )}
             </li>
@@ -164,8 +176,14 @@ export function FixFirst({ findings, decisions, selectedId, onSelect, repoId, ai
   );
 }
 
+/** True when the fix was simulated but the link it targets is still on the map. */
+export function linkRemains(simulation: Simulation | null | undefined): boolean {
+  return Boolean(simulation?.simulated) && simulation?.target_link_removed === false;
+}
+
 function simulationShort(simulation: Simulation | null): string {
   if (!simulation?.simulated) return "Not simulated";
+  if (linkRemains(simulation)) return "Simulated: the link remains";
   if (simulation.new_exceptions.length > 0) return "Simulated, adds exceptions";
   return "Checked by simulation";
 }
@@ -176,18 +194,22 @@ function FindingDetail({
   decision,
   repoId,
   aiOff,
+  sponsor,
 }: {
   id: string;
   finding: Finding;
   decision: string | undefined;
   repoId: string;
   aiOff: boolean;
+  sponsor: string | null;
 }) {
   const { judgement, simulation, origin, trend, priority } = finding;
   const ai = !aiOff && judgement?.status === "ai";
   // Without AI text, or without a judgement at all, the computed template sentence stands in.
   const claimFromModel = judgement && (ai || judgement.status === "template");
   const at = firstAt(finding);
+  const since = formatSponsorDate(sponsor);
+  const measured = originMeasured(origin);
   return (
     <section id={id} className="detail" aria-label="Selected finding">
       <div className="detail__col">
@@ -269,7 +291,7 @@ function FindingDetail({
             </p>
           )
         ) : (
-          <p className="muted">No fix proposed.</p>
+          <p className="muted">No improvement proposed.</p>
         )}
         <p className="detail__sim">
           <Badge origin="computed" />
@@ -311,17 +333,20 @@ function FindingDetail({
         <dl className="kv">
           <dt>Trend</dt>
           <dd>
-            {TREND_LABEL[trend.status]}, first seen {formatDate(trend.first_seen)}
+            {trendLabel(trend.status, since)}, first seen {formatDate(trend.first_seen)}
           </dd>
-          <dt>Arrived after March 2025</dt>
-          <dd>{percent(origin.lines_after_2025_03)} of lines</dd>
+          <dt>Arrived after {since}</dt>
+          <dd>{measured ? `${percent(origin.lines_after_2025_03)} of lines` : "Not measured"}</dd>
           <dt>AI marker</dt>
           <dd>
-            {origin.lines_ai_marked === 0
-              ? "no AI signal"
-              : `${percent(origin.lines_ai_marked)} of lines carry an explicit marker, a lower bound`}
+            {!measured
+              ? "Not measured"
+              : origin.lines_ai_marked === 0
+                ? "no AI signal"
+                : `${percent(origin.lines_ai_marked)} of lines carry an explicit marker, a lower bound`}
           </dd>
         </dl>
+        <p className="muted small">{origin.note}</p>
 
         <h3>Priority</h3>
         <ul className="chips">
@@ -367,9 +392,11 @@ function SimulationText({ simulation }: { simulation: Simulation | null }) {
       ? `loops ${num(simulation.loops_before)} to ${num(simulation.loops_after)}`
       : "loops not counted";
   const added = simulation.new_exceptions.length;
+  const remains = linkRemains(simulation);
   return (
     <>
-      Fix checked by simulation: {loops}, {num(simulation.links_removed)} link
+      {remains ? "Simulated: the link remains. " : "Fix checked by simulation: "}
+      {remains ? loops[0].toUpperCase() + loops.slice(1) : loops}, {num(simulation.links_removed)} link
       {simulation.links_removed === 1 ? "" : "s"} removed, {num(simulation.links_added)} added.{" "}
       {added === 0
         ? "No new exceptions."

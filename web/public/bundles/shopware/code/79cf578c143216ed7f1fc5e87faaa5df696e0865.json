@@ -1,0 +1,7 @@
+{
+  "blob_sha": "79cf578c143216ed7f1fc5e87faaa5df696e0865",
+  "language": "php",
+  "path": "src/Core/Framework/App/ShopId/Fingerprint/AppUrl.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\ShopId\\Fingerprint;\n\nuse Shopware\\Core\\DevOps\\Environment\\EnvironmentHelper;\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\App\\ShopId\\Fingerprint;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('framework')]\nreadonly class AppUrl implements Fingerprint\n{\n    final public const IDENTIFIER = 'app_url';\n\n    public function getIdentifier(): string\n    {\n        return self::IDENTIFIER;\n    }\n\n    /**\n     * Changing the APP_URL usually indicates with near certainty that the shop has been permanently moved or has been cloned to a new environment.\n     */\n    public function getScore(): int\n    {\n        return 100;\n    }\n\n    public function getStamp(): string\n    {\n        return (string) EnvironmentHelper::getVariable('APP_URL') ?: throw AppException::appUrlNotConfigured();\n    }\n}\n"
+}

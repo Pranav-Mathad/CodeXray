@@ -1,12 +1,320 @@
 {
   "checks": [
     {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 89,
+      "opportunities": 25683,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "80a9e8e69f0635e489b076c7dac62a7ef45c409f",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 91,
+      "opportunities": 27159,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "0e231ae7e7927b5452817d3eaa36bb103dc15a79",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 91,
+      "opportunities": 27877,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "58548177c34d56e2ccca755f613ded620a7fd319",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 91,
+      "opportunities": 28634,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "13b0f8366404421dc4bd9ea1e5e4a9acd1f722b4",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 91,
+      "opportunities": 29178,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6864f1d6c55e150f856aeb50f977b1e2ec8fb8b4",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 92,
+      "opportunities": 29603,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "db4b77c5823296e35f7764e4d6c3c0435b42857b",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 92,
+      "opportunities": 30025,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "eeb1381bbe1a5dddeafb80e6c73f08709ef926f1",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 94,
+      "opportunities": 30751,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "49a678e358679ffb39aae1c0ad19787886ef7f6c",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 94,
+      "opportunities": 31441,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "e55164247dbe6a82975d54d59672f7895b0cca45",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 97,
+      "opportunities": 33199,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "9e56ea19fe17f8d3ae766464ce8a402415d024d7",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 98,
+      "opportunities": 34536,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "3fb1491843bd6a1acc9b3b117442ac99a2b4274c",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 99,
+      "opportunities": 35881,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 99,
+      "opportunities": 36681,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "8527f7c7b6937514457404f73e0671c66f5509f6",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "graylog/datanode-packages-private",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 100,
+      "opportunities": 37401,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.995782,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 40,
+      "exceptions_per_kloc": 0.075089,
+      "modules_covered": 22,
+      "opportunities": 9484,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "80a9e8e69f0635e489b076c7dac62a7ef45c409f",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995791,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 43,
+      "exceptions_per_kloc": 0.077037,
+      "modules_covered": 22,
+      "opportunities": 10216,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "0e231ae7e7927b5452817d3eaa36bb103dc15a79",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995277,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 50,
+      "exceptions_per_kloc": 0.08773,
+      "modules_covered": 22,
+      "opportunities": 10587,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "58548177c34d56e2ccca755f613ded620a7fd319",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995338,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 51,
+      "exceptions_per_kloc": 0.087431,
+      "modules_covered": 22,
+      "opportunities": 10939,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "13b0f8366404421dc4bd9ea1e5e4a9acd1f722b4",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995316,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 53,
+      "exceptions_per_kloc": 0.0906,
+      "modules_covered": 22,
+      "opportunities": 11315,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6864f1d6c55e150f856aeb50f977b1e2ec8fb8b4",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995297,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 54,
+      "exceptions_per_kloc": 0.089551,
+      "modules_covered": 22,
+      "opportunities": 11481,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "db4b77c5823296e35f7764e4d6c3c0435b42857b",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995288,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 55,
+      "exceptions_per_kloc": 0.090186,
+      "modules_covered": 22,
+      "opportunities": 11672,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "eeb1381bbe1a5dddeafb80e6c73f08709ef926f1",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995001,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 60,
+      "exceptions_per_kloc": 0.096819,
+      "modules_covered": 23,
+      "opportunities": 12003,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "49a678e358679ffb39aae1c0ad19787886ef7f6c",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.995007,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 62,
+      "exceptions_per_kloc": 0.098347,
+      "modules_covered": 23,
+      "opportunities": 12417,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "e55164247dbe6a82975d54d59672f7895b0cca45",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.995506,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 58,
+      "exceptions_per_kloc": 0.087602,
+      "modules_covered": 23,
+      "opportunities": 12907,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "9e56ea19fe17f8d3ae766464ce8a402415d024d7",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.99562,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 58,
+      "exceptions_per_kloc": 0.084758,
+      "modules_covered": 24,
+      "opportunities": 13241,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "3fb1491843bd6a1acc9b3b117442ac99a2b4274c",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.995561,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 62,
+      "exceptions_per_kloc": 0.087343,
+      "modules_covered": 25,
+      "opportunities": 13966,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.995492,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 65,
+      "exceptions_per_kloc": 0.089038,
+      "modules_covered": 25,
+      "opportunities": 14420,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "8527f7c7b6937514457404f73e0671c66f5509f6",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999933,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.00134,
+      "modules_covered": 25,
+      "opportunities": 14832,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
+      "status": "holding"
+    },
+    {
       "conformance": 0.999732,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 7,
-      "exceptions_per_kloc": 0.013136,
-      "modules_covered": 91,
-      "opportunities": 26135,
+      "exceptions_per_kloc": 0.013141,
+      "modules_covered": 90,
+      "opportunities": 26130,
       "snapshot_date": "2024-01-01",
       "snapshot_sha": "80a9e8e69f0635e489b076c7dac62a7ef45c409f",
       "status": "holding"
@@ -15,9 +323,9 @@
       "conformance": 0.999856,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 4,
-      "exceptions_per_kloc": 0.007164,
-      "modules_covered": 93,
-      "opportunities": 27695,
+      "exceptions_per_kloc": 0.007166,
+      "modules_covered": 92,
+      "opportunities": 27690,
       "snapshot_date": "2024-04-01",
       "snapshot_sha": "0e231ae7e7927b5452817d3eaa36bb103dc15a79",
       "status": "spreading"
@@ -26,9 +334,9 @@
       "conformance": 0.999824,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 5,
-      "exceptions_per_kloc": 0.00877,
-      "modules_covered": 93,
-      "opportunities": 28425,
+      "exceptions_per_kloc": 0.008773,
+      "modules_covered": 92,
+      "opportunities": 28419,
       "snapshot_date": "2024-07-01",
       "snapshot_sha": "58548177c34d56e2ccca755f613ded620a7fd319",
       "status": "holding"
@@ -37,9 +345,9 @@
       "conformance": 0.999829,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 5,
-      "exceptions_per_kloc": 0.008569,
-      "modules_covered": 93,
-      "opportunities": 29234,
+      "exceptions_per_kloc": 0.008572,
+      "modules_covered": 92,
+      "opportunities": 29228,
       "snapshot_date": "2024-10-01",
       "snapshot_sha": "13b0f8366404421dc4bd9ea1e5e4a9acd1f722b4",
       "status": "holding"
@@ -49,8 +357,8 @@
       "decision_id": "graylog/production-not-tests",
       "exceptions": 1,
       "exceptions_per_kloc": 0.001709,
-      "modules_covered": 93,
-      "opportunities": 29806,
+      "modules_covered": 92,
+      "opportunities": 29800,
       "snapshot_date": "2025-01-01",
       "snapshot_sha": "6864f1d6c55e150f856aeb50f977b1e2ec8fb8b4",
       "status": "holding"
@@ -60,8 +368,8 @@
       "decision_id": "graylog/production-not-tests",
       "exceptions": 1,
       "exceptions_per_kloc": 0.001658,
-      "modules_covered": 94,
-      "opportunities": 30241,
+      "modules_covered": 93,
+      "opportunities": 30235,
       "snapshot_date": "2025-03-01",
       "snapshot_sha": "db4b77c5823296e35f7764e4d6c3c0435b42857b",
       "status": "spreading"
@@ -70,9 +378,9 @@
       "conformance": 0.999935,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 2,
-      "exceptions_per_kloc": 0.003278,
-      "modules_covered": 94,
-      "opportunities": 30684,
+      "exceptions_per_kloc": 0.00328,
+      "modules_covered": 93,
+      "opportunities": 30678,
       "snapshot_date": "2025-04-01",
       "snapshot_sha": "eeb1381bbe1a5dddeafb80e6c73f08709ef926f1",
       "status": "holding"
@@ -81,9 +389,9 @@
       "conformance": 0.999936,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 2,
-      "exceptions_per_kloc": 0.003226,
-      "modules_covered": 96,
-      "opportunities": 31469,
+      "exceptions_per_kloc": 0.003227,
+      "modules_covered": 95,
+      "opportunities": 31463,
       "snapshot_date": "2025-07-01",
       "snapshot_sha": "49a678e358679ffb39aae1c0ad19787886ef7f6c",
       "status": "spreading"
@@ -92,9 +400,9 @@
       "conformance": 0.999907,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 3,
-      "exceptions_per_kloc": 0.004757,
-      "modules_covered": 96,
-      "opportunities": 32169,
+      "exceptions_per_kloc": 0.004759,
+      "modules_covered": 95,
+      "opportunities": 32163,
       "snapshot_date": "2025-10-01",
       "snapshot_sha": "e55164247dbe6a82975d54d59672f7895b0cca45",
       "status": "holding"
@@ -103,9 +411,9 @@
       "conformance": 0.999912,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 3,
-      "exceptions_per_kloc": 0.00453,
-      "modules_covered": 99,
-      "opportunities": 33938,
+      "exceptions_per_kloc": 0.004531,
+      "modules_covered": 98,
+      "opportunities": 33932,
       "snapshot_date": "2026-01-01",
       "snapshot_sha": "9e56ea19fe17f8d3ae766464ce8a402415d024d7",
       "status": "spreading"
@@ -114,9 +422,9 @@
       "conformance": 0.999915,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 3,
-      "exceptions_per_kloc": 0.004383,
-      "modules_covered": 100,
-      "opportunities": 35282,
+      "exceptions_per_kloc": 0.004384,
+      "modules_covered": 99,
+      "opportunities": 35276,
       "snapshot_date": "2026-04-01",
       "snapshot_sha": "3fb1491843bd6a1acc9b3b117442ac99a2b4274c",
       "status": "spreading"
@@ -125,9 +433,9 @@
       "conformance": 0.999918,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 3,
-      "exceptions_per_kloc": 0.004216,
-      "modules_covered": 102,
-      "opportunities": 36666,
+      "exceptions_per_kloc": 0.004226,
+      "modules_covered": 100,
+      "opportunities": 36641,
       "snapshot_date": "2026-07-01",
       "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389",
       "status": "spreading"
@@ -136,9 +444,9 @@
       "conformance": 0.99992,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 3,
-      "exceptions_per_kloc": 0.004099,
-      "modules_covered": 102,
-      "opportunities": 37498,
+      "exceptions_per_kloc": 0.004109,
+      "modules_covered": 100,
+      "opportunities": 37471,
       "snapshot_date": "2026-10-01",
       "snapshot_sha": "8527f7c7b6937514457404f73e0671c66f5509f6",
       "status": "holding"
@@ -147,15 +455,84 @@
       "conformance": 0.999869,
       "decision_id": "graylog/production-not-tests",
       "exceptions": 5,
-      "exceptions_per_kloc": 0.006682,
-      "modules_covered": 103,
-      "opportunities": 38265,
+      "exceptions_per_kloc": 0.006701,
+      "modules_covered": 101,
+      "opportunities": 38219,
       "snapshot_date": "2026-11-27",
       "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
       "status": "spreading"
     }
   ],
   "decisions": [
+    {
+      "args": {
+        "from": "!M:data-node",
+        "to": "path:*/org/graylog/datanode/*"
+      },
+      "exceptions_allowed": [],
+      "id": "graylog/datanode-packages-private",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 102
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1243,
+          1252
+        ],
+        "path": "pom.xml"
+      },
+      "statement": "Data Node packages (org.graylog.datanode) must not be used outside the data-node module."
+    },
+    {
+      "args": {
+        "from": "path:graylog2-web-interface/*",
+        "to": "path:graylog2-web-interface/src/util/PermissionsMixin*"
+      },
+      "exceptions_allowed": [
+        {
+          "from": "graylog2-web-interface/src/components/users/StartpageFormGroup.tsx",
+          "source": {
+            "lines": [
+              35,
+              35
+            ],
+            "path": "graylog2-web-interface/src/components/users/StartpageFormGroup.tsx"
+          },
+          "to": "graylog2-web-interface/src/util/PermissionsMixin.ts"
+        },
+        {
+          "from": "graylog2-web-interface/src/hooks/usePermissions.ts",
+          "source": {
+            "lines": [
+              21,
+              21
+            ],
+            "path": "graylog2-web-interface/src/hooks/usePermissions.ts"
+          },
+          "to": "graylog2-web-interface/src/util/PermissionsMixin.ts"
+        }
+      ],
+      "id": "graylog/no-permissions-mixin-import",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 27
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          225,
+          228
+        ],
+        "path": "graylog2-web-interface/packages/eslint-config-graylog/index.js"
+      },
+      "statement": "Web interface code must not import `util/PermissionsMixin`; use the `usePermissions` hook from `hooks/usePermissions` instead."
+    },
     {
       "args": {
         "from": "kind:production",

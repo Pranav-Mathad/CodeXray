@@ -10,8 +10,10 @@ Readings of the spec's wording that are choices, open to change:
   earlier, or with the first point when the series is shorter. A fall is measured in
   percentage points and rounded to 9 places, so 0.95 to 0.94 is exactly 1 point.
 - "The pre-2025 range" is the highest exceptions per 1,000 lines among points dated
-  before `slipping_range_before` (default 2025-01-01). With no such point, that half of
-  the slipping rule is skipped.
+  before `slipping_range_before` (default 2025-01-01). "Rose beyond" it means by more
+  than `slipping_rise_margin_per_kloc` exceptions per 1,000 lines (default 0), so a
+  handful of new exceptions on a near-zero range is not a slip. With no such point, that
+  half of the slipping rule is skipped.
 - "Growing coverage" means more modules covered than at the previous point.
 - Hotspot windows are whole calendar months counted back from the end date: recent is
   (end - recent_months, end], prior is (end - recent_months - prior_months, end -
@@ -69,7 +71,8 @@ def decision_status(series: Sequence[CheckPoint], thresholds: Mapping[str, float
         return "slipping"
     before = str(thresholds.get("slipping_range_before", SLIPPING_RANGE_BEFORE))
     baseline = [p.exceptions_per_kloc for p in series if p.snapshot_date < before]
-    if baseline and now.exceptions_per_kloc > max(baseline):
+    margin = float(thresholds.get("slipping_rise_margin_per_kloc", 0.0))
+    if baseline and round(now.exceptions_per_kloc - max(baseline), 9) > margin:
         return "slipping"
 
     if len(series) >= 2 and now.modules_covered > series[-2].modules_covered:

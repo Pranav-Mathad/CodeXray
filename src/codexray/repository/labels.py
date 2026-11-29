@@ -21,7 +21,6 @@ from typing import Any
 from codexray.core import settings
 
 DEFAULT_CLASS = "production"
-NOREPLY = re.compile(r"^\d+\+([^@]+@users\.noreply\.github\.com)$")
 
 
 @dataclass(frozen=True)
@@ -48,17 +47,21 @@ def load_rules(override_dir: Path | None = None) -> dict[str, Any]:
     return settings.load(override_dir)["labels"]
 
 
-def author_key(name: str, email: str) -> str:
+def author_key(name: str, email: str, noreply_patterns: Sequence[str]) -> str:
     """One key per person: lower-cased email, numbered noreply addresses collapsed.
 
     `.mailmap` is applied by Git before this is called. Without an email, the lower-cased
-    name is the key.
+    name is the key. The first of `noreply_patterns` that matches from the start of the
+    email gives the key as its first group (`identity.noreply_patterns`).
     """
     key = email.strip().lower()
     if not key:
         return name.strip().lower()
-    match = NOREPLY.match(key)
-    return match.group(1) if match else key
+    for pattern in noreply_patterns:
+        match = _regex(pattern).match(key)
+        if match:
+            return match.group(1)
+    return key
 
 
 def is_bot(name: str, email: str, patterns: Sequence[str]) -> bool:
@@ -75,12 +78,17 @@ def is_noise(files_changed: int, lines_changed: int, limits: Mapping[str, int]) 
 
 
 def restructuring_label(subject: str, noise: bool, patterns: Sequence[str]) -> str | None:
-    """The first pattern found in the subject of a noise commit, else None."""
+    """For a noise commit, the text in its subject that the first matching pattern found,
+    lower-cased (the pattern `\\bmove` in "Move the client" gives "move"); else None.
+
+    The label is shown to readers, so it is the matched word and never the pattern itself.
+    """
     if not noise:
         return None
     for pattern in patterns:
-        if re.search(pattern, subject, re.IGNORECASE):
-            return pattern
+        match = _regex(pattern).search(subject)
+        if match and match.group(0):
+            return match.group(0).lower()
     return None
 
 

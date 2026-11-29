@@ -3,6 +3,7 @@
 import { type HierarchyRectangularNode, hierarchy, treemap } from "d3-hierarchy";
 import { interpolateCividis } from "d3-scale-chromatic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { formatSponsorDate } from "../../components/Shell";
 import type { NodeStats } from "../../contracts/generated";
 import type { TreeNode } from "./tree";
 
@@ -11,6 +12,8 @@ interface Props {
   stats: Map<string, NodeStats>;
   selected?: string;
   onModule: (moduleId: string) => void;
+  /** The sponsor date from the bundle (ISO), or null when it has none. */
+  sponsor: string | null;
 }
 
 const HEIGHT = 520;
@@ -18,7 +21,7 @@ const HEADER = 20;
 
 const shareColour = (share: number) => interpolateCividis(Math.max(0, Math.min(1, share)));
 
-export function Treemap({ tree, stats, selected, onModule }: Props) {
+export function Treemap({ tree, stats, selected, onModule, sponsor }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [width, setWidth] = useState(800);
@@ -132,7 +135,8 @@ export function Treemap({ tree, stats, selected, onModule }: Props) {
           <span className="mono">{hovered.data.label}</span>
           <span>
             {(hovered.value ?? 0).toLocaleString("en-US")} lines
-            {share !== undefined && ` · ${Math.round(share * 100)}% changed after 1 Mar 2025`}
+            {share !== undefined &&
+              ` · ${Math.round(share * 100)}% changed after ${formatSponsorDate(sponsor)}`}
           </span>
         </div>
       )}
@@ -140,7 +144,7 @@ export function Treemap({ tree, stats, selected, onModule }: Props) {
   );
 }
 
-export function TreemapLegend() {
+export function TreemapLegend({ sponsor }: { sponsor: string | null }) {
   return (
     <div className="treemap-legend">
       <span>Area: lines of code.</span>
@@ -150,8 +154,8 @@ export function TreemapLegend() {
         100%
       </span>
       <span>
-        Colour: the share of lines whose last change came after 1 March 2025 (2025-03-01). The last
-        change to a line is not always who first wrote it.
+        Colour: the share of lines whose last change came after {formatSponsorDate(sponsor)}
+        {sponsor && ` (${sponsor})`}. The last change to a line is not always who first wrote it.
       </span>
     </div>
   );

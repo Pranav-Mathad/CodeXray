@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1e595ba9d477a5ae788dfcd718402b5b4ac97dc9",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Twig/Extension/MediaExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Twig\\Extension;\n\nuse Shopware\\Core\\Content\\Media\\MediaCollection;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityRepository;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\BecomesInternal;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Twig\\Extension\\AbstractExtension;\nuse Twig\\TwigFunction;\n\n#[Package('framework')]\n#[BecomesInternal(version: 'v6.8.0')]\nclass MediaExtension extends AbstractExtension\n{\n    /**\n     * @internal\n     *\n     * @param EntityRepository<MediaCollection> $mediaRepository\n     */\n    public function __construct(private readonly EntityRepository $mediaRepository)\n    {\n    }\n\n    public function getFunctions(): array\n    {\n        return [\n            new TwigFunction('searchMedia', $this->searchMedia(...)),\n        ];\n    }\n\n    /**\n     * @param array<string> $ids\n     */\n    public function searchMedia(array $ids, Context $context): MediaCollection\n    {\n        if ($ids === []) {\n            return new MediaCollection();\n        }\n\n        $criteria = new Criteria($ids);\n\n        return $this->mediaRepository->search($criteria, $context)->getEntities();\n    }\n}\n"
+}

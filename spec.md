@@ -483,7 +483,7 @@ For `move_symbol`, and for fixes that remove a specific link, the tool applies t
  "links_removed": 1, "links_added": 0, "new_exceptions": []}
 ```
 
-The report shows "fix checked by simulation" with these numbers. Other fix types are shown as "not simulated". A fix whose simulation creates new exceptions is shown with that warning.
+The report shows "fix checked by simulation" with these numbers. A simulated fix that does not remove the link it targets is shown as "simulated: the link remains", not as "fix checked by simulation". Other fix types are shown as "not simulated". A fix whose simulation creates new exceptions is shown with that warning.
 
 `split_by_responsibility` is shown as "not simulated".
 
@@ -634,7 +634,7 @@ For each decision and each snapshot:
 | Order | Status | Rule |
 |---|---|---|
 | 1 | Broken | Conformance below 90% |
-| 2 | Slipping | Conformance fell by more than 1 point over the last two snapshots, or exceptions per 1,000 lines rose beyond the pre-2025 range |
+| 2 | Slipping | Conformance fell by more than 1 point over the last two snapshots, or exceptions per 1,000 lines rose beyond the pre-2025 range by more than a margin (0.01, one exception per 100,000 lines) |
 | 3 | Spreading | The number of modules the rule covers is growing |
 | 4 | Holding | Conformance at least 98% |
 | 5 | Mostly holding | Everything else (90% to 98%, stable) |
@@ -647,7 +647,7 @@ For each decision and each snapshot:
 |---|---|---|
 | Broken rule | Any exception to a decision, grouped per source module, target module and target folder | Each offending line, plus the rule's own source lines |
 | Cheap loop to cut | Two modules use each other; the weak direction has at most 3 links and the strong direction is at least 10 times larger | The 1 to 3 offending lines and the declaration they import |
-| Foundation depending on features | A module with instability at most 0.10 that at least half of all modules use, itself using a feature module | The offending lines, grouped by sub-folder |
+| Foundation depending on features | A module with instability at most 0.10 that at least half of the other modules in its area (and the areas inside it) use, itself using a feature module | The offending lines, grouped by sub-folder |
 
 Instability is outgoing links divided by all links of a module.
 
@@ -732,7 +732,7 @@ A static web page. It loads one prepared bundle per repo and needs no server dur
 | 2 | **Structure grid** (default map) | Modules down the side and across the top, ordered so normal dependencies fall on one side. Cells against the grain stand out. Clicking a cell lists the links behind it |
 | 3 | **Close-up** | Boxes and arrows for only the modules in one finding |
 | 4 | **Code pane** | The file with the evidence lines highlighted, fact chips, and links to the host and to the editor |
-| 5 | **Before and after** | A switch on the same layout; each change labelled planned or unplanned |
+| 5 | **Before and after** | A switch on the same layout; each change labelled planned or no stated intent |
 | 6 | **Size map** and **table** | Where the code mass is, where post-March-2025 code landed, and sortable numbers |
 
 Why a grid and not boxes and arrows for the whole project: at module level Artemis has 35 boxes and 421 arrows, Graylog 75 and 823. Research finds a grid easier to read than a node-and-arrow diagram above about 20 nodes, except for following a path, which the close-up covers.

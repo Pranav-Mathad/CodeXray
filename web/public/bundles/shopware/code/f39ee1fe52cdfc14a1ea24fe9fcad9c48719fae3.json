@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f39ee1fe52cdfc14a1ea24fe9fcad9c48719fae3",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Cache/Http/Extension/CacheHashRequiredExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Cache\\Http\\Extension;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @extends Extension<bool>\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nfinal class CacheHashRequiredExtension extends Extension\n{\n    public const NAME = 'cache-hash.required';\n\n    /**\n     * @internal Shopware owns the __constructor, but the properties are public API\n     */\n    public function __construct(\n        /**\n         * @public\n         *\n         * @description The HTTP request object\n         */\n        public readonly Request $request,\n\n        /**\n         * @public\n         *\n         * @description The sales channel context\n         */\n        public readonly SalesChannelContext $salesChannelContext,\n\n        /**\n         * @public\n         *\n         * @description The current cart\n         */\n        public readonly Cart $cart,\n    ) {\n    }\n}\n"
+}

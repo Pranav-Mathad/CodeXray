@@ -10,7 +10,8 @@ whose answers all fail their checks keeps its template judgement.
 Reads:   candidate_findings and decisions.yaml (through the report's own ranking), nodes,
          edges, links, definitions, commits, file_changes; code by blob_sha from the clone
          in repos/<repo_id>.
-Writes:  judgements/findings/*.json (one Judgement per judged finding),
+Writes:  judgements/findings/*.json (one Judgement per judged finding, the folder replaced
+         on every run),
          judgements/simulations.json, judgements/descriptions.json, judgements/cache/
          (one gateway answer file per cache key), judgements/calls.json (this run's calls,
          cache hits included),
@@ -57,7 +58,7 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
     from codexray.judge.packet import Sources, build_packet
     from codexray.judge.simulation import simulate_batch
     from codexray.model.rollup import file_links, load_tree, roll_up
-    from codexray.report import assemble
+    from codexray.report import assemble, line_shares
     from codexray.repository import CLONES_DIR
 
     judge = settings["judge"]
@@ -82,7 +83,8 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
         if end is None:
             raise CodeXrayError(f"the run has no END snapshot for {repo}")
         tree = load_tree(con, repo, end.sha)
-        findings, _ = assemble.assemble(con, manifest, settings, by_id, tree, end, {})
+        origin = line_shares.load(con, manifest, end.sha, settings)
+        findings, _ = assemble.assemble(con, manifest, settings, by_id, tree, end, {}, origin)
         files = file_links(con, repo, end.sha)
         modules = roll_up(tree, files, "module")
 
@@ -165,7 +167,10 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
     finally:
         con.close()
 
+    # The folder is replaced, so a judgement from an earlier run whose finding is no longer
+    # judged is not shown beside a simulation made for another fix.
     folder = run.judgements / "findings"
+    shutil.rmtree(folder, ignore_errors=True)
     for finding_id, judgement in sorted(judgements.items()):
         name = hashlib.sha256(finding_id.encode("utf-8")).hexdigest()[:24]
         write_json(folder / f"{name}.json", contracts.to_plain(judgement))
@@ -181,11 +186,15 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
     fresh = sum(
         1 for c in calls if not c["served_from_cache"] and (c["input_tokens"] or c["output_tokens"])
     )
+    tokens_in = sum(c["input_tokens"] for c in calls)
+    tokens_out = sum(c["output_tokens"] for c in calls)
+    cost = sum(c["cost_usd"] for c in calls)
     print(
         f"judge: {len(chosen)} findings judged ({passed} with a checked AI answer, "
         f"{len(chosen) - passed} kept the template), {len(descriptions)} module descriptions, "
         f"{len(moves)} cheap-loop fixes in the batch; {len(calls)} calls this run, "
-        f"{fresh} answered by the gateway"
+        f"{fresh} answered by the gateway ({tokens_in} input and {tokens_out} output "
+        f"tokens, ${cost:.2f})"
     )
 
 

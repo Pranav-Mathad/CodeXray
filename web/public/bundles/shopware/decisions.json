@@ -1,6 +1,930 @@
 {
   "checks": [
     {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 257,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 257,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 256,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 261,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 261,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 255,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 222,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 222,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 264,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 284,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 290,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 296,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 330,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/administration-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 346,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.981132,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 5,
+      "exceptions_per_kloc": 0.00756,
+      "modules_covered": 4,
+      "opportunities": 265,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.981343,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 5,
+      "exceptions_per_kloc": 0.007987,
+      "modules_covered": 4,
+      "opportunities": 268,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.978022,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 6,
+      "exceptions_per_kloc": 0.009269,
+      "modules_covered": 5,
+      "opportunities": 273,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.974638,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 7,
+      "exceptions_per_kloc": 0.010495,
+      "modules_covered": 5,
+      "opportunities": 276,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.967742,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 9,
+      "exceptions_per_kloc": 0.013081,
+      "modules_covered": 6,
+      "opportunities": 279,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.938628,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 17,
+      "exceptions_per_kloc": 0.025485,
+      "modules_covered": 6,
+      "opportunities": 277,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.938628,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 17,
+      "exceptions_per_kloc": 0.025361,
+      "modules_covered": 6,
+      "opportunities": 277,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.940141,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 17,
+      "exceptions_per_kloc": 0.025084,
+      "modules_covered": 6,
+      "opportunities": 284,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.931271,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 20,
+      "exceptions_per_kloc": 0.028542,
+      "modules_covered": 9,
+      "opportunities": 291,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.935691,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 20,
+      "exceptions_per_kloc": 0.028064,
+      "modules_covered": 9,
+      "opportunities": 311,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.939024,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 20,
+      "exceptions_per_kloc": 0.026996,
+      "modules_covered": 9,
+      "opportunities": 328,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.940299,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 20,
+      "exceptions_per_kloc": 0.024949,
+      "modules_covered": 9,
+      "opportunities": 335,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.929504,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 27,
+      "exceptions_per_kloc": 0.02974,
+      "modules_covered": 10,
+      "opportunities": 383,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.929648,
+      "decision_id": "shopware/core-never-imports-app-module",
+      "exceptions": 28,
+      "exceptions_per_kloc": 0.028833,
+      "modules_covered": 10,
+      "opportunities": 398,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "slipping"
+    },
+    {
+      "conformance": 0.999577,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 11,
+      "exceptions_per_kloc": 0.016631,
+      "modules_covered": 18,
+      "opportunities": 26007,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999581,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 11,
+      "exceptions_per_kloc": 0.017572,
+      "modules_covered": 18,
+      "opportunities": 26272,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999592,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 11,
+      "exceptions_per_kloc": 0.016994,
+      "modules_covered": 18,
+      "opportunities": 26970,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999569,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 12,
+      "exceptions_per_kloc": 0.017991,
+      "modules_covered": 19,
+      "opportunities": 27831,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999505,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 14,
+      "exceptions_per_kloc": 0.020349,
+      "modules_covered": 20,
+      "opportunities": 28293,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999532,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 13,
+      "exceptions_per_kloc": 0.019489,
+      "modules_covered": 19,
+      "opportunities": 27793,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.9995,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 14,
+      "exceptions_per_kloc": 0.020885,
+      "modules_covered": 19,
+      "opportunities": 27978,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999543,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 13,
+      "exceptions_per_kloc": 0.019182,
+      "modules_covered": 18,
+      "opportunities": 28468,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999497,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 15,
+      "exceptions_per_kloc": 0.021406,
+      "modules_covered": 18,
+      "opportunities": 29832,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999603,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 12,
+      "exceptions_per_kloc": 0.016838,
+      "modules_covered": 19,
+      "opportunities": 30210,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999617,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 12,
+      "exceptions_per_kloc": 0.016197,
+      "modules_covered": 19,
+      "opportunities": 31323,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999644,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 12,
+      "exceptions_per_kloc": 0.014969,
+      "modules_covered": 18,
+      "opportunities": 33748,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999743,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 10,
+      "exceptions_per_kloc": 0.011015,
+      "modules_covered": 18,
+      "opportunities": 38972,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999755,
+      "decision_id": "shopware/core-not-depend-on-bundles",
+      "exceptions": 10,
+      "exceptions_per_kloc": 0.010298,
+      "modules_covered": 18,
+      "opportunities": 40764,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 589,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 602,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 632,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 641,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 649,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 663,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 664,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 668,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.99865,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001427,
+      "modules_covered": 8,
+      "opportunities": 741,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 7,
+      "opportunities": 742,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 842,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 9,
+      "opportunities": 906,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 1009,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/elasticsearch-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 8,
+      "opportunities": 1023,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 80,
+      "opportunities": 2551,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 79,
+      "opportunities": 1575,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 80,
+      "opportunities": 1633,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 81,
+      "opportunities": 1666,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 81,
+      "opportunities": 1682,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 83,
+      "opportunities": 1692,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 83,
+      "opportunities": 1693,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 83,
+      "opportunities": 1974,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 86,
+      "opportunities": 1996,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 86,
+      "opportunities": 2051,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 86,
+      "opportunities": 2120,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 88,
+      "opportunities": 2168,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 90,
+      "opportunities": 2394,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-imports-from-meta-or-test",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 91,
+      "opportunities": 2555,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.92944,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 29,
+      "exceptions_per_kloc": 0.043846,
+      "modules_covered": 1,
+      "opportunities": 411,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.968884,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 29,
+      "exceptions_per_kloc": 0.046325,
+      "modules_covered": 1,
+      "opportunities": 932,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.967983,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 30,
+      "exceptions_per_kloc": 0.046347,
+      "modules_covered": 1,
+      "opportunities": 937,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.968153,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 30,
+      "exceptions_per_kloc": 0.044977,
+      "modules_covered": 1,
+      "opportunities": 942,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.968254,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 30,
+      "exceptions_per_kloc": 0.043604,
+      "modules_covered": 1,
+      "opportunities": 945,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 1,
+      "opportunities": 854,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 1,
+      "opportunities": 852,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 1,
+      "opportunities": 308,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 1,
+      "opportunities": 310,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 1,
+      "opportunities": 310,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 2,
+      "opportunities": 340,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 2,
+      "opportunities": 350,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 2,
+      "opportunities": 361,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/no-storefront-iterator-helper",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 2,
+      "opportunities": 402,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "holding"
+    },
+    {
       "conformance": 0.999412,
       "decision_id": "shopware/production-not-tests",
       "exceptions": 19,
@@ -153,9 +1077,1219 @@
       "snapshot_date": "2026-11-27",
       "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
       "status": "slipping"
+    },
+    {
+      "conformance": 0.995,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.003024,
+      "modules_covered": 12,
+      "opportunities": 400,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995074,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.003195,
+      "modules_covered": 12,
+      "opportunities": 406,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995086,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.00309,
+      "modules_covered": 12,
+      "opportunities": 407,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995157,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.002998,
+      "modules_covered": 12,
+      "opportunities": 413,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995261,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.002907,
+      "modules_covered": 12,
+      "opportunities": 422,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995025,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.002998,
+      "modules_covered": 12,
+      "opportunities": 402,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995157,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.002984,
+      "modules_covered": 12,
+      "opportunities": 413,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.995402,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.002951,
+      "modules_covered": 12,
+      "opportunities": 435,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.997951,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001427,
+      "modules_covered": 12,
+      "opportunities": 488,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.997976,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001403,
+      "modules_covered": 13,
+      "opportunities": 494,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.998047,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.00135,
+      "modules_covered": 15,
+      "opportunities": 512,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.998051,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001247,
+      "modules_covered": 15,
+      "opportunities": 513,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.998084,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001101,
+      "modules_covered": 14,
+      "opportunities": 522,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.998152,
+      "decision_id": "shopware/storefront-controllers-no-repositories",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.00103,
+      "modules_covered": 15,
+      "opportunities": 541,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.999179,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.003024,
+      "modules_covered": 18,
+      "opportunities": 2437,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "a10dd2fb3345f2d49c326b83152f41415a705bad",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999198,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.003195,
+      "modules_covered": 18,
+      "opportunities": 2493,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "1e627c3478d679c08e6d0f6e03b88173604633dd",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999198,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.00309,
+      "modules_covered": 18,
+      "opportunities": 2494,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "03cfe8cca937e6e45c9c3e15821d1449dfd01d82",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999214,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.002998,
+      "modules_covered": 18,
+      "opportunities": 2546,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "e30550b8853f5a8e8d4b880cd653f39ab6497ac7",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999222,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.002907,
+      "modules_covered": 18,
+      "opportunities": 2572,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "6dc0f71b09bf09c756b2777396a8e75c387b1f71",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999175,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 2,
+      "exceptions_per_kloc": 0.002998,
+      "modules_covered": 18,
+      "opportunities": 2424,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "0058d8d5830db46657115289e4d1f006fabcf62e",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 17,
+      "opportunities": 2445,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "45c5dda3c95d279f03e87798ebd26f87792541f0",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 18,
+      "opportunities": 2609,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "3a9820b25441407049841bf2bd8f9cc4d8738068",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 18,
+      "opportunities": 2675,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0b8d8ff6afd2a94efa2e40d3618d96f9c9797572",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 20,
+      "opportunities": 2751,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "2800b80b6b4bc8e534b78f786dade880a1c3886f",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 21,
+      "opportunities": 2843,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "6b36f40ed8fce780850eb635fe1e599037bcba15",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 22,
+      "opportunities": 2949,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "8e2482696032f9fa4bd8298a9b21bfb6108ef6f6",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 21,
+      "opportunities": 3411,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "293a0855364b0d97437ea160ed00adfa7a86fa88",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "shopware/storefront-not-depend-on-bundles",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 21,
+      "opportunities": 3634,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+      "status": "holding"
     }
   ],
   "decisions": [
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/admin-modules-independent",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          11,
+          11
+        ],
+        "path": "coding-guidelines/administration/architecture.md"
+      },
+      "statement": "Administration module code stays independent and does not import directly from another module; it communicates through registered services, repositories, routes, stores, or shared app/core code."
+    },
+    {
+      "args": {
+        "from": "path:src/Administration/*.php",
+        "to": [
+          "path:src/Elasticsearch/*.php",
+          "path:src/Storefront/*.php"
+        ]
+      },
+      "exceptions_allowed": [],
+      "id": "shopware/administration-not-depend-on-bundles",
+      "proposed_by": "hand",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 8
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          25,
+          35
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php"
+      },
+      "statement": "Classes in the Shopware\\Administration namespace must not depend on classes in the Shopware\\Elasticsearch or Shopware\\Storefront namespaces."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/app-feature-storage-entry-point",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          155
+        ],
+        "path": "adr/2026-07-13-app-feature-storage.md"
+      },
+      "statement": "Consumers read manifest-declared app features only through AppFeatureStorage, while feature owners implement the AppFeatureConfig and AppFeatureDefinition contracts in Shopware\\Core\\Framework\\App\\Feature."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/base-context-factory-internal",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          120
+        ],
+        "path": "adr/2022-03-25-base-context-factory.md"
+      },
+      "statement": "The BaseSalesChannelContextFactory and BaseSalesChannelContext are marked @internal and are not intended for use by extensions."
+    },
+    {
+      "args": {
+        "from": "M:src/Administration/Resources/app/administration/src/core",
+        "to": [
+          "path:src/Administration/Resources/app/administration/src/app/*",
+          "path:src/Administration/Resources/app/administration/src/module/*"
+        ]
+      },
+      "exceptions_allowed": [],
+      "id": "shopware/core-never-imports-app-module",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 10
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "written",
+        "lines": [
+          7,
+          11
+        ],
+        "path": "src/Administration/Resources/app/administration/src/core/AGENTS.md"
+      },
+      "statement": "Administration core code must never depend on app or module code; dependencies flow Modules → App → Core only."
+    },
+    {
+      "args": {
+        "from": "path:src/Core/*.php",
+        "to": [
+          "path:src/Administration/*.php",
+          "path:src/Elasticsearch/*.php",
+          "path:src/Storefront/*.php"
+        ]
+      },
+      "exceptions_allowed": [
+        {
+          "from": "src/Core/Content/Cookie/Service/CookieProvider.php",
+          "source": {
+            "lines": [
+              47,
+              47
+            ],
+            "path": "src/Core/Content/Cookie/Service/CookieProvider.php"
+          },
+          "to": "src/Storefront/Framework/Cookie/CookieProviderInterface.php"
+        },
+        {
+          "from": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Internal/InternalClassRule.php",
+          "source": {
+            "lines": [
+              211,
+              211
+            ],
+            "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Internal/InternalClassRule.php"
+          },
+          "to": "src/Storefront/Controller/StorefrontController.php"
+        },
+        {
+          "from": "src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+          "source": {
+            "lines": [
+              1028,
+              1035
+            ],
+            "path": "src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php"
+          },
+          "to": "src/Elasticsearch/Product/ElasticsearchProductException.php"
+        },
+        {
+          "from": "src/Core/Framework/Script/Api/ScriptResponseFactoryFacade.php",
+          "source": {
+            "lines": [
+              30,
+              30
+            ],
+            "path": "src/Core/Framework/Script/Api/ScriptResponseFactoryFacade.php"
+          },
+          "to": "src/Storefront/Controller/ScriptController.php"
+        },
+        {
+          "from": "src/Core/Framework/Script/Api/ScriptResponseFactoryFacadeHookFactory.php",
+          "source": {
+            "lines": [
+              24,
+              24
+            ],
+            "path": "src/Core/Framework/Script/Api/ScriptResponseFactoryFacadeHookFactory.php"
+          },
+          "to": "src/Storefront/Controller/ScriptController.php"
+        },
+        {
+          "from": "src/Core/System/Snippet/SnippetFileHandler.php",
+          "source": {
+            "lines": [
+              67,
+              80
+            ],
+            "path": "src/Core/System/Snippet/SnippetFileHandler.php"
+          },
+          "to": "src/Administration/Administration.php"
+        }
+      ],
+      "id": "shopware/core-not-depend-on-bundles",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 18
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          37,
+          49
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php"
+      },
+      "statement": "Classes in the Shopware\\Core namespace must not depend on classes in the Shopware\\Administration, Shopware\\Elasticsearch or Shopware\\Storefront namespaces."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/core-uses-canonical-class-names",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          24,
+          27
+        ],
+        "path": "adr/2026-09-16-use-runtime-aliases-for-moved-php-classes.md"
+      },
+      "statement": "Core code uses only the canonical name of a moved class and does not introduce new references to its previous class name."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/core-uses-canonical-class-names-2",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          235,
+          237
+        ],
+        "path": "coding-guidelines/core/feature-flags.md"
+      },
+      "statement": "Core code must reference a moved class by its canonical name, and the previous class name must not become a new Core source reference."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/deprecated-services-need-removal-tag",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          47
+        ],
+        "path": "adr/2026-09-25-remove-deprecated-services-with-major-feature-flags.md"
+      },
+      "statement": "A service whose class carries a versioned @deprecated annotation must have the matching shopware.inactiveFeature tag so the FeatureFlagCompilerPass removes it when its major flag is active."
+    },
+    {
+      "args": {
+        "from": "path:src/Elasticsearch/*.php",
+        "to": [
+          "path:src/Administration/*.php",
+          "path:src/Storefront/*.php"
+        ]
+      },
+      "exceptions_allowed": [],
+      "id": "shopware/elasticsearch-not-depend-on-bundles",
+      "proposed_by": "hand",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 8
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          51,
+          62
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php"
+      },
+      "statement": "Classes in the Shopware\\Elasticsearch namespace must not depend on classes in the Shopware\\Administration or Shopware\\Storefront namespaces."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/flow-actions-no-original-events",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          192
+        ],
+        "path": "adr/2022-07-21-adding-the-storable-flow-to-implement-delay-action-in-flow-builder.md"
+      },
+      "statement": "Flow Builder actions must not access the original events and work only with the StorableFlow restored via Storer classes."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/future-property-visibility-respected",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          116
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Deprecation/FuturePropertyVisibilityChangeRule.php"
+      },
+      "statement": "Code must not access Core properties from outside the visibility scope announced by their VisibilityChange attribute."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/global-components-no-local-imports",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          142
+        ],
+        "path": "src/Administration/Resources/app/administration/src/app/AGENTS.md"
+      },
+      "statement": "Components are registered globally through Shopware.Component.register and injected services are used through dependency injection, rather than being imported locally."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/http-facade-extension-boundary",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          51
+        ],
+        "path": "adr/2026-09-11-administration-http-client-single-transport.md"
+      },
+      "statement": "Extensions use the Administration HTTP client only through the Shopware-owned facade (createHTTPClient and the Shopware HTTP types), not Axios directly."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/http-via-shopware-facade",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          30
+        ],
+        "path": "adr/2026-07-23-administration-http-client-compatibility-facade.md"
+      },
+      "statement": "New Administration code uses Shopware's HTTP client facade and types instead of depending on a concrete Axios instance, which stays private."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/inject-abstract-decorated-services",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          32,
+          73
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/AbstractClassUsageRule.php"
+      },
+      "statement": "Production classes must not take a concrete class that uses the decoration pattern (has getDecorated) as a constructor parameter; they must depend on the abstract class instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/interfaces-not-extend-flow-event-aware",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          20,
+          29
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NotExtendFlowEventAwareRule.php"
+      },
+      "statement": "Interfaces should not depend on (extend) FlowEventAware, so flow events are not derived from each other."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/internal-annotation-required",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          196
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Internal/InternalClassRule.php"
+      },
+      "statement": "Test classes, storefront controllers, bundles, compiler passes, event subscribers, migrations, message handlers and classes in internal namespaces must be flagged @internal to stay outside the BC checker."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/internal-classes-not-used-externally",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          28
+        ],
+        "path": "coding-guidelines/core/final-and-internal.md"
+      },
+      "statement": "Classes annotated @internal are private API and should not be used or extended by other developers."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/internal-not-for-third-party",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          51
+        ],
+        "path": "coding-guidelines/core/internal.md"
+      },
+      "statement": "Classes marked @internal are not intended to be used, extended, decorated, or referenced by third party developers."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/mcp-capability-registration-by-tag",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          95
+        ],
+        "path": "adr/2026-08-31-mcp-capability-registration-via-container.md"
+      },
+      "statement": "MCP capabilities are registered by their DI tag and attribute and assigned to exactly one server through namespace prefixes in packages/mcp.php or explicit assignment by the compiler pass."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/mcp-tool-placement-model",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          193
+        ],
+        "path": "adr/2026-03-17-mcp-server-placement-and-extensibility.md"
+      },
+      "statement": "The MCP platform foundation and generic primitives live in core, while opinionated merchant-assistant workflow tools belong in a plugin or bundle."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/mcp-tools-return-result-object",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          186
+        ],
+        "path": "adr/2026-09-24-mcp-tool-result-envelope.md"
+      },
+      "statement": "MCP tools return an McpToolResult object built with McpToolResponse helpers, every #[McpTool] class extends McpToolResponse, and only the central output mapper knows the wire format."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/mcp-workflow-tools-out-of-core",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          194,
+          387
+        ],
+        "path": "adr/2026-03-17-mcp-server-placement-and-extensibility.md"
+      },
+      "statement": "Workflow, reporting, storefront and media MCP tools should move out of src/Core/Framework/Mcp/Tool into plugins or bundles, leaving only platform primitives in core."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-class-alias-usage",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          48
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Deprecation/NoClassAliasUsageRule.php"
+      },
+      "statement": "Code must not reference deprecated class aliases kept only for backwards compatibility; use the canonical class name instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-delay-stamp",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          47
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoDelayStampRule.php"
+      },
+      "statement": "No code may instantiate Symfony Messenger's DelayStamp, because it is not compatible with all messenger transports."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-direct-add-cache-tag-event",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          80
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoAddCacheTagEventRule.php"
+      },
+      "statement": "AddCacheTagEvent must not be instantiated directly anywhere except inside CacheTagCollector; code should call CacheTagCollector->addTag instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-direct-profiler-trace",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          476,
+          478
+        ],
+        "path": "adr/2026-04-23-telemetry-v2-metrics-evolution.md"
+      },
+      "statement": "New code does not call Profiler::trace() directly but routes profiler spans through Telemetry::instrument()."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-env-helper-in-compiler-pass",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          43,
+          66
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoEnvironmentHelperInsideCompilerPassRule.php"
+      },
+      "statement": "Classes implementing CompilerPassInterface must not call EnvironmentHelper::getVariable or hasVariable."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-flow-getstore-outside-storers",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          73
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoFlowStoreFunctionRule.php"
+      },
+      "statement": "Calling StorableFlow::getStore is not allowed outside FlowStorer classes; use getData instead."
+    },
+    {
+      "args": {
+        "from": "path:src/Administration/Resources/app/administration/src/*",
+        "to": "M:src/Administration/Resources/app/administration/src/meta"
+      },
+      "exceptions_allowed": [],
+      "id": "shopware/no-imports-from-meta-or-test",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 91
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1035,
+          1051
+        ],
+        "path": "src/Administration/Resources/app/administration/eslint.config.ts"
+      },
+      "statement": "Administration code must not import from src/meta or test folders, because they are excluded from the Composer package and a dist install could not build it."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-internal-callers-of-deprecated",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          19,
+          19
+        ],
+        "path": "coding-guidelines/administration/feature-flags-and-deprecations.md"
+      },
+      "statement": "Core and Administration code must not introduce new internal callers of deprecated APIs and should use the replacement instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-kernel-lifecycle-in-unit-tests",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          90
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Tests/NoKernelLifecycleManagerInUnitTestsRule.php"
+      },
+      "statement": "Unit test classes in the enabled namespaces never call KernelLifecycleManager, except for ensureKernelShutdown."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-kernel-traits-in-unit-tests",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          132
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Tests/NoKernelInUnitTestsRule.php"
+      },
+      "statement": "A unit test must not compose, directly or through other traits, a trait from the Framework Test TestCaseBase or Test DataAbstractionLayer namespaces, except EnvTestBehaviour and EventDispatcherBehaviour."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-manual-saleschannelcontext-creation",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          93
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoManualSalesChannelContextCreationRule.php"
+      },
+      "statement": "Code must not instantiate SalesChannelContext or its subclasses directly with `new`; it should use SalesChannelContextFactory or Generator::generateSalesChannelContext instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-native-time-functions",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          24,
+          43
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoNativeTimeFunctionRule.php"
+      },
+      "statement": "Production code outside migrations, hydrators, tests, profiling, telemetry and DevOps must not call native time functions such as time(), microtime() or strtotime() and should inject Psr\\Clock\\ClockInterface instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-native-time-reads",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          23,
+          38
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoNativeTimeClassRule.php"
+      },
+      "statement": "Code outside migrations, hydrators, tests, profiling and DevOps must not construct DateTime or DateTimeImmutable reading the current time; it must use an injected Psr ClockInterface instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-new-request-in-storefront-controller",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          48
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoNewRequestInStorefrontRule.php"
+      },
+      "statement": "Classes in the Shopware\\Storefront\\Controller namespace must not create new Symfony Request objects."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-reflection-on-non-public-methods",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          186
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Tests/NoReflectionOnNonPublicMethodsRule.php"
+      },
+      "statement": "Tests must not use reflection to access non-public methods of Shopware classes; they test behaviour through the public API instead."
+    },
+    {
+      "args": {
+        "from": "M:src/Storefront/Resources/app/storefront",
+        "to": "path:src/Storefront/Resources/app/storefront/src/helper/iterator.helper.js"
+      },
+      "exceptions_allowed": [],
+      "id": "shopware/no-storefront-iterator-helper",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 2
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "written",
+        "lines": [
+          22,
+          28
+        ],
+        "path": "adr/2025-02-06-deprecate-iterator-iterate.md"
+      },
+      "statement": "Storefront JavaScript stops using the deprecated src/helper/iterator.helper.js and uses native loops instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-storefront-route-names-outside-storefront",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          29,
+          83
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/StorefrontRouteUsageRule.php"
+      },
+      "statement": "Production code outside the configured allowed namespaces must not use route names starting with \"frontend.\" or \"widgets.\", because those routes are provided by the Storefront package, which is not always installed."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-violation-getmessage-in-controllers",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          24,
+          58
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoConstraintViolationGetMessageRule.php"
+      },
+      "statement": "Storefront controllers must not call ConstraintViolationInterface::getMessage() and should translate getCode() through the Shopware translator instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/no-xmlutils-parsing",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          72
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/NoXmlUtilsParsingRule.php"
+      },
+      "statement": "Production code other than XmlParser must not call Symfony XmlUtils::parse() or XmlUtils::loadFile(), and should use Shopware's XmlParser instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/prefer-extension-events-over-decoration",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          167,
+          168
+        ],
+        "path": "adr/2026-09-24-replace-abstract-route-classes-with-extension-events.md"
+      },
+      "statement": "Plugin extensions should use extension events instead of decorating abstract route classes where events are available."
+    },
     {
       "args": {
         "from": "kind:production",
@@ -173,6 +2307,397 @@
         "path": null
       },
       "statement": "Production code does not depend on test code."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/routes-use-extension-events",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          152,
+          154
+        ],
+        "path": "adr/2026-09-24-replace-abstract-route-classes-with-extension-events.md"
+      },
+      "statement": "New store-api routes must use extension events from the start instead of introducing an abstract route class that plugins decorate."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/rule-areas-flag-only-in-ruledefinition",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          77,
+          91
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RuleAreasFlagNotAllowedRule.php"
+      },
+      "statement": "The RuleAreas flag may only be added via addFlags within RuleDefinition (or subclasses) and only on AssociationField instances."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/rule-classes-internal",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          14,
+          27
+        ],
+        "path": "adr/2025-01-29-make-rule-classes-internal.md"
+      },
+      "statement": "Existing rule classes are marked @internal so third parties do not use or extend them directly, except for a listed set of rule classes that stay public."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/script-service-no-context-property",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          111
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/ScriptServiceContextPropertyRule.php"
+      },
+      "statement": "Classes marked @script-service must not keep a Context in a property; every call needs its own context."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/service-declared-in-own-bundle",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          196
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/ServiceDefinitionRule.php"
+      },
+      "statement": "Each service must be declared in the dependency-injection configuration files of the bundle (Administration, Core, Elasticsearch, Storefront) it belongs to."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/service-registered-in-own-bundle",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          279,
+          310
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/ServiceDefinitionRule.php"
+      },
+      "statement": "A service must be registered in a DependencyInjection file of the bundle that its effective class belongs to."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/shared-order-restoration-logic",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          133,
+          140
+        ],
+        "path": "adr/2026-03-13-store-api-order-based-effective-context.md"
+      },
+      "statement": "The order-based context must not be rebuilt independently in every route; restoration goes through OrderRestorer and the resolver loads orders through the order route."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/store-api-tools-no-admin-acl",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          210,
+          220
+        ],
+        "path": "src/Core/Framework/Mcp/AGENTS.md"
+      },
+      "statement": "Store API MCP tools declare no Admin ACL attribute and do not call requirePrivilege() or requirePrivilegeResult(), with the server determined from the container tags."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/store-mcp-tools-no-admin-acl",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          90
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/McpStoreApiToolAdminAclRule.php"
+      },
+      "statement": "Store API MCP tools must not declare #[McpToolRequires] or call requirePrivilege() or requirePrivilegeResult(), because Admin ACL privileges do not apply in a sales channel context."
+    },
+    {
+      "args": {
+        "from": "M:src/Storefront/Controller",
+        "to": "path:src/Core/Framework/DataAbstractionLayer/*Repository.php"
+      },
+      "exceptions_allowed": [],
+      "id": "shopware/storefront-controllers-no-repositories",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 15
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "written",
+        "lines": [
+          54,
+          55
+        ],
+        "path": "adr/2021-08-10-storefront-coding-standards.md"
+      },
+      "statement": "A storefront controller should never use a repository directly; repository access belongs inside a store-api Route."
+    },
+    {
+      "args": {
+        "from": "path:src/Storefront/*.php",
+        "to": [
+          "path:src/Administration/*.php",
+          "path:src/Elasticsearch/*.php"
+        ]
+      },
+      "exceptions_allowed": [],
+      "id": "shopware/storefront-not-depend-on-bundles",
+      "proposed_by": "hand",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 21
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          64,
+          75
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php"
+      },
+      "statement": "Classes in the Shopware\\Storefront namespace must not depend on classes in the Shopware\\Administration or Shopware\\Elasticsearch namespaces."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/tagged-service-contract",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          199
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/TaggedServiceContractRule.php"
+      },
+      "statement": "Services tagged with a configured tag must implement or extend the tag's declared contract, and consumers of tagged iterators or locators must type the parameter as that contract."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/tagged-service-contract-2",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          398,
+          537
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/TaggedServiceContractRule.php"
+      },
+      "statement": "Services injected through tagged iterators or locators must satisfy the contract expected for that tag."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/theme-cleanup-only-from-tasks",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          24,
+          29
+        ],
+        "path": "coding-guidelines/core/http-cache-and-assets.md"
+      },
+      "statement": "Referenced assets such as theme directories are deleted only from a scheduled task or message handler (DeleteThemeFilesTask, DeleteThemeFilesTaskHandler), never from commands, requests or compile steps."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/throw-own-domain-exceptions",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          130,
+          196
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/DomainExceptionRule.php"
+      },
+      "statement": "Core classes must not throw new exceptions directly; they must throw via the domain exception class of their own domain or subdomain, which has to extend HttpException."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/tools-never-mint-request-state",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          134,
+          135
+        ],
+        "path": "src/Core/Framework/Mcp/AGENTS.md"
+      },
+      "statement": "Core MCP tools ask at most once per call and never call RequestContext::mintRequestState()."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/use-cli-context-in-commands",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          65
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/UseCLIContextRule.php"
+      },
+      "statement": "Classes extending Command or ScheduledTaskHandler must not call Context::createDefaultContext() and should use Context::createCLIContext() instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/use-dal-not-plain-sql",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          14,
+          43
+        ],
+        "path": "adr/2021-05-14-when-to-use-plain-sql-or-dal.md"
+      },
+      "statement": "Store API routes, storefront page loaders and controllers, admin API code and all data writes go through the Data Abstraction Layer, while entity indexers and core components such as the theme compiler use the database connection directly."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/use-hasher-not-hash-functions",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          67
+        ],
+        "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/UseHasherRule.php"
+      },
+      "statement": "Production code outside the Hasher class must not call the PHP functions md5, md5_file, sha1, sha1_file, hash or hash_file, and must use Shopware\\Core\\Framework\\Util\\Hasher instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/vendor-telemetry-outside-core",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          29,
+          29
+        ],
+        "path": "adr/2024-07-30-add-telemetry-abstraction-layer.md"
+      },
+      "statement": "Vendor-specific telemetry transport implementations are not part of the core and are shipped as external libraries that implement the telemetry abstraction layer."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "shopware/wrap-services-in-facades",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "written",
+        "lines": [
+          1,
+          136
+        ],
+        "path": "adr/2021-10-21-app-scripting.md"
+      },
+      "statement": "Structs with business logic and services with side effects must be wrapped into a facade before being injected into app script hooks."
     }
   ],
   "schema": "codexray.decisions/1"

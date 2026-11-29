@@ -2,8 +2,8 @@
   "descriptions": [
     {
       "node_id": "M:(root)",
-      "source": "computed",
-      "text": "70 files and 10772 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The root of the repository has no public names of its own that other modules use, so its purpose cannot be read from names alone. It depends on the server, plugin, indexer, shared and REST parts, and nothing reads from it, while recent changes are in backend integration tests."
     },
     {
       "node_id": "M:data-node",
@@ -12,8 +12,8 @@
     },
     {
       "node_id": "M:graylog-plugin-archetype/src/main/resources/archetype-resources",
-      "source": "computed",
-      "text": "7 files and 236 lines. Uses 2 other modules and is used by 0."
+      "source": "ai",
+      "text": "This module holds template resources for a plugin archetype, the starter files used to generate a new Graylog plugin project. No public names are read from it, and nothing else in the packet depends on it, so its exact contents are not shown here."
     },
     {
       "node_id": "M:graylog-storage-elasticsearch7",
@@ -32,18 +32,18 @@
     },
     {
       "node_id": "M:graylog2-server/(other)",
-      "source": "computed",
-      "text": "1386 files and 213545 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; this module is a mix of test support, such as `FullBackendTest`, `SearchServerBuilder` and `MongoDBTestService`, and test helpers for the Graylog server. Other modules, including storage and data-node modules, use it, and recent work is on tests for inputs and collectors."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/api",
-      "source": "computed",
-      "text": "3 files and 578 lines. Uses 6 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the tooling that produces a machine-readable description of the Graylog server's REST API. It relies mostly on the shared and plugin modules, and the commands module runs it."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/aws",
-      "source": "computed",
-      "text": "49 files and 3884 lines. Uses 11 other modules and is used by 2."
+      "source": "ai",
+      "text": "Connects Graylog to Amazon Web Services, mainly by reading CloudTrail audit logs and SNS and SQS notifications, along with the AWS access and proxy settings they need. Other parts of the server use it for AWS configuration, and recent work has been on the CloudTrail input and its driver."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/collectors",
@@ -52,23 +52,23 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/enterprise",
-      "source": "computed",
-      "text": "4 files and 174 lines. Uses 3 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds the enterprise edition wiring of the server, centred on `EnterpriseModule` and `EnterpriseService`. Command and content stream code depend on it, and it relies on the shared, database and plugin modules; the names do not say more about what the enterprise features are."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
-      "source": "computed",
-      "text": "173 files and 21250 lines. Uses 28 other modules and is used by 18."
+      "source": "ai",
+      "text": "Holds the event feature of Graylog: defining events, running the processors that detect them, storing the resulting events, and sending notifications when they fire. Integrations, migrations and the storage modules depend on it, and recent work has centred on event definitions and event search."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/failure",
-      "source": "computed",
-      "text": "18 files and 1656 lines. Uses 5 other modules and is used by 7."
+      "source": "ai",
+      "text": "Handles failures that occur while processing messages: recording a failure cause, passing it to a handler and submitting it for later review. Most other parts of the server depend on it, and it relies on the shared plugin code."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/grn",
-      "source": "computed",
-      "text": "19 files and 1068 lines. Uses 6 other modules and is used by 16."
+      "source": "ai",
+      "text": "Defines the global resource names (GRNs) that identify dashboards, event definitions, streams and other objects, along with their types and a registry that looks them up. Many other parts of the server depend on it, including security, plugins and migrations."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/inputs",
@@ -77,53 +77,53 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/integrations",
-      "source": "computed",
-      "text": "120 files and 16858 lines. Uses 18 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds Graylog's connections to outside services, mainly Amazon Web Services such as Kinesis and CloudWatch, plus PagerDuty and Palo Alto log handling. Other parts of the server depend on it, and recent work has focused on the AWS transport and service files."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/jsonschema",
-      "source": "computed",
-      "text": "4 files and 214 lines. Uses 0 other modules and is used by 2."
+      "source": "ai",
+      "text": "Provides helpers that shape how configuration objects are described as JSON schema, such as restricting a field to allowed values and mapping date-time and empty-object fields. Plugin and MCP modules use it, and it depends on nothing else in the packet."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/mcp",
-      "source": "computed",
-      "text": "28 files and 3890 lines. Uses 15 other modules and is used by 4."
+      "source": "ai",
+      "text": "Provides the Model Context Protocol server inside Graylog, letting outside AI assistants search and inspect log data through a set of tools. It leans on permission checks, a schema generator and the shared server and plugin code, and most other modules do not depend on it."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/metrics",
-      "source": "computed",
-      "text": "12 files and 1048 lines. Uses 4 other modules and is used by 1."
+      "source": "ai",
+      "text": "Exposes Graylog's internal metrics to Prometheus, including the configuration of the exporter and the mapping files that name the metrics. Parts of the server and its command-line tools use it, and recent changes have been to the exporter configuration."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/plugins",
-      "source": "computed",
-      "text": "1165 files and 96042 lines. Uses 38 other modules and is used by 29."
+      "source": "ai",
+      "text": "Holds the plugin code of the Graylog server for searching logs, building saved views and dashboards, pipeline rules and events. Most other server modules and the storage backends depend on it, and recent work is on the pipeline processor."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/scheduler",
-      "source": "computed",
-      "text": "53 files and 4780 lines. Uses 12 other modules and is used by 13."
+      "source": "ai",
+      "text": "Runs scheduled background jobs for the server: it stores job definitions and their triggers, supports once, interval and cron schedules, and manages system jobs. Events, indexing and security modules use it, and recent work touches its configuration and system job code."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/schema",
-      "source": "computed",
-      "text": "26 files and 910 lines. Uses 0 other modules and is used by 5."
+      "source": "ai",
+      "text": "Defines the shared catalogue of named log fields, grouped by subject such as events, hosts, users, processes, files and networks, so that other parts of the system refer to the same field names. Many other modules depend on it, and recent edits touched the event and process field groups."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/security",
-      "source": "computed",
-      "text": "161 files and 14993 lines. Uses 22 other modules and is used by 23."
+      "source": "ai",
+      "text": "Holds the security layer of the Graylog server: user and permission context, sharing of entities between users, and a public-key infrastructure for issuing and signing certificates. Most other server modules and the data node rely on it, and recent work has been on certificate building and handling."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/storage",
-      "source": "computed",
-      "text": "7 files and 367 lines. Uses 3 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the shared search and error helpers that the storage backends for OpenSearch and Elasticsearch use to run searches and report failures. It depends on the indexer module, and recent work on it is not shown."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/tracing",
-      "source": "computed",
-      "text": "3 files and 114 lines. Uses 0 other modules and is used by 5."
+      "source": "ai",
+      "text": "Holds the names of tracing attributes and span labels that Graylog attaches to its work, such as lookup table and scheduler job details, plus the tracing setup module. Scheduler and decorator code uses these names, and the module itself uses nothing else."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog/util",
@@ -132,13 +132,13 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/(root)",
-      "source": "computed",
-      "text": "4 files and 1137 lines. Uses 11 other modules and is used by 36."
+      "source": "ai",
+      "text": "Holds the server's startup settings: the main `Configuration` and its node variants, the install-time tuning values, and a check that rejects unsafe classes. Many other parts of the server read these settings, and most recent work has been on `Configuration`."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/alarmcallbacks",
-      "source": "computed",
-      "text": "5 files and 597 lines. Uses 7 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the callbacks that send an alert out when a condition fires, such as by email or over HTTP, and the configuration that controls each one. It builds on the plugin base and is wired in by the bindings and the events and REST layers."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/alerts",
@@ -157,13 +157,13 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/bootstrap",
-      "source": "computed",
-      "text": "47 files and 3913 lines. Uses 20 other modules and is used by 10."
+      "source": "ai",
+      "text": "Starts the Graylog server: it runs command-line entry points and a preflight stage that checks configuration, database and secrets, and provisions certificates before the server runs. Data node and other server modules depend on it, and recent work touched the command-line tool and preflight web resources."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/buffers",
-      "source": "computed",
-      "text": "3 files and 494 lines. Uses 5 other modules and is used by 4."
+      "source": "ai",
+      "text": "Holds the in-memory message queues that carry log messages between the input and processing stages and on to output. Indexer and initializer code use it, and it leans on the shared plugin code."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/cluster",
@@ -172,8 +172,8 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/commands",
-      "source": "computed",
-      "text": "10 files and 1105 lines. Uses 39 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the command-line entry points that start and manage a Graylog node, such as the server start command and the base for node commands. The bootstrap code and a few other modules call into it, and most recent work is on the server start command."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/configuration",
@@ -182,18 +182,18 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/contentpacks",
-      "source": "computed",
-      "text": "132 files and 13721 lines. Uses 20 other modules and is used by 11."
+      "source": "ai",
+      "text": "Holds the machinery for content packs, which are bundles of exportable and installable configuration such as dashboards, inputs and streams. It defines the pack and entity models, their persistence, installation and uninstallation, and is used heavily by the event and plugin modules."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/contentstream",
-      "source": "computed",
-      "text": "7 files and 508 lines. Uses 6 other modules and is used by 1."
+      "source": "ai",
+      "text": "Provides the content stream feature, which lets users manage and store their own content streams and related settings. It depends on the database, shared and audit modules, and is mainly reached through the REST layer."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/dashboards",
-      "source": "computed",
-      "text": "2 files and 100 lines. Uses 0 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds the event that announces a dashboard has been deleted. Other parts of the server, including the plugins area and the users area, refer to it, and this module uses nothing else in the packet."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
@@ -202,93 +202,93 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/datanode",
-      "source": "computed",
-      "text": "21 files and 1767 lines. Uses 11 other modules and is used by 7."
+      "source": "ai",
+      "text": "Manages the lifecycle of Graylog's data nodes: issuing commands to them, tracking their state and upgrades, and reacting to nodes joining, leaving or reaching a healthy cluster state. Many other modules, including the data node module and the REST layer, use it, and recent work is on rolling restarts."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/datatiering",
-      "source": "computed",
-      "text": "13 files and 644 lines. Uses 6 other modules and is used by 9."
+      "source": "ai",
+      "text": "Holds the settings and coordination for data tiering, where older log indices move from hot storage to warm storage and are then removed. The indexer, audit and configuration modules use it, and recent work touches the rotation and retention steps."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/decorators",
-      "source": "computed",
-      "text": "12 files and 1176 lines. Uses 6 other modules and is used by 6."
+      "source": "ai",
+      "text": "Holds the decorators that enrich search results and messages with extra fields, such as lookups or tracing data, before they are shown. Plugins, REST endpoints and content packs use it, and it draws on the plugin and REST layers."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/events",
-      "source": "computed",
-      "text": "5 files and 445 lines. Uses 5 other modules and is used by 21."
+      "source": "ai",
+      "text": "Passes application events between nodes of a Graylog cluster and keeps track of how far each node has read those events, using stored offsets. Many other parts of the server, plugins and the data node depend on it, and it relies on the database module for storage."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/featureflag",
-      "source": "computed",
-      "text": "6 files and 454 lines. Uses 2 other modules and is used by 12."
+      "source": "ai",
+      "text": "Holds the switches that turn optional product features on or off, with `FeatureFlags` as the main entry point and `FeatureFlagsFactory` building it. Commands, bootstrap code and storage modules use it, and recent work touched the resource that exposes the flags."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/filters",
-      "source": "computed",
-      "text": "3 files and 363 lines. Uses 6 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the message filters that add fields to log messages as they pass through the server, with `ExtractorFilter` pulling values out of messages and `StaticFieldFilter` adding fixed values. Input and REST modules rely on it, and the bindings module wires it in."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/gettingstarted",
-      "source": "computed",
-      "text": "1 files and 45 lines. Uses 0 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the state of the getting-started setup flow for a new Graylog installation. The names do not show a wider purpose; only `GettingStartedState` is public, and the REST layer uses this module."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/grok",
-      "source": "computed",
-      "text": "10 files and 965 lines. Uses 5 other modules and is used by 6."
+      "source": "ai",
+      "text": "Manages the Grok patterns that Graylog uses to pull fields out of log messages: storing, listing, importing and removing them. Other parts of the server, including the REST layer, migrations and content packs, depend on it, and it sits on the database module."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/indexer",
-      "source": "computed",
-      "text": "273 files and 21606 lines. Uses 26 other modules and is used by 33."
+      "source": "ai",
+      "text": "Manages the search index that stores log messages: the index sets that hold them, the rotation and retention rules for those indices, and queries against them. Storage modules for several search engines and the server's own REST layer depend on it, and recent work has focused on index maintenance."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/initializers",
-      "source": "computed",
-      "text": "2 files and 193 lines. Uses 6 other modules and is used by 2."
+      "source": "ai",
+      "text": "Starts up parts of the log server when it boots, such as keeping the message buffers in sync and setting up outputs. It relies on the buffers and outputs modules, and the bindings and system modules use it."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/inputs",
-      "source": "computed",
-      "text": "123 files and 13939 lines. Uses 21 other modules and is used by 21."
+      "source": "ai",
+      "text": "Holds the code that defines, stores and runs message inputs, the entry points through which log messages arrive in the server, such as network listeners and HTTP receivers. Rules for routing messages and diagnosing inputs sit alongside it, and many other parts of the server depend on it."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/jackson",
-      "source": "computed",
-      "text": "23 files and 1139 lines. Uses 2 other modules and is used by 12."
+      "source": "ai",
+      "text": "Provides the JSON conversion rules that let the server read and write its data, covering dates and times, durations, periods and version numbers in both directions. Many other server modules and the data node rely on these rules, and recent work touched the date and time converters."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/jersey",
-      "source": "computed",
-      "text": "2 files and 113 lines. Uses 2 other modules and is used by 3."
+      "source": "ai",
+      "text": "Provides the Jersey web-server plumbing for the Graylog API, including the `HttpServerExtension` that other parts of the server use to plug into the HTTP layer and the `PrefixAddingModelProcessor` that adjusts API paths. The plugin, shared and collector modules depend on it, and it reads settings from the configuration module."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/jmte",
-      "source": "computed",
-      "text": "1 files and 92 lines. Uses 0 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds a single public name, `NamedDateRenderer`, which appears to format dates for templates. It depends on no other module, and the bindings module is the only one that uses it."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/log4j",
-      "source": "computed",
-      "text": "2 files and 331 lines. Uses 0 other modules and is used by 2."
+      "source": "ai",
+      "text": "Provides the logging hook that keeps recent log output in memory so it can be read back, with `MemoryAppender` as the main public name. Other parts of the server and the REST layer use it, and the packet shows no recent changes to it."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/lookup",
-      "source": "computed",
-      "text": "44 files and 6890 lines. Uses 12 other modules and is used by 11."
+      "source": "ai",
+      "text": "Provides the lookup tables that Graylog uses to enrich messages with values from external sources, such as files, HTTP endpoints and DNS, and caches those results. Used by most other server areas, including plugins and the REST layer; recent edits touched the DNS lookup adapter."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/messageprocessors",
-      "source": "computed",
-      "text": "7 files and 578 lines. Uses 7 other modules and is used by 4."
+      "source": "ai",
+      "text": "Holds the processing steps that run on each incoming message, including their configuration, their ordering and the filter that matches messages to streams. It relies mostly on the plugin layer and is used by migrations and the REST layer."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/metrics",
-      "source": "computed",
-      "text": "12 files and 982 lines. Uses 8 other modules and is used by 8."
+      "source": "ai",
+      "text": "Provides the metrics for entities such as streams, inputs and index sets, including a cache for their statistics with short and long expiry times. Streams, the indexer and inputs use it, and the REST layer and other server code depend on it."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/migrations",
@@ -302,23 +302,23 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/outputs",
-      "source": "computed",
-      "text": "22 files and 2606 lines. Uses 10 other modules and is used by 8."
+      "source": "ai",
+      "text": "Holds the code that sends processed log messages to outside destinations, such as Elasticsearch or GELF, and filters which messages reach each output. Stream and buffer code depend on it, and it is used by most of the rest of the server, which the names alone do not explain further."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/periodical",
-      "source": "computed",
-      "text": "22 files and 3210 lines. Uses 17 other modules and is used by 6."
+      "source": "ai",
+      "text": "Holds the recurring background jobs of the server, such as checking cluster health, rotating and cleaning up indexes, expiring tokens and sessions, and collecting node metrics. The bindings module registers these jobs, and the plugin, indexer and notification modules are the ones they depend on most."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
-      "source": "computed",
-      "text": "169 files and 21719 lines. Uses 36 other modules and is used by 60."
+      "source": "ai",
+      "text": "Holds the shared building blocks that plugins and inputs are written against: the log `Message` and its factory, configuration and validation types, time ranges, streams and users. Many other parts of the server, including inputs, plugins and the REST layer, depend on it, and recent work touched the `Message` class."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/presence",
-      "source": "computed",
-      "text": "3 files and 209 lines. Uses 3 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names were read. The module uses the database module most, and no other module uses it, while recent changes touched `PresenceEntry.java`, `PresenceService.java` and `Viewer.java`."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
@@ -327,18 +327,18 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/search",
-      "source": "computed",
-      "text": "9 files and 871 lines. Uses 2 other modules and is used by 20."
+      "source": "ai",
+      "text": "Turns user search text into structured queries: it parses the query string, names the fields and operators it may use, and sorts and filters results by attribute. Many other parts of the server, including the REST layer and plugins, rely on it to search."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/security",
-      "source": "computed",
-      "text": "61 files and 5531 lines. Uses 14 other modules and is used by 30."
+      "source": "ai",
+      "text": "Holds the security building blocks of the server: encrypting stored values, issuing and checking access tokens and sessions, managing trust stores and certificates, and hashing passwords. Much of the server and the data node depend on it, and recent work touched truststore creation and session authentication."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
-      "source": "computed",
-      "text": "234 files and 21123 lines. Uses 34 other modules and is used by 57."
+      "source": "ai",
+      "text": "Holds the shared building blocks of the Graylog server: JSON mapping, REST resource and permission helpers, input launching and activity logging. Most other server modules and the data node depend on it, and recent work touches REST documentation generation and permissions."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/storage",
@@ -347,93 +347,83 @@
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/streams",
-      "source": "computed",
-      "text": "52 files and 5200 lines. Uses 19 other modules and is used by 24."
+      "source": "ai",
+      "text": "Holds the logic for streams, the named groups that route incoming log messages to outputs and alerts, including their rules, destinations and change events. Many other modules, including the REST layer and plugins, use it, and recent work touched the stream service implementation."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/system",
-      "source": "computed",
-      "text": "60 files and 4978 lines. Uses 16 other modules and is used by 21."
+      "source": "ai",
+      "text": "Holds the server's system-level services: the URL allowlist, graceful shutdown, processing status, node and cluster statistics, and legacy system jobs. Plugin, shared, database and REST code use it, and recent work touches processing status and traffic counting."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/telemetry",
-      "source": "computed",
-      "text": "36 files and 2718 lines. Uses 16 other modules and is used by 5."
+      "source": "ai",
+      "text": "Gathers anonymous usage and cluster facts, such as version, node, operating system and memory figures, into telemetry events. Most other modules of the server use it, and it reads from the database and plugin layers."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/tokenusage",
-      "source": "computed",
-      "text": "1 files and 125 lines. Uses 7 other modules and is used by 1."
+      "source": "ai",
+      "text": "Keeps track of how and when access tokens are used, through a single service implementation. It draws on security, REST and database modules and is wired in by the bindings module."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/users",
-      "source": "computed",
-      "text": "18 files and 2409 lines. Uses 13 other modules and is used by 11."
+      "source": "ai",
+      "text": "Manages the user accounts and roles of the Graylog server: creating, changing and removing users, their roles and their password rules. Most other server modules rely on it for who a user is and what they may do, and the most used names are `RoleService` and `UserImpl`."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/utilities",
-      "source": "computed",
-      "text": "21 files and 2198 lines. Uses 5 other modules and is used by 18."
+      "source": "ai",
+      "text": "A shared toolbox of helper code for the server, covering IP address and subnet handling, proxy settings, in-memory search and date parsing. Many other parts of the server use it, and recent work has touched the in-memory search engine and the subnet trie."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/validation",
-      "source": "computed",
-      "text": "4 files and 171 lines. Uses 0 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds small input checks shared by other parts of the server, such as confirming that a value is a valid object identifier or a size in bytes. The indexer and REST layers use these checks, and the module depends on nothing else."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/versioncheck",
-      "source": "computed",
-      "text": "2 files and 70 lines. Uses 0 other modules and is used by 1."
+      "source": "ai",
+      "text": "Checks whether a newer version of the server is available and reports the answer. The periodical module uses it on a schedule, and it depends on no other module here; the names do not show further detail beyond these response types."
     },
     {
       "node_id": "M:graylog2-server/src/main/java/org/graylog2/web",
-      "source": "computed",
-      "text": "17 files and 1398 lines. Uses 6 other modules and is used by 10."
+      "source": "ai",
+      "text": "Serves the web interface: it builds the index page, reads the bundled web resources and supplies the application's customization and plugin UI settings. Many other modules, including the MCP and integrations areas, depend on it, and recent work touched the customization config and the web resources."
     },
     {
       "node_id": "M:graylog2-web-interface/(other)",
-      "source": "computed",
-      "text": "72 files and 5512 lines. Uses 0 other modules and is used by 0."
-    },
-    {
-      "node_id": "M:graylog2-web-interface/docs",
-      "source": "computed",
-      "text": "2 files and 82 lines. Uses 3 other modules and is used by 0."
-    },
-    {
-      "node_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "source": "computed",
-      "text": "21 files and 1926 lines. Uses 2 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the shared test support code for the web interface: mock helpers, test fixtures and wrappers used by the test suites. Most other parts of the interface depend on it in their tests, and the most used parts are the mock helpers, with recent edits in test wrappers and fixtures."
     },
     {
       "node_id": "M:graylog2-web-interface/packages/eslint-config-graylog",
-      "source": "computed",
-      "text": "1 files and 325 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; this module exposes no public names and no other module is listed as using or used by it. Its most changed file is `index.js`."
     },
     {
       "node_id": "M:graylog2-web-interface/packages/eslint-plugin-graylog",
-      "source": "computed",
-      "text": "6 files and 453 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose, as no public names are read and nothing uses or is used by this module. Its most changed files suggest an ESLint plugin, with rules that flag literal product names and prefer direct React hook imports."
     },
     {
       "node_id": "M:graylog2-web-interface/packages/graylog-web-plugin",
-      "source": "computed",
-      "text": "6 files and 242 lines. Uses 0 other modules and is used by 14."
+      "source": "ai",
+      "text": "Provides the plugin interface that the web interface uses to register and load its extensions. Many components, views, pages and routing parts depend on it, while it depends on nothing else in the packet."
     },
     {
       "node_id": "M:graylog2-web-interface/packages/jest-preset-graylog",
-      "source": "computed",
-      "text": "16 files and 572 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the shared Jest test setup for the Graylog web interface, including timeout settings and mocks for application configuration and data fetching. The views, components and other interface code rely on it when their tests run."
     },
     {
       "node_id": "M:graylog2-web-interface/packages/stylelint-config-graylog",
-      "source": "computed",
-      "text": "1 files and 45 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; the module has no public names read, no dependencies and no dependents in the packet. Its only recently changed file is `index.js`, which suggests it holds shared style-checking settings for the web interface."
     },
     {
       "node_id": "M:graylog2-web-interface/src/(root)",
-      "source": "computed",
-      "text": "6 files and 270 lines. Uses 10 other modules and is used by 0."
+      "source": "ai",
+      "text": "This is the top-level folder of the Graylog web interface, holding the entry files that start the app and set up its environment. It uses the components, contexts, logic and routing folders, and no other module depends on it; recent work is on the startup file `index.tsx`."
     },
     {
       "node_id": "M:graylog2-web-interface/src/@types",
@@ -442,103 +432,103 @@
     },
     {
       "node_id": "M:graylog2-web-interface/src/actions",
-      "source": "computed",
-      "text": "2 files and 70 lines. Uses 2 other modules and is used by 8."
+      "source": "ai",
+      "text": "Holds the front-end action definitions for the web interface, most visibly entity sharing permissions and error handling. Components, views and pages across the interface call into it, and it relies on the logic and stores modules."
     },
     {
       "node_id": "M:graylog2-web-interface/src/api",
-      "source": "computed",
-      "text": "11 files and 975 lines. Uses 6 other modules and is used by 6."
+      "source": "ai",
+      "text": "Holds the web interface's client-side calls to the Graylog server, one group per server area such as tools, streams, preferences and system processing. Components and views across the interface use these calls, and the most recent work touched the tools, configuration variables, preferences and streams calls."
     },
     {
       "node_id": "M:graylog2-web-interface/src/aws",
-      "source": "computed",
-      "text": "3 files and 284 lines. Uses 6 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the web interface's AWS integration, which exposes its settings and plugin bindings to the rest of the application. It is used by the root of the interface and depends on the shared utilities, components and views modules."
     },
     {
       "node_id": "M:graylog2-web-interface/src/brand-customization",
-      "source": "computed",
-      "text": "10 files and 265 lines. Uses 1 other modules and is used by 9."
+      "source": "ai",
+      "text": "Supplies the product's customizable branding to the web interface: the product name, logo, footer, navigation, welcome and onboarding texts, and a general resource customization hook. Components, pages and preflight screens read these values, and it relies on the shared utility module."
     },
     {
       "node_id": "M:graylog2-web-interface/src/components",
-      "source": "computed",
-      "text": "2362 files and 233721 lines. Uses 17 other modules and is used by 26."
+      "source": "ai",
+      "text": "Holds the shared user interface building blocks of the web interface, such as icons, popovers, buttons, spinners, selects and data tables, along with page navigation for several feature areas. Pages, views and integrations draw on it heavily, and recent work has centred on the paginated and data table components."
     },
     {
       "node_id": "M:graylog2-web-interface/src/contexts",
-      "source": "computed",
-      "text": "44 files and 3308 lines. Uses 12 other modules and is used by 10."
+      "source": "ai",
+      "text": "Holds the shared React context providers and hooks of the web interface, such as the current user, streams, hotkeys, the right sidebar and user date and time settings. Components, views and pages across the interface read from these providers, and recent work touched the right sidebar and user preferences."
     },
     {
       "node_id": "M:graylog2-web-interface/src/domainActions",
-      "source": "computed",
-      "text": "7 files and 616 lines. Uses 5 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the domain actions for users, entity sharing, roles, authentication and HTTP header authentication, which the web interface calls to change those settings. Components and pages use it most, and recent work touched the authentication and sharing actions."
     },
     {
       "node_id": "M:graylog2-web-interface/src/generator",
-      "source": "computed",
-      "text": "6 files and 1616 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose, and no public names are read by other modules. Recent work is spread across the emit, parse and Api files, and the module depends on one piece of the web interface package."
     },
     {
       "node_id": "M:graylog2-web-interface/src/hooks",
-      "source": "computed",
-      "text": "122 files and 9251 lines. Uses 11 other modules and is used by 9."
+      "source": "ai",
+      "text": "Holds the React hooks that the web interface uses to fetch and share data such as the current user, permissions, inputs, outputs, indices and plugin entities. Components, views and pages call these hooks most, and recent work touches the authentication, permission and role hooks."
     },
     {
       "node_id": "M:graylog2-web-interface/src/integrations",
-      "source": "computed",
-      "text": "80 files and 7285 lines. Uses 7 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds the front-end integrations for connecting Graylog to outside services, such as AWS log sources and event notification channels like Slack and Teams. Shared components across the web interface draw on it, and recent work touched the AWS setup steps and the notification forms."
     },
     {
       "node_id": "M:graylog2-web-interface/src/logic",
-      "source": "computed",
-      "text": "96 files and 9401 lines. Uses 11 other modules and is used by 21."
+      "source": "ai",
+      "text": "Holds the shared client-side building blocks of the Graylog web interface: telemetry, REST fetching, error types, users, roles, permissions and common helpers. Components, views, hooks and pages use it heavily, and recent work has centred on telemetry constants and the fetch layer."
     },
     {
       "node_id": "M:graylog2-web-interface/src/pages",
-      "source": "computed",
-      "text": "150 files and 12548 lines. Uses 13 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the full-page screens of the web interface, such as login, the logged-in landing page, error pages for runtime, permission, unauthorized and missing content, and token management. Routing and components use these pages, and recent work is on collector onboarding and event definition pages."
     },
     {
       "node_id": "M:graylog2-web-interface/src/preflight",
-      "source": "computed",
-      "text": "58 files and 3743 lines. Uses 6 other modules and is used by 1."
+      "source": "ai",
+      "text": "Runs the preflight setup area that guides an administrator through initial Graylog configuration, including the wizard, its shared components, theme and a check for unsecured connections. Components in the general interface use it most, and recent changes touch navigation, the theme wrapper and the certificate setup step."
     },
     {
       "node_id": "M:graylog2-web-interface/src/routing",
-      "source": "computed",
-      "text": "29 files and 2959 lines. Uses 11 other modules and is used by 12."
+      "source": "ai",
+      "text": "Provides the web interface's client-side routing: named page routes, hooks that read the current location, URL and query parameters, and the app shell that mounts the router. Components, pages and views across the interface depend on it heavily, while it leans on components and contexts for its own support."
     },
     {
       "node_id": "M:graylog2-web-interface/src/stores",
-      "source": "computed",
-      "text": "14 files and 1693 lines. Uses 6 other modules and is used by 10."
+      "source": "ai",
+      "text": "Holds the web interface's shared client-side state: stores for index sets, configurations and cluster nodes, plus helpers that connect components to them. Components, views and pages use it heavily, and recent work touched the pagination types."
     },
     {
       "node_id": "M:graylog2-web-interface/src/theme",
-      "source": "computed",
-      "text": "54 files and 3841 lines. Uses 5 other modules and is used by 12."
+      "source": "ai",
+      "text": "Provides the visual theme for the web interface: colours, fonts, spacing, shadows and z-index layers, with a provider and hooks that apply it. Components across the interface, along with preflight and views, rely on it for their look, and recent work touched the z-index and constants files."
     },
     {
       "node_id": "M:graylog2-web-interface/src/threatintel",
-      "source": "computed",
-      "text": "22 files and 1072 lines. Uses 5 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the web interface pieces for threat intelligence lookups, including configuration and documentation for specific threat feed adapters such as AbuseCh and OTX. The only public name is a bindings entry, and the module is mostly used by the shared components area, with recent work on the adapter screens."
     },
     {
       "node_id": "M:graylog2-web-interface/src/types",
-      "source": "computed",
-      "text": "1 files and 90 lines. Uses 0 other modules and is used by 4."
+      "source": "ai",
+      "text": "Holds the shared type definitions for metrics used by the web interface. Components, contexts, hooks and logic all draw on these definitions, and the module depends on nothing else."
     },
     {
       "node_id": "M:graylog2-web-interface/src/util",
-      "source": "computed",
-      "text": "65 files and 4400 lines. Uses 6 other modules and is used by 18."
+      "source": "ai",
+      "text": "Holds the shared helper functions of the web interface, such as user notifications, documentation links, URL and date handling, app configuration and formatting. Most other interface modules, especially components, views and pages, depend on it, and recent work has touched the documentation helper, app configuration and number utilities."
     },
     {
       "node_id": "M:graylog2-web-interface/src/views",
-      "source": "computed",
-      "text": "1094 files and 111014 lines. Uses 14 other modules and is used by 11."
+      "source": "ai",
+      "text": "Holds the search and dashboard views of the Graylog web interface: queries, searches, widgets, field types and the contexts that share them. Components across the interface depend on it heavily, and recent edits center on the shared view types and the saved-search actions menu."
     }
   ],
   "edges": [
@@ -60339,356 +60329,6 @@
       "src": "M:graylog2-server/src/main/java/org/graylog2/web"
     },
     {
-      "count": 2,
-      "dst": "M:graylog2-web-interface/src/contexts",
-      "how": "relative",
-      "id": "M:graylog2-web-interface/docs->M:graylog2-web-interface/src/contexts",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 23,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 23
-        },
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 25,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "count": 1,
-      "dst": "M:graylog2-web-interface/src/logic",
-      "how": "relative",
-      "id": "M:graylog2-web-interface/docs->M:graylog2-web-interface/src/logic",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 24,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 24
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "count": 2,
-      "dst": "M:graylog2-web-interface/src/theme",
-      "how": "relative",
-      "id": "M:graylog2-web-interface/docs->M:graylog2-web-interface/src/theme",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 22,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 22
-        },
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 26,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 26
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "count": 10,
-      "dst": "M:graylog2-web-interface/src/components",
-      "how": "import-path",
-      "id": "M:graylog2-web-interface/docs/graylog-luma->M:graylog2-web-interface/src/components",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "733fd53c8cb85a9961e8d34f05c2161464dd3e78",
-          "commits": [],
-          "end_line": 22,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 22
-        },
-        {
-          "blob_sha": "733fd53c8cb85a9961e8d34f05c2161464dd3e78",
-          "commits": [],
-          "end_line": 21,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 21
-        },
-        {
-          "blob_sha": "4cc19baa09219020b4b49477503b5c79c5680e71",
-          "commits": [],
-          "end_line": 20,
-          "id": "E3",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Button/Button.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 20
-        },
-        {
-          "blob_sha": "23a1f761f0d230a9e397d9711021d422b5b33069",
-          "commits": [],
-          "end_line": 21,
-          "id": "E4",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 21
-        },
-        {
-          "blob_sha": "23a1f761f0d230a9e397d9711021d422b5b33069",
-          "commits": [],
-          "end_line": 22,
-          "id": "E5",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 22
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 21,
-          "id": "E6",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 21
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 22,
-          "id": "E7",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 22
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 24,
-          "id": "E8",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 24
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 23,
-          "id": "E9",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 23
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 25,
-          "id": "E10",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs/graylog-luma"
-    },
-    {
-      "count": 14,
-      "dst": "M:graylog2-web-interface/src/theme",
-      "how": "import-path",
-      "id": "M:graylog2-web-interface/docs/graylog-luma->M:graylog2-web-interface/src/theme",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 25,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        },
-        {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 24,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 24
-        },
-        {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 23,
-          "id": "E3",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 23
-        },
-        {
-          "blob_sha": "0323197b85d02af5ea0b9b4ea29b4ad4b42ac2a1",
-          "commits": [],
-          "end_line": 19,
-          "id": "E4",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 19
-        },
-        {
-          "blob_sha": "0323197b85d02af5ea0b9b4ea29b4ad4b42ac2a1",
-          "commits": [],
-          "end_line": 20,
-          "id": "E5",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 20
-        },
-        {
-          "blob_sha": "19fd9ffdafdb976d9b615c50f7862d63aa16a817",
-          "commits": [],
-          "end_line": 27,
-          "id": "E6",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 27
-        },
-        {
-          "blob_sha": "19fd9ffdafdb976d9b615c50f7862d63aa16a817",
-          "commits": [],
-          "end_line": 26,
-          "id": "E7",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 26
-        },
-        {
-          "blob_sha": "19fd9ffdafdb976d9b615c50f7862d63aa16a817",
-          "commits": [],
-          "end_line": 25,
-          "id": "E8",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        },
-        {
-          "blob_sha": "19fd9ffdafdb976d9b615c50f7862d63aa16a817",
-          "commits": [],
-          "end_line": 19,
-          "id": "E9",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 19
-        },
-        {
-          "blob_sha": "e3eff337fec289155a485942132928076fe50a78",
-          "commits": [],
-          "end_line": 20,
-          "id": "E10",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Tokens.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 20
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs/graylog-luma"
-    },
-    {
       "count": 1,
       "dst": "M:graylog2-web-interface/src/util",
       "how": "import-path",
@@ -70351,7 +69991,7 @@
       "src": "M:graylog2-web-interface/src/stores"
     },
     {
-      "count": 3,
+      "count": 2,
       "dst": "M:graylog2-web-interface/src/components",
       "how": "import-path",
       "id": "M:graylog2-web-interface/src/theme->M:graylog2-web-interface/src/components",
@@ -70370,22 +70010,10 @@
           "start_line": 19
         },
         {
-          "blob_sha": "4b5f59c380958d10638e78d9e27c361483e1a492",
-          "commits": [],
-          "end_line": 20,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/src/theme/docs/Colors.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 20
-        },
-        {
           "blob_sha": "6490bf02d2be66ce40d355df5d26f01fd8131346",
           "commits": [],
           "end_line": 18,
-          "id": "E3",
+          "id": "E2",
           "kind": "lines",
           "path": "graylog2-web-interface/src/theme/utils/sizeForMantine.ts",
           "repo": "Graylog2/graylog2-server",
@@ -70482,28 +70110,6 @@
           "role": "import",
           "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
           "start_line": 20
-        }
-      ],
-      "src": "M:graylog2-web-interface/src/theme"
-    },
-    {
-      "count": 1,
-      "dst": "M:graylog2-web-interface/src/util",
-      "how": "import-path",
-      "id": "M:graylog2-web-interface/src/theme->M:graylog2-web-interface/src/util",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "4b5f59c380958d10638e78d9e27c361483e1a492",
-          "commits": [],
-          "end_line": 21,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/src/theme/docs/Colors.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 21
         }
       ],
       "src": "M:graylog2-web-interface/src/theme"
@@ -72483,8 +72089,6 @@
     "M:graylog-storage-opensearch3",
     "M:graylog2-server/src/main/java/org/graylog/storage",
     "M:graylog2-server/src/main/java/org/graylog2/presence",
-    "M:graylog2-web-interface/docs",
-    "M:graylog2-web-interface/docs/graylog-luma",
     "M:graylog2-web-interface/packages/jest-preset-graylog",
     "M:graylog2-web-interface/src/(root)",
     "M:graylog2-web-interface/src/@types",
@@ -72560,8 +72164,8 @@
     "M:graylog2-server/src/main/java/org/graylog2/utilities",
     "M:graylog2-web-interface/src/actions",
     "M:graylog2-web-interface/src/logic",
-    "M:graylog2-web-interface/src/theme",
     "M:graylog2-web-interface/src/util",
+    "M:graylog2-web-interface/src/theme",
     "M:graylog2-server/src/main/java/org/graylog2/search",
     "M:graylog2-server/src/main/java/org/graylog2/audit",
     "M:graylog2-server/src/main/java/org/graylog/grn",
@@ -137338,236 +136942,6 @@
     },
     {
       "end_line": null,
-      "id": "F:graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 81,
-      "parent_id": "M:graylog2-web-interface/docs",
-      "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/fetch-mock.js",
-      "kind": "production",
-      "level": "file",
-      "loc": 1,
-      "parent_id": "M:graylog2-web-interface/docs",
-      "path": "graylog2-web-interface/docs/fetch-mock.js",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 67,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/main.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 63,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/main.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/preview.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 50,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/preview.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/server-api-mock.js",
-      "kind": "production",
-      "level": "file",
-      "loc": 25,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/server-api-mock.js",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 61,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/stubs.d.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 25,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/stubs.d.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 53,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/eslint.config.mjs",
-      "kind": "production",
-      "level": "file",
-      "loc": 14,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/eslint.config.mjs",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 165,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Form/Button/Button.stories.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 75,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Button/Button.stories.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Colors.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 48,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Colors.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Spacings.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 116,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Spacings.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Tokens.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 160,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Tokens.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Typography.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 275,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Typography.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/colorPalette.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 57,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/colorPalette.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/lumaTokens.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 45,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/lumaTokens.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/shared.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 182,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/shared.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 116,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 220,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/Mermaid.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 78,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Mermaid.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/webpack.config.js",
-      "kind": "production",
-      "level": "file",
-      "loc": 31,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/webpack.config.js",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:graylog2-web-interface/eslint.config.mjs",
       "kind": "production",
       "level": "file",
@@ -167988,16 +167362,6 @@
     },
     {
       "end_line": null,
-      "id": "F:graylog2-web-interface/src/theme/docs/Colors.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 93,
-      "parent_id": "M:graylog2-web-interface/src/theme",
-      "path": "graylog2-web-interface/src/theme/docs/Colors.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:graylog2-web-interface/src/theme/hooks/useBrowserColorSchemePreference.ts",
       "kind": "production",
       "level": "file",
@@ -181788,26 +181152,6 @@
     },
     {
       "end_line": null,
-      "id": "M:graylog2-web-interface/docs",
-      "kind": "production",
-      "level": "module",
-      "loc": 82,
-      "parent_id": "R:graylog",
-      "path": "graylog2-web-interface/docs",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "M:graylog2-web-interface/docs/graylog-luma",
-      "kind": "production",
-      "level": "module",
-      "loc": 1926,
-      "parent_id": "R:graylog",
-      "path": "graylog2-web-interface/docs/graylog-luma",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "M:graylog2-web-interface/packages/eslint-config-graylog",
       "kind": "production",
       "level": "module",
@@ -182031,7 +181375,7 @@
       "id": "M:graylog2-web-interface/src/theme",
       "kind": "production",
       "level": "module",
-      "loc": 3841,
+      "loc": 3748,
       "parent_id": "R:graylog",
       "path": "graylog2-web-interface/src/theme",
       "start_line": null
@@ -182081,7 +181425,7 @@
       "id": "R:graylog",
       "kind": "production",
       "level": "repo",
-      "loc": 1123604,
+      "loc": 1121503,
       "parent_id": null,
       "path": "",
       "start_line": null
@@ -213952,7 +213296,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 99,
       "links_out": 14,
@@ -213972,7 +213316,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 2,
@@ -213992,7 +213336,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 2,
       "links_out": 2,
@@ -214182,7 +213526,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -214282,7 +213626,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 6,
       "links_out": 5,
@@ -214312,7 +213656,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 4,
       "files": 1,
       "links_in": 0,
       "links_out": 5,
@@ -214332,7 +213676,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -214362,7 +213706,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -214372,7 +213716,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 4,
       "files": 1,
       "links_in": 12,
       "links_out": 6,
@@ -214382,7 +213726,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 6,
       "links_out": 2,
@@ -214442,7 +213786,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 4,
@@ -214462,7 +213806,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 4,
       "links_out": 10,
@@ -214512,7 +213856,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 1,
+      "exceptions": 4,
       "files": 1,
       "links_in": 1,
       "links_out": 3,
@@ -214572,7 +213916,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 6,
       "files": 1,
       "links_in": 1,
       "links_out": 13,
@@ -214612,7 +213956,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 4,
       "links_out": 6,
@@ -221902,7 +221246,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 52,
+      "exceptions": 50,
       "files": 1,
       "links_in": 66,
       "links_out": 67,
@@ -222992,7 +222336,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 2,
+      "exceptions": 1,
       "files": 1,
       "links_in": 4,
       "links_out": 4,
@@ -223002,7 +222346,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 11,
+      "exceptions": 7,
       "files": 1,
       "links_in": 1,
       "links_out": 17,
@@ -246841,236 +246185,6 @@
       "share_after_2025_03": 0.1658
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 5,
-      "loc": 81,
-      "node_id": "F:graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-      "share_after_2025_03": 0.0123
-    },
-    {
-      "changes_12m": 0,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 1,
-      "node_id": "F:graylog2-web-interface/docs/fetch-mock.js",
-      "share_after_2025_03": 0.0
-    },
-    {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 1,
-      "links_out": 4,
-      "loc": 67,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 63,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/main.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 50,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/preview.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 25,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/server-api-mock.js",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 2,
-      "links_out": 2,
-      "loc": 61,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 25,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/stubs.d.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 1,
-      "links_out": 4,
-      "loc": 53,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 14,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/eslint.config.mjs",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 165,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 75,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Form/Button/Button.stories.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 48,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Colors.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 116,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Spacings.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 1,
-      "links_out": 6,
-      "loc": 160,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Tokens.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 275,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Typography.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 4,
-      "links_out": 1,
-      "loc": 57,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/colorPalette.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 2,
-      "links_out": 2,
-      "loc": 45,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/lumaTokens.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 4,
-      "links_out": 2,
-      "loc": 182,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/shared.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 116,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 5,
-      "loc": 220,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 78,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/Mermaid.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 31,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/webpack.config.js",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
@@ -248364,7 +247478,7 @@
       "changes_12m": 8,
       "exceptions": 0,
       "files": 1,
-      "links_in": 11,
+      "links_in": 10,
       "links_out": 6,
       "loc": 217,
       "node_id": "F:graylog2-web-interface/src/components/bootstrap/Badge.tsx",
@@ -248824,7 +247938,7 @@
       "changes_12m": 5,
       "exceptions": 0,
       "files": 1,
-      "links_in": 901,
+      "links_in": 897,
       "links_out": 41,
       "loc": 58,
       "node_id": "F:graylog2-web-interface/src/components/bootstrap/index.ts",
@@ -251174,7 +250288,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 2,
       "loc": 68,
       "node_id": "F:graylog2-web-interface/src/components/common/Collapsible.tsx",
@@ -252584,7 +251698,7 @@
       "changes_12m": 0,
       "exceptions": 0,
       "files": 1,
-      "links_in": 6,
+      "links_in": 5,
       "links_out": 5,
       "loc": 116,
       "node_id": "F:graylog2-web-interface/src/components/common/FormSubmit.tsx",
@@ -252614,7 +251728,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 10,
+      "links_in": 9,
       "links_out": 1,
       "loc": 114,
       "node_id": "F:graylog2-web-interface/src/components/common/FormikInput.tsx",
@@ -254094,7 +253208,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 29,
       "node_id": "F:graylog2-web-interface/src/components/common/RequiredMarker.tsx",
@@ -254764,7 +253878,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 10,
+      "links_in": 9,
       "links_out": 1,
       "loc": 49,
       "node_id": "F:graylog2-web-interface/src/components/common/Tooltip.tsx",
@@ -255054,7 +254168,7 @@
       "changes_12m": 25,
       "exceptions": 0,
       "files": 1,
-      "links_in": 867,
+      "links_in": 866,
       "links_out": 155,
       "loc": 174,
       "node_id": "F:graylog2-web-interface/src/components/common/index.tsx",
@@ -271354,7 +270468,7 @@
       "changes_12m": 0,
       "exceptions": 0,
       "files": 1,
-      "links_in": 4,
+      "links_in": 3,
       "links_out": 2,
       "loc": 24,
       "node_id": "F:graylog2-web-interface/src/contexts/CurrentUserContext.tsx",
@@ -271714,7 +270828,7 @@
       "changes_12m": 0,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 5,
       "loc": 79,
       "node_id": "F:graylog2-web-interface/src/contexts/UserDateTimeProvider.tsx",
@@ -272252,7 +271366,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 3,
@@ -274002,7 +273116,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 16,
       "links_out": 4,
@@ -274102,7 +273216,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 3,
       "links_out": 3,
@@ -274252,7 +273366,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 2,
       "links_out": 1,
@@ -274272,7 +273386,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 7,
       "links_out": 1,
@@ -274482,7 +273596,7 @@
     },
     {
       "changes_12m": 10,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 78,
       "links_out": 8,
@@ -274492,7 +273606,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 28,
       "links_out": 1,
@@ -274632,7 +273746,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 2,
@@ -274642,7 +273756,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 3,
       "links_out": 3,
@@ -274662,7 +273776,7 @@
     },
     {
       "changes_12m": 5,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 4,
@@ -274682,7 +273796,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 10,
@@ -274702,7 +273816,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 2,
       "links_out": 7,
@@ -274712,7 +273826,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -274852,7 +273966,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 16,
       "links_out": 5,
@@ -274862,9 +273976,9 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
-      "links_in": 38,
+      "links_in": 37,
       "links_out": 3,
       "loc": 623,
       "node_id": "F:graylog2-web-interface/src/logic/users/User.ts",
@@ -274882,7 +273996,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 4,
       "links_out": 1,
@@ -274892,7 +274006,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 1,
@@ -277002,7 +276116,7 @@
     },
     {
       "changes_12m": 6,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 28,
       "links_out": 1,
@@ -277012,7 +276126,7 @@
     },
     {
       "changes_12m": 7,
-      "exceptions": 0,
+      "exceptions": 14,
       "files": 1,
       "links_in": 2,
       "links_out": 17,
@@ -277022,7 +276136,7 @@
     },
     {
       "changes_12m": 4,
-      "exceptions": 0,
+      "exceptions": 10,
       "files": 1,
       "links_in": 1,
       "links_out": 15,
@@ -277042,7 +276156,7 @@
     },
     {
       "changes_12m": 10,
-      "exceptions": 0,
+      "exceptions": 6,
       "files": 1,
       "links_in": 1,
       "links_out": 11,
@@ -277062,7 +276176,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 1,
@@ -277082,7 +276196,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 4,
       "links_out": 3,
@@ -277102,7 +276216,7 @@
     },
     {
       "changes_12m": 8,
-      "exceptions": 2,
+      "exceptions": 4,
       "files": 1,
       "links_in": 268,
       "links_out": 3,
@@ -277132,7 +276246,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 4,
       "links_out": 3,
@@ -277152,7 +276266,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 3,
       "links_out": 5,
@@ -277172,7 +276286,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 12,
       "links_out": 3,
@@ -277252,7 +276366,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 1,
@@ -277454,7 +276568,7 @@
       "changes_12m": 1,
       "exceptions": 1,
       "files": 1,
-      "links_in": 4,
+      "links_in": 2,
       "links_out": 1,
       "loc": 628,
       "node_id": "F:graylog2-web-interface/src/theme/GlobalThemeStyles.ts",
@@ -277464,7 +276578,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 5,
+      "links_in": 2,
       "links_out": 3,
       "loc": 44,
       "node_id": "F:graylog2-web-interface/src/theme/GraylogThemeProvider.tsx",
@@ -277489,16 +276603,6 @@
       "loc": 64,
       "node_id": "F:graylog2-web-interface/src/theme/constants.ts",
       "share_after_2025_03": 0.25
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 1,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 93,
-      "node_id": "F:graylog2-web-interface/src/theme/docs/Colors.tsx",
-      "share_after_2025_03": 0.086
     },
     {
       "changes_12m": 1,
@@ -277544,7 +276648,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 16,
+      "links_in": 15,
       "links_out": 1,
       "loc": 195,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/THEME_BASE.ts",
@@ -277554,7 +276658,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 19,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/fonts.ts",
@@ -277564,7 +276668,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 33,
+      "links_in": 30,
       "links_out": 2,
       "loc": 21,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/index.ts",
@@ -277584,7 +276688,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 9,
+      "links_in": 7,
       "links_out": 5,
       "loc": 52,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/mantine/Sawmill.ts",
@@ -277684,7 +276788,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 5,
+      "links_in": 3,
       "links_out": 7,
       "loc": 62,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/styled-components/Sawmill.ts",
@@ -277884,7 +276988,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 8,
+      "links_in": 7,
       "links_out": 6,
       "loc": 35,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/utils/index.ts",
@@ -277924,7 +277028,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 1,
       "loc": 20,
       "node_id": "F:graylog2-web-interface/src/theme/theme-styles.ts",
@@ -278222,7 +277326,7 @@
     },
     {
       "changes_12m": 4,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 65,
       "links_out": 1,
@@ -278232,7 +277336,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 16,
       "links_out": 1,
@@ -278352,7 +277456,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 5,
       "links_out": 1,
@@ -278362,7 +277466,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 4,
       "links_out": 8,
@@ -278462,7 +277566,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 3,
       "links_out": 1,
@@ -278512,7 +277616,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 3,
       "links_out": 1,
@@ -278552,7 +277656,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 138,
       "links_out": 2,
@@ -278714,7 +277818,7 @@
       "changes_12m": 0,
       "exceptions": 0,
       "files": 1,
-      "links_in": 9,
+      "links_in": 8,
       "links_out": 0,
       "loc": 37,
       "node_id": "F:graylog2-web-interface/src/util/copyToClipboard.ts",
@@ -278852,7 +277956,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 0,
       "links_out": 1,
@@ -290892,7 +289996,7 @@
     },
     {
       "changes_12m": 43,
-      "exceptions": 3,
+      "exceptions": 36,
       "files": 81,
       "links_in": 872,
       "links_out": 67,
@@ -291122,7 +290226,7 @@
     },
     {
       "changes_12m": 52,
-      "exceptions": 206,
+      "exceptions": 199,
       "files": 169,
       "links_in": 2890,
       "links_out": 188,
@@ -291291,26 +290395,6 @@
       "share_after_2025_03": 0.1749
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 2,
-      "links_in": 0,
-      "links_out": 5,
-      "loc": 82,
-      "node_id": "M:graylog2-web-interface/docs",
-      "share_after_2025_03": 0.0122
-    },
-    {
-      "changes_12m": 42,
-      "exceptions": 0,
-      "files": 21,
-      "links_in": 0,
-      "links_out": 24,
-      "loc": 1926,
-      "node_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 12,
       "exceptions": 0,
       "files": 1,
@@ -291424,7 +290508,7 @@
       "changes_12m": 4106,
       "exceptions": 10,
       "files": 2362,
-      "links_in": 1186,
+      "links_in": 1175,
       "links_out": 2834,
       "loc": 233721,
       "node_id": "M:graylog2-web-interface/src/components",
@@ -291434,7 +290518,7 @@
       "changes_12m": 39,
       "exceptions": 0,
       "files": 44,
-      "links_in": 81,
+      "links_in": 79,
       "links_out": 62,
       "loc": 3308,
       "node_id": "M:graylog2-web-interface/src/contexts",
@@ -291462,7 +290546,7 @@
     },
     {
       "changes_12m": 175,
-      "exceptions": 2,
+      "exceptions": 3,
       "files": 122,
       "links_in": 722,
       "links_out": 191,
@@ -291482,9 +290566,9 @@
     },
     {
       "changes_12m": 117,
-      "exceptions": 3,
+      "exceptions": 26,
       "files": 96,
-      "links_in": 1115,
+      "links_in": 1114,
       "links_out": 42,
       "loc": 9401,
       "node_id": "M:graylog2-web-interface/src/logic",
@@ -291512,7 +290596,7 @@
     },
     {
       "changes_12m": 60,
-      "exceptions": 3,
+      "exceptions": 47,
       "files": 29,
       "links_in": 536,
       "links_out": 59,
@@ -291531,14 +290615,14 @@
       "share_after_2025_03": 0.1921
     },
     {
-      "changes_12m": 63,
-      "exceptions": 3,
-      "files": 54,
-      "links_in": 106,
-      "links_out": 9,
-      "loc": 3841,
+      "changes_12m": 62,
+      "exceptions": 2,
+      "files": 53,
+      "links_in": 90,
+      "links_out": 7,
+      "loc": 3748,
       "node_id": "M:graylog2-web-interface/src/theme",
-      "share_after_2025_03": 0.7053
+      "share_after_2025_03": 0.7207
     },
     {
       "changes_12m": 14,
@@ -291562,9 +290646,9 @@
     },
     {
       "changes_12m": 65,
-      "exceptions": 2,
+      "exceptions": 12,
       "files": 65,
-      "links_in": 854,
+      "links_in": 853,
       "links_out": 19,
       "loc": 4400,
       "node_id": "M:graylog2-web-interface/src/util",

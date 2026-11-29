@@ -13,6 +13,9 @@ footer patterns needs no new fetch.
 On a rate limit or refused request (403, 429) or a network failure, fetching stops and
 the cached pull requests are returned: the report must still be complete without them.
 The token is sent as a header only; it is never written, logged or put in an error.
+
+The host's API address and its host-specific request headers come from the caller (the
+`prs` block of `settings/repository.yaml`), so no host is named here.
 """
 
 from __future__ import annotations
@@ -21,14 +24,13 @@ import json
 import re
 import urllib.error
 import urllib.request
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from codexray.core.runs import write_json
 
-API = "https://api.github.com"
 PAGE_SIZE = 100
 TIMEOUT_SECONDS = 30
 STOP_STATUSES = {403, 429}
@@ -38,8 +40,6 @@ STOP_STATUSES = {403, 429}
 PASSED = {"success"}
 FAILED = {"failure", "timed_out"}
 
-SQUASH_SUFFIX = re.compile(r"\(#(\d+)\)")
-MERGE_SUBJECT = re.compile(r"^Merge pull request #(\d+) from ")
 CLOSING = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)\b", re.IGNORECASE)
 
 Fetch = Callable[[str, dict], tuple[int, Any]]
@@ -60,35 +60,25 @@ class _Stop(Exception):
     """The host refused or the network failed: stop fetching, keep what is cached."""
 
 
-def pr_number_from_subject(subject: str) -> int | None:
-    """The pull-request number in a landed commit's subject, or None.
-
-    "Merge pull request #77 from ..." gives 77; "Fix x (#1234)" gives 1234 (the last such
-    suffix, which is the one the host appends).
-    """
-    merge = MERGE_SUBJECT.match(subject)
-    if merge:
-        return int(merge.group(1))
-    found = SQUASH_SUFFIX.findall(subject)
-    return int(found[-1]) if found else None
-
-
 def fetch_prs(
     repo: str,
     numbers: Sequence[int],
     cache_dir: Path,
     *,
     token: str | None,
+    api_url: str,
+    api_headers: Mapping[str, str] | None = None,
     footer_patterns: Sequence[str] = (),
     fetch: Fetch | None = None,
 ) -> list[PullRequest]:
-    """The pull requests for `numbers` that the host knows, sorted by number."""
+    """The pull requests for `numbers` that the host knows, sorted by number.
+
+    `api_url` is the host's API address; `api_headers` are the host-specific headers sent
+    with every request.
+    """
     get = fetch or _urllib_fetch
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "codexray",
-    }
+    api = api_url.rstrip("/")
+    headers = {**dict(api_headers or {}), "User-Agent": "codexray"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
@@ -101,7 +91,7 @@ def fetch_prs(
             if stopped:
                 continue
             try:
-                record = _fetch_one(get, headers, repo, number)
+                record = _fetch_one(get, headers, api, repo, number)
             except _Stop:
                 stopped = True
                 continue
@@ -114,19 +104,19 @@ def fetch_prs(
     return found
 
 
-def _fetch_one(get: Fetch, headers: dict, repo: str, number: int) -> dict | None:
+def _fetch_one(get: Fetch, headers: dict, api: str, repo: str, number: int) -> dict | None:
     """What to cache for one number; None when nothing should be cached (try again later)."""
-    status, pull = _call(get, f"{API}/repos/{repo}/pulls/{number}", headers)
+    status, pull = _call(get, f"{api}/repos/{repo}/pulls/{number}", headers)
     if status == 404:
         return {"number": number, "missing": True}
     if status != 200 or not isinstance(pull, dict):
         return None
 
-    reviews = _count_pages(get, headers, f"{API}/repos/{repo}/pulls/{number}/reviews", None)
+    reviews = _count_pages(get, headers, f"{api}/repos/{repo}/pulls/{number}/reviews", None)
     head = (pull.get("head") or {}).get("sha")
     conclusions = None
     if head:
-        url = f"{API}/repos/{repo}/commits/{head}/check-runs"
+        url = f"{api}/repos/{repo}/commits/{head}/check-runs"
         runs = _list_pages(get, headers, url, "check_runs")
         if runs is not None:
             conclusions = sorted(str(run.get("conclusion")) for run in runs)

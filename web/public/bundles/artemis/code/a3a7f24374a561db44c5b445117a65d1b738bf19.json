@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a3a7f24374a561db44c5b445117a65d1b738bf19",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/pageablesearch/FinishedBuildJobPageableSearchDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.dto.pageablesearch;\n\nimport java.time.ZonedDateTime;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.programming.domain.build.BuildStatus;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record FinishedBuildJobPageableSearchDTO(BuildStatus buildStatus, String buildAgentAddress, ZonedDateTime startDate, ZonedDateTime endDate, Integer buildDurationLower,\n        Integer buildDurationUpper, SearchTermPageableSearchDTO<String> pageable) {\n}\n"
+}

@@ -6,6 +6,7 @@ import type {
   Finding,
   Fix,
   Judgement,
+  Origin,
   Trend,
 } from "../../contracts/generated";
 
@@ -28,12 +29,26 @@ export const VERDICT_LABEL: Record<Judgement["verdict"], string> = {
   insufficient_evidence: "Insufficient evidence",
 };
 
-export const TREND_LABEL: Record<Trend["status"], string> = {
-  new_since_2025_03: "New since March 2025",
-  worse: "Worse than at the earlier snapshots",
-  better: "Better than at the earlier snapshots",
-  unchanged: "Unchanged across snapshots",
-};
+/** `since` is the sponsor date as shown, such as "1 Mar 2025" or "the sponsor date". */
+export function trendLabel(status: Trend["status"], since: string): string {
+  switch (status) {
+    case "new_since_2025_03":
+      return `New since ${since}`;
+    case "worse":
+      return "Worse than at the earlier snapshots";
+    case "better":
+      return "Better than at the earlier snapshots";
+    case "unchanged":
+      return "Unchanged across snapshots";
+  }
+}
+
+/**
+ * False when the pipeline measured no line origin for a finding. Its note then says why,
+ * and both shares are 0 without being measurements.
+ */
+export const originMeasured = (origin: Origin) =>
+  !/^(No line origin applies|Line origin was not collected)/.test(origin.note);
 
 export const SOURCE_LABEL: Record<DecisionSource["kind"], string> = {
   enforced: "Enforced by the project",
@@ -48,7 +63,7 @@ export const ACTION_LABEL: Record<Fix["action"], string> = {
   invert_dependency: "Invert the dependency",
   extract_interface: "Extract an interface",
   split_by_responsibility: "Split by responsibility",
-  none: "No fix proposed",
+  none: "No improvement proposed",
 };
 
 export const num = (value: number) => value.toLocaleString("en-US");

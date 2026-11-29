@@ -145,6 +145,11 @@ path_classes:
   # Production sources of a main/test layout: a package named "test" or a class named
   # "...Test" under src/main is production, so the folder and suffix rules below skip it.
   - { class: production, glob: "**/src/main/**" }
+  # A documentation folder below the root, such as a component style guide next to the
+  # code it shows. Case is kept: a capitalised "Docs" folder is a code namespace in some
+  # layouts. Placed after the src/main rule, so a package named "docs" there stays
+  # production.
+  - { class: docs, glob: "**/docs/**" }
   - { class: test, glob: "**/test/**" }
   - { class: test, glob: "**/tests/**" }
   - { class: test, glob: "**/Test/**" }
@@ -158,6 +163,16 @@ path_classes:
   - { class: test, glob: "**/*IT.kt" }
   - { class: test, glob: "**/*Spec.kt" }
   - { class: test, glob: "**/*Test.php" }
+  # Component stories: examples of a component for a style-guide tool, never shipped and
+  # never used by other code. Last, so a story kept as a test fixture stays a test.
+  - { class: docs, glob: "**/*.stories.*" }
+
+# One key per person (labels.author_key). An email matching one of these patterns from its
+# start, after lower-casing, is replaced by the pattern's first group: the plain address that
+# a numbered no-reply address stands for. First match wins.
+identity:
+  noreply_patterns:
+    - '^\d+\+([^@]+@users\.noreply\.github\.com)$'
 
 # Explicit AI markers. Each entry: { pattern: <regex>, tool: <name> }. Patterns match case-
 # insensitively. Identities are searched in the author and committer name and email; the

@@ -35,12 +35,20 @@ How `run` works
   (origin.write_prs). They are cached in `pr-cache/` in the run folder, which the cleanup
   of an interrupted run keeps, so a re-run needs no network. Without a token, on another
   host or without network, `prs` is empty or partial and the run is still complete.
+- A complete run is not redone, with one exception: when its manifest says pull requests
+  are missing (`coverage["prs"]["not_fetched"]` above 0) and a token is now set, the
+  missing ones are fetched into the same cache and the `prs` table is rewritten
+  (_top_up_prs). Of the manifest only the pull-request parts change: `coverage["prs"]`,
+  the `prs` count in `coverage["rows"]` and the pull-request limits, in place. What later
+  stages added is kept as it is, and the result is the same as a run that had the token
+  from the start.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from collections.abc import Mapping
 from importlib import metadata, resources
@@ -199,6 +207,57 @@ def _clear_partial(run: RunPaths) -> None:
         path.unlink(missing_ok=True)
 
 
+def _replace_block(items: list[str], old: list[str], new: list[str]) -> list[str]:
+    """`items` with the run of `old` replaced by `new` at the same place."""
+    if not old:
+        raise CodeXrayError("the manifest names no pull-request limits to replace")
+    for start in range(len(items) - len(old) + 1):
+        if items[start : start + len(old)] == old:
+            return [*items[:start], *new, *items[start + len(old) :]]
+    raise CodeXrayError(
+        "the manifest's pull-request limits are not the ones this run wrote; run ingest in a "
+        "new runs folder"
+    )
+
+
+def _top_up_prs(
+    run: RunPaths, repo: str, repo_url: str, settings: Mapping[str, Any]
+) -> tuple[origin.PrSummary, origin.PrSummary] | None:
+    """Fetch the pull requests a complete run is missing, when a token is now set.
+
+    Returns (before, after), or None when there is nothing to do: no token, or none
+    missing. Only the `prs` table and the pull-request parts of the manifest change.
+    """
+    config = settings["repository"]["prs"]
+    if not (os.environ.get(str(config["token_env"])) or "").strip():
+        return None
+    manifest = contracts.Manifest.model_validate(
+        json.loads(run.manifest.read_text(encoding="utf-8"))
+    )
+    coverage = manifest.coverage.get("prs") or {}
+    if int(coverage.get("not_fetched") or 0) <= 0:
+        return None
+    before = origin.PrSummary.from_coverage(coverage)
+
+    con = db.connect(run.db)
+    try:
+        after = origin.write_prs(con, repo, repo_url, run.root, settings)
+        stored = con.execute("SELECT count(*) FROM prs WHERE repo = ?", [repo]).fetchone()[0]
+        con.execute("CHECKPOINT")
+    finally:
+        con.close()
+
+    rows = {**(manifest.coverage.get("rows") or {}), "prs": stored}
+    updated = manifest.model_copy(
+        update={
+            "coverage": {**manifest.coverage, "prs": after.coverage(), "rows": rows},
+            "limits": _replace_block(manifest.limits, before.limits, after.limits),
+        }
+    )
+    runs.write_json(run.manifest, contracts.to_plain(updated))
+    return before, after
+
+
 def _ignore_revs_text(shas: list[str]) -> str:
     header = (
         "# Commits labelled as planned restructuring (spec.md section 5.3), one per line.\n"
@@ -299,7 +358,18 @@ def run(repo_url: str, repo_id: str, runs_dir: Path, settings: dict[str, Any]) -
 
     if is_complete(run_paths):
         runs.set_current(run_paths)
-        print(f"already complete, nothing to do: {run_paths.root}", flush=True)
+        topped = _top_up_prs(run_paths, repo, repo_url, settings)
+        if topped is None:
+            print(f"already complete, nothing to do: {run_paths.root}", flush=True)
+            return run_paths
+        before, after = topped
+        still = f", {after.not_fetched} still missing" if after.not_fetched else ""
+        print(
+            f"already complete; fetched {after.stored - before.stored} of the "
+            f"{before.not_fetched} missing pull requests ({after.stored} of {after.asked} now "
+            f"stored{still}): {run_paths.root}",
+            flush=True,
+        )
         return run_paths
 
     _clear_partial(run_paths)

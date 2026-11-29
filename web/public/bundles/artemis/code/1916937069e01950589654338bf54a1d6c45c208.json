@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1916937069e01950589654338bf54a1d6c45c208",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/config/TheiaInfoContributor.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.config;\n\nimport java.net.URL;\n\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.boot.actuate.info.Info;\nimport org.springframework.boot.actuate.info.InfoContributor;\nimport org.springframework.context.annotation.Conditional;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.stereotype.Component;\n\nimport de.tum.cit.aet.artemis.programming.theia.TheiaEnabled;\n\n@Conditional(TheiaEnabled.class)\n@Component\n@Lazy\npublic class TheiaInfoContributor implements InfoContributor {\n\n    @Value(\"${artemis.theia.portal-url}\")\n    private URL theiaPortalURL;\n\n    @Override\n    public void contribute(Info.Builder builder) {\n        builder.withDetail(Constants.THEIA_PORTAL_URL, theiaPortalURL);\n    }\n}\n"
+}

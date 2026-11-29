@@ -74,15 +74,25 @@ class _Fill(dict):
 
 
 def _title(record: Mapping[str, Any], titles: Mapping[str, str]) -> str:
+    """The headline from `titles`: by role, by position (`first`, `second`) and by fact.
+
+    A finding whose targets are all one node uses `<type>_inside` when it is given, so a
+    finding inside one module does not read as the module using itself.
+    """
     targets = record["targets"]
     names = short_names([t["node_id"] for t in targets])
     values = _Fill({f["key"]: f["value"] for f in record["facts"]})
     for target in targets:
         values.setdefault(target["role"], names[target["node_id"]])
     values["type"] = record["type"].replace("_", " ").capitalize()
-    values["first"] = names[targets[0]["node_id"]] if targets else ""
+    for key, target in zip(("first", "second"), targets, strict=False):
+        values[key] = names[target["node_id"]]
+    values.setdefault("first", "")
+    key = record["type"]
+    if len({t["node_id"] for t in targets}) == 1 and f"{key}_inside" in titles:
+        key = f"{key}_inside"
     try:
-        return titles[record["type"]].format_map(values)
+        return titles[key].format_map(values)
     except (KeyError, IndexError):
         return titles["fallback"].format_map(values)
 
@@ -114,20 +124,69 @@ def _fact(record: Mapping[str, Any], key: str | None) -> float:
 
 
 def load_ai_judgements(folder: Path) -> dict[str, contracts.Judgement]:
-    """Judgements Stage 6 stored for single findings, by finding id. Other files are skipped."""
+    """Judgements Stage 6 stored for single findings, by finding id.
+
+    Only files holding a judgement with `status: "ai"` are taken; Stage 6's other files
+    (template judgements, the answer cache, the call lists) are not judgements and are
+    passed over. A file that is not JSON, or that says it is an AI judgement and does not
+    validate, is an error naming the file.
+    """
     found: dict[str, contracts.Judgement] = {}
     if not folder.is_dir():
         return found
     for path in sorted(folder.rglob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            if not isinstance(data, dict) or data.get("status") != "ai":
-                continue
-            judgement = contracts.Judgement.model_validate(data)
-        except ValueError:
+        except ValueError as exc:
+            raise CodeXrayError(f"{path} is not valid JSON: {exc}") from exc
+        if not isinstance(data, dict) or data.get("status") != "ai":
             continue
+        try:
+            judgement = contracts.Judgement.model_validate(data)
+        except ValueError as exc:
+            raise CodeXrayError(f"{path} is not a valid AI judgement: {exc}") from exc
         found.setdefault(judgement.finding_id, judgement)
     return found
+
+
+def load_simulations(path: Path) -> dict[str, contracts.Simulation]:
+    """The fix simulation Stage 6 stored per finding id (`judgements/simulations.json`,
+    spec.md §8.5); {} when Stage 6 has not run. A file that does not validate is an error."""
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("expected an object of finding id to simulation")
+        return {
+            str(finding_id): contracts.Simulation.model_validate(simulation)
+            for finding_id, simulation in sorted(data.items())
+        }
+    except ValueError as exc:
+        raise CodeXrayError(f"{path} is not a valid simulations file: {exc}") from exc
+
+
+def load_descriptions(path: Path) -> dict[str, contracts.NodeDescription]:
+    """Job C's module descriptions by node id (`judgements/descriptions.json`, spec.md §8.1);
+    {} when Stage 6 has not run. Every entry must be AI text, one per node; a file that does
+    not validate is an error."""
+    if not path.is_file():
+        return {}
+    found: dict[str, contracts.NodeDescription] = {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, list):
+            raise ValueError("expected a list of descriptions")
+        for item in data:
+            description = contracts.NodeDescription.model_validate(item)
+            if description.source != "ai":
+                raise ValueError(f"the description of {description.node_id} is not AI text")
+            if description.node_id in found:
+                raise ValueError(f"two descriptions of {description.node_id}")
+            found[description.node_id] = description
+    except ValueError as exc:
+        raise CodeXrayError(f"{path} is not a valid descriptions file: {exc}") from exc
+    return dict(sorted(found.items()))
 
 
 def _trend(series: Sequence[tuple[Snapshot, float | None]], sponsor_date: str) -> contracts.Trend:

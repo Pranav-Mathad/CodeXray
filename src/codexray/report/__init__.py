@@ -5,11 +5,13 @@ Spec: spec.md §11.
 Ranks findings by arithmetic alone, writes findings.json and builds the web bundle. The
 AI has no influence on order, and the result is complete with no AI call.
 
-Reads:   candidate_findings, decision_checks, yardsticks, module_order (Stage 5); nodes,
-         edges, links (Stage 3); commits, file_changes, structural_events, snapshot_files,
-         line_origin (Stage 1); parse_coverage
-         (Stage 2); decisions.yaml; judgements/, usage.json, simulation_batch.json and
-         robustness.json when present.
+Reads:   candidate_findings, decision_checks, yardsticks, module_order, hotspots
+         (Stage 5); nodes, edges, links (Stage 3); commits, file_changes,
+         structural_events, snapshot_files, line_origin (Stage 1); parse_coverage
+         (Stage 2); decisions.yaml; from Stage 6 when present: the AI judgements in
+         judgements/, the fix simulation per finding in judgements/simulations.json,
+         the module descriptions in judgements/descriptions.json, usage.json and
+         simulation_batch.json; robustness.json when present.
 Writes:  findings.json and ARCHITECTURE_RULES.md (the reviewed rules in plain sentences)
          in the run folder, and web/ holding index.json, findings.json,
          decisions.json, map.json, layouts.json, before_after.json, report.json and
@@ -40,6 +42,37 @@ from codexray.repository import CLONES_DIR
 LANE = "report"
 SPEC = "§11"
 EXPORT_RULES = "ARCHITECTURE_RULES.md"  # next to decisions.yaml (spec.md §11.5)
+SIMULATIONS = "simulations.json"  # in judgements/, written by `codexray judge`
+DESCRIPTIONS = "descriptions.json"  # in judgements/, written by `codexray judge`
+
+
+def _with_simulations(
+    findings: list[contracts.Finding], simulations: dict[str, contracts.Simulation]
+) -> tuple[list[contracts.Finding], list[str]]:
+    """Each finding with the fix simulation Stage 6 stored for it, and the limits to state.
+
+    Stage 6 simulates the fix of every finding, so a finding without one, or a stored
+    simulation without its finding, means the findings changed after `codexray judge`
+    ran; both are counted in a "Report:" limit, never dropped quietly.
+    """
+    if not simulations:
+        return findings, []
+    ids = {finding.id for finding in findings}
+    shown = [f.model_copy(update={"simulation": simulations.get(f.id)}) for f in findings]
+    limits = []
+    missing = sum(1 for f in findings if f.id not in simulations)
+    if missing:
+        limits.append(
+            f"Report: {missing} of {len(findings)} findings have no stored fix simulation "
+            "and are shown as not simulated; `codexray judge` simulates them."
+        )
+    unknown = sum(1 for finding_id in simulations if finding_id not in ids)
+    if unknown:
+        limits.append(
+            f"Report: {unknown} stored fix simulations are for findings this report does "
+            "not have and are not shown; `codexray judge` writes them again."
+        )
+    return shown, limits
 
 
 def _load_manifest(run: RunPaths) -> contracts.Manifest:
@@ -85,6 +118,9 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
             con, manifest, settings, by_id, tree, end,
             assemble.load_ai_judgements(run.judgements), origin,
         )  # fmt: skip
+        findings, judge_limits = _with_simulations(
+            findings, assemble.load_simulations(run.judgements / SIMULATIONS)
+        )
 
         date_of = {s.sha: s.date for s in all_snapshots}
         checks = [
@@ -115,13 +151,20 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
             for evidence in finding.evidence:
                 if evidence.kind == "lines":
                     blob_paths.setdefault(evidence.blob_sha, evidence.path)
-        the_map = bundle.build_map(con, repo, end, tree, findings, cfg, blob_paths, origin)
+        map_limits: list[str] = []
+        the_map = bundle.build_map(
+            con, repo, end, tree, findings, cfg, blob_paths, origin, map_limits,
+            ai_descriptions=assemble.load_descriptions(run.judgements / DESCRIPTIONS),
+        )  # fmt: skip
         adoption = (manifest.coverage.get("adoption") or {}).get("detected_date")
         compared = before_after.build_before_after(
             con, repo, all_snapshots, end, the_map, adoption, decisions, settings,
             blob_paths, clone_dir,
         )  # fmt: skip
-        report = bundle.build_report(con, run, manifest, end, settings, origin, compared.limits)
+        report = bundle.build_report(
+            con, run, manifest, end, settings, origin, compared.limits, map_limits,
+            judge_limits,
+        )  # fmt: skip
         cited = [e for f in findings for e in f.evidence]
         cited += [e for edge in the_map.edges for e in edge.refs]
         cited += [e for change in compared.file.changes for e in change.evidence]

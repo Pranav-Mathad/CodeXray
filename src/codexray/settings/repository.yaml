@@ -74,6 +74,11 @@ prs:
   # Pull requests are fetched from this host's API only when the repository URL is on this
   # host. Any other host, or a local folder, gives an empty `prs` table and a complete run.
   host: "github.com"
+  # That host's API address, and the host-specific headers sent with every request to it.
+  api_url: "https://api.github.com"
+  api_headers:
+    Accept: "application/vnd.github+json"
+    X-GitHub-Api-Version: "2022-11-28"
   # The token is read from this environment variable; it is never written or logged.
   # Without it nothing is fetched (pull requests already in the run's cache are read):
   # the limit without a token is 60 requests an hour, about 20 pull requests.
