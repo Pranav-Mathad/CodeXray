@@ -20,12 +20,8 @@ from codexray.core.contracts import Decision, Finding
 from codexray.core.errors import CodeXrayError
 from codexray.model.rollup import Tree
 from codexray.report import templates
+from codexray.report.line_shares import LineOrigin
 from codexray.report.ranking import Ranked, RankInput, rank
-
-ORIGIN_NOTE = (
-    "Explicit markers only, so a lower bound. Line-level origin is not collected in this "
-    "run yet, so both shares are shown as 0."
-)
 
 
 @dataclass(frozen=True)
@@ -161,8 +157,12 @@ def assemble(
     tree: Tree,
     end: Snapshot,
     judgements: Mapping[str, contracts.Judgement],
+    origin: LineOrigin,
 ) -> tuple[list[Finding], list[Ranked]]:
-    """Every finding of the END snapshot, in final order, with the ranking behind it."""
+    """Every finding of the END snapshot, in final order, with the ranking behind it.
+
+    `origin` gives each finding the shares of its evidence lines (`line_shares`).
+    """
     repo = manifest.repo
     report, analyze = settings["report"], settings["analyze"]
     ranking = report["ranking"]
@@ -260,7 +260,7 @@ def assemble(
                 else [(end, breach)],
                 sponsor_date,
             ),
-            origin=contracts.Origin(lines_after_2025_03=0.0, lines_ai_marked=0.0, note=ORIGIN_NOTE),
+            origin=origin.finding_origin(evidence, end.sha),
             link_quality=(
                 contracts.LinkQuality(how="same-folder" if by_rule else "import-path")
                 if linked

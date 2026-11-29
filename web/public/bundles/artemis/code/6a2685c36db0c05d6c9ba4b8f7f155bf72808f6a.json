@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6a2685c36db0c05d6c9ba4b8f7f155bf72808f6a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/ExerciseGroupWithIdAndExamDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exam.dto.ExamWithIdAndCourseDTO;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ExerciseGroupWithIdAndExamDTO(long id, ExamWithIdAndCourseDTO exam) {\n}\n"
+}

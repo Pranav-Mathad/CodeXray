@@ -1,0 +1,7 @@
+{
+  "blob_sha": "574b0b921af0f6af7ee80e5e797b41416f319f61",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/dto/metrics/CompetencyExerciseMasteryCalculationDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.dto.metrics;\n\nimport java.time.Instant;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exercise.domain.DifficultyLevel;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CompetencyExerciseMasteryCalculationDTO(long exerciseId, double maxPoints, DifficultyLevel difficulty, boolean isProgrammingExercise, double competencyLinkWeight,\n        Double lastScore, Double lastPoints, Instant lastModifiedDate, long submissionCount) {\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "265f444c0bc3accd5a02b7953a7c82cb602d522a",
+  "language": "php",
+  "path": "src/Storefront/Migration/V6_3/Migration1564385954ThemeMedia.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Migration\\V6_3;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nclass Migration1564385954ThemeMedia extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1564385954;\n    }\n\n    public function update(Connection $connection): void\n    {\n        $connection->executeStatement('\n            CREATE TABLE `theme_media` (\n              `theme_id` BINARY(16) NOT NULL,\n              `media_id` BINARY(16) NOT NULL,\n              PRIMARY KEY (`theme_id`, `media_id`),\n              CONSTRAINT `fk.theme_media.theme_id` FOREIGN KEY (`theme_id`)\n                REFERENCES `theme` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,\n              CONSTRAINT `fk.theme_media.media_id` FOREIGN KEY (`media_id`)\n                REFERENCES `media` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE\n            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n        ');\n    }\n\n    public function updateDestructive(Connection $connection): void\n    {\n    }\n}\n"
+}

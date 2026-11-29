@@ -1,0 +1,7 @@
+{
+  "blob_sha": "30cb084c0389c7495d958b8001461925bfd8513a",
+  "language": "php",
+  "path": "src/Core/Content/Product/SalesChannel/Document/ProductDocumentRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product\\SalesChannel\\Document;\n\nuse Shopware\\Core\\Content\\Product\\Aggregate\\ProductDocument\\ProductDocumentCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<ProductDocumentCollection>>\n */\n#[Package('inventory')]\nclass ProductDocumentRouteResponse extends StoreApiResponse\n{\n    /**\n     * @return EntitySearchResult<ProductDocumentCollection>\n     */\n    public function getResult(): EntitySearchResult\n    {\n        return $this->object;\n    }\n\n    public function getDocuments(): ProductDocumentCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2333d3d1f267a0731ac3847dda4371a16353b2f0",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/notification/service/notifications/MailInfoContributor.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.notification.service.notifications;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_CORE;\n\nimport org.springframework.boot.actuate.info.Info;\nimport org.springframework.boot.actuate.info.InfoContributor;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\nimport org.springframework.stereotype.Component;\n\nimport de.tum.cit.aet.artemis.core.config.Constants;\n\n/**\n * Tells the client whether this installation can send mail, so that it can disable what depends on a mail being delivered. Changing\n * the e-mail address of an account is one of those things: it is confirmed from both addresses, so without mail it cannot be done.\n */\n@Profile(PROFILE_CORE)\n@Component\n@Lazy\npublic class MailInfoContributor implements InfoContributor {\n\n    private final MailSendingService mailSendingService;\n\n    public MailInfoContributor(MailSendingService mailSendingService) {\n        this.mailSendingService = mailSendingService;\n    }\n\n    @Override\n    public void contribute(Info.Builder builder) {\n        builder.withDetail(Constants.MAIL_CONFIGURED, mailSendingService.isMailConfigured());\n    }\n}\n"
+}

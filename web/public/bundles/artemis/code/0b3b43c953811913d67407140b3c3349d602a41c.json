@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0b3b43c953811913d67407140b3c3349d602a41c",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/course/dto/CourseWithOrganizationsDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.course.dto;\n\nimport java.util.Set;\nimport java.util.stream.Collectors;\n\nimport org.hibernate.Hibernate;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.dto.OrganizationDTO;\nimport de.tum.cit.aet.artemis.course.domain.Course;\n\n/**\n * A course management response with its explicitly requested organizations.\n *\n * @param course        the scalar course management data\n * @param organizations the initialized organization summaries\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseWithOrganizationsDTO(CourseManagementDTO course, Set<OrganizationDTO> organizations) {\n\n    /**\n     * Maps a course and its already initialized organizations without traversing organization back-references.\n     *\n     * @param course the course to map\n     * @return the course and organization response\n     */\n    public static CourseWithOrganizationsDTO of(Course course) {\n        Set<OrganizationDTO> organizations = Hibernate.isInitialized(course.getOrganizations())\n                ? course.getOrganizations().stream().map(OrganizationDTO::of).collect(Collectors.toUnmodifiableSet())\n                : Set.of();\n        return new CourseWithOrganizationsDTO(CourseManagementDTO.of(course), organizations);\n    }\n}\n"
+}

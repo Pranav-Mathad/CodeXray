@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fd607b386da52bff90bb59fd6b6232d12eac3341",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/exercise-create-buttons/exercise-manage-button/exercise-manage-button.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, inject, input, output } from '@angular/core';\nimport { ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { Course } from 'app/course/shared/entities/course.model';\nimport { Router } from '@angular/router';\nimport { TumAetUiDialogService } from '@tumaet/ui-angular/dialog';\nimport { FeatureToggle } from 'app/foundation/feature-toggle/feature-toggle.service';\n\n@Component({\n    template: '',\n})\nexport abstract class ExerciseManageButtonComponent {\n    protected router = inject(Router);\n    protected dialogService = inject(TumAetUiDialogService);\n\n    /** Emitted before navigation occurs, allowing parent components to perform cleanup (e.g., closing popovers) */\n    beforeNavigate = output<void>();\n\n    course = input.required<Course>();\n    exerciseType = input.required<ExerciseType>();\n    featureToggle = input<FeatureToggle | undefined>();\n}\n"
+}

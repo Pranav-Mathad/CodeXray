@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e0d54190602c68c034b469306d9581ad56d60ec4",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Extension/CartOrderRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Extension;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Checkout\\Cart\\SalesChannel\\CartOrderRouteResponse;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Validation\\DataBag\\RequestDataBag;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<CartOrderRouteResponse>\n */\n#[Package('checkout')]\nfinal class CartOrderRouteExtension extends Extension\n{\n    public const NAME = 'cart-order-route.order';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly Cart $cart,\n        public readonly SalesChannelContext $context,\n        public readonly RequestDataBag $data,\n    ) {\n    }\n}\n"
+}

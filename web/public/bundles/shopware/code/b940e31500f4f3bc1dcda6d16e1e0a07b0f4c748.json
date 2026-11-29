@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b940e31500f4f3bc1dcda6d16e1e0a07b0f4c748",
+  "language": "php",
+  "path": "src/Elasticsearch/Framework/ElasticsearchStagingHandler.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Elasticsearch\\Framework;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Maintenance\\Staging\\Event\\SetupStagingEvent;\n\n/**\n * @internal\n */\n#[Package('framework')]\nreadonly class ElasticsearchStagingHandler\n{\n    public function __construct(\n        private bool $checkElasticsearch,\n        private ElasticsearchHelper $helper,\n        private ElasticsearchOutdatedIndexDetector $detector\n    ) {\n    }\n\n    public function __invoke(SetupStagingEvent $event): void\n    {\n        if (!$this->checkElasticsearch || !$this->helper->allowIndexing()) {\n            return;\n        }\n\n        if ($this->detector->getAllUsedIndices() !== []) {\n            $event->io->error('Found existing Elasticsearch indices, please delete them before setting up a staging environment or consider setting a index prefix');\n            $event->canceled = true;\n        }\n    }\n}\n"
+}

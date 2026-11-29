@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d66813a47727e10e34dd26bf31a24d85c8093439",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Exception/InvalidRangeFilterParamException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass InvalidRangeFilterParamException extends DataAbstractionLayerException\n{\n}\n"
+}

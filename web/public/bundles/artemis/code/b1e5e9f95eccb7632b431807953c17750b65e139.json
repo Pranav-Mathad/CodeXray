@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b1e5e9f95eccb7632b431807953c17750b65e139",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/hyperion/dto/HyperionCodeGenerationEventDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.hyperion.dto;\n\nimport java.util.Map;\n\nimport com.fasterxml.jackson.annotation.JsonFormat;\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.programming.domain.RepositoryType;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record HyperionCodeGenerationEventDTO(Type type, String jobId, long exerciseId, Integer iteration, RepositoryType repositoryType, String path, Boolean success,\n        CompletionStatus completionStatus, CompletionReason completionReason, Map<String, String> completionReasonParams, Integer attempts, String message) {\n\n    @JsonInclude(JsonInclude.Include.NON_EMPTY)\n    @JsonFormat(shape = JsonFormat.Shape.STRING)\n    public enum Type {\n        STARTED, PROGRESS, FILE_UPDATED, NEW_FILE, FILE_DELETED, DONE, ERROR\n    }\n\n    @JsonInclude(JsonInclude.Include.NON_EMPTY)\n    @JsonFormat(shape = JsonFormat.Shape.STRING)\n    public enum CompletionStatus {\n        SUCCESS, PARTIAL, ERROR\n    }\n\n    @JsonInclude(JsonInclude.Include.NON_EMPTY)\n    @JsonFormat(shape = JsonFormat.Shape.STRING)\n    public enum CompletionReason {\n        BUILD_SUCCEEDED, NO_COMMITTED_FILES, BUILD_FAILED, BUILD_TIMED_OUT, PARTICIPATION_NOT_FOUND, CI_TRIGGER_FAILED\n    }\n}\n"
+}

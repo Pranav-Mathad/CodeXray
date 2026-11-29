@@ -1,0 +1,7 @@
+{
+  "blob_sha": "29e79380fe97cc9f841b4007d0ca56ef4f4a386a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/calendar/dto/QuizExerciseCalendarEventDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.calendar.dto;\n\nimport java.time.ZonedDateTime;\n\nimport jakarta.validation.constraints.NotNull;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.quiz.domain.QuizExercise;\nimport de.tum.cit.aet.artemis.quiz.domain.QuizMode;\n\n/**\n * A DTO primarily used to retrieve data about {@link QuizExercise}s that are needed to create {@link CalendarEventDTO}s.\n *\n * @param quizBatchStartTime the start time of the (single) synchronized quiz batch, or {@code null} for non-synchronized\n *                               quizzes — extracted directly instead of embedding the {@code QuizBatch} entity\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record QuizExerciseCalendarEventDTO(long originEntityId, @NotNull QuizMode quizMode, @NotNull String title, @Nullable ZonedDateTime releaseDate,\n        @Nullable ZonedDateTime dueDate, @Nullable ZonedDateTime quizBatchStartTime, @Nullable Integer duration) {\n}\n"
+}

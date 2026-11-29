@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bd0f647ffbca342d18f944a42f476e713e848d05",
+  "language": "php",
+  "path": "src/Core/Content/Media/Extension/ResolveRemoteThumbnailUrlExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\n\ndeclare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media\\Extension;\n\nuse Shopware\\Core\\Content\\Media\\MediaEntity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\PartialEntity;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @extends Extension<string|null>\n *\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nfinal class ResolveRemoteThumbnailUrlExtension extends Extension\n{\n    public const NAME = 'remote_thumbnail_url.resolve';\n\n    /**\n     * @internal shopware owns the __constructor, but the properties are public API\n     */\n    public function __construct(\n        public string $mediaUrl,\n        /**\n         * @deprecated tag:v6.8.0 - Will be removed, set the value into the `mediaEntity` property instead\n         */\n        public string $mediaPath,\n        public string $width,\n        public string $height,\n        public string $pattern,\n        /**\n         * @deprecated tag:v6.8.0 - Will be removed, set the value into the `mediaEntity` property instead\n         */\n        public ?\\DateTimeInterface $mediaUpdatedAt,\n        public MediaEntity|PartialEntity $mediaEntity,\n    ) {\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "38db8f5f437f32847ea8d1453cfe9ffc4d42672a",
+  "language": "php",
+  "path": "src/Core/System/SalesChannel/Validation/Mapping.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\n\ndeclare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\SalesChannel\\Validation;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelException;\n\n/**\n * @internal\n *\n * @extends Collection<SalesChannelData>\n */\n#[Package('discovery')]\nclass Mapping extends Collection\n{\n    /**\n     * @param iterable<string, SalesChannelData> $elements indexed by sales channel ID\n     */\n    public function __construct(iterable $elements = [])\n    {\n        parent::__construct($elements);\n    }\n\n    public function add($element): void\n    {\n        throw SalesChannelException::invalidMappingOperation('SalesChannelData needs to be added indexed by sales channel ID. Use set() instead.');\n    }\n\n    /**\n     * @param string $key sales channel ID\n     * @param SalesChannelData $element\n     */\n    public function set($key, $element): void\n    {\n        parent::set($key, $element);\n    }\n\n    protected function getExpectedClass(): string\n    {\n        return SalesChannelData::class;\n    }\n}\n"
+}

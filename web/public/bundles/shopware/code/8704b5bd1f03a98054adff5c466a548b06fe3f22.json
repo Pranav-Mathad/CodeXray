@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8704b5bd1f03a98054adff5c466a548b06fe3f22",
+  "language": "php",
+  "path": "src/Core/DevOps/StaticAnalyze/StaticAnalyzeKernel.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\DevOps\\StaticAnalyze;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Kernel;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass StaticAnalyzeKernel extends Kernel\n{\n    public function getCacheDir(): string\n    {\n        return \\sprintf(\n            '%s/var/cache/static_%s',\n            $this->getProjectDir(),\n            $this->getEnvironment(),\n        );\n    }\n}\n"
+}

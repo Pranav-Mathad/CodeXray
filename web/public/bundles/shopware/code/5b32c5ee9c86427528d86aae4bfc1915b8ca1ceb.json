@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5b32c5ee9c86427528d86aae4bfc1915b8ca1ceb",
+  "language": "php",
+  "path": "src/Elasticsearch/AbstractTokenQueryBuilder.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Elasticsearch;\n\nuse OpenSearchDSL\\BuilderInterface;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Elasticsearch\\Product\\SearchFieldConfig;\n\n#[Package('inventory')]\nabstract class AbstractTokenQueryBuilder\n{\n    abstract public function getDecorated(): self;\n\n    /**\n     * @param SearchFieldConfig[] $configs\n     */\n    abstract public function build(string $entity, string $token, array $configs, Context $context): ?BuilderInterface;\n}\n"
+}

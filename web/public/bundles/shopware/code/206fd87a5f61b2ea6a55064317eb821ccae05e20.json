@@ -1,0 +1,7 @@
+{
+  "blob_sha": "206fd87a5f61b2ea6a55064317eb821ccae05e20",
+  "language": "php",
+  "path": "src/Core/Framework/App/Event/AppChangedEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Event;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Event\\ShopwareEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Webhook\\AclPrivilegeCollection;\nuse Shopware\\Core\\Framework\\Webhook\\Hookable;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n/**\n * @internal only for use by the app-system\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nabstract class AppChangedEvent extends Event implements ShopwareEvent, Hookable, AppLifecycleEvent\n{\n    public function __construct(\n        private readonly AppEntity $app,\n        private readonly Context $context\n    ) {\n    }\n\n    abstract public function getName(): string;\n\n    public function getApp(): AppEntity\n    {\n        return $this->app;\n    }\n\n    public function getContext(): Context\n    {\n        return $this->context;\n    }\n\n    public function getWebhookPayload(?AppEntity $app = null): array\n    {\n        return [];\n    }\n\n    public function isAllowed(string $appId, AclPrivilegeCollection $permissions): bool\n    {\n        return $appId === $this->app->getId();\n    }\n}\n"
+}

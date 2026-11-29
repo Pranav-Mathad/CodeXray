@@ -1,0 +1,7 @@
+{
+  "blob_sha": "510653525fe15cdc7d065cf8e3367f6128d41eee",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/lti/config/LtiEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.lti.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the LTI module is enabled.\n * Based on this condition, Spring components concerning LTI functionality can be enabled or disabled.\n */\npublic class LtiEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public LtiEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isLtiEnabled(context.getEnvironment());\n    }\n}\n"
+}

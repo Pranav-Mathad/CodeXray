@@ -1,0 +1,14 @@
+- id: shopware/production-not-tests
+  statement: Production code does not depend on test code.
+  shape: forbid
+  args:
+    from: kind:production
+    to: kind:test
+  source:
+    kind: universal
+    path: null
+    lines: null
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b44720be9b40d382249e1cb5d6df6b974a94da62",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1648031611AddOrderLineItemPromotionId.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Checkout\\Promotion\\Cart\\PromotionProcessor;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1648031611AddOrderLineItemPromotionId extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1648031611;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (TableHelper::columnExists($connection, 'order_line_item', 'promotion_id')) {\n            return;\n        }\n\n        $connection->executeStatement('ALTER TABLE `order_line_item` ADD `promotion_id` binary(16) NULL AFTER `product_version_id`');\n        $connection->executeStatement('ALTER TABLE `order_line_item` ADD CONSTRAINT `fk.order_line_item.promotion_id` FOREIGN KEY (`promotion_id`) REFERENCES `promotion` (`id`) ON DELETE SET NULL ON UPDATE CASCADE');\n        $connection->executeStatement(\\sprintf('UPDATE IGNORE `order_line_item` SET `promotion_id` = UNHEX(JSON_UNQUOTE(JSON_EXTRACT(`payload`, \\'$.promotionId\\'))) WHERE type = \\'%s\\'', PromotionProcessor::LINE_ITEM_TYPE));\n    }\n}\n"
+}

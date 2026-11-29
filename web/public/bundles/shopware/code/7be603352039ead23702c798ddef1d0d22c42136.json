@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7be603352039ead23702c798ddef1d0d22c42136",
+  "language": "php",
+  "path": "src/Core/Framework/App/Event/AppFlowActionEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Event;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Webhook\\AclPrivilegeCollection;\nuse Shopware\\Core\\Framework\\Webhook\\Hookable;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n#[Package('framework')]\nclass AppFlowActionEvent extends Event implements Hookable\n{\n    /**\n     * @param array<string, string> $headers\n     * @param array<mixed> $payload\n     */\n    public function __construct(\n        private readonly string $name,\n        private readonly array $headers,\n        private readonly array $payload\n    ) {\n    }\n\n    public function getName(): string\n    {\n        return $this->name;\n    }\n\n    /**\n     * @return array<string, string>\n     */\n    public function getWebhookHeaders(): array\n    {\n        return $this->headers;\n    }\n\n    /**\n     * @return array<mixed>\n     */\n    public function getWebhookPayload(?AppEntity $app = null): array\n    {\n        return $this->payload;\n    }\n\n    /**\n     * Apps don't need special ACL permissions for action, so this function always return true\n     */\n    public function isAllowed(string $appId, AclPrivilegeCollection $permissions): bool\n    {\n        return true;\n    }\n}\n"
+}

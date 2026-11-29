@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2186a161ab2e7066c927cd465479175072989228",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/lti/repository/Lti13ResourceLaunchRepository.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.lti.repository;\n\nimport java.util.Collection;\nimport java.util.Optional;\n\nimport org.jspecify.annotations.NonNull;\nimport org.springframework.context.annotation.Conditional;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.stereotype.Repository;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\nimport de.tum.cit.aet.artemis.core.repository.base.ArtemisJpaRepository;\nimport de.tum.cit.aet.artemis.exercise.domain.Exercise;\nimport de.tum.cit.aet.artemis.lti.config.LtiEnabled;\nimport de.tum.cit.aet.artemis.lti.domain.LtiResourceLaunch;\n\n@Conditional(LtiEnabled.class)\n@Lazy\n@Repository\npublic interface Lti13ResourceLaunchRepository extends ArtemisJpaRepository<LtiResourceLaunch, Long> {\n\n    Optional<LtiResourceLaunch> findByIssAndSubAndDeploymentIdAndResourceLinkId(@NonNull String iss, @NonNull String sub, @NonNull String deploymentId,\n            @NonNull String resourceLinkId);\n\n    Collection<LtiResourceLaunch> findByUserAndExercise(User user, Exercise exercise);\n}\n"
+}

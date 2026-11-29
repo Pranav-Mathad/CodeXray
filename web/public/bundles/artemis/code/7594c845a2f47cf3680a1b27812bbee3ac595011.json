@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7594c845a2f47cf3680a1b27812bbee3ac595011",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/service/feature/Feature.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.service.feature;\n\n// Must be the same as FeatureToggle in feature-toggle.service.ts on the client side, except for retired constants\n// Append new constants only: Redis map keys use Kryo's ordinal-based enum encoding.\n// AtlasML and Memiris are retired and kept only for their positions; see FeatureToggleService#RETIRED_FEATURES.\npublic enum Feature {\n    ProgrammingExercises, PlagiarismChecks, Exports, LearningPaths, Science, StandardizedCompetencies, TutorSuggestions, AtlasML, AtlasAgent, Memiris, LectureContentProcessing,\n    RateLimit, GlobalSearch, AutonomousTutor, Deimos, IrisProactiveStruggle, GlobalSearchReconcile, GlobalSearchReconcileOrphan, PresentationAssessments, SmartQuizzes\n}\n"
+}

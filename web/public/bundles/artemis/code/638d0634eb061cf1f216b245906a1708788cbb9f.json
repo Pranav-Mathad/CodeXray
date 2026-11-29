@@ -1,0 +1,7 @@
+{
+  "blob_sha": "638d0634eb061cf1f216b245906a1708788cbb9f",
+  "language": "typescript",
+  "path": "src/main/webapp/app/text/manage/example-text-submission/example-text-submission.route.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Routes } from '@angular/router';\nimport { UserRouteAccessService } from 'app/core/auth/user-route-access-service';\n\nimport { IS_AT_LEAST_TUTOR } from 'app/foundation/constants/authority.constants';\n\nexport const exampleTextSubmissionRoute: Routes = [\n    {\n        path: '',\n        loadComponent: () => import('./example-text-submission.component').then((m) => m.ExampleTextSubmissionComponent),\n        data: {\n            authorities: IS_AT_LEAST_TUTOR,\n            pageTitle: 'artemisApp.exampleSubmission.home.editor',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n];\n"
+}

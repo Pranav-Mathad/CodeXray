@@ -1,0 +1,7 @@
+{
+  "blob_sha": "589219688a7163b6a9a15ee1f88b2121b46f48cc",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/feedback/services/feedback.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service } from '@angular/core';\nimport { Feedback } from 'app/assessment/shared/entities/feedback.model';\nimport { BaseApiHttpService } from 'app/foundation/service/base-api-http.service';\n\n@Service()\nexport class FeedbackService extends BaseApiHttpService {\n    /**\n     * Filters the feedback based on the filter input\n     * Used e.g. when we want to show certain test cases viewed from the exercise description\n     * @param feedbacks The full list of feedback\n     * @param filter an array of test case ids that the feedback needs to contain in its testcase.id attribute.\n     */\n    public filterFeedback = (feedbacks: Feedback[], filter: number[] | undefined): Feedback[] => {\n        if (!filter) {\n            return [...feedbacks];\n        }\n        return feedbacks.filter((feedback) => feedback.testCase?.id && filter.includes(feedback.testCase.id));\n    };\n\n    public async getLongFeedbackText(feedbackId: number): Promise<string> {\n        const url = `assessment/feedbacks/${feedbackId}/long-feedback`;\n        return await this.get<string>(url, { responseType: 'text' });\n    }\n}\n"
+}

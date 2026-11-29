@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ce35e56bbc02cdcf224a8b73850770d96d451d57",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/SubmissionWithComplaintDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.assessment.domain.Complaint;\nimport de.tum.cit.aet.artemis.assessment.dto.ComplaintDTO;\nimport de.tum.cit.aet.artemis.exercise.domain.Submission;\n\n/**\n * A submission together with the complaint that was filed against it, as the assessment dashboard lists them.\n *\n * @param submission the submission, already anonymized by the caller\n * @param complaint  the complaint, already anonymized by the caller\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record SubmissionWithComplaintDTO(SubmissionResponseDTO submission, ComplaintDTO complaint) {\n\n    /**\n     * Maps a submission and the complaint filed against it.\n     *\n     * @param submission the submission to map\n     * @param complaint  the complaint to map\n     * @return the pair as the assessment dashboard reports it\n     */\n    public static SubmissionWithComplaintDTO of(Submission submission, Complaint complaint) {\n        return new SubmissionWithComplaintDTO(SubmissionResponseDTO.of(submission), ComplaintDTO.of(complaint));\n    }\n}\n"
+}

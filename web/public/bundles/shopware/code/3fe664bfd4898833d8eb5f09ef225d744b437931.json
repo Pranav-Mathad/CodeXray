@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3fe664bfd4898833d8eb5f09ef225d744b437931",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/SalesChannel/CustomerAddressValidationTrait.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\SalesChannel;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Checkout\\Customer\\CustomerException;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\EqualsFilter;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\ntrait CustomerAddressValidationTrait\n{\n    private function validateAddress(string $id, SalesChannelContext $context, CustomerEntity $customer): void\n    {\n        $criteria = (new Criteria([$id]))\n            ->addFilter(new EqualsFilter('customerId', $customer->getId()));\n\n        $total = $this->addressRepository->searchIds($criteria, $context->getContext())->getTotal();\n        if ($total !== 0) {\n            return;\n        }\n\n        throw CustomerException::addressNotFound($id);\n    }\n}\n"
+}

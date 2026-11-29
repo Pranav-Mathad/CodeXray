@@ -1,0 +1,7 @@
+{
+  "blob_sha": "95c375e7812c3b13d73e3a48447dcdf0d264a0d9",
+  "language": "php",
+  "path": "src/Core/Content/Product/SalesChannel/Review/ProductReviewRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product\\SalesChannel\\Review;\n\nuse Shopware\\Core\\Content\\Product\\Aggregate\\ProductReview\\ProductReviewCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<ProductReviewCollection>>\n */\n#[Package('after-sales')]\nclass ProductReviewRouteResponse extends StoreApiResponse\n{\n    /**\n     * @return EntitySearchResult<ProductReviewCollection>\n     */\n    public function getResult(): EntitySearchResult\n    {\n        return $this->object;\n    }\n}\n"
+}

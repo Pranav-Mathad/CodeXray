@@ -1,0 +1,7 @@
+{
+  "blob_sha": "18b98955e1785d44a9342ccbf688167c4186c405",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/components/indices/helpers/isIndexFieldTypeChangeAllowed.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\n\nimport type { IndexSet } from 'stores/indices/IndexSetsStore';\n\nconst TEMPLATE_TYPES = ['failures', 'events', 'illuminate_content', 'collector_logs'];\nexport const isTemplateTypeAllowsFieldTypeChang = (type: string) => !TEMPLATE_TYPES.includes(type);\nconst isIndexFieldTypeChangeAllowed = (indexSet: IndexSet) =>\n  isTemplateTypeAllowsFieldTypeChang(indexSet?.index_template_type);\n\nexport default isIndexFieldTypeChangeAllowed;\n"
+}

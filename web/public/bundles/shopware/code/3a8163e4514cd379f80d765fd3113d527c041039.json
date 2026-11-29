@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3a8163e4514cd379f80d765fd3113d527c041039",
+  "language": "php",
+  "path": "src/Core/Migration/V6_4/Migration1658786605AddAddressFormatIntoCountryTranslation.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\V6_4;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Framework\\Util\\Database\\TableHelper;\nuse Shopware\\Core\\System\\Country\\CountryDefinition;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass Migration1658786605AddAddressFormatIntoCountryTranslation extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1658786605;\n    }\n\n    public function update(Connection $connection): void\n    {\n        if (TableHelper::columnExists($connection, 'country_translation', 'address_format')) {\n            return;\n        }\n\n        $addressFormat = json_encode(CountryDefinition::DEFAULT_ADDRESS_FORMAT, \\JSON_THROW_ON_ERROR);\n\n        $connection->executeStatement('\n            ALTER TABLE `country_translation` ADD COLUMN `address_format` JSON NULL AFTER `name`;\n        ');\n\n        $connection->update('country_translation', [\n            'address_format' => $addressFormat,\n        ], ['address_format' => null]);\n\n        $connection->executeStatement(\n            'ALTER TABLE `country_translation` MODIFY `address_format` JSON NOT NULL;'\n        );\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "744a50d099e1a2f6db5fadee05e50fbe37f4bb24",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/filter-factory.init.ts",
+  "schema": "codexray.code/1",
+  "text": "import type FilterFactoryData from 'src/core/data/filter-factory.data';\n\n/**\n * @sw-package framework\n */\n\nconst FilterFactory = Shopware.Classes._private.FilterFactory;\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeFilterFactory() {\n    const filterFactory = new FilterFactory();\n\n    Shopware.Application.addServiceProvider('filterFactory', () => {\n        return filterFactory as unknown as FilterFactoryData;\n    });\n}\n"
+}

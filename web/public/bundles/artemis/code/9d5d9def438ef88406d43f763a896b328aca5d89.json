@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9d5d9def438ef88406d43f763a896b328aca5d89",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/services/exercise-cache.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Injectable, inject } from '@angular/core';\nimport { ExerciseService } from 'app/exercise/services/exercise.service';\nimport dayjs from 'dayjs/esm';\nimport { Observable, of, tap } from 'rxjs';\n\n@Injectable()\nexport class ExerciseCacheService {\n    private exerciseService = inject(ExerciseService);\n\n    latestDueDateByExerciseId: Map<number, dayjs.Dayjs> = new Map();\n\n    public getLatestDueDate(exerciseId: number): Observable<dayjs.Dayjs | undefined> {\n        const cachedLatestDueDate = this.latestDueDateByExerciseId.get(exerciseId);\n        if (cachedLatestDueDate) {\n            return of(cachedLatestDueDate);\n        }\n\n        return this.exerciseService.getLatestDueDate(exerciseId).pipe(\n            tap((latestDueDate) => {\n                if (latestDueDate) {\n                    this.latestDueDateByExerciseId.set(exerciseId, latestDueDate);\n                }\n            }),\n        );\n    }\n}\n"
+}

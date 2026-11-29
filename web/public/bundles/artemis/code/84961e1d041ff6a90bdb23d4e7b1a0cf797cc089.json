@@ -1,0 +1,7 @@
+{
+  "blob_sha": "84961e1d041ff6a90bdb23d4e7b1a0cf797cc089",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/config/AtlasLLMEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the LLM-backed part of Atlas is enabled.\n * <p>\n * It covers the chat agent, the autonomous competency orchestrator, and the tool surfaces they call: everything that\n * needs a configured chat model to do anything at all. Competencies, learning paths and learner profiles are the Atlas\n * module itself and stay on {@link AtlasEnabled}, so an installation without an LLM keeps all of them.\n */\npublic class AtlasLLMEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public AtlasLLMEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isAtlasLLMEnabled(context.getEnvironment());\n    }\n}\n"
+}

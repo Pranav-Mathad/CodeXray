@@ -1,0 +1,7 @@
+{
+  "blob_sha": "56ab1f50710b6228942723928df905e96a8895d5",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Facade/CartFacadeHelper.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Facade;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Checkout\\Cart\\CartBehavior;\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItem;\nuse Shopware\\Core\\Checkout\\Cart\\LineItemFactoryRegistry;\nuse Shopware\\Core\\Checkout\\Cart\\Processor;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @internal\n */\n#[Package('checkout')]\nclass CartFacadeHelper\n{\n    /**\n     * @internal\n     */\n    public function __construct(\n        private readonly LineItemFactoryRegistry $factory,\n        private readonly Processor $processor\n    ) {\n    }\n\n    public function product(string $productId, int $quantity, SalesChannelContext $context): LineItem\n    {\n        $data = [\n            'type' => LineItem::PRODUCT_LINE_ITEM_TYPE,\n            'id' => $productId,\n            'referencedId' => $productId,\n            'quantity' => $quantity,\n        ];\n\n        return $this->factory->create($data, $context);\n    }\n\n    public function calculate(Cart $cart, CartBehavior $behavior, SalesChannelContext $context): Cart\n    {\n        return $this->processor->process($cart, $context, $behavior);\n    }\n}\n"
+}

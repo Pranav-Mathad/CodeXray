@@ -1,0 +1,7 @@
+{
+  "blob_sha": "81917fa63379a91d23c540b4bbe57c18845d3534",
+  "language": "php",
+  "path": "src/Core/Service/Service.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Service;\n\nuse Shopware\\Core\\Framework\\Bundle;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Service\\DependencyInjection\\ServiceExtension;\nuse Symfony\\Component\\Config\\FileLocator;\nuse Symfony\\Component\\DependencyInjection\\ContainerBuilder;\nuse Symfony\\Component\\DependencyInjection\\Extension\\Extension;\nuse Symfony\\Component\\DependencyInjection\\Loader\\PhpFileLoader;\n\n/**\n * @internal\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass Service extends Bundle\n{\n    public function getContainerExtension(): Extension\n    {\n        return new ServiceExtension();\n    }\n\n    /**\n     * {@inheritdoc}\n     */\n    public function build(ContainerBuilder $container): void\n    {\n        $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/DependencyInjection'));\n        $loader->load('services.php');\n        parent::build($container);\n    }\n}\n"
+}

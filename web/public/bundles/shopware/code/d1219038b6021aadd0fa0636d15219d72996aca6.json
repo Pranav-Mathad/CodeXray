@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d1219038b6021aadd0fa0636d15219d72996aca6",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/login.init.js",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\nimport { login } from 'src/module';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeAppModules() {\n    return login();\n}\n"
+}

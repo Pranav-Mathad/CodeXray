@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d7a5ec66687778b955ca3126152fe0fea5fe5067",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/account/config/PasskeyEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.account.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the Passkey feature is enabled.\n * Based on this condition, Spring components concerning Passkey functionality can be enabled or disabled.\n */\npublic class PasskeyEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public PasskeyEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isPasskeyEnabled(context.getEnvironment());\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3a6ee2df48bb216dc6633ffcd1e74875645594ac",
+  "language": "php",
+  "path": "src/Core/Content/Breadcrumb/Extension/BreadcrumbRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Breadcrumb\\Extension;\n\nuse Shopware\\Core\\Content\\Breadcrumb\\SalesChannel\\BreadcrumbRouteResponse;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<BreadcrumbRouteResponse>\n */\n#[Package('inventory')]\nfinal class BreadcrumbRouteExtension extends Extension\n{\n    public const NAME = 'breadcrumb-route.load';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly Request $request,\n        public readonly SalesChannelContext $salesChannelContext,\n    ) {\n    }\n}\n"
+}

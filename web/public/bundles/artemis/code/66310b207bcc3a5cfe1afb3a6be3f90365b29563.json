@@ -1,0 +1,7 @@
+{
+  "blob_sha": "66310b207bcc3a5cfe1afb3a6be3f90365b29563",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisExamDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.service.pyris.dto.data;\n\nimport static de.tum.cit.aet.artemis.core.util.TimeUtil.toInstant;\n\nimport java.time.Instant;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exam.domain.Exam;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record PyrisExamDTO(long id, String title, boolean isTextExam, Instant startDate, Instant endDate, Instant publishResultsDate, Instant examStudentReviewStart,\n        Instant examStudentReviewEnd) {\n\n    public static PyrisExamDTO of(Exam exam) {\n        return new PyrisExamDTO(exam.getId(), exam.getTitle(), !exam.getExamMode().isReal(), toInstant(exam.getStartDate()), toInstant(exam.getEndDate()),\n                toInstant(exam.getPublishResultsDate()), toInstant(exam.getExamStudentReviewStart()), toInstant(exam.getExamStudentReviewEnd()));\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f14215be93c9718dc569d8d02a7e9b1557965a00",
+  "language": "php",
+  "path": "src/Core/Content/Flow/Api/FlowActionCollectorResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Flow\\Api;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<FlowActionDefinition>\n */\n#[Package('after-sales')]\nclass FlowActionCollectorResponse extends Collection\n{\n    protected function getExpectedClass(): ?string\n    {\n        return FlowActionDefinition::class;\n    }\n}\n"
+}

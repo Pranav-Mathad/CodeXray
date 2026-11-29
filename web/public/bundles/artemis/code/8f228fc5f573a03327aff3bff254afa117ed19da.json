@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8f228fc5f573a03327aff3bff254afa117ed19da",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/deimos/api/DeimosBatchApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.deimos.api;\n\nimport org.springframework.http.ResponseEntity;\n\nimport de.tum.cit.aet.artemis.core.api.AbstractApi;\nimport de.tum.cit.aet.artemis.deimos.dto.DeimosBatchRequestDTO;\nimport de.tum.cit.aet.artemis.deimos.dto.DeimosBatchTriggerResponseDTO;\n\npublic interface DeimosBatchApi extends AbstractApi {\n\n    ResponseEntity<DeimosBatchTriggerResponseDTO> triggerCourseBatch(long courseId, DeimosBatchRequestDTO request);\n\n    ResponseEntity<DeimosBatchTriggerResponseDTO> triggerExerciseBatch(long exerciseId, DeimosBatchRequestDTO request);\n}\n"
+}

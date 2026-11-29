@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d435f6eb4d971f8e2f1b7d606b324a281d79c46c",
+  "language": "php",
+  "path": "src/Core/Content/Breadcrumb/BreadcrumbException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Breadcrumb;\n\nuse Shopware\\Core\\Content\\Category\\CategoryException;\nuse Shopware\\Core\\Content\\Category\\Exception\\CategoryNotFoundException;\nuse Shopware\\Core\\Content\\Product\\Exception\\ProductNotFoundException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\ShopwareHttpException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n#[Package('inventory')]\nclass BreadcrumbException extends CategoryException\n{\n    public const BREADCRUMB_CATEGORY_NOT_FOUND = 'BREADCRUMB_CATEGORY_NOT_FOUND';\n\n    public static function categoryNotFoundForProduct(string $productId): self\n    {\n        return new self(\n            Response::HTTP_NO_CONTENT,\n            self::BREADCRUMB_CATEGORY_NOT_FOUND,\n            'The main category for product {{ productId }} is not found',\n            ['productId' => $productId]\n        );\n    }\n\n    public static function categoryNotFound(string $id): ShopwareHttpException\n    {\n        return new CategoryNotFoundException($id);\n    }\n\n    public static function productNotFound(string $id): ShopwareHttpException\n    {\n        return new ProductNotFoundException($id);\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ff7e85d18be2335ef689d9c67926935b953718ee",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/logic/telemetry/TelemetryInfoModal.tsx",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport React from 'react';\n\nimport { ConfirmDialog } from 'components/common';\nimport TelemetryInfoText from 'logic/telemetry/TelemetryInfoText';\n\ntype Props = {\n  show: boolean;\n  onConfirm: () => void;\n};\n\nconst TelemetryInfoModal = ({ show, onConfirm }: Props) => (\n  <ConfirmDialog\n    show={show}\n    onConfirm={onConfirm}\n    hideCancelButton={false}\n    onCancel={onConfirm}\n    title=\"Help us improve Graylog\"\n    btnConfirmText=\"Ok\">\n    <TelemetryInfoText showProfile />\n  </ConfirmDialog>\n);\n\nexport default TelemetryInfoModal;\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a6b663c83ce4c4f3ae2a3f0059bdc27760bb828f",
+  "language": "php",
+  "path": "src/Storefront/DependencyInjection/mcp.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Mcp\\Context\\McpContextProvider;\nuse Shopware\\Storefront\\Mcp\\Tool\\ThemeConfigTool;\nuse Shopware\\Storefront\\Theme\\ThemeService;\nuse Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator;\n\nuse function Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\service;\n\nreturn static function (ContainerConfigurator $container): void {\n    $services = $container->services();\n\n    $services->set(ThemeConfigTool::class)\n        ->args([\n            service(ThemeService::class),\n            service(McpContextProvider::class),\n            service(Connection::class),\n        ])\n        ->tag('mcp.tool');\n};\n"
+}

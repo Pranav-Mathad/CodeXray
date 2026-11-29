@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3869b23b7a2a7bf567d18fe9037ab6ec8f252c54",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/store/shopware-apps.store.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport type { AppModuleDefinition } from 'src/core/service/api/app-modules.service';\n\n/**\n * @public\n */\nexport interface ShopwareAppsState {\n    apps: AppModuleDefinition[];\n    appsLoaded: boolean;\n    selectedIds: string[];\n}\n\nconst shopwareApps = Shopware.Store.register({\n    id: 'shopwareApps',\n\n    state: (): {\n        apps: AppModuleDefinition[];\n        appsLoaded: boolean;\n        selectedIds: string[];\n    } => ({\n        apps: [],\n        /**\n         * Whether `apps` reflects a finished fetch — an empty list is ambiguous otherwise\n         */\n        appsLoaded: false,\n        selectedIds: [],\n    }),\n});\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport type ShopwareApps = ReturnType<typeof shopwareApps>;\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default shopwareApps;\n"
+}

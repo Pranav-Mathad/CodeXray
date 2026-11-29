@@ -1,0 +1,7 @@
+{
+  "blob_sha": "31eb9f356289fe423e8e4e69f16f26421aad2752",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/localvc/exception/LocalVCInternalException.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.localvc.exception;\n\nimport de.tum.cit.aet.artemis.programming.exception.VersionControlException;\n\n/**\n * Exception thrown when an internal error occurs in the local version control system.\n * Corresponds to HTTP status code 500.\n */\npublic class LocalVCInternalException extends VersionControlException {\n\n    public LocalVCInternalException(String message) {\n        super(message);\n    }\n\n    public LocalVCInternalException(String message, Exception e) {\n        super(message, e);\n    }\n}\n"
+}

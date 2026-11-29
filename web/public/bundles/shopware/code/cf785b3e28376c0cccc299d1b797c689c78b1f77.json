@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cf785b3e28376c0cccc299d1b797c689c78b1f77",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Exception/InvalidFilterQueryException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass InvalidFilterQueryException extends DataAbstractionLayerException\n{\n}\n"
+}

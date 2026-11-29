@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a7f29b85c1b5cd32d9ded9bceab9674525edd6c0",
+  "language": "php",
+  "path": "src/Core/Content/Media/Thumbnail/ExternalThumbnailCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media\\Thumbnail;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<ExternalThumbnailData>\n *\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass ExternalThumbnailCollection extends Collection\n{\n    protected function getExpectedClass(): string\n    {\n        return ExternalThumbnailData::class;\n    }\n}\n"
+}

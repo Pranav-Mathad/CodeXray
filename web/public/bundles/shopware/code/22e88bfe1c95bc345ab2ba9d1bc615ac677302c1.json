@@ -1,0 +1,7 @@
+{
+  "blob_sha": "22e88bfe1c95bc345ab2ba9d1bc615ac677302c1",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/mixin.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\nimport mixin from 'src/app/mixin';\n\nconst createdAppMixin = mixin();\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function createAppMixin() {\n    // eslint-disable-next-line @typescript-eslint/no-unsafe-return\n    return createdAppMixin;\n}\n"
+}

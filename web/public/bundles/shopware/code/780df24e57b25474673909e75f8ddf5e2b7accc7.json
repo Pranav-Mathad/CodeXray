@@ -1,0 +1,7 @@
+{
+  "blob_sha": "780df24e57b25474673909e75f8ddf5e2b7accc7",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/CartValueResolver.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart;\n\nuse Shopware\\Core\\Checkout\\Cart\\SalesChannel\\CartService;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\PlatformRequest;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\nuse Symfony\\Component\\HttpKernel\\Controller\\ValueResolverInterface;\nuse Symfony\\Component\\HttpKernel\\ControllerMetadata\\ArgumentMetadata;\n\n#[Package('checkout')]\nclass CartValueResolver implements ValueResolverInterface\n{\n    /**\n     * @internal\n     */\n    public function __construct(private readonly CartService $cartService)\n    {\n    }\n\n    /**\n     * @return \\Generator<Cart>\n     */\n    public function resolve(Request $request, ArgumentMetadata $argument): \\Generator\n    {\n        if ($argument->getType() !== Cart::class) {\n            return;\n        }\n\n        $cart = $request->attributes->get(PlatformRequest::ATTRIBUTE_EFFECTIVE_CART_OBJECT);\n        if ($cart instanceof Cart) {\n            yield $cart;\n\n            return;\n        }\n\n        /** @var SalesChannelContext $context */\n        $context = $request->attributes->get(PlatformRequest::ATTRIBUTE_SALES_CHANNEL_CONTEXT_OBJECT);\n\n        yield $this->cartService->getCart($context->getToken(), $context);\n    }\n}\n"
+}

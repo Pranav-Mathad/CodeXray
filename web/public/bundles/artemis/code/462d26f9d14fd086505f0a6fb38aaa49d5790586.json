@@ -1,0 +1,7 @@
+{
+  "blob_sha": "462d26f9d14fd086505f0a6fb38aaa49d5790586",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/text/dto/TextAssessmentDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.text.dto;\n\nimport java.io.Serializable;\nimport java.util.List;\nimport java.util.Set;\n\nimport de.tum.cit.aet.artemis.assessment.dto.FeedbackDTO;\n\n/**\n * Input DTO for submitting a text assessment.\n * <p>\n * The controller maps {@link FeedbackDTO} to {@code Feedback} and {@link TextBlockDTO} to {@code TextBlock} before persisting.\n * No {@code @JsonInclude(NON_EMPTY)} here on purpose: this is a request body and an empty {@code feedbacks} list must stay an\n * empty array on the wire (the submit path streams it unguarded, mirroring the previous behavior where the list was never null).\n */\npublic record TextAssessmentDTO(List<FeedbackDTO> feedbacks, Set<TextBlockDTO> textBlocks, String assessmentNote) implements Serializable {\n}\n"
+}

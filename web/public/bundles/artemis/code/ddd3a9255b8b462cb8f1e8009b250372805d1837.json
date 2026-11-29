@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ddd3a9255b8b462cb8f1e8009b250372805d1837",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exam/dto/conduction/ModelingExerciseForConductionDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exam.dto.conduction;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.modeling.domain.DiagramType;\nimport de.tum.cit.aet.artemis.modeling.domain.ModelingExercise;\n\n/**\n * Modeling-exercise-specific fields carried in the conduction payload (unwrapped into the exercise object). The example\n * solution model / explanation are already stripped from the entity before this factory runs.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ModelingExerciseForConductionDTO(DiagramType diagramType) {\n\n    /**\n     * Extracts the modeling-specific fields.\n     *\n     * @param modelingExercise the modeling exercise to convert\n     * @return the modeling-specific fields\n     */\n    public static ModelingExerciseForConductionDTO of(ModelingExercise modelingExercise) {\n        return new ModelingExerciseForConductionDTO(modelingExercise.getDiagramType());\n    }\n}\n"
+}

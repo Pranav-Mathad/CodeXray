@@ -1,0 +1,7 @@
+{
+  "blob_sha": "44090480bc6f2541d551a62c858324d1d8fabfb1",
+  "language": "typescript",
+  "path": "src/main/webapp/app/core/config/prod.config.ts",
+  "schema": "codexray.code/1",
+  "text": "import { enableProdMode } from '@angular/core';\nimport { DEBUG_INFO_ENABLED } from 'app/app.constants';\n\n/**\n * Disable debug data on prod profile to improve performance\n */\nexport function ProdConfig() {\n    if (!DEBUG_INFO_ENABLED) {\n        enableProdMode();\n    }\n}\n"
+}

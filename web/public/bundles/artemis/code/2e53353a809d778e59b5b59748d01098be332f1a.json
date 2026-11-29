@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2e53353a809d778e59b5b59748d01098be332f1a",
+  "language": "typescript",
+  "path": "src/main/webapp/app/communication/emoji/emoji-picker.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, computed, inject, input, output } from '@angular/core';\nimport { Theme, ThemeService } from 'app/core/theme/shared/theme.service';\nimport { EmojiData, EmojiEvent } from '@ctrl/ngx-emoji-mart/ngx-emoji';\nimport { PickerModule } from '@ctrl/ngx-emoji-mart';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\nimport { EmojiUtils } from 'app/communication/emoji/emoji.utils';\n\n@Component({\n    selector: 'jhi-emoji-picker',\n    templateUrl: './emoji-picker.component.html',\n    imports: [PickerModule, ArtemisTranslatePipe],\n})\nexport class EmojiPickerComponent {\n    private themeService = inject(ThemeService);\n\n    recent = input<string[]>();\n    emojiSelect = output<EmojiEvent>();\n    emojisToShowFilter = input<(emoji: string | EmojiData) => boolean>();\n    categoriesIcons = input<{ [key: string]: string }>({});\n\n    utils = EmojiUtils;\n    dark = computed(() => this.themeService.currentTheme() === Theme.DARK);\n    singleImageFunction = computed(() => (this.dark() ? EmojiUtils.singleDarkModeEmojiUrlFn : () => ''));\n\n    onEmojiSelect(event: EmojiEvent) {\n        this.emojiSelect.emit(event);\n    }\n}\n"
+}

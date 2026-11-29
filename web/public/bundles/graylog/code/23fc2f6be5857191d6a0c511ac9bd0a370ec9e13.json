@@ -1,0 +1,7 @@
+{
+  "blob_sha": "23fc2f6be5857191d6a0c511ac9bd0a370ec9e13",
+  "language": "javascript",
+  "path": "graylog-plugin-archetype/src/main/resources/archetype-resources/src/web/index.jsx",
+  "schema": "codexray.code/1",
+  "text": "import 'webpack-entry';\n\nimport { PluginManifest, PluginStore } from 'graylog-web-plugin/plugin';\n\nimport packageJson from '../../package.json';\n\nconst manifest = new PluginManifest(packageJson, {\n  /* This is the place where you define which entities you are providing to the web interface.\n     Right now you can add routes and navigation elements to it.\n\n     Examples: */\n\n  // Adding a route to /sample, rendering YourReactComponent when called:\n\n  // routes: [\n  //  { path: '/sample', component: YourReactComponent, permissions: 'inputs:create' },\n  // ],\n\n  // Adding an element to the top navigation pointing to /sample named \"Sample\":\n\n  // navigation: [\n  //  { path: '/sample', description: 'Sample' },\n  // ]\n});\n\nPluginStore.register(manifest);\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "17822d53d9225d07655c017b1c44896fe95cb751",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Exception/InvalidEntityUuidException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Uuid\\UuidException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n#[Package('framework')]\nclass InvalidEntityUuidException extends DataAbstractionLayerException\n{\n    public function __construct(string $uuid)\n    {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            'FRAMEWORK__INVALID_UUID',\n            'Value is not a valid UUID: {{ uuid }}',\n            ['uuid' => $uuid],\n            UuidException::invalidUuid($uuid)\n        );\n    }\n}\n"
+}

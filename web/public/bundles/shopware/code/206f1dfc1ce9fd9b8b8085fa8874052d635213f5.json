@@ -1,0 +1,7 @@
+{
+  "blob_sha": "206f1dfc1ce9fd9b8b8085fa8874052d635213f5",
+  "language": "php",
+  "path": "src/Core/Framework/App/Cms/CmsExtensions.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Cms;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\App\\Cms\\Xml\\Blocks;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\XmlParser;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nclass CmsExtensions\n{\n    private const XSD_FILE = __DIR__ . '/Schema/cms-1.0.xsd';\n\n    private function __construct(\n        private string $path,\n        private readonly ?Blocks $blocks\n    ) {\n    }\n\n    public static function createFromXmlFile(string $xmlFile): self\n    {\n        try {\n            $doc = XmlParser::loadFile($xmlFile, self::XSD_FILE);\n        } catch (\\Exception $e) {\n            throw AppException::xmlParsingException($xmlFile, $e->getMessage());\n        }\n\n        $blocks = $doc->getElementsByTagName('blocks')->item(0);\n        $blocks = $blocks === null ? null : Blocks::fromXml($blocks);\n\n        return new self(\\dirname($xmlFile), $blocks);\n    }\n\n    public function getPath(): string\n    {\n        return $this->path;\n    }\n\n    public function setPath(string $path): void\n    {\n        $this->path = $path;\n    }\n\n    public function getBlocks(): ?Blocks\n    {\n        return $this->blocks;\n    }\n}\n"
+}

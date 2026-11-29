@@ -1,0 +1,7 @@
+{
+  "blob_sha": "025d83ad21ab9f74f3262d884c6621935f52fe96",
+  "language": "php",
+  "path": "src/Core/System/Language/SalesChannel/LanguageRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Language\\SalesChannel;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Language\\LanguageCollection;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<LanguageCollection>>\n */\n#[Package('fundamentals@discovery')]\nclass LanguageRouteResponse extends StoreApiResponse\n{\n    public function getLanguages(): LanguageCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

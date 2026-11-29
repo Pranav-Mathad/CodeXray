@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c9dfedbadc7e3e9b7ccdf10a110e8996c52bb051",
+  "language": "typescript",
+  "path": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.route.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Routes } from '@angular/router';\nimport { UserRouteAccessService } from 'app/core/auth/user-route-access-service';\n\nimport { IS_AT_LEAST_INSTRUCTOR, IS_AT_LEAST_TUTOR } from 'app/foundation/constants/authority.constants';\n\nexport const routes: Routes = [\n    {\n        path: 'assessment',\n        loadComponent: () => import('app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component').then((m) => m.ModelingAssessmentEditorComponent),\n        data: {\n            authorities: IS_AT_LEAST_TUTOR,\n            pageTitle: 'artemisApp.modelingExercise.home.title',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n    {\n        path: 'assessments/:resultId',\n        loadComponent: () => import('app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component').then((m) => m.ModelingAssessmentEditorComponent),\n        data: {\n            authorities: IS_AT_LEAST_INSTRUCTOR,\n            usePathForBreadcrumbs: true,\n            pageTitle: 'artemisApp.modelingExercise.home.title',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n];\n"
+}

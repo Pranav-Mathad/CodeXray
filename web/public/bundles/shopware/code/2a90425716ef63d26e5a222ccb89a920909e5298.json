@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2a90425716ef63d26e5a222ccb89a920909e5298",
+  "language": "php",
+  "path": "src/Core/Content/Sitemap/Struct/SitemapCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Sitemap\\Struct;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<Sitemap>\n *\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass SitemapCollection extends Collection\n{\n    protected function getExpectedClass(): ?string\n    {\n        return Sitemap::class;\n    }\n}\n"
+}

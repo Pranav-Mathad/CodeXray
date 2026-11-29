@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2635c7e636d2d6a77dc4a97b4091b0efd3b1b73d",
+  "language": "java",
+  "path": "graylog2-server/src/main/java/org/graylog2/shared/security/ActorAwareAuthenticationToken.java",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\npackage org.graylog2.shared.security;\n\nimport org.apache.shiro.authc.AuthenticationToken;\nimport org.graylog2.audit.AuditActor;\n\npublic interface ActorAwareAuthenticationToken extends AuthenticationToken {\n    AuditActor getActor();\n}\n"
+}

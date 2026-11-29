@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a23483678ca8b150299aa6d6d034e2f18d0dc0a3",
+  "language": "php",
+  "path": "src/Core/DevOps/DependencyInjection/services_dev.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\DevOps\\DependencyInjection;\n\nuse Shopware\\Core\\DevOps\\Test\\Command\\MakeCoverageTestCommand;\nuse Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator;\nuse Symfony\\Component\\Filesystem\\Filesystem;\n\nuse function Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\param;\nuse function Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\service;\n\nreturn static function (ContainerConfigurator $containerConfigurator): void {\n    $services = $containerConfigurator->services();\n\n    $services->set(MakeCoverageTestCommand::class)\n        ->args([\n            param('kernel.project_dir'),\n            service(Filesystem::class),\n            service('kernel'),\n        ])\n        ->tag('console.command');\n};\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bfe07d58bec802f6b1978495540a6928e7819401",
+  "language": "php",
+  "path": "src/Core/Content/Product/SalesChannel/CrossSelling/CrossSellingElementCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product\\SalesChannel\\CrossSelling;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<CrossSellingElement>\n *\n * @codeCoverageIgnore\n */\n#[Package('inventory')]\nclass CrossSellingElementCollection extends Collection\n{\n    public function getApiAlias(): string\n    {\n        return 'cross_selling_elements';\n    }\n\n    protected function getExpectedClass(): ?string\n    {\n        return CrossSellingElement::class;\n    }\n}\n"
+}

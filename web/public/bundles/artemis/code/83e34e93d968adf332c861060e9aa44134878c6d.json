@@ -1,0 +1,7 @@
+{
+  "blob_sha": "83e34e93d968adf332c861060e9aa44134878c6d",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/jenkins/exception/JenkinsException.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.jenkins.exception;\n\nimport de.tum.cit.aet.artemis.programming.exception.ContinuousIntegrationException;\n\n// REMOVE_IN_ARTEMIS_11 (Jenkins): Jenkins support is removed in Artemis 11, delete with the whole jenkins module\npublic class JenkinsException extends ContinuousIntegrationException {\n\n    public JenkinsException() {\n    }\n\n    public JenkinsException(String message) {\n        super(message);\n    }\n\n    public JenkinsException(Throwable cause) {\n        super(cause);\n    }\n\n    public JenkinsException(String message, Throwable cause) {\n        super(message, cause);\n    }\n}\n"
+}

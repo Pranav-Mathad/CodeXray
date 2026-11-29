@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6d4ea84060cbd45616a3faf1d831887baf4bc9d2",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/integrations/aws/cloudtrail/CloudTrailInputConfiguration.tsx",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport { useEffect } from 'react';\n\nimport useHistory from 'routing/useHistory';\n\nimport AWSCloudTrailRoutes from './common/Routes';\n\nconst CloudTrailInputConfiguration = () => {\n  const history = useHistory();\n\n  useEffect(() => {\n    const url = AWSCloudTrailRoutes.INTEGRATIONS.AWSCloudTrail.ACTIVITYAPI.index;\n    history.push(url);\n  }, [history]);\n\n  return null;\n};\n\nexport default CloudTrailInputConfiguration;\n"
+}

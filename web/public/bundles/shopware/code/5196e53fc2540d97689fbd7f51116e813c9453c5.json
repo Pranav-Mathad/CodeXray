@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5196e53fc2540d97689fbd7f51116e813c9453c5",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Filesystem/Exception/AdapterFactoryNotFoundException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Filesystem\\Exception;\n\nuse Shopware\\Core\\Framework\\Adapter\\AdapterException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass AdapterFactoryNotFoundException extends AdapterException\n{\n    public function __construct(string $type)\n    {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            'FRAMEWORK__FILESYSTEM_ADAPTER_NOT_FOUND',\n            'Adapter factory for type \"{{ type }}\" was not found.',\n            ['type' => $type]\n        );\n    }\n}\n"
+}

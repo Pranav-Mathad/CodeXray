@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5a3a2833c2c2280d2dc13b97ca91ea57b5e245b3",
+  "language": "typescript",
+  "path": "src/main/webapp/app/assessment/shared/entities/complaint.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import dayjs from 'dayjs/esm';\nimport { User } from 'app/account/user/user.model';\nimport { BaseEntity } from 'app/foundation/model/base-entity';\nimport { Result } from 'app/exercise/shared/entities/result/result.model';\nimport { Team } from 'app/exercise/shared/entities/team/team.model';\nimport { ComplaintResponse } from 'app/assessment/shared/entities/complaint-response.model';\n\nexport enum ComplaintType {\n    COMPLAINT = 'COMPLAINT',\n    MORE_FEEDBACK = 'MORE_FEEDBACK',\n}\n\nexport class Complaint implements BaseEntity {\n    public id?: number;\n\n    public complaintText?: string;\n    public accepted?: boolean;\n    public submittedTime?: dayjs.Dayjs;\n    public result?: Result;\n    public student?: User;\n    public team?: Team;\n    public complaintType?: ComplaintType;\n    public complaintResponse?: ComplaintResponse;\n    /** Privacy-safe stable assessor id for tutor All-scope filtering (not login). */\n    public assessorKey?: string;\n    /** Privacy-safe assessor display name (first/last only; no login). */\n    public assessorLabel?: string;\n}\n"
+}

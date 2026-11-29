@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e4ac32cd6dd242b0802e9cb08ff6f848c21d00a5",
+  "language": "java",
+  "path": "graylog2-server/src/main/java/org/graylog2/contentpacks/facades/DashboardEntityCreator.java",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\npackage org.graylog2.contentpacks.facades;\n\nimport org.graylog.plugins.views.search.views.ViewDTO;\nimport org.graylog2.contentpacks.model.entities.Entity;\nimport org.graylog2.contentpacks.model.entities.EntityDescriptor;\nimport org.graylog2.contentpacks.model.entities.NativeEntity;\nimport org.graylog2.contentpacks.model.entities.references.ValueReference;\n\nimport java.util.Map;\n\npublic interface DashboardEntityCreator {\n    NativeEntity<ViewDTO> createNativeEntity(Entity entity, Map<String, ValueReference> parameters,\n                                             Map<EntityDescriptor, Object> nativeEntities, String username);\n}\n"
+}

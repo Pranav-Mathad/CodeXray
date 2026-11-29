@@ -1,0 +1,7 @@
+{
+  "blob_sha": "189161d2bf6c0ebb1ece56b65f29c7d35701c307",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/domain/LearningObject.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.domain;\n\nimport java.time.ZonedDateTime;\nimport java.util.Optional;\nimport java.util.Set;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\nimport de.tum.cit.aet.artemis.atlas.domain.competency.CompetencyLearningObjectLink;\n\npublic interface LearningObject {\n\n    /**\n     * Get the date when the object has been completed by the participant\n     *\n     * @param user the user to retrieve the date for\n     * @return The datetime when the object was first completed or null\n     */\n    Optional<ZonedDateTime> getCompletionDate(User user);\n\n    Long getId();\n\n    Set<? extends CompetencyLearningObjectLink> getCompetencyLinks();\n\n    boolean isVisibleToStudents();\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "63c583fca13604c787e8d8c20b7ea23602a09741",
+  "language": "php",
+  "path": "src/Core/Content/Cms/DataResolver/ResolverContext/EntityResolverContext.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Cms\\DataResolver\\ResolverContext;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityDefinition;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n#[Package('discovery')]\nclass EntityResolverContext extends ResolverContext\n{\n    public function __construct(\n        SalesChannelContext $context,\n        Request $request,\n        private readonly EntityDefinition $definition,\n        private readonly Entity $entity\n    ) {\n        parent::__construct($context, $request);\n    }\n\n    public function getEntity(): Entity\n    {\n        return $this->entity;\n    }\n\n    public function getDefinition(): EntityDefinition\n    {\n        return $this->definition;\n    }\n}\n"
+}

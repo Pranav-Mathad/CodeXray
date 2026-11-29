@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d9372c516fa6484d0750cd29fee2694f71344d0e",
+  "language": "php",
+  "path": "src/Administration/Framework/Search/CriteriaCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Administration\\Framework\\Search;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<Criteria>\n */\n#[Package('framework')]\nclass CriteriaCollection extends Collection\n{\n    protected function getExpectedClass(): ?string\n    {\n        return Criteria::class;\n    }\n}\n"
+}

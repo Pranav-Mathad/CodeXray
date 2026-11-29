@@ -1,0 +1,7 @@
+{
+  "blob_sha": "58821e7febb73b8f2a6a7c844363ba4f01b08f71",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/extension-component-sections.init.ts",
+  "schema": "codexray.code/1",
+  "text": "import '../store/extension-component-sections.store';\n\n/**\n * @sw-package framework\n *\n * @private\n */\nexport default function initializeExtensionComponentSections(): void {\n    // Handle incoming ExtensionComponentRenderer requests from the ExtensionAPI\n    Shopware.ExtensionAPI.handle('uiComponentSectionRenderer', (componentConfig, additionalInformation) => {\n        const extension = Object.values(Shopware.Store.get('extensions').extensionsState).find((ext) =>\n            ext.baseUrl.startsWith(additionalInformation._event_.origin),\n        );\n\n        if (!extension) {\n            throw new Error(`Extension with the origin \"${additionalInformation._event_.origin}\" not found.`);\n        }\n\n        Shopware.Store.get('extensionComponentSections').addSection({\n            ...componentConfig,\n            extensionName: extension.name,\n        });\n    });\n}\n"
+}

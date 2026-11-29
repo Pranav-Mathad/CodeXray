@@ -1,0 +1,7 @@
+{
+  "blob_sha": "661a4f4e0a42ebf1779ab9405d0432fed2f1967b",
+  "language": "php",
+  "path": "src/Storefront/Event/MaintenanceRedirectEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Event;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass MaintenanceRedirectEvent extends StorefrontRedirectEvent\n{\n}\n"
+}

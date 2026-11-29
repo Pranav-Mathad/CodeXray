@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a9187af6203eaa16f5bc048c75ebdf3591397cc1",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/SalesChannel/ListAddressRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\SalesChannel;\n\nuse Shopware\\Core\\Checkout\\Customer\\Aggregate\\CustomerAddress\\CustomerAddressCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<CustomerAddressCollection>>\n */\n#[Package('checkout')]\nclass ListAddressRouteResponse extends StoreApiResponse\n{\n    public function getAddressCollection(): CustomerAddressCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

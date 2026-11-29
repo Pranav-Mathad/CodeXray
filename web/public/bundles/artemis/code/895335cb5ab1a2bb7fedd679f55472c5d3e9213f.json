@@ -1,0 +1,7 @@
+{
+  "blob_sha": "895335cb5ab1a2bb7fedd679f55472c5d3e9213f",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/admin/dto/CourseRequestsAdminOverviewDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.admin.dto;\n\nimport java.util.List;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.course.dto.CourseRequestDTO;\n\n/**\n * DTO for the admin course requests overview containing pending and decided requests separately.\n *\n * @param pendingRequests   list of pending course requests with instructor course count\n * @param decidedRequests   list of decided (accepted/rejected) course requests\n * @param totalDecidedCount total number of decided requests for pagination\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseRequestsAdminOverviewDTO(List<CourseRequestDTO> pendingRequests, List<CourseRequestDTO> decidedRequests, long totalDecidedCount) {\n}\n"
+}

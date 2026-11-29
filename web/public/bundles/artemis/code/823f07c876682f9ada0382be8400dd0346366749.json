@@ -1,0 +1,7 @@
+{
+  "blob_sha": "823f07c876682f9ada0382be8400dd0346366749",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/modeling/dto/ModelingAssessmentDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.modeling.dto;\n\nimport java.util.List;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.assessment.dto.FeedbackDTO;\n\n/**\n * Input DTO for saving or submitting a modeling assessment.\n * <p>\n * The controller maps {@link FeedbackDTO} to {@code Feedback} before persisting. {@code @JsonInclude(ALWAYS)} is explicit\n * (matching Jackson's default) rather than {@code NON_EMPTY}: this is a request body and an empty {@code feedbacks} list\n * must stay an empty array on the wire (the save path clears the existing feedback when an empty list is sent, mirroring\n * the previous behavior where the list was never null).\n *\n * @param feedbacks      the feedback items of the assessment\n * @param assessmentNote the optional assessment note attached to the result\n */\n@JsonInclude\npublic record ModelingAssessmentDTO(List<FeedbackDTO> feedbacks, String assessmentNote) {\n}\n"
+}

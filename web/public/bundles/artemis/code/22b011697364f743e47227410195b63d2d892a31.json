@@ -1,0 +1,7 @@
+{
+  "blob_sha": "22b011697364f743e47227410195b63d2d892a31",
+  "language": "typescript",
+  "path": "src/main/webapp/app/admin/passkey-management/admin-passkey-management.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service } from '@angular/core';\nimport { AdminPasskeyDTO } from './admin-passkey.dto';\nimport { PasskeyDTO } from 'app/account/user/settings/credentials/passkey-settings/dto/passkey.dto';\nimport { BaseApiHttpService } from 'app/foundation/service/base-api-http.service';\n\n@Service()\nexport class AdminPasskeyManagementService extends BaseApiHttpService {\n    private resourceUrl = 'account/passkeys';\n\n    /**\n     * Get all passkeys with user information for super admin management\n     */\n    async getAllPasskeys(): Promise<AdminPasskeyDTO[]> {\n        return await this.get<AdminPasskeyDTO[]>(`${this.resourceUrl}/admin`);\n    }\n\n    /**\n     * Update the super admin approval status of a passkey\n     * @param credentialId The credential ID of the passkey\n     * @param isSuperAdminApproved The new approval status\n     */\n    async updatePasskeyApproval(credentialId: string, isSuperAdminApproved: boolean): Promise<PasskeyDTO> {\n        return await this.put<PasskeyDTO>(`${this.resourceUrl}/${credentialId}/approval`, isSuperAdminApproved);\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b2def24751630828f3ba6b2b5b4eceff0311332c",
+  "language": "php",
+  "path": "src/Core/System/Consent/ConsentDefinitionRegistry.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Consent;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('data-services')]\nclass ConsentDefinitionRegistry\n{\n    /**\n     * @var array<string, ConsentDefinition>\n     */\n    private array $consentDefinitions;\n\n    /**\n     * @param iterable<ConsentDefinition> $consentDefinitions\n     */\n    public function __construct(iterable $consentDefinitions)\n    {\n        $definitions = [];\n        foreach ($consentDefinitions as $definition) {\n            $definitions[$definition->getName()] = $definition;\n        }\n\n        $this->consentDefinitions = $definitions;\n    }\n\n    /**\n     * @return array<string, ConsentDefinition>\n     */\n    public function all(): array\n    {\n        return $this->consentDefinitions;\n    }\n\n    public function get(string $name): ConsentDefinition\n    {\n        if (!isset($this->consentDefinitions[$name])) {\n            throw ConsentException::notFound($name);\n        }\n\n        return $this->consentDefinitions[$name];\n    }\n}\n"
+}

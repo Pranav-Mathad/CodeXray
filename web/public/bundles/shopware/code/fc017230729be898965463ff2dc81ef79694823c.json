@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fc017230729be898965463ff2dc81ef79694823c",
+  "language": "php",
+  "path": "src/Core/Profiling/Compiler/RemoveDevServices.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Profiling\\Compiler;\n\nuse Composer\\InstalledVersions;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\BecomesInternal;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Profiling\\Controller\\ProfilerController;\nuse Symfony\\Component\\DependencyInjection\\Compiler\\CompilerPassInterface;\nuse Symfony\\Component\\DependencyInjection\\ContainerBuilder;\n\n#[Package('framework')]\n#[BecomesInternal(version: 'v6.8.0')]\nclass RemoveDevServices implements CompilerPassInterface\n{\n    public function process(ContainerBuilder $container): void\n    {\n        if (!InstalledVersions::isInstalled('symfony/web-profiler-bundle') || !$container->hasDefinition('profiler')) {\n            $container->removeDefinition(ProfilerController::class);\n        }\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f4078fb6e4da51ed3eb43b2d93e583b4a87cecdd",
+  "language": "php",
+  "path": "src/Core/System/Country/SalesChannel/CountryStateRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Country\\SalesChannel;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Country\\Aggregate\\CountryState\\CountryStateCollection;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<CountryStateCollection>>\n */\n#[Package('fundamentals@discovery')]\nclass CountryStateRouteResponse extends StoreApiResponse\n{\n    public function getStates(): CountryStateCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

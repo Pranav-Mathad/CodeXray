@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b0fc197b11a5d2e92384196797947ec311d4d291",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/competency/PyrisCompetencyExtractionPipelineExecutionDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.service.pyris.dto.competency;\n\nimport java.util.List;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.atlas.domain.competency.CompetencyTaxonomy;\nimport de.tum.cit.aet.artemis.iris.service.pyris.dto.PyrisPipelineExecutionDTO;\n\n/**\n * DTO to execute the Iris rewriting pipeline on Pyris\n *\n * @param execution           The pipeline execution details\n * @param courseDescription   The description of the course\n * @param currentCompetencies The current competencies of the course (to avoid re-extraction)\n * @param taxonomyOptions     The taxonomy options to use\n * @param maxN                The maximum number of competencies to extract\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record PyrisCompetencyExtractionPipelineExecutionDTO(PyrisPipelineExecutionDTO execution, String courseDescription,\n        List<PyrisCompetencyRecommendationDTO> currentCompetencies, List<CompetencyTaxonomy> taxonomyOptions, int maxN) {\n}\n"
+}

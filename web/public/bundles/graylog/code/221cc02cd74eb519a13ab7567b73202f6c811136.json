@@ -1,0 +1,7 @@
+{
+  "blob_sha": "221cc02cd74eb519a13ab7567b73202f6c811136",
+  "language": "java",
+  "path": "graylog2-server/src/main/java/org/graylog2/indexer/datastream/policy/actions/BytesUnit.java",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\npackage org.graylog2.indexer.datastream.policy.actions;\n\nimport static org.graylog2.shared.utilities.StringUtils.f;\n\n/**\n * Formats byte sizes using accepted OpenSearch values.\n * <a href=\"https://opensearch.org/docs/latest/api-reference/units/\">...</a>\n */\npublic enum BytesUnit {\n    PEBIBYTES(\"pb\"),\n    TEBIBYTES(\"tb\"),\n    GIBIBYTES(\"gb\"),\n    MEBIBYTES(\"mb\"),\n    KIBIBYTES(\"kb\"),\n    BYTES(\"b\");\n\n    private final String abbreviation;\n\n    BytesUnit(String abbreviation) {\n        this.abbreviation = abbreviation;\n    }\n\n    public String format(long size) {\n        return f(\"%d\" + abbreviation, size);\n    }\n}\n"
+}

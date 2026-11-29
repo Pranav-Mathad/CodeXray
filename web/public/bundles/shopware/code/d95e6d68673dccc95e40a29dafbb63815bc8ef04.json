@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d95e6d68673dccc95e40a29dafbb63815bc8ef04",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Country/CountryStateDataPagelet.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Country;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Country\\Aggregate\\CountryState\\CountryStateCollection;\nuse Shopware\\Storefront\\Pagelet\\Pagelet;\n\n#[Package('discovery')]\nclass CountryStateDataPagelet extends Pagelet\n{\n    protected CountryStateCollection $states;\n\n    public function __construct()\n    {\n        $this->states = new CountryStateCollection();\n    }\n\n    public function getStates(): CountryStateCollection\n    {\n        return $this->states;\n    }\n\n    public function setStates(CountryStateCollection $states): void\n    {\n        $this->states = $states;\n    }\n}\n"
+}

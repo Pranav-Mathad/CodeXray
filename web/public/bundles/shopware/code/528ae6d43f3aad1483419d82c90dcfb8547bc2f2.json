@@ -1,0 +1,7 @@
+{
+  "blob_sha": "528ae6d43f3aad1483419d82c90dcfb8547bc2f2",
+  "language": "php",
+  "path": "src/Core/Content/Product/ProductCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @template TElement of ProductEntity = ProductEntity\n *\n * @extends EntityCollection<TElement>\n *\n * @codeCoverageIgnore\n */\n#[Package('inventory')]\nclass ProductCollection extends EntityCollection\n{\n    public function getApiAlias(): string\n    {\n        return 'product_collection';\n    }\n\n    /**\n     * @return class-string<ProductEntity>\n     */\n    protected function getExpectedClass(): string\n    {\n        return ProductEntity::class;\n    }\n}\n"
+}

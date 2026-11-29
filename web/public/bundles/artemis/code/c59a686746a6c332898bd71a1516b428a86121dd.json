@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c59a686746a6c332898bd71a1516b428a86121dd",
+  "language": "typescript",
+  "path": "src/main/webapp/app/atlas/manage/create/create-course-competency.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, OnInit, inject, signal } from '@angular/core';\nimport { ActivatedRoute, Router } from '@angular/router';\nimport { AlertService } from 'app/foundation/service/alert.service';\nimport { LectureService } from 'app/lecture/manage/services/lecture.service';\nimport { DocumentationType } from 'app/shared-ui/components/buttons/documentation-button/documentation-button.component';\n\n@Component({\n    template: '',\n})\nexport abstract class CreateCourseCompetencyComponent implements OnInit {\n    protected activatedRoute = inject(ActivatedRoute);\n    protected router = inject(Router);\n    protected alertService = inject(AlertService);\n    protected lectureService = inject(LectureService);\n\n    readonly documentationType: DocumentationType = 'Competencies';\n\n    readonly isLoading = signal(false);\n    courseId!: number; // set in ngOnInit() from the route paramMap\n\n    ngOnInit(): void {\n        const paramMap = this.activatedRoute.parent!.parent!.snapshot.paramMap;\n        this.courseId = Number(paramMap.get('courseId'));\n    }\n}\n"
+}

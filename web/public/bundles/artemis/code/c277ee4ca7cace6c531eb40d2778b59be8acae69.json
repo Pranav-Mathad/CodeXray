@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c277ee4ca7cace6c531eb40d2778b59be8acae69",
+  "language": "typescript",
+  "path": "src/main/webapp/app/presentation/manage/presentation-student-toggle.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input, output } from '@angular/core';\n\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\nimport { ProfilePictureComponent } from 'app/shared-ui/profile-picture/profile-picture.component';\nimport { PresentationStudentTableRow } from 'app/presentation/manage/presentation-assessment-management.helper';\n\n/** Shows a student with picture, name and email; clicking it shows or hides the details of the row. */\n@Component({\n    selector: 'jhi-presentation-student-toggle',\n    templateUrl: './presentation-student-toggle.component.html',\n    imports: [ProfilePictureComponent, ArtemisTranslatePipe],\n})\nexport class PresentationStudentToggleComponent {\n    readonly row = input.required<PresentationStudentTableRow>();\n    readonly expanded = input.required<boolean>();\n    /** Id of the element that shows the details of the row. */\n    readonly detailsId = input.required<string>();\n\n    readonly toggled = output<void>();\n}\n"
+}

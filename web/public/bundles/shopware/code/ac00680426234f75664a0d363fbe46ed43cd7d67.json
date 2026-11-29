@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ac00680426234f75664a0d363fbe46ed43cd7d67",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Captcha/BasicCaptchaPageletLoader.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Captcha;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Framework\\Captcha\\BasicCaptcha\\AbstractBasicCaptchaGenerator;\nuse Symfony\\Component\\EventDispatcher\\EventDispatcherInterface;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * Do not use direct or indirect repository calls in a PageletLoader. Always use a store-api route to get or put data.\n */\n#[Package('discovery')]\nclass BasicCaptchaPageletLoader extends AbstractBasicCaptchaPageletLoader\n{\n    /**\n     * @internal\n     */\n    public function __construct(\n        private readonly EventDispatcherInterface $eventDispatcher,\n        private readonly AbstractBasicCaptchaGenerator $basicCaptchaGenerator\n    ) {\n    }\n\n    public function load(Request $request, SalesChannelContext $context): BasicCaptchaPagelet\n    {\n        $pagelet = new BasicCaptchaPagelet();\n        $pagelet->setCaptcha($this->basicCaptchaGenerator->generate());\n\n        $this->eventDispatcher->dispatch(\n            new BasicCaptchaPageletLoadedEvent($pagelet, $context, $request)\n        );\n\n        return $pagelet;\n    }\n}\n"
+}

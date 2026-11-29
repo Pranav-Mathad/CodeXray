@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2c44863431831beea1753647f0ac026e18dab26c",
+  "language": "typescript",
+  "path": "src/main/webapp/app/quiz/shared/entities/quiz-configuration.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { QuizQuestion } from 'app/quiz/shared/entities/quiz-question.model';\nimport { IncludedInOverallScore } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { ExerciseGroup } from 'app/exam/shared/entities/exercise-group.model';\n\nexport interface QuizConfiguration {\n    id?: number;\n    exerciseGroup?: ExerciseGroup;\n    quizQuestions?: QuizQuestion[];\n    randomizeQuestionOrder?: boolean;\n    title?: string;\n    maxPoints?: number;\n    includedInOverallScore?: IncludedInOverallScore;\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8a5f57573b1fcb021b491c5f40820e2c09c2151f",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/text/domain/TextExercise.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.text.domain;\n\nimport static de.tum.cit.aet.artemis.exercise.domain.ExerciseType.TEXT;\n\nimport jakarta.persistence.DiscriminatorValue;\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.SecondaryTable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exercise.domain.ExerciseType;\nimport de.tum.cit.aet.artemis.exercise.domain.ExerciseWithExampleSolution;\n\n/**\n * A TextExercise.\n */\n@Entity\n@DiscriminatorValue(value = \"T\")\n@SecondaryTable(name = \"text_exercise_details\")\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic class TextExercise extends ExerciseWithExampleSolution {\n\n    // used to distinguish the type when used in collections (e.g. SearchResultPageDTO --> resultsOnPage)\n    @Override\n    public String getType() {\n        return \"text\";\n    }\n\n    @Override\n    public ExerciseType getExerciseType() {\n        return TEXT;\n    }\n\n    @Override\n    public String toString() {\n        return \"TextExercise{\" + \"id=\" + getId() + \", exampleSolution='\" + getExampleSolution() + \"'\" + \"}\";\n    }\n\n}\n"
+}

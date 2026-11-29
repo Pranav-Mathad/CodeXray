@@ -1,0 +1,7 @@
+{
+  "blob_sha": "07afcd53493e9cefe9dbb808eb0f69143c99f824",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/modeling/config/ApollonEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.modeling.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the Apollon module is enabled.\n * Based on this condition, Spring components concerning Apollon (UML modeling conversion) functionality can be enabled or disabled.\n */\npublic class ApollonEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public ApollonEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isApollonEnabled(context.getEnvironment());\n    }\n}\n"
+}

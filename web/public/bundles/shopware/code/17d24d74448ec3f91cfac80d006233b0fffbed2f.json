@@ -1,0 +1,7 @@
+{
+  "blob_sha": "17d24d74448ec3f91cfac80d006233b0fffbed2f",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/component/structure/sw-in-app-purchase-checkout/index.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { InAppPurchaseRequest } from '../../../store/in-app-purchase-checkout.store';\nimport template from './sw-in-app-purchase-checkout.html.twig';\n\n/**\n * @sw-package checkout\n *\n * @private\n */\nexport default Shopware.Component.wrapComponentConfig({\n    template,\n\n    computed: {\n        entry(): InAppPurchaseRequest | null {\n            const store = Shopware.Store.get('inAppPurchaseCheckout');\n            return store.entry;\n        },\n    },\n\n    methods: {\n        closeModal() {\n            const store = Shopware.Store.get('inAppPurchaseCheckout');\n            store.dismiss();\n        },\n    },\n});\n"
+}

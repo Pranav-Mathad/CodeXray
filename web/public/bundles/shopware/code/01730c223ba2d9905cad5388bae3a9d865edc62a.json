@@ -1,0 +1,7 @@
+{
+  "blob_sha": "01730c223ba2d9905cad5388bae3a9d865edc62a",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Twig/Exception/TwigMethodCallNotAllowedException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Twig\\Exception;\n\nuse Shopware\\Core\\Framework\\Adapter\\AdapterException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass TwigMethodCallNotAllowedException extends AdapterException\n{\n}\n"
+}

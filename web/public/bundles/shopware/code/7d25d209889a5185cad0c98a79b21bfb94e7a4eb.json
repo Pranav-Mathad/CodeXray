@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7d25d209889a5185cad0c98a79b21bfb94e7a4eb",
+  "language": "php",
+  "path": "src/Core/Checkout/Payment/SalesChannel/PaymentMethodRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Payment\\SalesChannel;\n\nuse Shopware\\Core\\Checkout\\Payment\\PaymentMethodCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<PaymentMethodCollection>>\n */\n#[Package('checkout')]\nclass PaymentMethodRouteResponse extends StoreApiResponse\n{\n    public function getPaymentMethods(): PaymentMethodCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

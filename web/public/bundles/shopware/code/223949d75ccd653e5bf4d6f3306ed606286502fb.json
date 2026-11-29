@@ -1,0 +1,7 @@
+{
+  "blob_sha": "223949d75ccd653e5bf4d6f3306ed606286502fb",
+  "language": "php",
+  "path": "src/Storefront/DependencyInjection/StorefrontMigrationReplacementCompilerPass.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\DependencyInjection;\n\nuse Shopware\\Core\\Framework\\DependencyInjection\\CompilerPass\\AbstractMigrationReplacementCompilerPass;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\BecomesInternal;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('discovery')]\n#[BecomesInternal(version: 'v6.8.0')]\nclass StorefrontMigrationReplacementCompilerPass extends AbstractMigrationReplacementCompilerPass\n{\n    protected function getMigrationPath(): string\n    {\n        return \\dirname(__DIR__);\n    }\n\n    protected function getMigrationNamespacePart(): string\n    {\n        return 'Storefront';\n    }\n}\n"
+}

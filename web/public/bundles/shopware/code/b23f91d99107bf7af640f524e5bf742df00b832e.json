@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b23f91d99107bf7af640f524e5bf742df00b832e",
+  "language": "php",
+  "path": "src/Core/Service/Requirement/ServicesEnabledRequirement.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Service\\Requirement;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Service\\LifecycleManager;\nuse Shopware\\Core\\System\\SystemConfig\\SystemConfigService;\n\n/**\n * @internal\n *\n * This requirement gates the installation step. When services are disabled, the installation is skipped.\n */\n#[Package('framework')]\nclass ServicesEnabledRequirement implements ServiceRequirement\n{\n    public const NAME = 'services_enabled';\n\n    public function __construct(\n        private readonly SystemConfigService $systemConfigService,\n    ) {\n    }\n\n    public static function getName(): string\n    {\n        return self::NAME;\n    }\n\n    public function getGate(): Gate\n    {\n        return Gate::INSTALLATION;\n    }\n\n    public function isSatisfied(): bool\n    {\n        return !$this->systemConfigService->getBool(LifecycleManager::CONFIG_KEY_SERVICES_DISABLED);\n    }\n\n    public function permitsStateChange(): bool\n    {\n        return true;\n    }\n}\n"
+}

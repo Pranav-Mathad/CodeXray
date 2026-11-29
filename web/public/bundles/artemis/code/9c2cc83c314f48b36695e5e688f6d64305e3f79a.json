@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9c2cc83c314f48b36695e5e688f6d64305e3f79a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/notification/dto/DataExportEmailDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.notification.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.admin.domain.DataExport;\n\n/**\n * DTO carrying the data export fields referenced from mail templates rendered by the\n * {@link de.tum.cit.aet.artemis.notification.service.notifications.MailService}.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record DataExportEmailDTO(Long id, String userLogin) {\n\n    public static DataExportEmailDTO from(DataExport dataExport) {\n        return new DataExportEmailDTO(dataExport.getId(), dataExport.getUser().getLogin());\n    }\n}\n"
+}

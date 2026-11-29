@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f21953ca43b5fd661e6393697108a32720a35ab3",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/contexts/MetricsContext.tsx",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport * as React from 'react';\n\nimport { singleton } from 'logic/singleton';\nimport type { ClusterMetric } from 'types/metrics';\n\nexport type MetricsContextType = {\n  metrics: ClusterMetric;\n  isLoading: boolean;\n  subscribe: (names: string[]) => void;\n  unsubscribe: (names: string[]) => void;\n};\n\nconst MetricsContext = React.createContext<MetricsContextType | undefined>(undefined);\n\nexport default singleton('contexts.MetricsContext', () => MetricsContext);\n"
+}

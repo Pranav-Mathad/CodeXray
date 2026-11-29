@@ -1,0 +1,7 @@
+{
+  "blob_sha": "23fb393dbd25d903ea4f1181f6aa3c8a550ae9c9",
+  "language": "typescript",
+  "path": "src/main/webapp/app/logos/ai-mode-selector.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { LLMSelectionDecision } from 'app/account/user/shared/dto/updateLLMSelectionDecision.dto';\n\nlet nextGroupId = 0;\n\n@Component({\n    selector: 'jhi-ai-mode-selector',\n    templateUrl: './ai-mode-selector.component.html',\n    styleUrl: './ai-mode-selector.component.css',\n    imports: [TranslateDirective],\n    changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class AiModeSelectorComponent {\n    readonly currentSelection = input<LLMSelectionDecision>();\n    readonly isOnPremiseEnabled = input(false);\n    readonly disabled = input(false);\n    readonly choice = output<LLMSelectionDecision>();\n    protected readonly LLMSelectionDecision = LLMSelectionDecision;\n    protected readonly groupName = `ai-mode-${nextGroupId++}`;\n}\n"
+}

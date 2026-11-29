@@ -1,0 +1,7 @@
+{
+  "blob_sha": "93a769bc9b76aa8afb4429ae11f50ce097423329",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Address/VatIdValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Address;\n\nuse Shopware\\Core\\Checkout\\Cart\\Address\\Error\\VatIdMissingError;\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Checkout\\Cart\\CartValidatorInterface;\nuse Shopware\\Core\\Checkout\\Cart\\Error\\ErrorCollection;\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * @internal\n */\n#[Package('checkout')]\nclass VatIdValidator implements CartValidatorInterface\n{\n    public function validate(Cart $cart, ErrorCollection $errors, SalesChannelContext $context): void\n    {\n        $customer = $context->getCustomer();\n\n        if ($customer === null || $customer->getAccountType() !== CustomerEntity::ACCOUNT_TYPE_BUSINESS) {\n            return;\n        }\n\n        if (!$customer->getActiveBillingAddress()?->getCountry()?->getVatIdRequired()) {\n            return;\n        }\n\n        if (\\array_filter($customer->getVatIds() ?? []) !== []) {\n            return;\n        }\n\n        $errors->add(new VatIdMissingError());\n    }\n}\n"
+}

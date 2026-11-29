@@ -1,0 +1,7 @@
+{
+  "blob_sha": "23e839ae1328b5d8bb36e97877b976f722b0b468",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-settings-rule/default-search-configuration.js",
+  "schema": "codexray.code/1",
+  "text": "import { searchRankingPoint } from 'src/app/service/search-ranking.service';\n\nconst defaultSearchConfiguration = {\n    _searchable: true,\n    name: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n    description: {\n        _searchable: true,\n        _score: searchRankingPoint.LOW_SEARCH_RANKING,\n    },\n};\n\n/*\n * @sw-package fundamentals@after-sales\n * @private\n */\nexport default defaultSearchConfiguration;\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4d1a9caca47e47947444e165e1070f1eeff4b2d0",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-product/default-search-configuration.js",
+  "schema": "codexray.code/1",
+  "text": "/*\n * @sw-package inventory\n */\n\nimport { searchRankingPoint } from 'src/app/service/search-ranking.service';\n\nconst defaultSearchConfiguration = {\n    _searchable: true,\n    name: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n    productNumber: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n    ean: {\n        _searchable: true,\n        _score: searchRankingPoint.MIDDLE_SEARCH_RANKING,\n    },\n    manufacturerNumber: {\n        _searchable: true,\n        _score: searchRankingPoint.MIDDLE_SEARCH_RANKING,\n    },\n    customSearchKeywords: {\n        _searchable: false,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n    tags: {\n        name: {\n            _searchable: true,\n            _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n        },\n    },\n};\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default defaultSearchConfiguration;\n"
+}

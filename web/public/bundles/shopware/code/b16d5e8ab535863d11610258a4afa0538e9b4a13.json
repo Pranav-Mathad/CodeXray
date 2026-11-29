@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b16d5e8ab535863d11610258a4afa0538e9b4a13",
+  "language": "php",
+  "path": "src/Storefront/Event/RouteRequest/PaymentMethodRouteRequestEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Event\\RouteRequest;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass PaymentMethodRouteRequestEvent extends RouteRequestEvent\n{\n}\n"
+}

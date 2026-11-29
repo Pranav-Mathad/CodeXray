@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fe6569273d7cddfc248a64a52987ad5acd1f2b69",
+  "language": "php",
+  "path": "src/Storefront/Page/Account/Login/AccountLoginPageLoadedEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Page\\Account\\Login;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Page\\PageLoadedEvent;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass AccountLoginPageLoadedEvent extends PageLoadedEvent\n{\n    public function __construct(\n        protected AccountLoginPage $page,\n        SalesChannelContext $salesChannelContext,\n        Request $request,\n    ) {\n        parent::__construct($salesChannelContext, $request);\n    }\n\n    public function getPage(): AccountLoginPage\n    {\n        return $this->page;\n    }\n}\n"
+}

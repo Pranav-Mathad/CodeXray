@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7fc136c2518457c3240d4193b115b442634c6932",
+  "language": "php",
+  "path": "src/Core/Checkout/Document/Zugferd/ZugferdInvoiceOrdersEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Document\\Zugferd;\n\nuse Shopware\\Core\\Checkout\\Document\\Event\\DocumentOrderEvent;\nuse Shopware\\Core\\Checkout\\DocumentV2\\Provider\\AbstractDocumentDataProvider;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\ExperimentalReplacement;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('after-sales')]\n#[ExperimentalReplacement(\n    version: 'v6.9.0',\n    feature: 'DOCUMENT_GENERATION_REWORK',\n    replacement: AbstractDocumentDataProvider::class,\n    description: 'Register a data provider for DocumentType::INVOICE. Enrich the order criteria via enrichOrderCriteria() and the render data via provideRenderingData().',\n)]\nfinal class ZugferdInvoiceOrdersEvent extends DocumentOrderEvent\n{\n}\n"
+}

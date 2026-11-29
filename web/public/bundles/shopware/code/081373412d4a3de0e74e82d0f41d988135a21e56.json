@@ -1,0 +1,7 @@
+{
+  "blob_sha": "081373412d4a3de0e74e82d0f41d988135a21e56",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/core/service/api/unit-unece-code.api.service.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package inventory\n */\n\nimport type { HttpClient } from 'src/core/factory/http-client.types';\nimport type { LoginService } from '../login.service';\nimport ApiService from '../api.service';\n\n/**\n * @private\n */\nexport interface UnitUneceCode {\n    code: string;\n    name: string;\n}\n\n/**\n * Gateway for the API end point \"unit/unece-codes\"\n * @class\n * @extends ApiService\n */\nclass UnitUneceCodeApiService extends ApiService {\n    constructor(httpClient: HttpClient, loginService: LoginService, apiEndpoint = 'unit') {\n        super(httpClient, loginService, apiEndpoint);\n        this.name = 'unitUneceCodeService';\n    }\n\n    getUneceCodes(): Promise<UnitUneceCode[]> {\n        const headers = this.getBasicHeaders();\n\n        return this.httpClient.get<UnitUneceCode[]>('/_action/unit/unece-codes', { headers }).then((response) => {\n            return ApiService.handleResponse<UnitUneceCode[]>(response);\n        });\n    }\n}\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations -- Registered automatically as an API service, not a public API.\nexport default UnitUneceCodeApiService;\n"
+}

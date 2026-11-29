@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7448641ac53008df7d18fb4d504363ff3730d5ff",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/versioning/TextExerciseSnapshotDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto.versioning;\n\nimport java.io.Serializable;\n\nimport com.fasterxml.jackson.annotation.JsonIgnoreProperties;\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.text.domain.TextExercise;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\n@JsonIgnoreProperties(ignoreUnknown = true)\npublic record TextExerciseSnapshotDTO(String exampleSolution) implements Serializable {\n\n    public static TextExerciseSnapshotDTO of(TextExercise exercise) {\n        return new TextExerciseSnapshotDTO(exercise.getExampleSolution());\n    }\n}\n"
+}

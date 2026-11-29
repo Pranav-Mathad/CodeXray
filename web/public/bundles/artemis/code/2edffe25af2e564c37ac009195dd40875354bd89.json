@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2edffe25af2e564c37ac009195dd40875354bd89",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/config/DisableRedisAutoConfig.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.config;\n\nimport org.redisson.spring.starter.RedissonAutoConfigurationV2;\nimport org.redisson.spring.starter.RedissonAutoConfigurationV4;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration;\nimport org.springframework.boot.data.redis.autoconfigure.DataRedisReactiveAutoConfiguration;\nimport org.springframework.boot.data.redis.autoconfigure.DataRedisRepositoriesAutoConfiguration;\nimport org.springframework.context.annotation.Conditional;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.context.annotation.Lazy;\n\nimport de.tum.cit.aet.artemis.core.config.NotRedisCondition;\n\n@Lazy\n@Conditional(NotRedisCondition.class)\n@Configuration\n@EnableAutoConfiguration(exclude = { RedissonAutoConfigurationV2.class, RedissonAutoConfigurationV4.class, DataRedisAutoConfiguration.class,\n        DataRedisReactiveAutoConfiguration.class, DataRedisRepositoriesAutoConfiguration.class })\npublic class DisableRedisAutoConfig {\n}\n"
+}

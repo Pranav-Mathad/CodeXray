@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2da835acd24b4fefed7af6fd26e7906676136f5a",
+  "language": "typescript",
+  "path": "src/main/webapp/app/iris/shared/entities/iris-session-context.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\n\nexport enum ChatServiceMode {\n    TEXT_EXERCISE = 'TEXT_EXERCISE_CHAT',\n    PROGRAMMING_EXERCISE = 'PROGRAMMING_EXERCISE_CHAT',\n    COURSE = 'COURSE_CHAT',\n    LECTURE = 'LECTURE_CHAT',\n    TUTOR_SUGGESTION = 'TUTOR_SUGGESTION',\n}\n\n/** The exercise types that have an Iris chat, and the chat mode each of them opens. To add Iris support for a new exercise type, add a single entry here. */\nexport const EXERCISE_TYPE_TO_CHAT_MODE: Record<string, ChatServiceMode> = {\n    [ExerciseType.TEXT]: ChatServiceMode.TEXT_EXERCISE,\n    [ExerciseType.PROGRAMMING]: ChatServiceMode.PROGRAMMING_EXERCISE,\n};\n\nexport interface SessionContext {\n    mode: ChatServiceMode;\n    entityId: number;\n    entityName?: string;\n}\n\n/**\n * Structural equality for session contexts. Ignores `entityName` so a route-derived context\n * (no name) and a dropdown-picked context (with name) compare equal when they target the\n * same `mode + entityId`.\n */\nexport function sameSessionContext(a: SessionContext | undefined, b: SessionContext | undefined): boolean {\n    if (a === b) return true;\n    if (!a || !b) return false;\n    return a.mode === b.mode && a.entityId === b.entityId;\n}\n"
+}

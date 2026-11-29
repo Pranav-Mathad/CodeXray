@@ -1,0 +1,7 @@
+{
+  "blob_sha": "694eabf1029c7bfb5cd6711964a37dece4ea56c9",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Country/CountryStateDataPageletLoadedEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Country;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Pagelet\\PageletLoadedEvent;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass CountryStateDataPageletLoadedEvent extends PageletLoadedEvent\n{\n    public function __construct(\n        protected CountryStateDataPagelet $pagelet,\n        SalesChannelContext $salesChannelContext,\n        Request $request\n    ) {\n        parent::__construct($salesChannelContext, $request);\n    }\n\n    public function getPagelet(): CountryStateDataPagelet\n    {\n        return $this->pagelet;\n    }\n}\n"
+}

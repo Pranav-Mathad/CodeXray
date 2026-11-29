@@ -1,0 +1,7 @@
+{
+  "blob_sha": "aa463cd94ecca25621bb4733fc31946f7ee58fc3",
+  "language": "php",
+  "path": "src/Elasticsearch/Resources/config/packages/shopware.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nuse Shopware\\Core\\DevOps\\Environment\\EnvironmentHelper;\nuse Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator;\n\nreturn static function (ContainerConfigurator $container): void {\n    $esIndexingEnabled = filter_var(\n        EnvironmentHelper::getVariable('SHOPWARE_ES_INDEXING_ENABLED', false),\n        \\FILTER_VALIDATE_BOOL\n    );\n\n    $container->parameters()->set('shopware.product.search_keyword.indexing', !$esIndexingEnabled);\n};\n"
+}

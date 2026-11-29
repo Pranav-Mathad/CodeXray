@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c96c078c91934e293859b8ba9d1ef1712b454fc1",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Wishlist/GuestWishlistPageletLoadedHook.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Wishlist;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Script\\Execution\\Awareness\\SalesChannelContextAwareTrait;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Page\\PageLoadedHook;\n\n/**\n * Triggered when the GuestWishlistPagelet is loaded\n *\n * @hook-use-case data_loading\n *\n * @since 6.4.8.0\n *\n * @final\n */\n#[Package('discovery')]\nclass GuestWishlistPageletLoadedHook extends PageLoadedHook\n{\n    use SalesChannelContextAwareTrait;\n\n    final public const HOOK_NAME = 'guest-wishlist-pagelet-loaded';\n\n    public function __construct(\n        private readonly GuestWishlistPagelet $page,\n        SalesChannelContext $context\n    ) {\n        parent::__construct($context->getContext());\n        $this->salesChannelContext = $context;\n    }\n\n    public function getName(): string\n    {\n        return self::HOOK_NAME;\n    }\n\n    public function getPage(): GuestWishlistPagelet\n    {\n        return $this->page;\n    }\n}\n"
+}

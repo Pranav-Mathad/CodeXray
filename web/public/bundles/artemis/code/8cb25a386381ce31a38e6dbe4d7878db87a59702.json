@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8cb25a386381ce31a38e6dbe4d7878db87a59702",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/dto/LectureReferenceDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.dto;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.lecture.domain.Lecture;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record LectureReferenceDTO(Long id) {\n\n    @Nullable\n    public static LectureReferenceDTO of(@Nullable Lecture lecture) {\n        if (lecture == null) {\n            return null;\n        }\n        return new LectureReferenceDTO(lecture.getId());\n    }\n}\n"
+}

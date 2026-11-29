@@ -1,0 +1,7 @@
+{
+  "blob_sha": "eeee57882e201e485c12b36ff1ba4a1f76a61baf",
+  "language": "php",
+  "path": "src/Core/Framework/JWT/Struct/JWKCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\JWT\\Struct;\n\nuse Shopware\\Core\\Framework\\JWT\\JWTException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\nuse Shopware\\Core\\Framework\\Validation\\ValidatorFactory;\n\n/**\n * @phpstan-import-type JSONWebKey from JWKStruct\n *\n * @extends Collection<JWKStruct>\n */\n#[Package('checkout')]\nclass JWKCollection extends Collection\n{\n    /**\n     * @param array{keys: array<int, JSONWebKey>} $data\n     */\n    public static function fromArray(array $data): self\n    {\n        $elements = ['elements' => \\array_map(static function (array $element): JWKStruct {\n            $dto = ValidatorFactory::create($element, JWKStruct::class);\n            if (!$dto instanceof JWKStruct) {\n                throw JWTException::invalidType(JWKStruct::class, $dto::class);\n            }\n\n            return $dto;\n        }, $data['keys'])];\n\n        return (new self())->assign($elements);\n    }\n}\n"
+}

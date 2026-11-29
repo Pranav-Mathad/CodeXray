@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0245ed2c902c9240dbab2ed7116a5ac9ebf61a92",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-promotion-v2/helper/promotion.helper.js",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package checkout\n */\nimport { hasOwnProperty } from 'src/core/service/utils/object.utils';\n\n/**\n * @private\n */\nexport const DiscountTypes = {\n    PERCENTAGE: 'percentage',\n    ABSOLUTE: 'absolute',\n    FIXED: 'fixed',\n    FIXED_UNIT: 'fixed_unit',\n};\n\n/**\n * @private\n */\nexport const DiscountScopes = {\n    CART: 'cart',\n    DELIVERY: 'delivery',\n    SET: 'set',\n    SETGROUP: 'setgroup',\n};\n\n/**\n * @private\n */\nexport const PromotionPermissions = {\n    isEditingAllowed,\n};\n\n/**\n * Gets if the editing of the promotion is allowed,\n * or if it's forbidden to change anything because\n * it has already been used.\n *\n * @param {Object} promotion\n */\nfunction isEditingAllowed(promotion) {\n    if (promotion === null) {\n        return false;\n    }\n\n    if (promotion === undefined) {\n        return false;\n    }\n\n    if (!hasOwnProperty(promotion, 'hasOrders')) {\n        throw new Error('Promotion Property hasOrders does not exist. Please use the Hydrator before!');\n    }\n\n    return !promotion.hasOrders;\n}\n"
+}

@@ -1,0 +1,239 @@
+- id: artemis/habit-api-uses-domain
+  statement: Code in api folders uses code in domain folders, never the reverse.
+  shape: direction
+  args:
+    from: role:api
+    to: role:domain
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 27
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-api-uses-dto
+  statement: Code in api folders uses code in dto folders, never the reverse.
+  shape: direction
+  args:
+    from: role:api
+    to: role:dto
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 30
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-api-uses-repository
+  statement: Code in api folders uses code in repository folders, never the reverse.
+  shape: direction
+  args:
+    from: role:api
+    to: role:repository
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 27
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-dto-uses-domain
+  statement: Code in dto folders uses code in domain folders, never the reverse.
+  shape: direction
+  args:
+    from: role:dto
+    to: role:domain
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 30
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-repository-uses-config
+  statement: Code in repository folders uses code in config folders, never the reverse.
+  shape: direction
+  args:
+    from: role:repository
+    to: role:config
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 30
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-repository-uses-domain
+  statement: Code in repository folders uses code in domain folders, never the reverse.
+  shape: direction
+  args:
+    from: role:repository
+    to: role:domain
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 26
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-repository-uses-dto
+  statement: Code in repository folders uses code in dto folders, never the reverse.
+  shape: direction
+  args:
+    from: role:repository
+    to: role:dto
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 30
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-service-uses-domain
+  statement: Code in service folders uses code in domain folders, never the reverse.
+  shape: direction
+  args:
+    from: role:service
+    to: role:domain
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 34
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-service-uses-dto
+  statement: Code in service folders uses code in dto folders, never the reverse.
+  shape: direction
+  args:
+    from: role:service
+    to: role:dto
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 34
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-service-uses-repository
+  statement: Code in service folders uses code in repository folders, never the reverse.
+  shape: direction
+  args:
+    from: role:service
+    to: role:repository
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 34
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-web-uses-api
+  statement: Code in web folders uses code in api folders, never the reverse.
+  shape: direction
+  args:
+    from: role:web
+    to: role:api
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 29
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-web-uses-config
+  statement: Code in web folders uses code in config folders, never the reverse.
+  shape: direction
+  args:
+    from: role:web
+    to: role:config
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 31
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-web-uses-domain
+  statement: Code in web folders uses code in domain folders, never the reverse.
+  shape: direction
+  args:
+    from: role:web
+    to: role:domain
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 29
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-web-uses-dto
+  statement: Code in web folders uses code in dto folders, never the reverse.
+  shape: direction
+  args:
+    from: role:web
+    to: role:dto
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 30
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/habit-web-uses-repository
+  statement: Code in web folders uses code in repository folders, never the reverse.
+  shape: direction
+  args:
+    from: role:web
+    to: role:repository
+  source:
+    kind: habit
+    path: null
+    lines: null
+  scope:
+    modules_covered: 29
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true
+- id: artemis/production-not-tests
+  statement: Production code does not depend on test code.
+  shape: forbid
+  args:
+    from: kind:production
+    to: kind:test
+  source:
+    kind: universal
+    path: null
+    lines: null
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: computed
+  reviewed: true

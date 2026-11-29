@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5774c44f200b30add656eabcb5ddccb91dc43633",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Dbal/Exception/InvalidSortingDirectionException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Dbal\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Feature;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @deprecated tag:v6.8.0 - Will be removed, use DataAbstractionLayerException::invalidSortingDirection() instead\n */\n#[Package('framework')]\nclass InvalidSortingDirectionException extends DataAbstractionLayerException\n{\n    public function __construct(string $direction)\n    {\n        Feature::throwIfActive('v6.8.0.0', Feature::deprecatedClassMessage(self::class, 'v6.8.0.0'));\n\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            'FRAMEWORK__INVALID_SORT_DIRECTION',\n            'The given sort direction \"{{ direction }}\" is invalid.',\n            ['direction' => $direction]\n        );\n    }\n}\n"
+}

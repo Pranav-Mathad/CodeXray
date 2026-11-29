@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3994cbca99b12c40f832b5dcc859f2ef5574296b",
+  "language": "java",
+  "path": "graylog2-server/src/main/java/org/graylog2/indexer/indices/IndexTemplateAdapterProvider.java",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\npackage org.graylog2.indexer.indices;\n\nimport jakarta.inject.Inject;\nimport jakarta.inject.Provider;\nimport org.graylog2.storage.DetectedSearchVersion;\nimport org.graylog2.storage.SearchVersion;\nimport org.graylog2.storage.VersionAwareProvider;\n\nimport java.util.Map;\n\npublic class IndexTemplateAdapterProvider extends VersionAwareProvider<IndexTemplateAdapter> {\n    @Inject\n    public IndexTemplateAdapterProvider(@DetectedSearchVersion SearchVersion version, Map<SearchVersion, Provider<IndexTemplateAdapter>> pluginBindings) {\n        super(version, pluginBindings);\n    }\n}\n"
+}

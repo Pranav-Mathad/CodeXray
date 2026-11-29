@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0feb89790f6c0d5b16ef5a26839aa06b2f9e1f0d",
+  "language": "php",
+  "path": "src/Core/Framework/App/Event/SystemHeartbeatEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Event;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Webhook\\AclPrivilegeCollection;\nuse Shopware\\Core\\Framework\\Webhook\\Hookable;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass SystemHeartbeatEvent implements Hookable\n{\n    final public const NAME = 'app.system_heartbeat';\n\n    public function getName(): string\n    {\n        return self::NAME;\n    }\n\n    /**\n     * @return array{}\n     */\n    public function getWebhookPayload(?AppEntity $app = null): array\n    {\n        return [];\n    }\n\n    public function isAllowed(string $appId, AclPrivilegeCollection $permissions): bool\n    {\n        return true;\n    }\n}\n"
+}

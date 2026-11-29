@@ -1,0 +1,7 @@
+{
+  "blob_sha": "892f061e8cfe5d7dd0f537ec68a4624bc525d15f",
+  "language": "php",
+  "path": "src/Core/Framework/Api/Acl/IdentityRoleMap.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Api\\Acl;\n\nuse Shopware\\Core\\Framework\\Api\\ApiException;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * The ACL roles of users and integrations. A user and an integration may share an id, so they are kept apart.\n *\n * @internal\n */\n#[Package('framework')]\nfinal readonly class IdentityRoleMap\n{\n    /**\n     * @param array<string, AclRoles> $userRoles keyed by user id\n     * @param array<string, AclRoles> $integrationRoles keyed by integration id\n     */\n    public function __construct(\n        private array $userRoles,\n        private array $integrationRoles,\n    ) {\n    }\n\n    /**\n     * The roles of the given user or integration, or null if it is unknown.\n     * An app has no roles of its own: it acts through its integration, so look up the integration instead.\n     */\n    public function rolesFor(string $id, IdentityType $type): ?AclRoles\n    {\n        return match ($type) {\n            IdentityType::User => $this->userRoles[$id] ?? null,\n            IdentityType::Integration, IdentityType::AppIntegration => $this->integrationRoles[$id] ?? null,\n            IdentityType::App => throw ApiException::appHasNoRoles(),\n        };\n    }\n}\n"
+}

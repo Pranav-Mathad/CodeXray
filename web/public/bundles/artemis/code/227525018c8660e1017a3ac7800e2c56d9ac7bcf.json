@@ -1,0 +1,7 @@
+{
+  "blob_sha": "227525018c8660e1017a3ac7800e2c56d9ac7bcf",
+  "language": "typescript",
+  "path": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.route.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Routes } from '@angular/router';\nimport { UserRouteAccessService } from 'app/core/auth/user-route-access-service';\n\nimport { IS_AT_LEAST_TUTOR } from 'app/foundation/constants/authority.constants';\n\nexport const routes: Routes = [\n    {\n        path: 'assessment',\n        loadComponent: () => import('app/fileupload/manage/assess/file-upload-assessment.component').then((m) => m.FileUploadAssessmentComponent),\n        data: {\n            authorities: IS_AT_LEAST_TUTOR,\n            pageTitle: 'artemisApp.fileUploadExercise.home.title',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n    {\n        path: 'assessments/:resultId',\n        loadComponent: () => import('app/fileupload/manage/assess/file-upload-assessment.component').then((m) => m.FileUploadAssessmentComponent),\n        data: {\n            authorities: IS_AT_LEAST_TUTOR,\n            pageTitle: 'artemisApp.fileUploadExercise.home.title',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n];\n"
+}

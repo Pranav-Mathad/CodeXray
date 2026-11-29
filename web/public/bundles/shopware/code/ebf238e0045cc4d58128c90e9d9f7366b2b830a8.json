@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ebf238e0045cc4d58128c90e9d9f7366b2b830a8",
+  "language": "php",
+  "path": "src/Core/Framework/App/Event/ManifestChangedEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Event;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nabstract class ManifestChangedEvent extends AppChangedEvent\n{\n    public const LIFECYCLE_EVENTS = [\n        AppActivatedEvent::NAME,\n        AppDeactivatedEvent::NAME,\n        AppDeletedEvent::NAME,\n        AppInstalledEvent::NAME,\n        AppUpdatedEvent::NAME,\n    ];\n\n    public function __construct(\n        AppEntity $app,\n        private readonly Manifest $manifest,\n        Context $context\n    ) {\n        parent::__construct($app, $context);\n    }\n\n    abstract public function getName(): string;\n\n    public function getManifest(): Manifest\n    {\n        return $this->manifest;\n    }\n\n    public function getWebhookPayload(?AppEntity $app = null): array\n    {\n        return [\n            'appVersion' => $this->manifest->getMetadata()->getVersion(),\n        ];\n    }\n}\n"
+}

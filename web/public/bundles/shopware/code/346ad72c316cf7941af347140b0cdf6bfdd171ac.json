@@ -1,0 +1,7 @@
+{
+  "blob_sha": "346ad72c316cf7941af347140b0cdf6bfdd171ac",
+  "language": "php",
+  "path": "src/Core/Content/Product/SearchKeyword/ProductSearchKeywordAnalyzerInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product\\SearchKeyword;\n\nuse Shopware\\Core\\Content\\Product\\ProductEntity;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('inventory')]\ninterface ProductSearchKeywordAnalyzerInterface\n{\n    /**\n     * @param array<int, array{field: string, tokenize: '1'|'0'|bool, ranking: numeric-string|int|float, language_id?: string}> $configFields\n     */\n    public function analyze(ProductEntity $product, Context $context, array $configFields): AnalyzedKeywordCollection;\n}\n"
+}

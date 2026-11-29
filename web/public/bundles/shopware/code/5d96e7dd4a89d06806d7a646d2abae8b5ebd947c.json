@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5d96e7dd4a89d06806d7a646d2abae8b5ebd947c",
+  "language": "php",
+  "path": "src/Core/Framework/Routing/Exception/InvalidRouteScopeException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Routing\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Routing\\RoutingException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass InvalidRouteScopeException extends RoutingException\n{\n    public function __construct(?string $routeName)\n    {\n        parent::__construct(\n            Response::HTTP_PRECONDITION_FAILED,\n            parent::INVALID_ROUTE_SCOPE,\n            'Invalid route scope for route {{ routeName }}.',\n            ['routeName' => $routeName ?? '']\n        );\n    }\n}\n"
+}

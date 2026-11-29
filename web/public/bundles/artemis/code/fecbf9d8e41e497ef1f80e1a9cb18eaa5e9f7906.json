@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fecbf9d8e41e497ef1f80e1a9cb18eaa5e9f7906",
+  "language": "typescript",
+  "path": "src/main/webapp/app/plagiarism/manage/plagiarism-run-details/plagiarism-and-tutor-effort.directive.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Directive, signal } from '@angular/core';\nimport { yAxisTickFormatting } from 'app/exercise/statistics-graph/util/statistics-graph.utils';\nimport { ChartSeriesEntry } from 'app/shared-ui/chart/chart-data.model';\n\n@Directive()\nexport abstract class PlagiarismAndTutorEffortDirective {\n    chartLabels!: string[]; // set by each concrete subclass (in its constructor or ngOnInit) before the chart is rendered\n    /**\n     * The similarity/effort distribution that is visualized in a bar chart; one entry per bar.\n     */\n    readonly chartEntries = signal<ChartSeriesEntry[]>([]);\n    /**\n     * The raw per-bar colors (CSS variable references, see {@code GraphColors}).\n     * Subclasses resolve them to concrete colors via {@code ChartColorService.resolvedColors}.\n     */\n    readonly chartColors = signal<string[]>([]);\n    /** Formats the value axis ticks so that only integer values are displayed. */\n    readonly yAxisTickFormatting = (tick: number | string) => yAxisTickFormatting(String(tick));\n}\n"
+}

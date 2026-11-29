@@ -1,0 +1,7 @@
+{
+  "blob_sha": "137a4bd8fb8a3846df2f4ac3867b12c670894c8a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/lecture/dto/CompetencyDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.lecture.dto;\n\nimport com.fasterxml.jackson.annotation.JsonIgnoreProperties;\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.atlas.domain.competency.CourseCompetency;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\n@JsonIgnoreProperties(ignoreUnknown = true)\npublic record CompetencyDTO(long id, String title) {\n\n    public static CompetencyDTO of(CourseCompetency competency) {\n        return new CompetencyDTO(competency.getId(), competency.getTitle());\n    }\n}\n"
+}

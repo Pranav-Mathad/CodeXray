@@ -1,0 +1,7 @@
+{
+  "blob_sha": "44c63bb81b508d9102a3bd046e398914246b187a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/api/AbstractFileModuleApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.fileupload.api;\n\nimport de.tum.cit.aet.artemis.core.api.AbstractApi;\n\npublic abstract class AbstractFileModuleApi implements AbstractApi {\n}\n"
+}

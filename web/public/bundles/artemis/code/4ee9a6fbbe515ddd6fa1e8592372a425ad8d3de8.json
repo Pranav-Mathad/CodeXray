@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4ee9a6fbbe515ddd6fa1e8592372a425ad8d3de8",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisProgrammingExerciseDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.service.pyris.dto.data;\n\nimport java.time.Instant;\nimport java.util.Map;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.programming.domain.ProgrammingLanguage;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record PyrisProgrammingExerciseDTO(long id, String title, ProgrammingLanguage programmingLanguage, Map<String, String> templateRepository,\n        Map<String, String> solutionRepository, Map<String, String> testRepository, String problemStatement, Instant startDate, Instant endDate) {\n\n}\n"
+}

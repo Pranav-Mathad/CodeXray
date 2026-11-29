@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fc57e7fc5ddbdf610f4b46d8ddb535bf7e5e6142",
+  "language": "php",
+  "path": "src/Core/Framework/Plugin/Exception/PluginBaseClassNotFoundException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Plugin\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\PluginException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass PluginBaseClassNotFoundException extends PluginException\n{\n    public function __construct(string $baseClass)\n    {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            'FRAMEWORK__PLUGIN_BASE_CLASS_NOT_FOUND',\n            'The class \"{{ baseClass }}\" is not found. Probably a class loader error. Check your plugin composer.json',\n            ['baseClass' => $baseClass]\n        );\n    }\n}\n"
+}

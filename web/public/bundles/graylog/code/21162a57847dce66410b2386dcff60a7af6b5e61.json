@@ -1,0 +1,7 @@
+{
+  "blob_sha": "21162a57847dce66410b2386dcff60a7af6b5e61",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/components/indices/IndexSetsOverview/types.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport type { IndexSet } from 'stores/indices/IndexSetsStore';\n\nexport type IndexSetCategory = 'user' | 'system' | 'illuminate';\n\nexport type IndexSetEntity = IndexSet & {\n  id: string;\n  category: IndexSetCategory;\n  can_have_profile: boolean;\n  stream_count: number;\n};\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "eb6bb24b6ef9ac4b560cf99c5d44f760e7c8c4cf",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Event/SalesChannelContextAssembledEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Event;\n\nuse Shopware\\Core\\Checkout\\Order\\OrderEntity;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Event\\ShopwareSalesChannelEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n/**\n * Allows the manipulation of the sales channel context after it was assembled from the order\n *\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass SalesChannelContextAssembledEvent extends Event implements ShopwareSalesChannelEvent\n{\n    /**\n     * @internal\n     */\n    public function __construct(\n        private readonly OrderEntity $order,\n        private readonly SalesChannelContext $salesChannelContext,\n    ) {\n    }\n\n    public function getOrder(): OrderEntity\n    {\n        return $this->order;\n    }\n\n    public function getContext(): Context\n    {\n        return $this->salesChannelContext->getContext();\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->salesChannelContext;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "68f00067bbbfeed59b609794144640eb2f98c944",
+  "language": "typescript",
+  "path": "src/main/webapp/app/plagiarism/manage/plagiarism-details/plagiarism-details.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input } from '@angular/core';\nimport { Subject } from 'rxjs';\nimport { PlagiarismComparison } from 'app/plagiarism/shared/entities/PlagiarismComparison';\nimport { Exercise } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { PlagiarismHeaderComponent } from '../plagiarism-header/plagiarism-header.component';\nimport { PlagiarismSplitViewComponent } from '../plagiarism-split-view/plagiarism-split-view.component';\n\n@Component({\n    selector: 'jhi-plagiarism-details',\n    styleUrls: ['./plagiarism-details.component.css'],\n    templateUrl: './plagiarism-details.component.html',\n    imports: [PlagiarismHeaderComponent, PlagiarismSplitViewComponent],\n})\nexport class PlagiarismDetailsComponent {\n    readonly comparison = input<PlagiarismComparison>();\n    readonly exercise = input.required<Exercise>();\n\n    /**\n     * Subject to be passed into PlagiarismSplitViewComponent to control the split view.\n     */\n    splitControlSubject: Subject<string> = new Subject<string>();\n}\n"
+}

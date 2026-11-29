@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b58e47ac7f935070eb5d2d265a1b891f4197c788",
+  "language": "php",
+  "path": "src/Storefront/Event/RouteRequest/LanguageRouteRequestEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Event\\RouteRequest;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass LanguageRouteRequestEvent extends RouteRequestEvent\n{\n}\n"
+}

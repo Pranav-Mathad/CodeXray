@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c909b57b9763400e6de41fd6f8410cf08c6f3fbe",
+  "language": "typescript",
+  "path": "src/main/webapp/app/hyperion/admin/ai-generation.guard.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { CanActivate, Router, UrlTree } from '@angular/router';\nimport { MODULE_FEATURE_AIWORKER, MODULE_FEATURE_HYPERION_EXERCISE_GENERATION } from 'app/app.constants';\nimport { ProfileService } from 'app/core/layouts/profiles/shared/profile.service';\n\n/** Keeps AI operations unavailable when both generation and worker coordination are off. */\n@Service()\nexport class AiGenerationGuard implements CanActivate {\n    private readonly profiles = inject(ProfileService);\n    private readonly router = inject(Router);\n\n    canActivate(): boolean | UrlTree {\n        if (this.profiles.isModuleFeatureActive(MODULE_FEATURE_HYPERION_EXERCISE_GENERATION) || this.profiles.isModuleFeatureActive(MODULE_FEATURE_AIWORKER)) {\n            return true;\n        }\n        return this.router.createUrlTree(['/']);\n    }\n}\n"
+}

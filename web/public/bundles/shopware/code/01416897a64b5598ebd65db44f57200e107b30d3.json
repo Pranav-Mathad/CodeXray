@@ -1,0 +1,7 @@
+{
+  "blob_sha": "01416897a64b5598ebd65db44f57200e107b30d3",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/LineItem/Group/Sorter/LineItemGroupPriceAscSorter.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\LineItem\\Group\\Sorter;\n\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\Group\\LineItemGroupSorterInterface;\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItem;\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItemFlatCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('checkout')]\nclass LineItemGroupPriceAscSorter implements LineItemGroupSorterInterface\n{\n    public function getKey(): string\n    {\n        return 'PRICE_ASC';\n    }\n\n    public function sort(LineItemFlatCollection $items): LineItemFlatCollection\n    {\n        $sorted = $items->getElements();\n\n        usort($sorted, static function (LineItem $a, LineItem $b) {\n            if ($a->getPrice() === null) {\n                return 0;\n            }\n\n            if ($b->getPrice() === null) {\n                return 1;\n            }\n\n            return $a->getPrice()->getUnitPrice() <=> $b->getPrice()->getUnitPrice();\n        });\n\n        return new LineItemFlatCollection($sorted);\n    }\n}\n"
+}
