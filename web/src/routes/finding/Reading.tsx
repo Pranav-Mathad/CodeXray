@@ -175,19 +175,23 @@ function SimulationStrip({ repo, f }: { repo: RepoBundle; f: Finding }) {
   const kind = sim?.kind ?? "not-simulated";
   const shown =
     fix !== null && sim !== null && kind !== "not-simulated" && kind !== "nothing-changed";
+  const showLine = fix === null || kind !== "not-simulated";
   const mapBase = repoPath(repo.id, "map");
 
   return (
     <div className="border-t">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-        <p className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
-          <span className={headCls}>Simulation</span>
-          <span className={cn(!shown && "text-muted-foreground")}>
-            {fix ? SIMULATION[kind].long : NO_FIX_TEXT}
-          </span>
-          <ComputedMark />
-        </p>
-        <div className="flex flex-wrap items-center gap-2">
+        {showLine && (
+          <p className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+            <span className={headCls}>Simulation</span>
+            <span className={cn(!shown && "text-muted-foreground")}>
+              {fix ? SIMULATION[kind].long : NO_FIX_TEXT}
+            </span>
+            <ComputedMark />
+          </p>
+        )}
+        {/* ml-auto keeps the buttons on the right when the line is hidden */}
+        <div className={cn("flex flex-wrap items-center gap-2", !showLine && "ml-auto")}>
           <Link
             to={`${mapBase}?finding=${encodeURIComponent(f.slug)}`}
             className={cn(
