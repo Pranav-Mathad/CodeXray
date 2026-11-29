@@ -97,18 +97,18 @@ export function BeforeAfter({ repo, compareDate }: { repo: RepoBundle; compareDa
   const y = repo.yardsticks;
   const rows = [
     {
-      label: "Links against the grain",
-      hint: "Share of links between modules that point against the main direction of dependencies.",
+      label: "Backward links",
+      hint: "Share of links between modules that point backwards, from shared code up to the features that use it.",
       y: y.againstGrainShare,
     },
     {
-      label: "Module pairs using each other",
-      hint: "Two modules that depend on each other cannot be changed or tested alone.",
+      label: "Two-way dependencies",
+      hint: "Pairs of modules that use each other, so neither can be changed or tested alone.",
       y: y.twoWayPairs,
     },
     {
-      label: "Exceptions per 1,000 lines",
-      hint: "Decision exceptions per 1,000 lines of code, for the decisions that apply.",
+      label: "Rule breaks per 1,000 lines",
+      hint: "Code that goes against a recorded decision, per 1,000 lines of code.",
       y: y.perKloc,
     },
   ].flatMap((r) => (r.y.now === null ? [] : [{ ...r, now: r.y.now }]));

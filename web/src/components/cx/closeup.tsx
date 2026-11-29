@@ -163,7 +163,7 @@ export function Closeup({ repo, finding }: { repo: RepoBundle; finding: Finding 
         const ly = (sy + ey) / 2 + (off ? ny * 1.8 : (dx / len) * 8) + 3;
         return (
           <g key={cellKey(e.src, e.dst)} opacity={e.hot ? 1 : 0.35}>
-            <title>{`${at.get(e.src)!.label} uses ${at.get(e.dst)!.label}: ${e.count} ${e.count === 1 ? "link" : "links"}, ${e.against ? "against" : "with"} the grain`}</title>
+            <title>{`${at.get(e.src)!.label} uses ${at.get(e.dst)!.label}: ${e.count} ${e.count === 1 ? "link" : "links"}, ${e.against ? "backward" : "forward"}`}</title>
             <line
               x1={sx}
               y1={sy}
@@ -246,11 +246,11 @@ export function CloseupLegend({ partners }: { partners: boolean }) {
       </li>
       <li className="flex items-center gap-1.5">
         <span className="inline-block h-0.5 w-5 bg-grain" aria-hidden />
-        with the grain
+        forward link
       </li>
       <li className="flex items-center gap-1.5">
         <span className="inline-block h-0.5 w-5 bg-against" aria-hidden />
-        against the grain
+        backward link
       </li>
       {partners && (
         <li className="flex items-center gap-1.5">

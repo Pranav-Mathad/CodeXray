@@ -8,7 +8,7 @@ import type { Finding, RepoBundle, Yardstick } from "../../cx/types";
 import { FOCUS, cn } from "./cn";
 
 export const GRID_ORDER_NOTE =
-  "The grid keeps one module order for every view, so its cells below the diagonal can differ from the stored totals above it, which use each date's own order.";
+  "Every view keeps the same module order so squares line up between dates. The totals above use each date's own order, so they can differ slightly from the squares.";
 
 export function viewLabel(repo: RepoBundle, view: MapView): string {
   if (view === "before") return `Before · ${repo.beforeDate.slice(0, 7)}`;
@@ -126,7 +126,7 @@ export function GridNumbers({
     return (
       <dl className={cls}>
         <div className="flex gap-1.5">
-          <dt className="text-muted-foreground">loops in this simulation</dt>
+          <dt className="text-muted-foreground">module loops in this simulation</dt>
           <dd className="font-semibold tabular">
             {fmt(s.loopsBefore)} → {fmt(s.loopsAfter)}
           </dd>
@@ -140,7 +140,7 @@ export function GridNumbers({
     return (
       <dl className={cls}>
         <div className="flex gap-1.5">
-          <dt className="text-muted-foreground">loops, simulation's count</dt>
+          <dt className="text-muted-foreground">module loops, before and after the fixes</dt>
           <dd className="font-semibold tabular">
             {fmt(b.loopsBefore)} → {fmt(b.loopsAfter)}
           </dd>
@@ -163,7 +163,7 @@ export function GridNumbers({
     >
       {share !== null && (
         <div className="flex gap-1.5">
-          <dt className="text-muted-foreground">against grain</dt>
+          <dt className="text-muted-foreground">backward links</dt>
           <dd className="flex gap-1.5">
             <span className="font-semibold text-accent tabular">{pct(share)}</span>
             {!small && links !== null && (
@@ -174,7 +174,7 @@ export function GridNumbers({
       )}
       {pairs !== null && (
         <div className="flex gap-1.5">
-          <dt className="text-muted-foreground">two-way pairs</dt>
+          <dt className="text-muted-foreground">two-way dependencies</dt>
           <dd className="font-semibold tabular">{fmt(pairs)}</dd>
         </div>
       )}
@@ -203,10 +203,10 @@ export function MapLegend({
       )}
     >
       <li className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-[2px] bg-grain" aria-hidden /> with the grain
+        <span className="size-2.5 rounded-[2px] bg-grain" aria-hidden /> forward link
       </li>
       <li className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-[2px] bg-against" aria-hidden /> against the grain
+        <span className="size-2.5 rounded-[2px] bg-against" aria-hidden /> backward link
       </li>
       <li className="flex items-center gap-1.5">
         <span className="flex gap-px" aria-hidden>

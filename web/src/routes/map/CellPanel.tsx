@@ -72,7 +72,7 @@ export function CellPanel({
               <>
                 {" · "}
                 <span className={against ? "text-accent" : "text-primary"}>
-                  {against ? "against the grain" : "with the grain"}
+                  {against ? "backward link" : "forward link"}
                 </span>
               </>
             )}

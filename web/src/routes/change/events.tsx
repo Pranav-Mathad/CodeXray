@@ -10,7 +10,7 @@ import { EvidenceList } from "./evidence";
 
 export const LABEL: Record<StructuralEvent["label"], string> = {
   planned: "planned",
-  no_stated_intent: "no stated intent",
+  no_stated_intent: "unexplained",
 };
 
 export const BASIS: Record<NonNullable<StructuralEvent["basis"]>, string> = {
@@ -102,7 +102,7 @@ function Group({
       <h3 id={`${id}-title`} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="font-semibold">{title}</span>
         <span className="font-mono text-xs text-muted-foreground tabular">
-          {fmt(events.length)} · {fmt(c.planned)} planned · {fmt(c.none)} no stated intent
+          {fmt(events.length)} · {fmt(c.planned)} planned · {fmt(c.none)} unexplained
         </span>
       </h3>
       <ol id={id} className="relative ml-1 flex flex-col gap-6 border-l pl-6">
@@ -132,45 +132,107 @@ export function StructuralEvents({ repo }: { repo: RepoBundle }) {
       ? [...list].sort((a, b) => byText(a.fromDate ?? "", b.fromDate ?? "") || byText(a.id, b.id))
       : list;
   };
+  const rows = GROUPS.map((g) => ({ ...g, events: byKind(g.kind) })).filter(
+    (g) => g.events.length > 0,
+  );
+  const th = "px-4 py-2.5 text-right font-normal whitespace-nowrap";
   return (
-    <section className="flex flex-col gap-6" aria-labelledby="events">
+    <section className="flex flex-col gap-5" aria-labelledby="events">
       <SectionHead
-        eyebrow="Structural events"
-        title="What changed in the structure, labelled by whether intent was written down"
+        title="What changed in the structure"
         id="events"
         aside={
-          <span className="font-mono text-xs tabular">
-            {fmt(repo.events.length)} {repo.events.length === 1 ? "event" : "events"} ·{" "}
-            {fmt(c.planned)} planned · {fmt(c.none)} no stated intent
+          <span className="tabular">
+            {fmt(repo.events.length)} {repo.events.length === 1 ? "change" : "changes"}
           </span>
         }
       />
-      <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
-        <li className="flex items-center gap-1.5">
-          <Dot label="planned" /> planned: a basis was found
-        </li>
-        <li className="flex items-center gap-1.5">
-          <Dot label="no_stated_intent" /> no stated intent: no basis was found, which does not make
-          it unintended
-        </li>
-        <li className="flex items-center gap-1.5">
-          <ComputedMark /> built from stored facts
-        </li>
-        <li className="flex items-center gap-1.5">
-          <AiBadge /> written by an AI model, citations checked
-        </li>
-      </ul>
+      <p className="max-w-3xl text-pretty text-muted-foreground">
+        Drift is not automatically bad. A change counts as planned when a restructuring commit, a
+        decision document or a pull request explains it. A change without one is not called a
+        mistake, only unexplained. <ComputedMark className="align-middle" />
+      </p>
       {repo.events.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          No structural event was found between the two dates in this run.
+          No structural change was found between the two dates in this run.
         </p>
       ) : (
-        GROUPS.map((g) => {
-          const events = byKind(g.kind);
-          return events.length === 0 ? null : (
-            <Group key={g.kind} repo={repo} {...g} events={events} />
-          );
-        })
+        <>
+          <div className="overflow-x-auto rounded-lg border bg-card">
+            <table className="w-full min-w-[520px] text-sm">
+              <caption className="sr-only">Structural changes by kind and by stated intent</caption>
+              <thead>
+                <tr className="border-b text-xs text-muted-foreground">
+                  <th scope="col" className="px-4 py-2.5 text-left font-normal">
+                    Kind of change
+                  </th>
+                  <th scope="col" className={th}>
+                    Total
+                  </th>
+                  <th scope="col" className={th}>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Dot label="planned" /> Planned
+                    </span>
+                  </th>
+                  <th scope="col" className={th}>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Dot label="no_stated_intent" /> Unexplained
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((g) => {
+                  const k = labelCounts(g.events);
+                  return (
+                    <tr key={g.kind} className="border-b last:border-0">
+                      <th scope="row" className="px-4 py-2.5 text-left font-normal">
+                        {g.title}
+                      </th>
+                      <td className="px-4 py-2.5 text-right font-mono tabular">
+                        {fmt(g.events.length)}
+                      </td>
+                      <td className="px-4 py-2.5 text-right font-mono tabular">{fmt(k.planned)}</td>
+                      <td className="px-4 py-2.5 text-right font-mono text-muted-foreground tabular">
+                        {fmt(k.none)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+              <tfoot>
+                <tr className="border-t font-medium">
+                  <th scope="row" className="px-4 py-2.5 text-left">
+                    All changes
+                  </th>
+                  <td className="px-4 py-2.5 text-right font-mono tabular">
+                    {fmt(repo.events.length)}
+                  </td>
+                  <td className="px-4 py-2.5 text-right font-mono tabular">{fmt(c.planned)}</td>
+                  <td className="px-4 py-2.5 text-right font-mono tabular">{fmt(c.none)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <details className="group flex flex-col gap-6">
+            <summary className="cursor-pointer self-start rounded-sm text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-foreground">
+              Show every change with its evidence
+            </summary>
+            <div className="mt-6 flex flex-col gap-10">
+              <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+                <li className="flex items-center gap-1.5">
+                  <ComputedMark /> built from stored facts
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <AiBadge /> written by an AI model, citations checked
+                </li>
+              </ul>
+              {rows.map((g) => (
+                <Group key={g.kind} repo={repo} {...g} />
+              ))}
+            </div>
+          </details>
+        </>
       )}
     </section>
   );

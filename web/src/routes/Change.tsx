@@ -14,7 +14,7 @@ import { ShowMoreButton, useShowMore } from "./decisions/show-more";
 import { useRepo } from "./RepoLayout";
 
 /** Hotspots and new links shown before "Show all". */
-const FIRST = 8;
+const FIRST = 5;
 
 const pathLinkCls = cn("rounded-sm hover:underline decoration-border underline-offset-2", FOCUS);
 
@@ -59,10 +59,13 @@ function Header({ repo }: { repo: RepoBundle }) {
         <h2 className="text-3xl font-semibold tracking-tight text-balance">
           Before and after {monthYear(compared)}
         </h2>
+        <p className="text-lg leading-snug text-pretty">
+          Did the structure get better or worse once the team started using AI coding tools?
+        </p>
         <p className="leading-relaxed text-muted-foreground">
-          This page describes what changed between the dates and attributes no change to AI tools:
-          changes with an explicit AI marker are a lower bound, and code without one is counted as
-          no AI signal.
+          This page shows what changed between the two dates. It does not blame any change on AI:
+          only commits with an explicit AI marker are counted as AI, so that share is a lower bound,
+          and everything else is no AI signal.
         </p>
         <dl className="flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground">
           <div className="flex flex-wrap gap-x-2">
@@ -121,22 +124,11 @@ function Hotspots({ repo }: { repo: RepoBundle }) {
   const maxZ = Math.max(...repo.hotspots.map((h) => h.z), 1);
   return (
     <section className="flex min-w-0 flex-col gap-4" aria-labelledby="hotspots">
-      <SectionHead
-        eyebrow="Emerging hotspots"
-        title="Files changing faster than they used to"
-        id="hotspots"
-      />
-      <div className="flex flex-col gap-1 text-xs leading-relaxed text-muted-foreground">
-        <p>
-          Rule: z = (recent − prior) ÷ √(prior + 1) of at least 3, with at least 2 changes per month
-          recently; new files and restructuring commits are left out.
-        </p>
-        <p>
-          <span className="font-mono text-foreground">recent</span>: changes in the last 3 months.{" "}
-          <span className="font-mono text-foreground">prior</span>: expected changes in 3 months,
-          from the months before. The bar is z.
-        </p>
-      </div>
+      <SectionHead title="Emerging hotspots" id="hotspots" />
+      <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
+        Files that changed far more often in the last 3 months than their own history predicts. New
+        files and restructuring commits are left out. <ComputedMark className="align-middle" />
+      </p>
       {repo.hotspots.length === 0 ? (
         <p className="text-sm text-muted-foreground">No file met the rule in this run.</p>
       ) : (
@@ -160,10 +152,10 @@ function Hotspots({ repo }: { repo: RepoBundle }) {
                       )}
                     </span>
                     <span className="shrink-0 font-mono text-xs whitespace-nowrap tabular">
-                      <span className="text-muted-foreground">prior</span> {h.prior.toFixed(2)}{" "}
-                      <ArrowRight className="inline size-3" aria-hidden />{" "}
-                      <span className="text-muted-foreground">recent</span>{" "}
-                      <span className="font-semibold">{fmt(h.recent)}</span>
+                      <span className="font-semibold">{fmt(h.recent)}</span>{" "}
+                      <span className="text-muted-foreground">
+                        changes, {h.prior.toFixed(1)} expected
+                      </span>
                     </span>
                   </div>
                   {dir && (
@@ -178,14 +170,15 @@ function Hotspots({ repo }: { repo: RepoBundle }) {
                     <span className="max-w-[45%] truncate font-mono text-[10px] text-muted-foreground">
                       {h.moduleName ?? "no module"}
                     </span>
-                    <span className="h-1 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+                    <span
+                      className="h-1 flex-1 overflow-hidden rounded-full bg-muted"
+                      title={`How far above its usual pace: score ${h.z.toFixed(1)}`}
+                      aria-hidden
+                    >
                       <span
                         className="block h-full rounded-full bg-foreground/70"
                         style={{ width: `${(h.z / maxZ) * 100}%` }}
                       />
-                    </span>
-                    <span className="font-mono text-[10px] text-muted-foreground tabular">
-                      z {h.z.toFixed(1)}
                     </span>
                   </div>
                 </li>
@@ -226,16 +219,12 @@ function NewLinks({ repo }: { repo: RepoBundle }) {
   };
   return (
     <section className="flex min-w-0 flex-col gap-4" aria-labelledby="new-links">
-      <SectionHead
-        eyebrow="New cross-module links"
-        title={`Module links that were not there at ${repo.beforeDate}`}
-        id="new-links"
-      />
+      <SectionHead title={`New links between modules since ${repo.beforeDate}`} id="new-links" />
       <div className="flex flex-col gap-1 text-xs leading-relaxed text-muted-foreground">
         <p>
           {fmt(added.length)} new {added.length === 1 ? "link" : "links"} between modules:{" "}
-          {fmt(c.planned)} planned, {fmt(c.none)} with no stated intent. Each one's evidence is
-          listed under structural events.
+          {fmt(c.planned)} planned, {fmt(c.none)} unexplained. Each one's evidence is listed under
+          "Show every change" above.
         </p>
         {plan && (
           <p>
@@ -301,8 +290,7 @@ function AiRisk({ repo }: { repo: RepoBundle }) {
       {repo.aiRisk && (
         <div className="flex flex-col gap-4">
           <SectionHead
-            eyebrow="AI-marked against no signal"
-            title="Exceptions per change, compared within size bands"
+            title="Rule breaks per change: AI-marked against no AI signal"
             id="ai-risk"
             aside="Markers are a lower bound: a change without one has no AI signal."
           />
@@ -336,16 +324,12 @@ function AiRisk({ repo }: { repo: RepoBundle }) {
       )}
 
       <div className="flex flex-col gap-4">
-        <SectionHead
-          eyebrow="Per finding"
-          title="When the lines behind each top finding last changed"
-          id="per-finding"
-          aside={<ComputedMark />}
-        />
+        <SectionHead title="AI-generated risk" id="per-finding" aside={<ComputedMark />} />
         <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
-          Each evidence line is credited to the last change that touched it, which is not always the
-          change that first wrote it. The marked share counts explicit AI markers only, so it is a
-          lower bound.{missing && ` ${missing}`}
+          For each top finding: how much of the code behind it changed after {sponsor}, and how much
+          of that carries an explicit AI marker. Each line counts toward the last change that
+          touched it. Only explicit markers count as AI, so the AI share is a lower bound.
+          {missing && ` ${missing}`}
         </p>
         {repo.findings.length === 0 ? (
           <p className="text-sm text-muted-foreground">No finding was ranked in this run.</p>
