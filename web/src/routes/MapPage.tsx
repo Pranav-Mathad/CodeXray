@@ -18,15 +18,8 @@ import {
   topFindingCells,
 } from "../components/cx/map-model";
 import { type Cell, Matrix } from "../components/cx/matrix";
-import { Eyebrow } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
-import {
-  type MapState,
-  type MapView,
-  readMapState,
-  repoPath,
-  withMapState,
-} from "../cx/address";
+import { type MapState, type MapView, readMapState, repoPath, withMapState } from "../cx/address";
 import { fmt } from "../cx/meta";
 import { useRepo } from "./RepoLayout";
 import { CellPanel } from "./map/CellPanel";
@@ -112,19 +105,16 @@ export function MapPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex max-w-3xl flex-col gap-3">
-        <Eyebrow>
-          Map · {fmt(present)} {present === 1 ? "module" : "modules"}
-          {listsBeforeOnly &&
-            beforeOnly > 0 &&
-            ` · ${fmt(beforeOnly)} more only at the before date`}
-        </Eyebrow>
         <h2 className="text-3xl font-semibold tracking-tight text-balance">
           Which module uses which
         </h2>
         <p className="leading-relaxed text-muted-foreground">
-          Each row uses the columns it has links into, and cells below the diagonal point against
-          the main direction of dependencies (against the grain). Click a cell to list the code
-          links behind it.
+          Every square is one of the {fmt(present)} modules using another. Above the diagonal, blue
+          squares point the normal way, from features down to the shared code they build on. Below
+          it, orange squares point backwards. Click a square to see the code behind it.
+          {listsBeforeOnly &&
+            beforeOnly > 0 &&
+            ` ${fmt(beforeOnly)} more ${beforeOnly === 1 ? "module" : "modules"} existed only at the before date.`}
         </p>
         <Link
           to={repoPath(repo.id, "size")}
@@ -196,7 +186,9 @@ export function MapPage() {
               />
             }
           />
-          <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">{GRID_ORDER_NOTE}</p>
+          <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
+            {GRID_ORDER_NOTE}
+          </p>
           {picture.changes.length > 0 && (
             <ChangeList
               repo={repo}

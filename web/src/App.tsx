@@ -4,6 +4,7 @@ import { Change } from "./routes/Change";
 import { Decisions } from "./routes/Decisions";
 import { FindingDetail } from "./routes/FindingDetail";
 import { Findings } from "./routes/Findings";
+import { Journeys } from "./routes/Journeys";
 import { Landing } from "./routes/Landing";
 import { MapPage } from "./routes/MapPage";
 import { NotFound } from "./routes/NotFound";
@@ -20,6 +21,7 @@ export function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/r/:repo" element={<RepoLayout />}>
         <Route index element={<Overview />} />
+        <Route path="journeys" element={<Journeys />} />
         <Route path="decisions" element={<Decisions />} />
         <Route path="findings" element={<Findings />} />
         <Route path="findings/:slug" element={<FindingDetail />} />

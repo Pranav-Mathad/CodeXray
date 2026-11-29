@@ -20,7 +20,7 @@ import type { Finding, RepoBundle } from "../../cx/types";
 
 const GOOD = STATUS.holding.color;
 
-const headCls = "font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase";
+const headCls = "text-sm font-semibold text-foreground";
 
 /**
  * The computed summary without the template's fix sentence when the fix is shown on its own
@@ -133,7 +133,7 @@ function FixBlock({
   to?: string | null;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-md border-l-2 border-primary bg-primary/5 p-4">
+    <div className="flex flex-col gap-3 rounded-md border border-primary/30 bg-primary/5 p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="font-semibold text-primary">Proposed fix · {ACTION[fix.action]}</span>
         {symbol && <Chip tone="grain">{symbol}</Chip>}
@@ -152,7 +152,7 @@ function FixBlock({
 
 function NoFix({ note }: { note: string | null }) {
   return (
-    <div className="flex flex-col gap-2 rounded-md border-l-2 border-border bg-muted/50 p-4">
+    <div className="flex flex-col gap-2 rounded-md border bg-muted/50 p-4">
       <p className="text-sm font-medium">{NO_FIX_TEXT}</p>
       {note && (
         <div className="flex items-start gap-2 text-sm text-muted-foreground">

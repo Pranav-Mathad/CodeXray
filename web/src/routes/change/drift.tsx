@@ -16,28 +16,18 @@ const YARDSTICKS: {
 }[] = [
   {
     key: "againstGrainShare",
-    label: "Against-the-grain share",
-    hint: "Share of cross-module links that point against the main direction of dependencies.",
-  },
-  {
-    key: "againstGrain",
-    label: "Against-the-grain links",
-    hint: "Cross-module links that point against the main direction.",
+    label: "Backward links",
+    hint: "Share of links between modules that point backwards, from shared code up to the features that use it.",
   },
   {
     key: "twoWayPairs",
-    label: "Two-way module pairs",
-    hint: "Pairs of modules that use each other.",
+    label: "Two-way dependencies",
+    hint: "Pairs of modules that use each other, so neither can be changed or tested alone.",
   },
   {
     key: "perKloc",
-    label: "Exceptions per 1,000 lines",
-    hint: "Decision exceptions per 1,000 lines of production code, for the decisions that apply.",
-  },
-  {
-    key: "crossModule",
-    label: "Cross-module links",
-    hint: "File-to-file links that cross a module boundary.",
+    label: "Rule breaks per 1,000 lines",
+    hint: "Code that goes against a recorded decision, per 1,000 lines of production code.",
   },
 ];
 
@@ -111,7 +101,7 @@ function YardstickCard({
 }
 
 /** Decisions shown before "Show all". */
-const RULES_SHOWN = 8;
+const RULES_SHOWN = 5;
 
 /** The stored check at the before date, or null when the rule was not checked then. */
 const beforePoint = (repo: RepoBundle, d: Decision) =>
@@ -143,7 +133,7 @@ function DecisionDrift({ repo }: { repo: RepoBundle }) {
   return (
     <div className="flex flex-col gap-3">
       <Panel className="overflow-x-auto">
-        <table className="w-full min-w-[920px] text-sm">
+        <table className="w-full min-w-[720px] text-sm">
           <caption className="sr-only">
             Each decision's conformance and exceptions per 1,000 lines at {repo.beforeDate} and at
             the end snapshot
@@ -157,17 +147,12 @@ function DecisionDrift({ repo }: { repo: RepoBundle }) {
                 status now
               </th>
               <th scope="col" className={`${th} text-right`}>
-                conformance
-                <br />
-                {repo.beforeDate} → now
-              </th>
-              <th scope="col" className={`${th} text-right`}>
-                per 1,000 lines
+                code that keeps it
                 <br />
                 {repo.beforeDate} → now
               </th>
               <th scope="col" className={th}>
-                conformance at each snapshot
+                over time
               </th>
             </tr>
           </thead>
@@ -179,7 +164,6 @@ function DecisionDrift({ repo }: { repo: RepoBundle }) {
                 <tr key={d.id} className="border-b align-middle last:border-0">
                   <th scope="row" className="max-w-[26rem] px-4 py-3 text-left font-normal">
                     <span className="block text-sm leading-snug text-pretty">{d.statement}</span>
-                    <span className="font-mono text-[11px] text-muted-foreground">{d.id}</span>
                   </th>
                   <td className="px-4 py-3">
                     <StatusPill status={d.status} />
@@ -192,14 +176,7 @@ function DecisionDrift({ repo }: { repo: RepoBundle }) {
                     )}{" "}
                     → <span className="font-semibold">{pct(d.conformance)}</span>
                   </td>
-                  <td className="px-4 py-3 text-right font-mono text-xs whitespace-nowrap tabular">
-                    {before ? (
-                      before.perKloc.toFixed(3)
-                    ) : (
-                      <span className="text-muted-foreground">no check</span>
-                    )}{" "}
-                    → <span className="font-semibold">{d.perKloc.toFixed(3)}</span>
-                  </td>
+
                   <td className="w-[240px] px-4 py-2">
                     <SeriesChart
                       compact
@@ -235,8 +212,7 @@ export function Drift({ repo }: { repo: RepoBundle }) {
   return (
     <section className="flex flex-col gap-6" aria-labelledby="drift">
       <SectionHead
-        eyebrow="Architectural drift"
-        title={`The project yardsticks and each decision, at ${repo.beforeDate} and now`}
+        title="Architectural drift"
         id="drift"
         aside={<SeriesLegend sponsorDate={repo.sponsorDate} adoptionDate={repo.adoptionDate} />}
       />
@@ -254,7 +230,7 @@ export function Drift({ repo }: { repo: RepoBundle }) {
           />
         ))}
       </div>
-      <h3 className="font-semibold">Per decision</h3>
+      <h3 className="mt-2 font-semibold">Each decision, then and now</h3>
       <DecisionDrift repo={repo} />
     </section>
   );

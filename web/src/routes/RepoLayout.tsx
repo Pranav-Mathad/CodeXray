@@ -6,11 +6,13 @@ import { FOCUS, cn } from "../components/cx/cn";
 import { allFindings } from "../components/cx/finding-fix";
 import { SiteFooter, SiteHeader } from "../components/cx/site-header";
 import { useLoaded, useTitle } from "../components/cx/use-page";
+import { type JourneyBundle, loadJourneys } from "../data/journeys";
 import { loadRepo, loadRepoList } from "../data/repo";
 import { NotFound } from "./NotFound";
 
 interface RepoContext {
   repo: RepoBundle;
+  journeys: JourneyBundle | null;
 }
 
 /**
@@ -21,30 +23,38 @@ export function useRepo(): RepoBundle {
   return useOutletContext<RepoContext>().repo;
 }
 
+/** The repository's journeys, or null when its bundle folder holds none. */
+export function useJourneys(): JourneyBundle | null {
+  return useOutletContext<RepoContext>().journeys;
+}
+
 /**
  * The tab row. `also` lists the screens that are reached from a tab's page rather than from
  * the row; while one of them is open, that tab is marked as current.
  */
 const TABS: { tab?: RepoTab; label: string; also?: RepoTab[] }[] = [
   { label: "Report", also: ["decisions"] },
+  { tab: "journeys", label: "Journeys" },
   { tab: "findings", label: "Findings" },
   { tab: "map", label: "Map", also: ["size"] },
   { tab: "change", label: "Before and after" },
   { tab: "trust", label: "Approach" },
 ];
 
-type Load = { state: "missing" } | { state: "found"; repo: RepoBundle };
+type Load =
+  { state: "missing" } | { state: "found"; repo: RepoBundle; journeys: JourneyBundle | null };
 
 export function RepoLayout() {
   const id = useParams().repo ?? "";
   const loaded = useLoaded<Load>(async () => {
     const list = await loadRepoList();
     if (!list.some((b) => b.repo_id === id)) return { state: "missing" };
-    return { state: "found", repo: await loadRepo(id) };
+    const [repo, journeys] = await Promise.all([loadRepo(id), loadJourneys(id)]);
+    return { state: "found", repo, journeys };
   }, id);
 
-  const repo =
-    loaded.state === "ready" && loaded.value.state === "found" ? loaded.value.repo : null;
+  const found = loaded.state === "ready" && loaded.value.state === "found" ? loaded.value : null;
+  const repo = found ? found.repo : null;
   // Once the repository is loaded, each screen sets its own title.
   useTitle(
     loaded.state === "ready" && loaded.value.state === "missing"
@@ -87,12 +97,12 @@ export function RepoLayout() {
           </div>
         </main>
       )}
-      {repo && <RepoBody repo={repo} />}
+      {found && <RepoBody repo={found.repo} journeys={found.journeys} />}
     </div>
   );
 }
 
-function RepoBody({ repo }: { repo: RepoBundle }) {
+function RepoBody({ repo, journeys }: { repo: RepoBundle; journeys: JourneyBundle | null }) {
   const modules = repo.modules.filter((m) => m.presentAtEnd).length;
   // Two names and a count keep the line short; the full list is the line's tooltip.
   const langs =
@@ -105,7 +115,7 @@ function RepoBody({ repo }: { repo: RepoBundle }) {
     `${fmt(repo.prodLoc)} production lines`,
     `${fmt(modules)} ${modules === 1 ? "module" : "modules"}`,
   ].filter(Boolean);
-  const context: RepoContext = { repo };
+  const context: RepoContext = { repo, journeys };
   return (
     <>
       <div className="border-b">
@@ -152,7 +162,11 @@ function RepoBody({ repo }: { repo: RepoBundle }) {
               </span>
             </p>
           )}
-          <RepoNav repoId={repo.id} counts={{ findings: allFindings(repo).length }} />
+          <RepoNav
+            repoId={repo.id}
+            counts={{ findings: allFindings(repo).length }}
+            hide={journeys ? [] : ["journeys"]}
+          />
         </div>
       </div>
       <main id="main" className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 md:px-6 md:py-10">
@@ -167,7 +181,15 @@ function RepoBody({ repo }: { repo: RepoBundle }) {
   );
 }
 
-function RepoNav({ repoId, counts }: { repoId: string; counts: Partial<Record<RepoTab, number>> }) {
+function RepoNav({
+  repoId,
+  counts,
+  hide,
+}: {
+  repoId: string;
+  counts: Partial<Record<RepoTab, number>>;
+  hide: RepoTab[];
+}) {
   const path = useLocation().pathname;
   const base = repoPath(repoId);
   const under = (tab: RepoTab) => {
@@ -176,7 +198,7 @@ function RepoNav({ repoId, counts }: { repoId: string; counts: Partial<Record<Re
   };
   return (
     <nav aria-label="Report sections" className="-mb-px flex gap-1 overflow-x-auto">
-      {TABS.map((t) => {
+      {TABS.filter((t) => !t.tab || !hide.includes(t.tab)).map((t) => {
         const href = repoPath(repoId, t.tab);
         const active =
           (t.tab ? under(t.tab) : path === base || path === `${base}/`) ||
