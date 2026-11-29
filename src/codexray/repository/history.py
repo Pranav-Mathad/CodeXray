@@ -563,7 +563,9 @@ def mine(
                 commit.parents,
                 when,
                 commit.author_date,
-                labels.author_key(commit.author_name, commit.author_email),
+                labels.author_key(
+                    commit.author_name, commit.author_email, rules["identity"]["noreply_patterns"]
+                ),
                 len(changes),
                 added,
                 deleted,
