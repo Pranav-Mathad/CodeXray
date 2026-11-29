@@ -1,0 +1,7 @@
+{
+  "blob_sha": "de7255465fa0dee3dcecae97e263a83c25cb7050",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/deimos/dto/DeimosExerciseScopeInfoDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.deimos.dto;\n\nimport de.tum.cit.aet.artemis.core.util.ServedFileUrl;\n\npublic record DeimosExerciseScopeInfoDTO(long exerciseId, String exerciseTitle, Long courseId, String courseTitle, String courseIconUrl) {\n\n    /**\n     * The icon comes out of the column as a filename, so it is turned into the path the client requests it under. The conversion is idempotent.\n     */\n    public DeimosExerciseScopeInfoDTO {\n        courseIconUrl = ServedFileUrl.courseIcon(courseId, courseIconUrl);\n    }\n}\n"
+}

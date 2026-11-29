@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a3ac9f27b3dbc7146b8b05b44ef0a44c19d3d791",
+  "language": "php",
+  "path": "src/Storefront/Event/RouteRequest/CurrencyRouteRequestEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Event\\RouteRequest;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass CurrencyRouteRequestEvent extends RouteRequestEvent\n{\n}\n"
+}

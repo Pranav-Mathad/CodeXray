@@ -1,0 +1,7 @@
+{
+  "blob_sha": "889d046f9fc04ae5fdded1a209431b3dac13d612",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/store/system.store.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n * @private\n */\nimport useSystem from '../composables/use-system';\n\nconst system = Shopware.Store.register('system', useSystem);\n\n/**\n * @private\n */\nexport type System = ReturnType<typeof system>;\n\n/**\n * @private\n */\nexport default system;\n"
+}

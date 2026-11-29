@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c1ac5901e85f7295fdd6166b6e87144546a6e1cd",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/job/FaqIngestionWebhookJob.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.service.pyris.job;\n\nimport de.tum.cit.aet.artemis.course.domain.Course;\nimport de.tum.cit.aet.artemis.exercise.domain.Exercise;\n\n/**\n * An implementation of a PyrisJob for Faq Ingestion in Pyris.\n * This job is used to reference the details of then Ingestion when Pyris sends a status update.\n */\npublic record FaqIngestionWebhookJob(String jobId, long courseId, long faqId) implements PyrisJob {\n\n    @Override\n    public boolean canAccess(Course course) {\n        return false;\n    }\n\n    @Override\n    public boolean canAccess(Exercise exercise) {\n        return false;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e3991d61da5681f6df067bea92623a86edd978b2",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/versioning/FileUploadExerciseSnapshotDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto.versioning;\n\nimport java.io.Serializable;\n\nimport com.fasterxml.jackson.annotation.JsonIgnoreProperties;\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.fileupload.domain.FileUploadExercise;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\n@JsonIgnoreProperties(ignoreUnknown = true)\npublic record FileUploadExerciseSnapshotDTO(String exampleSolution, String filePattern) implements Serializable {\n\n    public static FileUploadExerciseSnapshotDTO of(FileUploadExercise exercise) {\n        return new FileUploadExerciseSnapshotDTO(exercise.getExampleSolution(), exercise.getFilePattern());\n    }\n}\n"
+}

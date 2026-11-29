@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d7dc3021bd3ea1efc18d8c0d0bd487cc4760d3ae",
+  "language": "typescript",
+  "path": "src/main/webapp/app/admin/system-notification-management/system-notification.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import dayjs from 'dayjs/esm';\nimport { User } from 'app/account/user/user.model';\n\nexport const enum SystemNotificationType {\n    WARNING = 'WARNING',\n    INFO = 'INFO',\n}\n\nexport class SystemNotification {\n    public id?: number;\n    public title?: string;\n    public text?: string;\n    public notificationDate?: dayjs.Dayjs;\n    public author?: User;\n    public expireDate?: dayjs.Dayjs;\n    public type?: SystemNotificationType;\n}\n"
+}

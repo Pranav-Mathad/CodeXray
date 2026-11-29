@@ -1,0 +1,7 @@
+{
+  "blob_sha": "601c8320ae6c568a71c9d6ef84ec3cfa76bc3f2b",
+  "language": "typescript",
+  "path": "src/main/webapp/app/lecture/shared/lecture-guard.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { CanActivate, Router, UrlTree } from '@angular/router';\n\nimport { ProfileService } from 'app/core/layouts/profiles/shared/profile.service';\nimport { MODULE_FEATURE_LECTURE } from 'app/app.constants';\n\n@Service()\nexport class LectureGuard implements CanActivate {\n    private profileService = inject(ProfileService);\n    private router = inject(Router);\n\n    /**\n     * Check if the client can activate a route.\n     * @return true if Lecture module is enabled for this instance, otherwise a redirect to the start page\n     */\n    canActivate(): true | UrlTree {\n        if (!this.profileService.isModuleFeatureActive(MODULE_FEATURE_LECTURE)) {\n            return this.router.createUrlTree(['/']);\n        }\n        return true;\n    }\n}\n"
+}

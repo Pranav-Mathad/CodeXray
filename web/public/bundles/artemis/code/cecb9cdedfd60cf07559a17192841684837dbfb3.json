@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cecb9cdedfd60cf07559a17192841684837dbfb3",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/job/ChatJob.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.service.pyris.job;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.course.domain.Course;\nimport de.tum.cit.aet.artemis.exercise.domain.Exercise;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ChatJob(String jobId, long courseId, long sessionId, Long entityId, Long traceId, Long userMessageId, Long assistantMessageId)\n        implements TrackedSessionBasedPyrisJob {\n\n    @Override\n    public boolean canAccess(Course course) {\n        return course.getId().equals(courseId);\n    }\n\n    @Override\n    public boolean canAccess(Exercise exercise) {\n        return exercise.getId().equals(entityId);\n    }\n\n    @Override\n    public ChatJob withUserMessageId(long messageId) {\n        return new ChatJob(jobId, courseId, sessionId, entityId, traceId, messageId, assistantMessageId);\n    }\n\n    @Override\n    public ChatJob withAssistantMessageId(long messageId) {\n        return new ChatJob(jobId, courseId, sessionId, entityId, traceId, userMessageId, messageId);\n    }\n\n    @Override\n    public ChatJob withTraceId(long traceId) {\n        return new ChatJob(jobId, courseId, sessionId, entityId, traceId, userMessageId, assistantMessageId);\n    }\n}\n"
+}

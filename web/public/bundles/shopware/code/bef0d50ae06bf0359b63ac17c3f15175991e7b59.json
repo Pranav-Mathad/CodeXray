@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bef0d50ae06bf0359b63ac17c3f15175991e7b59",
+  "language": "php",
+  "path": "custom/scripts/boot/boot.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\n\nuse Scripts\\Boot\\ScriptKernel;\nuse Shopware\\Core\\Framework\\Adapter\\Database\\MySQLFactory;\nuse Shopware\\Core\\Framework\\Adapter\\Kernel\\KernelFactory;\nuse Shopware\\Core\\Framework\\Plugin\\KernelPluginLoader\\DbalKernelPluginLoader;\nuse Symfony\\Component\\Dotenv\\Dotenv;\nuse Symfony\\Component\\HttpKernel\\KernelInterface;\n\n$classLoader = require __DIR__ . '/../../../vendor/autoload.php';\n\nrequire __DIR__ . '/ScriptKernel.php';\n\n$projectRoot = dirname(__DIR__) . '/../../';\n\nif (class_exists(Dotenv::class) && (file_exists($projectRoot . '/.env.local.php') || file_exists($projectRoot . '/.env') || file_exists($projectRoot . '/.env.dist'))) {\n    (new Dotenv())->usePutenv()->bootEnv($projectRoot . '/.env');\n}\n\n$env = $env ?? 'dev';\n\n/** @var KernelInterface $kernel */\nKernelFactory::$kernelClass = ScriptKernel::class;\n\n$kernel = KernelFactory::create(\n    environment: $env,\n    debug: true,\n    classLoader: $classLoader,\n    pluginLoader: new DbalKernelPluginLoader(\n        classLoader: $classLoader,\n        pluginDir: $projectRoot . '/custom/plugins',\n        connection: MySQLFactory::create([])\n    )\n);\n\n$kernel->boot();\n\nreturn $kernel;\n"
+}

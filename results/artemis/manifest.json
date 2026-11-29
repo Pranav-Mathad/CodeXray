@@ -803,7 +803,7 @@
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links."
   ],
-  "params_hash": "8ad46cab21dc8d4d00a2b53c4cf2345bf198298f39d59df87ebf9b617f97defc",
+  "params_hash": "78516ac3e5d47bdf91baa165442d2ef0795652b11909084928d0d8407f4ace94",
   "repo": "ls1intum/Artemis",
   "repo_id": "artemis",
   "repo_url": "https://github.com/ls1intum/Artemis.git",
@@ -1982,7 +1982,7 @@
           "cheap_loop",
           "foundation_on_features"
         ],
-        "max_refs_per_cell": 3,
+        "max_refs_per_cell": 10,
         "offending_role_prefix": "offending",
         "yardstick_units": {
           "against_grain_links": "links",

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "441ecaa7ef13b0a2004a9c3adc6ca5f646a00bf0",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/videosource/config/TumLiveEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.videosource.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.Constants;\n\n/**\n * Condition to check if the TUM Live integration is enabled.\n * The integration is considered enabled when the API base URL property is set to a non-blank value.\n * Worker-only nodes do not load this integration.\n * Based on this condition, Spring components concerning TUM Live functionality can be enabled or disabled.\n */\npublic class TumLiveEnabled implements Condition {\n\n    private static final String TUM_LIVE_API_BASE_URL_PROPERTY = \"artemis.tum-live.api-base-url\";\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        if (context.getEnvironment().matchesProfiles(Constants.PROFILE_AIWORKER + \" & !\" + Constants.PROFILE_CORE)) {\n            return false;\n        }\n        String url = context.getEnvironment().getProperty(TUM_LIVE_API_BASE_URL_PROPERTY);\n        return url != null && !url.isBlank();\n    }\n}\n"
+}

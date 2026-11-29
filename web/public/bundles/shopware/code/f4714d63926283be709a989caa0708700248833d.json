@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f4714d63926283be709a989caa0708700248833d",
+  "language": "php",
+  "path": "src/Core/System/Consent/Log/DatabaseLog.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Consent\\Log;\n\nuse Doctrine\\DBAL\\Connection;\nuse Psr\\Clock\\ClockInterface;\nuse Shopware\\Core\\Defaults;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Consent\\ConsentStatus;\n\n/**\n * @internal\n */\n#[Package('data-services')]\nclass DatabaseLog implements ConsentLogInterface\n{\n    public function __construct(\n        private readonly Connection $connection,\n        private readonly ClockInterface $clock,\n    ) {\n    }\n\n    public function log(ConsentStatus $action, string $consentName, ?string $identifier, string $actor): void\n    {\n        $logEntry = [\n            'consent-name' => $consentName,\n            'action' => $action->value,\n            'identifier' => $identifier,\n            'actor' => $actor,\n        ];\n\n        $this->connection->insert('consent_log', [\n            'consent_name' => $consentName,\n            'timestamp' => $this->clock->now()->format(Defaults::STORAGE_DATE_TIME_FORMAT),\n            'message' => \\json_encode($logEntry),\n        ]);\n    }\n}\n"
+}

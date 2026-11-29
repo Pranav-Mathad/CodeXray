@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0ca4acbccda83bb4dc5be01978ff6bc3abf2e32e",
+  "language": "typescript",
+  "path": "src/main/webapp/app/lecture/shared/entities/lecture-unit/exerciseUnit.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { LectureUnit, LectureUnitType } from 'app/lecture/shared/entities/lecture-unit/lectureUnit.model';\nimport { Exercise } from 'app/exercise/shared/entities/exercise/exercise.model';\n\nexport class ExerciseUnit extends LectureUnit {\n    public exercise?: Exercise;\n\n    constructor() {\n        super(LectureUnitType.EXERCISE);\n    }\n}\n"
+}

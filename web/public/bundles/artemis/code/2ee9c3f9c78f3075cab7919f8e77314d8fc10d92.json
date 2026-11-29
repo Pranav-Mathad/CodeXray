@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2ee9c3f9c78f3075cab7919f8e77314d8fc10d92",
+  "language": "typescript",
+  "path": "src/main/webapp/app/admin/iris-dashboard/iris-kpi-card/iris-kpi-card.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { ChangeDetectionStrategy, Component, input } from '@angular/core';\nimport { TumAetUiCardComponent } from '@tumaet/ui-angular/card';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { HelpIconComponent } from 'app/shared-ui/components/help-icon/help-icon.component';\n\n@Component({\n    selector: 'jhi-iris-kpi-card',\n    changeDetection: ChangeDetectionStrategy.OnPush,\n    imports: [TumAetUiCardComponent, TranslateDirective, HelpIconComponent],\n    templateUrl: './iris-kpi-card.component.html',\n    styleUrls: ['./iris-kpi-card.component.css'],\n})\nexport class IrisKpiCardComponent {\n    /** i18n key for the card title. */\n    readonly titleKey = input.required<string>();\n\n    /** i18n key for the help tooltip explaining the metric. */\n    readonly helpKey = input.required<string>();\n}\n"
+}

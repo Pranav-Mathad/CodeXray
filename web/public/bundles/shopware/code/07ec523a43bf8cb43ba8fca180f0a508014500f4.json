@@ -1,0 +1,7 @@
+{
+  "blob_sha": "07ec523a43bf8cb43ba8fca180f0a508014500f4",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/CachedRuleLoader.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart;\n\nuse Shopware\\Core\\Content\\Rule\\RuleCollection;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Contracts\\Cache\\CacheInterface;\n\n/**\n * @final Depend on the AbstractRuleLoader which is the definition of public API for this scope\n */\n#[Package('checkout')]\nclass CachedRuleLoader extends AbstractRuleLoader\n{\n    final public const CACHE_KEY = 'cart_rules';\n\n    /**\n     * @internal\n     */\n    public function __construct(\n        private readonly AbstractRuleLoader $decorated,\n        private readonly CacheInterface $cache\n    ) {\n    }\n\n    public function getDecorated(): AbstractRuleLoader\n    {\n        return $this->decorated;\n    }\n\n    public function load(Context $context): RuleCollection\n    {\n        return $this->cache->get(self::CACHE_KEY, fn (): RuleCollection => $this->decorated->load($context));\n    }\n}\n"
+}

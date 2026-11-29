@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a66e2f954d91e3fcf598530e15c9339b4c958ceb",
+  "language": "php",
+  "path": "src/Administration/Command/SetupExtensionToolingCommand.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Administration\\Command;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\Console\\Attribute\\AsCommand;\n\n/**\n * @internal\n *\n * @experimental stableVersion:v6.8.0 feature:ADMIN_EXTENSION_TOOLING\n *\n * See AbstractExtensionToolingCommand: neither this command's name nor its\n * options are a stable contract yet.\n */\n#[Package('framework')]\n#[AsCommand(\n    name: 'administration:setup-extension-tooling',\n    description: '[EXPERIMENTAL] Generates TypeScript/ESLint configs and IDE bootstraps for installed Administration extensions. Pass options after \"--\", e.g. -- --check. Command name, options and generated output can change in any release.',\n)]\nclass SetupExtensionToolingCommand extends AbstractExtensionToolingCommand\n{\n    protected function toolingEntryScript(): string\n    {\n        return 'setup.ts';\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e5689c09c4af5ef53448711ee21a6acee3d884a1",
+  "language": "php",
+  "path": "src/Administration/Command/CheckExtensionsCommand.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Administration\\Command;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\Console\\Attribute\\AsCommand;\n\n/**\n * @internal\n */\n#[Package('framework')]\n#[AsCommand(\n    name: 'administration:check-extensions',\n    description: 'Type-checks (incl. spec files) and lints installed Administration extensions with the Administration\\'s own toolchain. Pass tooling options after \"--\", e.g. -- --only=MyPlugin.',\n)]\nclass CheckExtensionsCommand extends AbstractExtensionToolingCommand\n{\n    protected function toolingEntryScript(): string\n    {\n        return 'check.ts';\n    }\n}\n"
+}

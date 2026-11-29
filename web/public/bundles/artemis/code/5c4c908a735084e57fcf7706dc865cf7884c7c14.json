@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5c4c908a735084e57fcf7706dc865cf7884c7c14",
+  "language": "typescript",
+  "path": "src/main/webapp/app/lti/shared/entities/online-course-configuration.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { BaseEntity } from 'app/foundation/model/base-entity';\nimport { Course } from 'app/course/shared/entities/course.model';\nimport { LtiPlatformConfiguration } from 'app/lti/shared/entities/lti-configuration.model';\nexport class OnlineCourseConfiguration implements BaseEntity {\n    public id?: number;\n    public course?: Course;\n    public userPrefix?: string;\n    public requireExistingUser?: boolean;\n    public ltiPlatformConfiguration?: LtiPlatformConfiguration;\n}\n"
+}

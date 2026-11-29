@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f2ef854f13a4b4055a7b06c23bb1c7c1d17202bb",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/http.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport type { HttpClient } from 'src/core/factory/http-client.types';\n\nconst HttpClient = Shopware.Classes._private.HttpFactory;\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeHttpClient(): HttpClient {\n    return HttpClient(Shopware.Context.api);\n}\n"
+}

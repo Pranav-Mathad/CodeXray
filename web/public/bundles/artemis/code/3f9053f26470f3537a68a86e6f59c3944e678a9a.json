@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3f9053f26470f3537a68a86e6f59c3944e678a9a",
+  "language": "typescript",
+  "path": "src/main/webapp/app/modeling/overview/modeling-submission.route.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Routes } from '@angular/router';\nimport { UserRouteAccessService } from 'app/core/auth/user-route-access-service';\nimport { IS_AT_LEAST_STUDENT } from 'app/foundation/constants/authority.constants';\nimport { PendingChangesGuard } from 'app/foundation/guard/pending-changes.guard';\n\n/** Both entry points expose the same editor states; only the surrounding page title differs. */\nexport function modelingSubmissionRoutes(pageTitle: string): Routes {\n    return ['participate/:participationId', 'participate/:participationId/submission/:submissionId', 'participate/:participationId/submission/:submissionId/result/:resultId'].map(\n        (path) => ({\n            path,\n            loadComponent: () => import('./modeling-submission/modeling-submission.component').then((m) => m.ModelingSubmissionComponent),\n            data: { authorities: IS_AT_LEAST_STUDENT, pageTitle },\n            canActivate: [UserRouteAccessService],\n            canDeactivate: [PendingChangesGuard],\n        }),\n    );\n}\n"
+}

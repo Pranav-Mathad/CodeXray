@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fc733d6fa2e7b9ca6a69d3688ab87c10f79640f5",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/versioning/ModelingExerciseSnapshotDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto.versioning;\n\nimport java.io.Serializable;\n\nimport com.fasterxml.jackson.annotation.JsonIgnoreProperties;\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.modeling.domain.DiagramType;\nimport de.tum.cit.aet.artemis.modeling.domain.ModelingExercise;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\n@JsonIgnoreProperties(ignoreUnknown = true)\npublic record ModelingExerciseSnapshotDTO(DiagramType diagramType, String exampleSolutionModel, String exampleSolutionExplanation) implements Serializable {\n\n    public static ModelingExerciseSnapshotDTO of(ModelingExercise exercise) {\n        return new ModelingExerciseSnapshotDTO(exercise.getDiagramType(), exercise.getExampleSolutionModel(), exercise.getExampleSolutionExplanation());\n    }\n}\n"
+}

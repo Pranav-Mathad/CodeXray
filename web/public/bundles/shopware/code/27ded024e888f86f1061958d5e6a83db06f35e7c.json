@@ -1,0 +1,7 @@
+{
+  "blob_sha": "27ded024e888f86f1061958d5e6a83db06f35e7c",
+  "language": "php",
+  "path": "src/Storefront/Page/Account/Login/AccountLoginPage.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Page\\Account\\Login;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Country\\CountryCollection;\nuse Shopware\\Core\\System\\Salutation\\SalutationCollection;\nuse Shopware\\Storefront\\Page\\Page;\n\n#[Package('checkout')]\nclass AccountLoginPage extends Page\n{\n    protected CountryCollection $countries;\n\n    protected SalutationCollection $salutations;\n\n    public function getCountries(): CountryCollection\n    {\n        return $this->countries;\n    }\n\n    public function setCountries(CountryCollection $countries): void\n    {\n        $this->countries = $countries;\n    }\n\n    public function getSalutations(): SalutationCollection\n    {\n        return $this->salutations;\n    }\n\n    public function setSalutations(SalutationCollection $salutations): void\n    {\n        $this->salutations = $salutations;\n    }\n}\n"
+}

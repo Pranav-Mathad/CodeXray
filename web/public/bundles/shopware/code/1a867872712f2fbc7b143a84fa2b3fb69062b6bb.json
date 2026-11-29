@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1a867872712f2fbc7b143a84fa2b3fb69062b6bb",
+  "language": "php",
+  "path": "src/Storefront/Controller/Api/CaptchaController.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Controller\\Api;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Routing\\ApiRouteScope;\nuse Shopware\\Core\\PlatformRequest;\nuse Shopware\\Storefront\\Framework\\Captcha\\AbstractCaptcha;\nuse Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController;\nuse Symfony\\Component\\HttpFoundation\\JsonResponse;\nuse Symfony\\Component\\Routing\\Attribute\\Route;\n\n#[Package('discovery')]\n#[Route(defaults: [PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [ApiRouteScope::ID]])]\nclass CaptchaController extends AbstractController\n{\n    /**\n     * @internal\n     *\n     * @param AbstractCaptcha[] $captchas\n     */\n    public function __construct(private readonly iterable $captchas)\n    {\n    }\n\n    #[Route(path: '/api/_action/captcha_list', name: 'api.action.captcha.list', methods: ['GET'])]\n    public function list(): JsonResponse\n    {\n        $ids = [];\n\n        foreach ($this->captchas as $captcha) {\n            $ids[] = $captcha->getName();\n        }\n\n        return new JsonResponse($ids);\n    }\n}\n"
+}

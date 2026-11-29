@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0c660341a913ba2203886f60ece995de70fadfb3",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/CourseRoleMemberDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n/**\n * A DTO representing a single row in a course's paginated member list (students/tutors/editors/instructors).\n *\n * @param visibleRegistrationNumber the member's registration number as stored, or empty if the member has none\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseRoleMemberDTO(Long id, String login, String name, String email, String visibleRegistrationNumber, String imageUrl) {\n\n    /**\n     * Creates the member row for the given user.\n     *\n     * @param user the user to convert\n     * @return the member row\n     */\n    public static CourseRoleMemberDTO of(User user) {\n        return new CourseRoleMemberDTO(user.getId(), user.getLogin(), user.getName(), user.getEmail(), user.getRegistrationNumber(), user.getImageUrl());\n    }\n}\n"
+}

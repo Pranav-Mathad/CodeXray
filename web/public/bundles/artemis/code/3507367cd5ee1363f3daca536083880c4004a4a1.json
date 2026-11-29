@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3507367cd5ee1363f3daca536083880c4004a4a1",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exam/manage/exercise-groups/file-upload-exercise-cell/file-upload-exercise-group-cell.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input } from '@angular/core';\nimport { ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { FileUploadExercise } from 'app/fileupload/shared/entities/file-upload-exercise.model';\n\n@Component({\n    selector: 'jhi-file-upload-exercise-group-cell',\n    templateUrl: './file-upload-exercise-group-cell.component.html',\n    styles: [':host{display: contents}'],\n})\nexport class FileUploadExerciseGroupCellComponent {\n    exerciseType = ExerciseType;\n    exercise = input.required<FileUploadExercise>();\n}\n"
+}

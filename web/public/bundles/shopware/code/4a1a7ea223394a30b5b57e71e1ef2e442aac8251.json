@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4a1a7ea223394a30b5b57e71e1ef2e442aac8251",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Cache/Http/HttpCacheVariantHeaders.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Cache\\Http;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\PlatformRequest;\n\n/**\n * Single source of truth for the request inputs that select a cache variant of a URL.\n *\n * Every name listed here is emitted as `Vary` on sales channel responses and folded into\n * the internal HTTP cache key, so the internal cache and external reverse proxies always\n * differentiate the same variants.\n *\n * @codeCoverageIgnore - list of constants\n *\n * @internal\n */\n#[Package('framework')]\nfinal readonly class HttpCacheVariantHeaders\n{\n    /**\n     * `sw-cache-hash` is transported as a cookie/header; the other values are plain request headers.\n     */\n    public const HEADERS = [\n        PlatformRequest::HEADER_ACCESS_KEY,\n        PlatformRequest::HEADER_LANGUAGE_ID,\n        PlatformRequest::HEADER_CURRENCY_ID,\n        PlatformRequest::HEADER_INCLUDE_SEO_URLS,\n        HttpCacheKeyGenerator::CONTEXT_CACHE_COOKIE,\n    ];\n}\n"
+}

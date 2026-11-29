@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fb682eb30d5bc2cd1b967ddbee53abcc5115be5f",
+  "language": "php",
+  "path": "src/Storefront/Theme/Extension/SalesChannelExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Theme\\Extension;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityExtension;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\ManyToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\FieldCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelDefinition;\nuse Shopware\\Storefront\\Theme\\Aggregate\\ThemeSalesChannelDefinition;\nuse Shopware\\Storefront\\Theme\\ThemeDefinition;\n\n#[Package('discovery')]\nclass SalesChannelExtension extends EntityExtension\n{\n    public function extendFields(FieldCollection $collection): void\n    {\n        $collection->add(\n            new ManyToManyAssociationField('themes', ThemeDefinition::class, ThemeSalesChannelDefinition::class, 'sales_channel_id', 'theme_id')\n        );\n    }\n\n    public function getEntityName(): string\n    {\n        return SalesChannelDefinition::ENTITY_NAME;\n    }\n}\n"
+}

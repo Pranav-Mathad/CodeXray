@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5b5b69a607559f8a3f061ea9e8a63bf14c949f51",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exam/manage/exercise-groups/modeling-exercise-cell/modeling-exercise-group-cell.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input } from '@angular/core';\nimport { ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { ModelingExercise } from 'app/modeling/shared/entities/modeling-exercise.model';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\n\n@Component({\n    selector: 'jhi-modeling-exercise-group-cell',\n    templateUrl: './modeling-exercise-group-cell.component.html',\n    styles: [':host{display: contents}'],\n    imports: [ArtemisTranslatePipe],\n})\nexport class ModelingExerciseGroupCellComponent {\n    exerciseType = ExerciseType;\n    exercise = input.required<ModelingExercise>();\n}\n"
+}

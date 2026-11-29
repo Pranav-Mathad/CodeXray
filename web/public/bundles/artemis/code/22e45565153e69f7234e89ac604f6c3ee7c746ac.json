@@ -1,0 +1,7 @@
+{
+  "blob_sha": "22e45565153e69f7234e89ac604f6c3ee7c746ac",
+  "language": "typescript",
+  "path": "src/main/webapp/app/account/user/settings/exercises/ide-preferences/ide.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { ProgrammingLanguage } from 'app/programming/shared/entities/programming-exercise.model';\n\nexport interface Ide {\n    name: string;\n    deepLink: string;\n}\n\nexport function ideEquals(a: Ide | undefined, b: Ide | undefined): boolean {\n    if (!a || !b) {\n        return false;\n    }\n    return a.deepLink == b.deepLink;\n}\n\nexport interface IdeMappingDTO {\n    programmingLanguage: ProgrammingLanguage;\n    ide: Ide;\n}\n"
+}
