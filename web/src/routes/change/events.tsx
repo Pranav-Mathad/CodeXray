@@ -30,9 +30,8 @@ const GROUPS: { kind: StructuralEvent["kind"]; title: string; noun: string }[] =
 
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-/** Events shown before "Show all": restructurings, then every other kind. */
-const FIRST_RESTRUCTURINGS = 8;
-const FIRST = 3;
+/** Events shown per group before "Show all". */
+const FIRST = 5;
 
 export function LabelChip({ label }: { label: StructuralEvent["label"] }) {
   return <Chip tone={label === "planned" ? "grain" : "default"}>{LABEL[label]}</Chip>;
@@ -94,7 +93,7 @@ function Group({
   kind: StructuralEvent["kind"];
   events: StructuralEvent[];
 }) {
-  const first = kind === "restructuring" ? FIRST_RESTRUCTURINGS : FIRST;
+  const first = FIRST;
   const { shown, all, toggle } = useShowMore(events, first);
   const c = labelCounts(events);
   const id = `events-${kind}`;

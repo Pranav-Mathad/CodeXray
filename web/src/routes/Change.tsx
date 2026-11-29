@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import { AiBadge, ComputedMark, NotMeasured } from "../components/cx/badges";
+import { AiBadge, ComputedMark } from "../components/cx/badges";
 import { FOCUS, cn } from "../components/cx/cn";
-import { Eyebrow, Panel, SectionHead } from "../components/cx/primitives";
+import { Panel, SectionHead } from "../components/cx/primitives";
 import { SeriesChart } from "../components/cx/series-chart";
 import { useTitle } from "../components/cx/use-page";
 import { findingPath } from "../cx/address";
@@ -18,14 +18,22 @@ const FIRST = 8;
 
 const pathLinkCls = cn("rounded-sm hover:underline decoration-border underline-offset-2", FOCUS);
 
-/** The Change screen: before and after the comparison date (spec.md §12), descriptive only. */
+/** "March 2025" for "2025-03-01", read as a calendar date with no time zone. */
+function monthYear(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** The Before and after screen: what changed around the comparison date, descriptive only. */
 export function Change() {
   const repo = useRepo();
-  useTitle(`Change · ${repo.name}`);
+  useTitle(`Before and after · ${repo.name}`);
   return (
     <div className="flex flex-col gap-14">
       <Header repo={repo} />
-      <Note repo={repo} />
       <Drift repo={repo} />
       <StructuralEvents repo={repo} />
       <div className="grid gap-12 lg:grid-cols-2">
@@ -39,6 +47,7 @@ export function Change() {
 
 function Header({ repo }: { repo: RepoBundle }) {
   const series = repo.aiShareSeries;
+  const compared = repo.sponsorDate ?? repo.beforeDate;
   return (
     <div
       className={cn(
@@ -47,26 +56,25 @@ function Header({ repo }: { repo: RepoBundle }) {
       )}
     >
       <div className="flex max-w-3xl flex-col gap-3">
-        <Eyebrow>Change</Eyebrow>
         <h2 className="text-3xl font-semibold tracking-tight text-balance">
-          What changed in the structure before and after the comparison date, and whether it was
-          planned.
+          Before and after {monthYear(compared)}
         </h2>
-        <dl className="flex flex-col gap-1 leading-relaxed text-muted-foreground">
+        <p className="leading-relaxed text-muted-foreground">
+          This page describes what changed between the dates and attributes no change to AI tools:
+          changes with an explicit AI marker are a lower bound, and code without one is counted as
+          no AI signal.
+        </p>
+        <dl className="flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground">
           <div className="flex flex-wrap gap-x-2">
             <dt>Comparison date:</dt>
-            <dd className="font-mono text-foreground tabular">
-              {repo.sponsorDate ?? <NotMeasured />}
-            </dd>
+            <dd className="font-mono text-foreground tabular">{compared}</dd>
           </div>
-          <div className="flex flex-wrap gap-x-2">
-            <dt>Detected adoption date:</dt>
-            <dd className="font-mono text-foreground tabular">
-              {repo.adoptionDate ?? (
-                <span className="text-muted-foreground italic">not detected in this run</span>
-              )}
-            </dd>
-          </div>
+          {repo.adoptionDate && (
+            <div className="flex flex-wrap gap-x-2">
+              <dt>Detected adoption date:</dt>
+              <dd className="font-mono text-foreground tabular">{repo.adoptionDate}</dd>
+            </div>
+          )}
           {repo.adoptionEvidence && (
             <div className="flex flex-wrap items-baseline gap-x-2">
               <dt>Adoption evidence:</dt>
@@ -93,9 +101,6 @@ function Header({ repo }: { repo: RepoBundle }) {
             domain={[0, Math.max(...series.map((p) => p.value), 0.1)]}
             label="Share of commits with an explicit AI marker"
           />
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Markers are a lower bound: a commit without one has no AI signal, nothing more.
-          </p>
         </Panel>
       )}
     </div>
@@ -109,25 +114,6 @@ function missingAiData(repo: RepoBundle): string | null {
   if (repo.aiRisk === null) gaps.push("no comparison of AI-marked and no-signal changes by size");
   if (gaps.length === 0) return null;
   return `This report holds ${gaps.join(" and ")}.`;
-}
-
-function Note({ repo }: { repo: RepoBundle }) {
-  const missing = missingAiData(repo);
-  return (
-    <aside
-      role="note"
-      aria-label="How to read this page"
-      className="-mt-6 flex max-w-4xl flex-col gap-1 rounded-lg border border-dashed px-4 py-3 text-sm"
-    >
-      <p className="font-medium">Descriptive, not causal.</p>
-      <p className="leading-relaxed text-muted-foreground">
-        This page describes what changed between dates. Three repositories with no comparison group
-        cannot show cause, so no change here is attributed to AI tools. Code without an explicit AI
-        marker is counted as no AI signal, and marked changes are a lower bound.
-        {missing && ` ${missing}`}
-      </p>
-    </aside>
-  );
 }
 
 function Hotspots({ repo }: { repo: RepoBundle }) {
@@ -306,6 +292,7 @@ function NewLinks({ repo }: { repo: RepoBundle }) {
 
 function AiRisk({ repo }: { repo: RepoBundle }) {
   const sponsor = repo.sponsorDate ?? repo.beforeDate;
+  const missing = missingAiData(repo);
   return (
     <section
       className="flex flex-col gap-10"
@@ -358,7 +345,7 @@ function AiRisk({ repo }: { repo: RepoBundle }) {
         <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
           Each evidence line is credited to the last change that touched it, which is not always the
           change that first wrote it. The marked share counts explicit AI markers only, so it is a
-          lower bound.
+          lower bound.{missing && ` ${missing}`}
         </p>
         {repo.findings.length === 0 ? (
           <p className="text-sm text-muted-foreground">No finding was ranked in this run.</p>
