@@ -4,7 +4,7 @@ import { repoPath } from "../../cx/address";
 import type { RepoSummary } from "../../cx/types";
 import { loadRepoSummaries } from "../../data/repo";
 import { FOCUS, cn } from "./cn";
-import { Logo } from "./primitives";
+import { Wordmark } from "./primitives";
 import { useLoaded } from "./use-page";
 
 const shortName = (name: string) => name.slice(name.lastIndexOf("/") + 1);
@@ -22,13 +22,10 @@ export function SiteHeader({ current }: { current?: string }) {
       <div className="mx-auto flex min-h-12 max-w-[1320px] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 md:flex-nowrap md:py-0 md:px-6">
         <Link
           to="/"
-          className={cn(
-            "flex shrink-0 items-center gap-2 rounded-sm font-semibold tracking-tight",
-            FOCUS,
-          )}
+          className={cn("flex shrink-0 items-center rounded-sm", FOCUS)}
+          aria-label="CodeXray, all reports"
         >
-          <Logo />
-          CodeXray
+          <Wordmark />
         </Link>
         <nav
           aria-label="Repositories"

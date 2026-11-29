@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>g { stroke: #14181f } @media (prefers-color-scheme: dark) { g { stroke: #f2f3ef } }</style>
+  <defs>
+    <mask id="u" maskUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="white"/>
+      <path d="M5 5 27 27" stroke="black" stroke-width="9.2"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke-width="4.6" stroke-linecap="butt">
+    <g mask="url(#u)">
+      <path d="M26.2 4.6 14.4 16.4"/>
+      <path d="M17.6 15.6 5.8 27.4"/>
+    </g>
+    <path d="M5.4 5.4 26.6 26.6"/>
+  </g>
+</svg>

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* The wordmark face, used for the "CodeXray" name next to the mark and nowhere else. */
+@font-face {
+  font-family: "Supreme";
+  src: url("../assets/fonts/Supreme-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 @theme inline {
   --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
