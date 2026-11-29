@@ -24,6 +24,39 @@ packet:
   context_lines: 5
   whole_file_max_lines: 300
 
+# Job A: where decision sources are found at END and how they are cut, one source per
+# call (spec.md §8.1, §9.1). Paths are globs on the repository path, and `*` also crosses
+# folders. A file belongs to the first group that matches it. `blocks` keeps only the
+# parts of a file that start at a line containing one of the texts.
+job_a:
+  workers: 6
+  max_lines: 200
+  statement_max_words: 40
+  examples_per_rule: 5 # exception links shown per proposal in the dry run
+  exclude: ["*/node_modules/*", "*/vendor/*", "*/fixtures/*", "*/__snapshots__/*"]
+  sources:
+    - label: architecture test
+      kind: enforced
+      paths: ["*ArchitectureTest.*", "*ArchTest.*"]
+      min_lines: 30 # shorter files only name the module a shared test covers
+    - label: import ban
+      kind: enforced
+      paths: ["pom.xml", "*/pom.xml", "eslint.config.*", "*/eslint.config.*", "*/eslint-config-*/index.js"]
+      blocks: ["<RestrictImports>", "'no-restricted-imports'"]
+    - label: analysis rule
+      kind: enforced
+      paths: ["*/StaticAnalyze/PHPStan/Rules/*Rule.php"]
+    - label: decision document
+      kind: written
+      paths: ["adr/*.md", "*/adr/*.md"]
+    - label: guideline
+      kind: written
+      paths: ["coding-guidelines/*.md"]
+    - label: rules file for agents
+      kind: written
+      paths: ["AGENTS.md", "*/AGENTS.md", "CLAUDE.md", "*/CLAUDE.md", ".github/copilot-instructions.md", ".cursorrules", ".cursor/rules/*"]
+      min_lines: 5
+
 output_limits:
   claim_max_sentences: 2
   claim_max_words: 60
