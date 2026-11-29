@@ -3,6 +3,7 @@ import { type RepoTab, repoPath } from "../cx/address";
 import { fmt } from "../cx/meta";
 import type { RepoBundle } from "../cx/types";
 import { FOCUS, cn } from "../components/cx/cn";
+import { allFindings } from "../components/cx/finding-fix";
 import { SiteFooter, SiteHeader } from "../components/cx/site-header";
 import { useLoaded, useTitle } from "../components/cx/use-page";
 import { loadRepo, loadRepoList } from "../data/repo";
@@ -20,14 +21,16 @@ export function useRepo(): RepoBundle {
   return useOutletContext<RepoContext>().repo;
 }
 
-const TABS: { tab?: RepoTab; label: string }[] = [
-  { label: "Overview" },
+/**
+ * The tab row. `also` lists the screens that are reached from a tab's page rather than from
+ * the row; while one of them is open, that tab is marked as current.
+ */
+const TABS: { tab?: RepoTab; label: string; also?: RepoTab[] }[] = [
+  { label: "Report", also: ["decisions"] },
   { tab: "findings", label: "Findings" },
-  { tab: "decisions", label: "Decisions" },
-  { tab: "map", label: "Map" },
-  { tab: "size", label: "Size" },
-  { tab: "change", label: "Change" },
-  { tab: "trust", label: "Trust" },
+  { tab: "map", label: "Map", also: ["size"] },
+  { tab: "change", label: "Before and after" },
+  { tab: "trust", label: "Approach" },
 ];
 
 type Load = { state: "missing" } | { state: "found"; repo: RepoBundle };
@@ -58,7 +61,7 @@ export function RepoLayout() {
         <main className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 md:px-6 md:py-10">
           <NotFound what={`No repository "${id}" is listed in bundles/index.json.`} />
         </main>
-        <SiteFooter>Deterministic numbers, cited AI. Same commit, same report.</SiteFooter>
+        <SiteFooter />
       </div>
     );
   }
@@ -135,20 +138,6 @@ function RepoBody({ repo }: { repo: RepoBundle }) {
                   {repo.endSha.slice(0, 10)}
                 </dd>
               </div>
-              <div className="flex gap-1.5">
-                <dt>params</dt>
-                <dd className="text-foreground tabular" title={repo.paramsHash}>
-                  {repo.paramsHash.slice(0, 8)}
-                </dd>
-              </div>
-              {repo.rulesHash && (
-                <div className="flex gap-1.5">
-                  <dt>rules</dt>
-                  <dd className="text-foreground tabular" title={repo.rulesHash}>
-                    {repo.rulesHash.slice(0, 8)}
-                  </dd>
-                </div>
-              )}
             </dl>
           </div>
           {repo.synthetic && (
@@ -163,10 +152,7 @@ function RepoBody({ repo }: { repo: RepoBundle }) {
               </span>
             </p>
           )}
-          <RepoNav
-            repoId={repo.id}
-            counts={{ Decisions: repo.decisions.length, Findings: repo.findings.length }}
-          />
+          <RepoNav repoId={repo.id} counts={{ findings: allFindings(repo).length }} />
         </div>
       </div>
       <main id="main" className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 md:px-6 md:py-10">
@@ -174,22 +160,28 @@ function RepoBody({ repo }: { repo: RepoBundle }) {
       </main>
       <SiteFooter>
         Every number on this page comes from a stored result for commit{" "}
-        <span title={repo.endSha}>{repo.endSha.slice(0, 7)}</span>. AI text is cited and checked.
+        <span title={repo.endSha}>{repo.endSha.slice(0, 7)}</span>. Text marked AI is checked
+        against those results.
       </SiteFooter>
     </>
   );
 }
 
-function RepoNav({ repoId, counts }: { repoId: string; counts: Record<string, number> }) {
+function RepoNav({ repoId, counts }: { repoId: string; counts: Partial<Record<RepoTab, number>> }) {
   const path = useLocation().pathname;
   const base = repoPath(repoId);
+  const under = (tab: RepoTab) => {
+    const href = repoPath(repoId, tab);
+    return path === href || path.startsWith(`${href}/`);
+  };
   return (
     <nav aria-label="Report sections" className="-mb-px flex gap-1 overflow-x-auto">
       {TABS.map((t) => {
         const href = repoPath(repoId, t.tab);
-        const active = t.tab
-          ? path === href || path.startsWith(`${href}/`)
-          : path === base || path === `${base}/`;
+        const active =
+          (t.tab ? under(t.tab) : path === base || path === `${base}/`) ||
+          (t.also ?? []).some(under);
+        const count = t.tab ? counts[t.tab] : undefined;
         return (
           <Link
             key={t.label}
@@ -206,14 +198,14 @@ function RepoNav({ repoId, counts }: { repoId: string; counts: Record<string, nu
             )}
           >
             {t.label}
-            {counts[t.label] !== undefined && (
+            {count !== undefined && (
               <span
                 className={cn(
                   "rounded-sm px-1 font-mono text-[10px] tabular",
                   active ? "bg-foreground text-background" : "bg-muted",
                 )}
               >
-                {counts[t.label]}
+                {fmt(count)}
               </span>
             )}
           </Link>

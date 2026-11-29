@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { repoPath } from "../../cx/address";
-import { STATUS } from "../../cx/meta";
 import type { RepoSummary } from "../../cx/types";
 import { loadRepoSummaries } from "../../data/repo";
 import { FOCUS, cn } from "./cn";
@@ -12,7 +11,7 @@ const shortName = (name: string) => name.slice(name.lastIndexOf("/") + 1);
 
 /**
  * The top bar: logo and one button per real repository in the order of
- * `bundles/index.json`. Synthetic bundles are linked from the landing page only.
+ * `bundles/index.json`. Synthetic bundles are reached by their address only.
  */
 export function SiteHeader({ current }: { current?: string }) {
   const summaries = useLoaded<RepoSummary[]>(() => loadRepoSummaries(), "summaries");
@@ -53,26 +52,18 @@ export function SiteHeader({ current }: { current?: string }) {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto hidden shrink-0 items-center gap-2 font-mono text-[11px] text-muted-foreground md:flex">
-          <span
-            className="size-1.5 rounded-full"
-            style={{ background: STATUS.holding.color }}
-            aria-hidden
-          />
-          pipeline v1 · offline, deterministic
-        </div>
       </div>
     </header>
   );
 }
 
-/** The bottom line of every page: what the numbers rest on, and the project credit. */
-export function SiteFooter({ children }: { children: ReactNode }) {
+/** The bottom line of every page: what the numbers rest on, if given, and the project credit. */
+export function SiteFooter({ children }: { children?: ReactNode }) {
   return (
     <footer className="border-t">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-4 py-5 font-mono text-[11px] text-muted-foreground md:flex-row md:justify-between md:px-6">
-        <p>{children}</p>
-        <p>CodeXray · CHECK24 × hackaTUM</p>
+        {children && <p>{children}</p>}
+        <p className="md:ml-auto">CodeXray · CHECK24 × hackaTUM</p>
       </div>
     </footer>
   );
@@ -86,7 +77,7 @@ export function SitePage({ children, current }: { children: ReactNode; current?:
       <main id="main" className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 md:px-6 md:py-10">
         {children}
       </main>
-      <SiteFooter>Deterministic numbers, cited AI. Same commit, same report.</SiteFooter>
+      <SiteFooter />
     </div>
   );
 }
