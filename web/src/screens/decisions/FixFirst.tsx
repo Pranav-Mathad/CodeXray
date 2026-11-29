@@ -290,6 +290,12 @@ function FindingDetail({
               {ACTION_LABEL[judgement.fix.action]}
             </p>
           )
+        ) : judgement && claimFromModel && judgement.fix.text.trim() !== "" ? (
+          // No change to the code is proposed, but the text says why or what to check.
+          <p>
+            <Badge origin={ai ? "ai" : "computed"} />
+            <Prose text={judgement.fix.text} />
+          </p>
         ) : (
           <p className="muted">No improvement proposed.</p>
         )}
