@@ -1,0 +1,7 @@
+{
+  "blob_sha": "eaec96b589e09283b83d6231850aad0cd5ce7a47",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/lecture/api/LectureImportApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.lecture.api;\n\nimport org.springframework.context.annotation.Conditional;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.stereotype.Controller;\n\nimport de.tum.cit.aet.artemis.course.domain.Course;\nimport de.tum.cit.aet.artemis.lecture.config.LectureEnabled;\nimport de.tum.cit.aet.artemis.lecture.domain.Lecture;\nimport de.tum.cit.aet.artemis.lecture.service.LectureImportService;\n\n/**\n * API for managing lectures.\n */\n@Conditional(LectureEnabled.class)\n@Controller\n@Lazy\npublic class LectureImportApi extends AbstractLectureApi {\n\n    private final LectureImportService lectureImportService;\n\n    public LectureImportApi(LectureImportService lectureImportService) {\n        this.lectureImportService = lectureImportService;\n    }\n\n    public Lecture importLecture(final Lecture importedLecture, final Course course, boolean importLectureUnits) {\n        return lectureImportService.importLecture(importedLecture, course, importLectureUnits);\n    }\n\n}\n"
+}

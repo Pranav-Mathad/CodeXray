@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8b24f926b5de13146a160b1288927b42774d3f88",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/scripts/generate-position-identifier-list/extract-position-identifiers.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @package admin\n * @private\n */\n\nimport { captures } from '../public-api-source-files';\n\nconst POSITION_IDENTIFIER_REGEX = /position-identifier=\"([^\"]+)\"/g;\n\nexport function extractPositionIdentifiers(code: string): string[] {\n    // An empty or `null` value is a placeholder, not a registered extension point. Filtering here\n    // rather than in the guard alone keeps the generator from writing an identifier into the tracked\n    // list that the guard afterwards refuses to see.\n    return captures(code, POSITION_IDENTIFIER_REGEX).filter(\n        (identifier) => identifier !== '' && identifier !== 'null',\n    );\n}\n"
+}

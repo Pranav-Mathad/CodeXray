@@ -1,0 +1,7 @@
+{
+  "blob_sha": "183c4ece98b70cdaa2e30d01c8b4b2a04d3f211c",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/ParticipationInterface.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.domain.participation;\n\nimport java.time.ZonedDateTime;\nimport java.util.Optional;\nimport java.util.Set;\n\nimport de.tum.cit.aet.artemis.exercise.domain.Exercise;\nimport de.tum.cit.aet.artemis.exercise.domain.InitializationState;\nimport de.tum.cit.aet.artemis.exercise.domain.Submission;\n\npublic interface ParticipationInterface {\n\n    Long getId();\n\n    InitializationState getInitializationState();\n\n    void setInitializationState(InitializationState initializationState);\n\n    ZonedDateTime getInitializationDate();\n\n    void setInitializationDate(ZonedDateTime initializationDate);\n\n    ZonedDateTime getIndividualDueDate();\n\n    void setIndividualDueDate(ZonedDateTime individualDueDate);\n\n    Set<Submission> getSubmissions();\n\n    void addSubmission(Submission submission);\n\n    Exercise getExercise();\n\n    void setExercise(Exercise exercise);\n\n    <T extends Submission> Optional<T> findLatestSubmission();\n}\n"
+}

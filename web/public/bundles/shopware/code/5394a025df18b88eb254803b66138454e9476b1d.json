@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5394a025df18b88eb254803b66138454e9476b1d",
+  "language": "php",
+  "path": "src/Core/Framework/Util/Exception/UtilXmlParsingException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Util\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\UtilException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass UtilXmlParsingException extends UtilException\n{\n    public function __construct(\n        string $xmlFile,\n        string $message\n    ) {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            self::XML_PARSE_ERROR,\n            'Unable to parse file \"{{ file }}\". Message: {{ message }}',\n            ['file' => $xmlFile, 'message' => $message]\n        );\n    }\n}\n"
+}

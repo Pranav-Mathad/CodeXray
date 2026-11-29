@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3eea966e7bf37c3916567057902881cf3b09c7ab",
+  "language": "php",
+  "path": "src/Core/Checkout/Document/Event/DocumentTemplateRendererParameterEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Document\\Event;\n\nuse Shopware\\Core\\Checkout\\DocumentV2\\Provider\\AbstractDocumentDataProvider;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\ExperimentalReplacement;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\ExtendableTrait;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('after-sales')]\n#[ExperimentalReplacement(\n    version: 'v6.9.0',\n    feature: 'DOCUMENT_GENERATION_REWORK',\n    replacement: AbstractDocumentDataProvider::class,\n    description: 'Provide additional template variables via provideRenderingData(). Public properties of the returned render data are exposed to the template.',\n)]\nclass DocumentTemplateRendererParameterEvent extends Event\n{\n    use ExtendableTrait;\n\n    /**\n     * @param array<string, mixed> $parameters\n     */\n    public function __construct(private readonly array $parameters)\n    {\n    }\n\n    /**\n     * @return array<string, mixed>\n     */\n    public function getParameters(): array\n    {\n        return $this->parameters;\n    }\n}\n"
+}

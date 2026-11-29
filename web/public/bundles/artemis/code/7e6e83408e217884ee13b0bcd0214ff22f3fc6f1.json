@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7e6e83408e217884ee13b0bcd0214ff22f3fc6f1",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/account/config/AccountConfiguration.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.account.config;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_CORE;\n\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\n\n/**\n * Marker configuration for the Account module.\n *\n * Spring Boot's default component scan from {@code de.tum.cit.aet.artemis} already discovers every\n * {@code @Service}, {@code @Repository}, and {@code @Controller} under\n * {@code de.tum.cit.aet.artemis.account}, so this class is intentionally empty. It exists as the\n * conventional home for future module-level bean definitions and as a single point of attachment\n * for module-wide conditions (see Phase 4 of the module-restructuring plan).\n */\n@Profile(PROFILE_CORE)\n@Configuration\n@Lazy\npublic class AccountConfiguration {\n}\n"
+}

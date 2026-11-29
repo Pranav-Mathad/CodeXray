@@ -1,0 +1,7 @@
+{
+  "blob_sha": "54e03328c8ec5f5bf3e2090c049087666fd9e081",
+  "language": "php",
+  "path": "src/Core/Framework/App/Validation/UnsupportedSectionValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Validation;\n\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\App\\Validation\\Error\\Error;\nuse Shopware\\Core\\Framework\\App\\Validation\\Error\\UnsupportedSectionError;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nclass UnsupportedSectionValidator extends AbstractManifestValidator\n{\n    /**\n     * @return list<Error>\n     */\n    public function validate(Manifest $manifest, ?Context $context): array\n    {\n        $errors = [];\n        foreach ($manifest->unsupportedSections as $section) {\n            $errors[] = new UnsupportedSectionError($section);\n        }\n\n        return $errors;\n    }\n}\n"
+}

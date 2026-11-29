@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4f929e5cc504e1eb138299721f3cab9c4d99b372",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-order/cart-error.helper.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package checkout\n */\nimport type { CartError } from './order.types';\n\n/**\n * @private\n */\nexport function getCartErrorMessage(error: CartError): string {\n    if (!error.translatedMessage || error.translatedMessage === `checkout.${error.messageKey}`) {\n        return error.message;\n    }\n\n    return error.translatedMessage;\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bb68662873817abca3bfcf00b550d5b8de2bbd63",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/component.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\nimport baseComponents from 'src/app/component/components';\nimport registerAsyncComponents from 'src/app/asyncComponent/asyncComponents';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default async function initializeBaseComponents() {\n    registerAsyncComponents();\n\n    // eslint-disable-next-line no-restricted-syntax\n    for (const component of baseComponents()) {\n        // eslint-disable-next-line @typescript-eslint/no-unsafe-call,no-await-in-loop\n        await component();\n    }\n\n    return Promise.resolve();\n}\n"
+}

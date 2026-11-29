@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1c8762b083bfc2374def1bc00005f8fb48accff2",
+  "language": "php",
+  "path": "src/Storefront/Theme/AbstractCompilerConfiguration.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Theme;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal - may be changed in the future\n */\n#[Package('discovery')]\nabstract class AbstractCompilerConfiguration\n{\n    /**\n     * @return array<string, mixed>\n     */\n    abstract public function getConfiguration(): array;\n\n    /**\n     * @return mixed\n     */\n    abstract public function getValue(string $key);\n}\n"
+}

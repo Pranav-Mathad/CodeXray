@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2ff3062db249e2ee1b25eedad716bec571bec745",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/EntityProtection/EntityProtectionCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityProtection;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<EntityProtection>\n */\n#[Package('framework')]\nclass EntityProtectionCollection extends Collection\n{\n    /**\n     * @param EntityProtection $element\n     */\n    public function add($element): void\n    {\n        $this->set($element::class, $element);\n    }\n\n    /**\n     * @param string|int $key\n     * @param EntityProtection $element\n     */\n    public function set($key, $element): void\n    {\n        parent::set($element::class, $element);\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'dal_protection_collection';\n    }\n}\n"
+}

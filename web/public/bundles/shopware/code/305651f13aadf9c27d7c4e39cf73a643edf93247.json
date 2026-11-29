@@ -1,0 +1,7 @@
+{
+  "blob_sha": "305651f13aadf9c27d7c4e39cf73a643edf93247",
+  "language": "php",
+  "path": "src/Core/Profiling/Doctrine/ProfilingMiddleware.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Profiling\\Doctrine;\n\nuse Doctrine\\DBAL\\Driver;\nuse Doctrine\\DBAL\\Driver\\Middleware;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Bridge\\Doctrine\\Middleware\\Debug\\Driver as DebugDriver;\nuse Symfony\\Component\\Stopwatch\\Stopwatch;\n\n#[Package('framework')]\nclass ProfilingMiddleware implements Middleware\n{\n    private const CONNECTION = 'default';\n\n    public function __construct(\n        public BacktraceDebugDataHolder $debugDataHolder = new BacktraceDebugDataHolder([self::CONNECTION]),\n    ) {\n    }\n\n    public function wrap(Driver $driver): DebugDriver\n    {\n        return new DebugDriver(\n            $driver,\n            $this->debugDataHolder,\n            new Stopwatch(),\n            self::CONNECTION\n        );\n    }\n}\n"
+}

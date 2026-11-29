@@ -36,8 +36,10 @@ gates:
     max_instability: 0.10
     min_share_of_modules_using: 0.5
   shaky_foundation:
-    top_share_direct_users: 0.10
-    top_share_changes: 0.10
+    # Top twentieth, not the spec's initial tenth: at the tenth the bar on all three repos
+    # was 7 to 9 direct users and 3 to 7 changes, giving 133, 184 and 115 findings at END.
+    top_share_direct_users: 0.05
+    top_share_changes: 0.05
     window_months: 12
   hidden_partners:
     min_shared_commits: 5

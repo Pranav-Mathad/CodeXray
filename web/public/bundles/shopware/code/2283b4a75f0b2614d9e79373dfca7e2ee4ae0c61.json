@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2283b4a75f0b2614d9e79373dfca7e2ee4ae0c61",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Validator/AbstractProviderValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Validator;\n\nuse Shopware\\Core\\Content\\ProductExport\\Error\\ErrorCollection;\nuse Shopware\\Core\\Content\\ProductExport\\ProductExportEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @experimental stableVersion:v6.8.0 feature:AGENTIC_AI_SALES_CHANNEL\n */\n#[Package('discovery')]\nabstract class AbstractProviderValidator implements ValidatorInterface\n{\n    final public function validate(ProductExportEntity $productExportEntity, string $productExportContent, ErrorCollection $errors): void\n    {\n        if ($productExportEntity->getProvider() !== $this->getProviderTechnicalName()) {\n            return;\n        }\n\n        $this->validateProviderExport($productExportEntity, $productExportContent, $errors);\n    }\n\n    abstract protected function getProviderTechnicalName(): string;\n\n    abstract protected function validateProviderExport(ProductExportEntity $productExportEntity, string $productExportContent, ErrorCollection $errors): void;\n}\n"
+}

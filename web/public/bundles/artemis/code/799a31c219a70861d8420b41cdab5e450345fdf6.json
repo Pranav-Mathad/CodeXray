@@ -1,0 +1,7 @@
+{
+  "blob_sha": "799a31c219a70861d8420b41cdab5e450345fdf6",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/course/dto/CourseScoresDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.course.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.assessment.dto.score.StudentScoresDTO;\n\n/**\n * Contains the scores that enable the client to show statistics for a calling student.\n * This includes the percentage of points reached for a course in the course-card.component and the statistics shown in the course-statistics.component.\n *\n * @param maxPoints       the max points achievable (points for all exercises summed up that are included into the score calculation).\n * @param reachablePoints the max points reachable (points for all exercises summed up that are included into the score calculation and whose assessment is done).\n * @param studentScores   the scores of the currently logged in student (including total absolute and relative scores).\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseScoresDTO(double maxPoints, double reachablePoints, double reachablePresentationPoints, StudentScoresDTO studentScores) {\n}\n"
+}

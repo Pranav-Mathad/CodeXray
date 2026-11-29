@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8025f126a0277f38b0666f4caa535dab033b96bb",
+  "language": "typescript",
+  "path": "src/main/webapp/app/videosource/gocast/gocast-guard.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { CanActivate, Router, UrlTree } from '@angular/router';\nimport { ProfileService } from 'app/core/layouts/profiles/shared/profile.service';\n\n@Service()\nexport class GocastGuard implements CanActivate {\n    private readonly profileService = inject(ProfileService);\n    private readonly router = inject(Router);\n\n    canActivate(): boolean | UrlTree {\n        if (!this.profileService.isGocastEnabled()) {\n            return this.router.createUrlTree(['/courses']);\n        }\n        return true;\n    }\n}\n"
+}

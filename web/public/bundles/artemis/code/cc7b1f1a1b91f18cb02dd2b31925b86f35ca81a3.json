@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cc7b1f1a1b91f18cb02dd2b31925b86f35ca81a3",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/jenkins/service/JenkinsInfoContributor.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.jenkins.service;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_JENKINS;\n\nimport java.net.URI;\n\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.boot.actuate.info.Info;\nimport org.springframework.boot.actuate.info.InfoContributor;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\nimport org.springframework.stereotype.Component;\n\nimport de.tum.cit.aet.artemis.core.config.Constants;\n\n// REMOVE_IN_ARTEMIS_11 (Jenkins): Jenkins support is removed in Artemis 11, delete with the whole jenkins module\n@Component\n@Lazy\n@Profile(PROFILE_JENKINS)\npublic class JenkinsInfoContributor implements InfoContributor {\n\n    @Value(\"${artemis.continuous-integration.url}\")\n    private URI jenkinsServerUri;\n\n    @Override\n    public void contribute(Info.Builder builder) {\n        final var buildPlanURLTemplate = jenkinsServerUri + \"/job/{projectKey}/job/{buildPlanId}\";\n        builder.withDetail(Constants.INFO_BUILD_PLAN_URL_DETAIL, buildPlanURLTemplate);\n\n        // Store name of the continuous integration system\n        builder.withDetail(Constants.CONTINUOUS_INTEGRATION_NAME, \"Jenkins\");\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cfda2eee07e968c00de7b21fc3f9e4f762e93e57",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/AbstractRuleLoader.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart;\n\nuse Shopware\\Core\\Content\\Rule\\RuleCollection;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('checkout')]\nabstract class AbstractRuleLoader\n{\n    abstract public function getDecorated(): AbstractRuleLoader;\n\n    abstract public function load(Context $context): RuleCollection;\n}\n"
+}

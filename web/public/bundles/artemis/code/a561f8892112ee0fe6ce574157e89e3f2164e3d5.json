@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a561f8892112ee0fe6ce574157e89e3f2164e3d5",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/assessment/dto/PresentationAssessmentStudentDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.assessment.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n/** Minimal identity information for an assigned presenter. */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record PresentationAssessmentStudentDTO(String login, String name, String firstName, String lastName, String email) {\n\n    public PresentationAssessmentStudentDTO(String login, String firstName, String lastName, String email) {\n        this(login, User.displayName(firstName, lastName, login), firstName, lastName, email);\n    }\n\n    public static PresentationAssessmentStudentDTO of(User student) {\n        return new PresentationAssessmentStudentDTO(student.getLogin(), student.getName(), student.getFirstName(), student.getLastName(), student.getEmail());\n    }\n}\n"
+}

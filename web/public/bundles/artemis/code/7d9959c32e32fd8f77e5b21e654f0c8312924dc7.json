@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7d9959c32e32fd8f77e5b21e654f0c8312924dc7",
+  "language": "typescript",
+  "path": "src/main/webapp/app/fileupload/overview/file-upload-participation.route.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Routes } from '@angular/router';\nimport { UserRouteAccessService } from 'app/core/auth/user-route-access-service';\nimport { IS_AT_LEAST_STUDENT } from 'app/foundation/constants/authority.constants';\nimport { PendingChangesGuard } from 'app/foundation/guard/pending-changes.guard';\n\nexport const fileUploadParticipationRoute: Routes = [\n    {\n        path: 'participate/:participationId',\n        loadComponent: () => import('./file-upload-submission/file-upload-submission.component').then((m) => m.FileUploadSubmissionComponent),\n        data: {\n            authorities: IS_AT_LEAST_STUDENT,\n            pageTitle: 'overview.exercises',\n        },\n        canActivate: [UserRouteAccessService],\n        canDeactivate: [PendingChangesGuard],\n    },\n];\n"
+}

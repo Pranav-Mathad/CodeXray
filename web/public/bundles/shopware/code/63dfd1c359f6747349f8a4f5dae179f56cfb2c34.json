@@ -1,0 +1,7 @@
+{
+  "blob_sha": "63dfd1c359f6747349f8a4f5dae179f56cfb2c34",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/modules.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\nimport baseModules from 'src/module';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeAppModules() {\n    return baseModules();\n}\n"
+}

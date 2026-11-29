@@ -1,0 +1,7 @@
+{
+  "blob_sha": "dfaad805c7bcdbe22734363a1b7bec69c905555c",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-import-export/component/profile-wizard/sw-import-export-new-profile-wizard-general-page/index.js",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package fundamentals@after-sales\n */\nimport string from 'src/core/service/utils/string.utils';\nimport template from './sw-import-export-new-profile-wizard-general-page.html.twig';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default {\n    template,\n\n    emits: ['next-allow', 'next-disable'],\n\n    props: {\n        profile: {\n            type: Object,\n            required: true,\n        },\n    },\n\n    computed: {\n        inputValid() {\n            return this.isFieldFilled(this.profile.sourceEntity) && this.isFieldFilled(this.profile.type);\n        },\n    },\n\n    watch: {\n        inputValid: {\n            immediate: true,\n            handler(isValid) {\n                if (isValid) {\n                    this.$emit('next-allow');\n                    return;\n                }\n\n                this.$emit('next-disable');\n            },\n        },\n    },\n\n    methods: {\n        isFieldFilled(field) {\n            return !!field || !string.isEmptyOrSpaces(field);\n        },\n    },\n};\n"
+}

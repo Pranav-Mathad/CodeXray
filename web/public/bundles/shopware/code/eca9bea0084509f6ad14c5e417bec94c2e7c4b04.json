@@ -1,0 +1,7 @@
+{
+  "blob_sha": "eca9bea0084509f6ad14c5e417bec94c2e7c4b04",
+  "language": "php",
+  "path": "src/Core/Framework/Plugin/Exception/PluginHasActiveDependantsException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Plugin\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\PluginEntity;\nuse Shopware\\Core\\Framework\\Plugin\\PluginException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass PluginHasActiveDependantsException extends PluginException\n{\n    /**\n     * @param list<PluginEntity> $dependants\n     */\n    public function __construct(\n        string $dependency,\n        array $dependants\n    ) {\n        $dependantNameList = array_map(static fn ($plugin) => \\sprintf('\"%s\"', $plugin->getName()), $dependants);\n\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            'FRAMEWORK__PLUGIN_HAS_DEPENDANTS',\n            'The following plugins depend on \"{{ dependency }}\": {{ dependantNames }}. They need to be deactivated before \"{{ dependency }}\" can be deactivated or uninstalled itself.',\n            [\n                'dependency' => $dependency,\n                'dependants' => $dependants,\n                'dependantNames' => implode(', ', $dependantNameList),\n            ]\n        );\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "75d98b47531f0c7182eb677db774c11f1a6dac66",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/CartValidatorInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart;\n\nuse Shopware\\Core\\Checkout\\Cart\\Error\\ErrorCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\ninterface CartValidatorInterface\n{\n    public function validate(Cart $cart, ErrorCollection $errors, SalesChannelContext $context): void;\n}\n"
+}

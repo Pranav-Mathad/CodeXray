@@ -1,0 +1,7 @@
+{
+  "blob_sha": "af2ded974d248aad9ed495128c043d4913a32a5d",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/buildagent/dto/LocalCIJobDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.buildagent.dto;\n\nimport java.io.Serializable;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Objects;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.localci.dto.BuildJobInterface;\n\n/**\n * Represents all the information returned by the local CI system about a job.\n * In the current implementation of local CI, there is always one job per build.\n *\n * @param failedTests     list of failed tests.\n * @param successfulTests list of successful tests.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record LocalCIJobDTO(List<LocalCITestJobDTO> failedTests, List<LocalCITestJobDTO> successfulTests) implements BuildJobInterface, Serializable {\n\n    public LocalCIJobDTO {\n        failedTests = Objects.requireNonNullElse(failedTests, new ArrayList<>());\n        successfulTests = Objects.requireNonNullElse(successfulTests, new ArrayList<>());\n    }\n}\n"
+}

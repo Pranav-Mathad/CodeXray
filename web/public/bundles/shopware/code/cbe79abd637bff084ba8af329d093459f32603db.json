@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cbe79abd637bff084ba8af329d093459f32603db",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/core/service/api/app-modules.service.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\nimport type { HttpClient } from 'src/core/factory/http-client.types';\nimport type { LoginService } from '../login.service';\nimport ApiService from '../api.service';\n\ntype AppModuleDefinition = {\n    name: string;\n    label: { [key: string]: string };\n    mainModule?: {\n        source: string;\n    };\n    modules: Array<{\n        name: string;\n        label: { [key: string]: string };\n        position: number;\n        source?: string;\n        parent?: string;\n    }>;\n};\n\n/**\n * @private\n */\nexport default class AppModulesService extends ApiService {\n    constructor(httpClient: HttpClient, loginService: LoginService) {\n        super(httpClient, loginService, '', 'application/json');\n        this.name = 'appModulesService';\n    }\n\n    public async fetchAppModules(): Promise<AppModuleDefinition[]> {\n        const { data } = await this.httpClient.get<{\n            modules: AppModuleDefinition[];\n        }>('app-system/modules', {\n            headers: this.getBasicHeaders(),\n        });\n\n        return data.modules;\n    }\n}\n\n/**\n * @private\n */\nexport type { AppModulesService, AppModuleDefinition };\n"
+}

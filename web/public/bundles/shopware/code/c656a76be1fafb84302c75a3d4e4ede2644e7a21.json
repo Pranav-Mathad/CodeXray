@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c656a76be1fafb84302c75a3d4e4ede2644e7a21",
+  "language": "php",
+  "path": "src/Core/Content/Media/Cms/DefaultMediaResolver.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media\\Cms;\n\nuse League\\Flysystem\\FilesystemOperator;\nuse Shopware\\Core\\Content\\Media\\MediaEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\Exception\\DecorationPatternException;\n\n#[Package('discovery')]\nclass DefaultMediaResolver extends AbstractDefaultMediaResolver\n{\n    /**\n     * @internal\n     */\n    public function __construct(private readonly FilesystemOperator $filesystem)\n    {\n    }\n\n    public function getDecorated(): AbstractDefaultMediaResolver\n    {\n        throw new DecorationPatternException(self::class);\n    }\n\n    public function getDefaultCmsMediaEntity(string $mediaAssetFilePath): ?MediaEntity\n    {\n        if (!$this->filesystem->fileExists($mediaAssetFilePath)) {\n            return null;\n        }\n\n        $mimeType = $this->filesystem->mimeType($mediaAssetFilePath);\n        $pathInfo = pathinfo($mediaAssetFilePath);\n\n        if (!$mimeType || !\\array_key_exists('extension', $pathInfo)) {\n            return null;\n        }\n\n        $media = new MediaEntity();\n        $media->setFileName($pathInfo['filename']);\n        $media->setMimeType($mimeType);\n        $media->setFileExtension($pathInfo['extension']);\n\n        return $media;\n    }\n}\n"
+}

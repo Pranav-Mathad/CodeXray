@@ -1,0 +1,7 @@
+{
+  "blob_sha": "db6606ed77672c370ca3555b7c417f37b956c1f0",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/calendar/dto/LectureCalendarEventDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.calendar.dto;\n\nimport java.time.ZonedDateTime;\n\nimport jakarta.validation.constraints.NotNull;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\nimport com.fasterxml.jackson.annotation.JsonInclude.Include;\n\nimport de.tum.cit.aet.artemis.lecture.domain.Lecture;\n\n/**\n * A DTO primarily used to retrieve data about a {@link Lecture} that are needed to create {@link CalendarEventDTO}s.\n */\n@JsonInclude(Include.NON_EMPTY)\npublic record LectureCalendarEventDTO(long originEntityId, @NotNull String title, @Nullable ZonedDateTime startDate, @Nullable ZonedDateTime endDate) {\n}\n"
+}

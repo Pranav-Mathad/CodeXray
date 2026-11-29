@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8f4e9f6fce11931d18e3d2d876ad62727ed1650b",
+  "language": "php",
+  "path": "src/Core/Content/Media/MediaCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @extends EntityCollection<MediaEntity>\n *\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass MediaCollection extends EntityCollection\n{\n    /**\n     * @return array<array-key, string>\n     */\n    public function getUserIds(): array\n    {\n        return $this->fmap(static fn (MediaEntity $media) => $media->getUserId());\n    }\n\n    public function filterByUserId(string $id): self\n    {\n        return $this->filter(static fn (MediaEntity $media) => $media->getUserId() === $id);\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'media_collection';\n    }\n\n    protected function getExpectedClass(): string\n    {\n        return MediaEntity::class;\n    }\n}\n"
+}

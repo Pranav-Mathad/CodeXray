@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ab88d03b8865b227e92f35a19ab22c4bec19a8f2",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Indexing/Subscriber/EntityIndexingSubscriber.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Indexing\\Subscriber;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Event\\EntityWrittenContainerEvent;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Indexing\\EntityIndexerRegistry;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\EventDispatcher\\EventSubscriberInterface;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass EntityIndexingSubscriber implements EventSubscriberInterface\n{\n    public function __construct(private readonly EntityIndexerRegistry $indexerRegistry)\n    {\n    }\n\n    public static function getSubscribedEvents(): array\n    {\n        return [EntityWrittenContainerEvent::class => [['refreshIndex', 1000]]];\n    }\n\n    public function refreshIndex(EntityWrittenContainerEvent $event): void\n    {\n        $this->indexerRegistry->refresh($event);\n    }\n}\n"
+}

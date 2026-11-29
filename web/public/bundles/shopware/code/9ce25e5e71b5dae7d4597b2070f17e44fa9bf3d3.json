@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9ce25e5e71b5dae7d4597b2070f17e44fa9bf3d3",
+  "language": "php",
+  "path": "src/Core/System/Snippet/Filter/SnippetFilterFactory.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Snippet\\Filter;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Snippet\\SnippetException;\n\n#[Package('discovery')]\nclass SnippetFilterFactory\n{\n    /**\n     * @internal\n     *\n     * @param iterable<SnippetFilterInterface> $filters\n     */\n    public function __construct(private readonly iterable $filters)\n    {\n    }\n\n    public function getFilter(string $name): SnippetFilterInterface\n    {\n        foreach ($this->filters as $filter) {\n            if ($filter->supports($name)) {\n                return $filter;\n            }\n        }\n\n        throw SnippetException::filterNotFound($name, self::class);\n    }\n}\n"
+}

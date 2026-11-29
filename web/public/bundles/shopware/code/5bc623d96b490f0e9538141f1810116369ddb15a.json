@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5bc623d96b490f0e9538141f1810116369ddb15a",
+  "language": "php",
+  "path": "src/Core/Checkout/DocumentV2/Config/DocumentConfig.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\DocumentV2\\Config;\n\nuse Shopware\\Core\\Content\\Media\\MediaEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @experimental stableVersion:v6.8.0 feature:DOCUMENT_GENERATION_REWORK\n */\n#[Package('after-sales')]\nfinal readonly class DocumentConfig\n{\n    /**\n     * @param array<string, string> $filenameInfixes\n     */\n    public function __construct(\n        public string $pageSize,\n        public string $pageOrientation,\n        public int $itemsPerPage,\n        public ?string $filenamePrefix = null,\n        public ?string $filenameSuffix = null,\n        public array $filenameInfixes = [],\n        public ?MediaEntity $logo = null,\n    ) {\n    }\n\n    public function buildFileStem(string $documentNumber, string $format): string\n    {\n        $infix = $this->filenameInfixes[$format] ?? null;\n\n        return ($this->filenamePrefix ?? '')\n            . $documentNumber\n            . ($infix ?? '')\n            . ($this->filenameSuffix ?? '');\n    }\n}\n"
+}

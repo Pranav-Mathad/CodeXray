@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fade4b8d272d1563ca2e13724d6bd4d3e5d6be3b",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Extension/CartItemAddRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Extension;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItem;\nuse Shopware\\Core\\Checkout\\Cart\\SalesChannel\\CartResponse;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<CartResponse>\n */\n#[Package('checkout')]\nfinal class CartItemAddRouteExtension extends Extension\n{\n    public const NAME = 'cart-item-add-route.add';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     *\n     * @param array<LineItem>|null $items\n     */\n    public function __construct(\n        public readonly Request $request,\n        public readonly Cart $cart,\n        public readonly SalesChannelContext $context,\n        public readonly ?array $items,\n    ) {\n    }\n}\n"
+}

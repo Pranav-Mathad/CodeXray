@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4ce563065193feae96d22ebe02dd8b1662f264c7",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Captcha/AbstractBasicCaptchaPageletLoader.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Captcha;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n#[Package('discovery')]\nabstract class AbstractBasicCaptchaPageletLoader\n{\n    abstract public function load(Request $request, SalesChannelContext $context): BasicCaptchaPagelet;\n}\n"
+}

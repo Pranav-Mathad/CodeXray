@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9db9df338ceeb01f13fcb332101d18d4b92d9aaa",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Menu/Offcanvas/MenuOffcanvasPageletLoadedHook.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Menu\\Offcanvas;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Script\\Execution\\Awareness\\SalesChannelContextAwareTrait;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Page\\PageLoadedHook;\n\n/**\n * Triggered when the MenuOffcanvasPagelet is loaded\n *\n * @hook-use-case data_loading\n *\n * @since 6.4.8.0\n *\n * @final\n */\n#[Package('discovery')]\nclass MenuOffcanvasPageletLoadedHook extends PageLoadedHook\n{\n    use SalesChannelContextAwareTrait;\n\n    final public const HOOK_NAME = 'menu-offcanvas-pagelet-loaded';\n\n    public function __construct(\n        private readonly MenuOffcanvasPagelet $page,\n        SalesChannelContext $context\n    ) {\n        parent::__construct($context->getContext());\n        $this->salesChannelContext = $context;\n    }\n\n    public function getName(): string\n    {\n        return self::HOOK_NAME;\n    }\n\n    public function getPage(): MenuOffcanvasPagelet\n    {\n        return $this->page;\n    }\n}\n"
+}

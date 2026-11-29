@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8567902113ab644f74bf6a2cbb727962a58ccbe7",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/store/block-override.store.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n * @private\n */\nimport useBlockContext from '../composables/use-block-context';\n\n/**\n * @private\n */\nconst blockOverrideStore = Shopware.Store.register('blockOverride', useBlockContext);\n\n/**\n * @private\n */\nexport default blockOverrideStore;\n\n/**\n * @private\n */\nexport type BlockOverrideStore = ReturnType<typeof blockOverrideStore>;\n"
+}

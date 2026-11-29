@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7db064ca75e57e2fd906b938cbb51fe908379ce4",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/api/LearningPathApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.api;\n\nimport org.jspecify.annotations.NonNull;\nimport org.springframework.context.annotation.Conditional;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.stereotype.Controller;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\nimport de.tum.cit.aet.artemis.atlas.config.AtlasEnabled;\nimport de.tum.cit.aet.artemis.atlas.service.learningpath.LearningPathService;\nimport de.tum.cit.aet.artemis.course.domain.Course;\n\n@Controller\n@Conditional(AtlasEnabled.class)\n@Lazy\npublic class LearningPathApi extends AbstractAtlasApi {\n\n    private final LearningPathService learningPathService;\n\n    public LearningPathApi(LearningPathService learningPathService) {\n        this.learningPathService = learningPathService;\n    }\n\n    public void generateLearningPathForUser(@NonNull Course course, @NonNull User user) {\n        learningPathService.generateLearningPathForUser(course, user);\n    }\n\n    public void generateLearningPaths(@NonNull Course course) {\n        learningPathService.generateLearningPaths(course);\n    }\n}\n"
+}

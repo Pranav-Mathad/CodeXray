@@ -1,0 +1,7 @@
+{
+  "blob_sha": "409ed268abe95122a677b3a801a7bad087143e14",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/dto/IrisCompetencyRecommendationDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.atlas.domain.competency.CompetencyTaxonomy;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record IrisCompetencyRecommendationDTO(String title, String description, CompetencyTaxonomy taxonomy) {\n}\n"
+}

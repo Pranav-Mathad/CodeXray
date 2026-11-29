@@ -1,0 +1,7 @@
+{
+  "blob_sha": "788d2ee0942f33ec08a8fb962a5b58e3167396db",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/component.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\nimport registerComponents from 'src/app/component';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default async function initializeBaseComponents() {\n    registerComponents();\n\n    return Promise.resolve();\n}\n"
+}

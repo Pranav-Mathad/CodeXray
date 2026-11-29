@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b5ebc683617f3facbcc17155ee2d851661a2a274",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-settings-services/service/index.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport type { SubContainer } from '../../../global.types';\nimport ShopwareServicesService from './shopware-services.service';\nimport ServiceRegistryClient from './service-registry-client';\n\ndeclare global {\n    interface ServiceContainer extends SubContainer<'service'> {\n        shopwareServicesService: ShopwareServicesService;\n        serviceRegistryClient: ServiceRegistryClient;\n    }\n}\n\n/**\n * @private\n */\nShopware.Service().register('shopwareServicesService', () => {\n    return new ShopwareServicesService(\n        Shopware.Application.getContainer('init').httpClient,\n        Shopware.Service('loginService'),\n        Shopware.Service('systemConfigApiService'),\n    );\n});\n\n/**\n * @private\n */\nShopware.Service().register('serviceRegistryClient', () => {\n    return new ServiceRegistryClient(Shopware.Context.api.serviceRegistryUrl!);\n});\n"
+}

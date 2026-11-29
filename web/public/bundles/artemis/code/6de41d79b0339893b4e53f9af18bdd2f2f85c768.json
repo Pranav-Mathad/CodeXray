@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6de41d79b0339893b4e53f9af18bdd2f2f85c768",
+  "language": "typescript",
+  "path": "src/main/webapp/app/fileupload/shared/entities/file-upload-exercise.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Exercise, ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { Course } from 'app/course/shared/entities/course.model';\nimport { ExerciseGroup } from 'app/exam/shared/entities/exercise-group.model';\nimport { AssessmentType } from 'app/assessment/shared/entities/assessment-type.model';\n\nexport class FileUploadExercise extends Exercise {\n    public filePattern?: string;\n    public exampleSolution?: string;\n\n    constructor(course: Course | undefined, exerciseGroup: ExerciseGroup | undefined) {\n        super(ExerciseType.FILE_UPLOAD);\n        this.course = course;\n        this.exerciseGroup = exerciseGroup;\n        // Set default value\n        this.assessmentType = AssessmentType.MANUAL;\n    }\n}\n"
+}

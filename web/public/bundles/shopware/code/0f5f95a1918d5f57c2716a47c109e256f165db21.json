@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0f5f95a1918d5f57c2716a47c109e256f165db21",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/core/service/api/sso-settings.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { HttpClient } from 'src/core/factory/http-client.types';\nimport type { LoginService } from '../login.service';\n\nimport ApiService from '../api.service';\n\n/**\n * @class\n * @internal\n * @extends ApiService\n * @sw-package framework\n */\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default class SsoSettingsService extends ApiService {\n    constructor(httpClient: HttpClient, loginService: LoginService, apiEndpoint = 'api') {\n        super(httpClient, loginService, apiEndpoint, 'application/json');\n        this.name = 'ssoSettingsService';\n    }\n\n    isSso() {\n        return this.httpClient\n            .get<{ isSso: boolean }>('/_info/is-sso', {\n                headers: this.getBasicHeaders(),\n            })\n            .then((response) => {\n                return ApiService.handleResponse(response);\n            });\n    }\n}\n"
+}

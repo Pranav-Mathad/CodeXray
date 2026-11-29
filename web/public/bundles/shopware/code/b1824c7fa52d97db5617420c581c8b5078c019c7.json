@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b1824c7fa52d97db5617420c581c8b5078c019c7",
+  "language": "php",
+  "path": "src/Core/Framework/App/Validation/AppNameValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Validation;\n\nuse Shopware\\Core\\Framework\\App\\Manifest\\Manifest;\nuse Shopware\\Core\\Framework\\App\\Source\\SourceResolver;\nuse Shopware\\Core\\Framework\\App\\Validation\\Error\\AppNameError;\nuse Shopware\\Core\\Framework\\App\\Validation\\Error\\Error;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal only for use by the app-system\n */\n#[Package('framework')]\nclass AppNameValidator extends AbstractManifestValidator\n{\n    public function __construct(private readonly SourceResolver $sourceResolver)\n    {\n    }\n\n    /**\n     * @return list<Error>\n     */\n    public function validate(Manifest $manifest, ?Context $context): array\n    {\n        if ($manifest->isManagedByComposer()) {\n            return [];\n        }\n\n        $directory = strtolower(basename($this->sourceResolver->filesystemForManifest($manifest)->location));\n\n        if ($directory === strtolower($manifest->getMetadata()->getName())) {\n            return [];\n        }\n\n        return [new AppNameError($manifest->getMetadata()->getName())];\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4b87ce712cc7a10b8c63779c7c462987a191fe5e",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/Extension/ConvertGuestRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\Extension;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Validation\\DataBag\\RequestDataBag;\nuse Shopware\\Core\\Framework\\Validation\\DataValidationDefinition;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Core\\System\\SalesChannel\\SuccessResponse;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<SuccessResponse>\n */\n#[Package('checkout')]\nfinal class ConvertGuestRouteExtension extends Extension\n{\n    public const NAME = 'convert-guest-route.convert-guest';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly RequestDataBag $requestDataBag,\n        public readonly SalesChannelContext $context,\n        public readonly CustomerEntity $customer,\n        public readonly ?DataValidationDefinition $additionalValidationDefinitions,\n    ) {\n    }\n}\n"
+}

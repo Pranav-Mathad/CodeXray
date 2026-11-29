@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e53f1d6d2b26b63705a737c7ea850e77bb80ee00",
+  "language": "typescript",
+  "path": "src/main/webapp/app/programming/shared/services/external-cloning.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service } from '@angular/core';\nimport { Ide } from 'app/account/user/settings/exercises/ide-preferences/ide.model';\n\n@Service()\nexport class ExternalCloningService {\n    /**\n     * Build source tree url.\n     * @param baseUrl - the base url of the version control system\n     * @param cloneUrl - url of the target.\n     */\n    buildSourceTreeUrl(baseUrl: string, cloneUrl: string | undefined): string | undefined {\n        return cloneUrl ? `sourcetree://cloneRepo?type=stash&cloneUrl=${encodeURI(cloneUrl)}&baseWebUrl=${baseUrl}` : undefined;\n    }\n\n    /**\n     * Builds the url to clone a repository in the corresponding ide\n     * @param cloneUrl the url of the repository to clone\n     * @param ide the ide with the deeplink to build the url for\n     */\n    buildIdeUrl(cloneUrl: string | undefined, ide: Ide): string | undefined {\n        if (!cloneUrl) {\n            return undefined;\n        }\n        if (!ide.deepLink.includes('{cloneUrl}')) {\n            return undefined;\n        }\n\n        return ide.deepLink.replace('{cloneUrl}', encodeURIComponent(cloneUrl));\n    }\n}\n"
+}

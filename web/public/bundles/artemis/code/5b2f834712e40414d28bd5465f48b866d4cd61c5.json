@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5b2f834712e40414d28bd5465f48b866d4cd61c5",
+  "language": "typescript",
+  "path": "src/main/webapp/app/modeling/shared/entities/modeling-exercise.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Exercise, ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { Course } from 'app/course/shared/entities/course.model';\nimport { AssessmentType } from 'app/assessment/shared/entities/assessment-type.model';\nimport { ExerciseGroup } from 'app/exam/shared/entities/exercise-group.model';\nimport type { UMLDiagramType } from '@tumaet/apollon';\n\nexport class ModelingExercise extends Exercise {\n    public diagramType?: UMLDiagramType;\n    public exampleSolutionModel?: string;\n    public exampleSolutionExplanation?: string;\n\n    constructor(diagramType: UMLDiagramType, course: Course | undefined, exerciseGroup: ExerciseGroup | undefined) {\n        super(ExerciseType.MODELING);\n        this.course = course;\n        this.exerciseGroup = exerciseGroup;\n        this.diagramType = diagramType;\n        // default value\n        this.assessmentType = AssessmentType.MANUAL;\n    }\n}\n"
+}

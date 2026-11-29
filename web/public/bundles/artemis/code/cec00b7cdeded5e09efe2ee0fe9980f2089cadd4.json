@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cec00b7cdeded5e09efe2ee0fe9980f2089cadd4",
+  "language": "typescript",
+  "path": "src/main/webapp/app/shared-ui/card-wrapper/card-wrapper.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input } from '@angular/core';\nimport { TumAetUiCardComponent } from '@tumaet/ui-angular/card';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\n\n@Component({\n    selector: 'jhi-card-wrapper',\n    templateUrl: './card-wrapper.component.html',\n    imports: [TumAetUiCardComponent, ArtemisTranslatePipe],\n})\nexport class CardWrapperComponent {\n    title = input.required<string>();\n    /**\n     * The card is currently used for the quick actions and the control center. For both it makes sense to limit the width of the card to avoid unnecessary whitespace\n     */\n    private readonly maxWidthValue = '50rem';\n    /**\n     * The card is currently used for the quick actions and the control center. For both it makes sense to limit the height of the card to avoid disturbing layouts\n     * With the currently used height of 90%, both components fit look good on the screen\n     */\n    private readonly minHeightValue = '90%';\n    maxWidth = input<string>(this.maxWidthValue);\n    minHeight = input<string>(this.minHeightValue);\n}\n"
+}

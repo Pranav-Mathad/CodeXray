@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6b79a21bd41fe587e8e3e72da28a47073b75f294",
+  "language": "php",
+  "path": "src/Storefront/Theme/StorefrontPluginConfiguration/AbstractStorefrontPluginConfigurationFactory.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Theme\\StorefrontPluginConfiguration;\n\nuse Shopware\\Core\\Framework\\Bundle;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('discovery')]\nabstract class AbstractStorefrontPluginConfigurationFactory\n{\n    abstract public function getDecorated(): AbstractStorefrontPluginConfigurationFactory;\n\n    abstract public function createFromBundle(Bundle $bundle): StorefrontPluginConfiguration;\n\n    abstract public function createFromApp(string $appName, string $appPath): StorefrontPluginConfiguration;\n\n    /**\n     * @param array<string, mixed> $data\n     */\n    abstract public function createFromThemeJson(string $name, array $data, string $path): StorefrontPluginConfiguration;\n}\n"
+}

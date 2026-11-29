@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7ebac8b6638f60312a86d5760ff2565a399f769a",
+  "language": "php",
+  "path": "src/Core/Framework/Plugin/Exception/PluginExtractionException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Plugin\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\PluginException;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass PluginExtractionException extends PluginException\n{\n    public function __construct(string $reason)\n    {\n        parent::__construct(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            self::PLUGIN_EXTRACTION_FAILED,\n            'Plugin extraction failed. Error: {{ error }}',\n            ['error' => $reason]\n        );\n    }\n}\n"
+}

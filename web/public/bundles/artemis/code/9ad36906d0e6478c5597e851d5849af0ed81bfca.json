@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9ad36906d0e6478c5597e851d5849af0ed81bfca",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/dto/LearningPathInformationDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.assessment.dto.UserNameAndLoginDTO;\nimport de.tum.cit.aet.artemis.atlas.domain.competency.LearningPath;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record LearningPathInformationDTO(long id, UserNameAndLoginDTO user, int progress) {\n\n    public static LearningPathInformationDTO of(LearningPath learningPath) {\n        return new LearningPathInformationDTO(learningPath.getId(), UserNameAndLoginDTO.of(learningPath.getUser()), learningPath.getProgress());\n    }\n}\n"
+}

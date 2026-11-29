@@ -1,0 +1,7 @@
+{
+  "blob_sha": "95e0cd3311d43a1242065a468cee3c3f7e7e0dc3",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/communication/dto/CourseHomeCommunicationDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.communication.dto;\n\nimport java.util.List;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.course.dto.home.CourseHomeDTO;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseHomeCommunicationDTO(CourseHomeQuestionsDTO questions, CourseHomeDTO.@Nullable ItemDTO announcement, List<CourseHomeDTO.ItemDTO> faqs) {\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a0dcdeddc4e7ff86c9b3352ef16415fcd91d31b7",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/config/AtlasNotPresentException.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.config;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.ATLAS_ENABLED_PROPERTY_NAME;\n\nimport de.tum.cit.aet.artemis.core.api.AbstractApi;\nimport de.tum.cit.aet.artemis.core.exception.ApiConditionNotPresentException;\n\n/**\n * Exception that an optionally autowired API is not present.\n * This is caused by a Spring property not being present.\n */\npublic class AtlasNotPresentException extends ApiConditionNotPresentException {\n\n    /**\n     * @param api the api class that should be present\n     */\n    public AtlasNotPresentException(Class<? extends AbstractApi> api) {\n        super(api, ATLAS_ENABLED_PROPERTY_NAME);\n    }\n}\n"
+}

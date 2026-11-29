@@ -1,0 +1,7 @@
+{
+  "blob_sha": "fbb469574bc4533acb30af7423803ba4d7b0311e",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Country/CountryStateDataPageletLoadedHook.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Country;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Script\\Execution\\Awareness\\SalesChannelContextAwareTrait;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Page\\PageLoadedHook;\n\n/**\n * Triggered when the CountryStateDataPagelet is loaded\n *\n * @hook-use-case data_loading\n *\n * @since 6.4.8.0\n *\n * @final\n */\n#[Package('discovery')]\nclass CountryStateDataPageletLoadedHook extends PageLoadedHook\n{\n    use SalesChannelContextAwareTrait;\n\n    final public const HOOK_NAME = 'country-state-data-pagelet-loaded';\n\n    public function __construct(\n        private readonly CountryStateDataPagelet $pagelet,\n        SalesChannelContext $context\n    ) {\n        parent::__construct($context->getContext());\n        $this->salesChannelContext = $context;\n    }\n\n    public function getName(): string\n    {\n        return self::HOOK_NAME;\n    }\n\n    public function getPage(): CountryStateDataPagelet\n    {\n        return $this->pagelet;\n    }\n}\n"
+}

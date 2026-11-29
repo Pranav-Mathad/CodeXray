@@ -1,0 +1,7 @@
+{
+  "blob_sha": "14f404732c8271a6b6a93ffcf60c14e539dc7355",
+  "language": "php",
+  "path": "src/Storefront/Page/Account/CustomerGroupRegistration/CustomerGroupRegistrationPage.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Page\\Account\\CustomerGroupRegistration;\n\nuse Shopware\\Core\\Checkout\\Customer\\Aggregate\\CustomerGroup\\CustomerGroupEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Storefront\\Page\\Account\\Login\\AccountLoginPage;\n\n#[Package('checkout')]\nclass CustomerGroupRegistrationPage extends AccountLoginPage\n{\n    protected CustomerGroupEntity $customerGroup;\n\n    public function setGroup(CustomerGroupEntity $customerGroup): void\n    {\n        $this->customerGroup = $customerGroup;\n    }\n\n    public function getGroup(): CustomerGroupEntity\n    {\n        return $this->customerGroup;\n    }\n}\n"
+}

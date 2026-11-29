@@ -1,0 +1,7 @@
+{
+  "blob_sha": "682ab6a8a60ef064f75e56fdbcdbe2e853e9d866",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Facade/DiscountFacade.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Facade;\n\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItem;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * The DiscountFacade is a wrapper around a newly created discount.\n * Note that this wrapper is independent from the line-item that was added for this discount.\n *\n * @script-service cart_manipulation\n */\n#[Package('checkout')]\nclass DiscountFacade\n{\n    /**\n     * @internal\n     */\n    public function __construct(private readonly LineItem $item)\n    {\n    }\n\n    /**\n     * `getId()` returns the id of the line-item that was added with this discount.\n     *\n     * @return string The id of the discount line-item.\n     */\n    public function getId(): string\n    {\n        return $this->item->getId();\n    }\n\n    /**\n     * `getLabel()` returns the translated label of the line-item that was added with this discount.\n     *\n     * @return string|null The translated label of the discount line-item.\n     */\n    public function getLabel(): ?string\n    {\n        return $this->item->getLabel();\n    }\n}\n"
+}

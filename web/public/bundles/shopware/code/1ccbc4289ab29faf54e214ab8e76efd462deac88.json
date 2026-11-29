@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1ccbc4289ab29faf54e214ab8e76efd462deac88",
+  "language": "php",
+  "path": "src/Core/Content/Product/DataAbstractionLayer/ProductDescriptionTeaserBuilder.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product\\DataAbstractionLayer;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\HtmlSanitizer;\n\n/**\n * Single source of truth for deriving the `descriptionTeaser` from a product description: the\n * description is stripped of HTML via the configurable html_sanitizer (field key\n * `product_translation.descriptionTeaser`, by default removing all tags) and then truncated.\n *\n * @internal\n */\n#[Package('inventory')]\nclass ProductDescriptionTeaserBuilder\n{\n    public const TEASER_FIELD = 'product_translation.descriptionTeaser';\n\n    private const MAX_LENGTH = 512;\n\n    public function __construct(private readonly HtmlSanitizer $sanitizer)\n    {\n    }\n\n    public function build(?string $description): ?string\n    {\n        if ($description === null || $description === '') {\n            return $description;\n        }\n\n        $stripped = $this->sanitizer->sanitize($description, [], false, self::TEASER_FIELD);\n\n        return mb_substr($stripped, 0, self::MAX_LENGTH);\n    }\n}\n"
+}

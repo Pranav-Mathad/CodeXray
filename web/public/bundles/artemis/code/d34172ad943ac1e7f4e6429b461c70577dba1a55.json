@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d34172ad943ac1e7f4e6429b461c70577dba1a55",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/course/dto/CourseExerciseDueDateDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.course.dto;\n\nimport java.time.ZonedDateTime;\nimport java.util.Set;\n\nimport org.hibernate.Hibernate;\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exercise.domain.Exercise;\nimport de.tum.cit.aet.artemis.exercise.domain.ExerciseType;\n\n/** Exercise fields used by the lecture PDF date-box. */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseExerciseDueDateDTO(long id, ExerciseType type, String title, ZonedDateTime dueDate, @Nullable Set<String> categories) {\n\n    /** Maps the due-date repository projection. */\n    public static CourseExerciseDueDateDTO of(Exercise exercise) {\n        Set<String> categories = exercise.getCategories() != null && Hibernate.isInitialized(exercise.getCategories()) ? exercise.getCategories() : Set.of();\n        return new CourseExerciseDueDateDTO(exercise.getId(), exercise.getExerciseType(), exercise.getTitle(), exercise.getDueDate(), categories);\n    }\n}\n"
+}

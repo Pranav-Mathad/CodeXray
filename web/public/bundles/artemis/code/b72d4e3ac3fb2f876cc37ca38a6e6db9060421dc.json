@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b72d4e3ac3fb2f876cc37ca38a6e6db9060421dc",
+  "language": "typescript",
+  "path": "src/main/webapp/app/atlas/manage/edit/edit-course-competency.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, OnInit, inject, signal } from '@angular/core';\nimport { ActivatedRoute, Router } from '@angular/router';\nimport { AlertService } from 'app/foundation/service/alert.service';\nimport { LectureService } from 'app/lecture/manage/services/lecture.service';\n\n@Component({\n    template: '',\n})\nexport abstract class EditCourseCompetencyComponent implements OnInit {\n    protected activatedRoute = inject(ActivatedRoute);\n    protected lectureService = inject(LectureService);\n    protected router = inject(Router);\n    protected alertService = inject(AlertService);\n\n    // Signal-backed so the form (gated via @if (isLoading())) renders under zoneless change\n    // detection once the async data load completes in the subclasses.\n    readonly isLoading = signal(false);\n    courseId!: number; // set in ngOnInit() from the route paramMap\n\n    ngOnInit(): void {\n        const paramMap = this.activatedRoute.parent!.parent!.snapshot.paramMap;\n        this.courseId = Number(paramMap.get('courseId'));\n    }\n}\n"
+}

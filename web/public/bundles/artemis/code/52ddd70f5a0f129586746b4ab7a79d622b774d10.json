@@ -1,0 +1,7 @@
+{
+  "blob_sha": "52ddd70f5a0f129586746b4ab7a79d622b774d10",
+  "language": "typescript",
+  "path": "src/main/webapp/app/tutorialgroup/shared/util/weekdays.ts",
+  "schema": "codexray.code/1",
+  "text": "export type weekDay = {\n    id: string;\n    translationKey: string;\n    value: number;\n};\n\nexport const weekDays: weekDay[] = [\n    {\n        id: 'monday',\n        translationKey: 'monday',\n        value: 1,\n    },\n    {\n        id: 'tuesday',\n        translationKey: 'tuesday',\n        value: 2,\n    },\n    {\n        id: 'wednesday',\n        translationKey: 'wednesday',\n        value: 3,\n    },\n    {\n        id: 'thursday',\n        translationKey: 'thursday',\n        value: 4,\n    },\n    {\n        id: 'friday',\n        translationKey: 'friday',\n        value: 5,\n    },\n    {\n        id: 'saturday',\n        translationKey: 'saturday',\n        value: 6,\n    },\n    {\n        id: 'sunday',\n        translationKey: 'sunday',\n        value: 7,\n    },\n];\n\nexport function getDayTranslationKey(dayOfWeek?: number) {\n    if (!dayOfWeek) {\n        return '';\n    } else {\n        return `global.weekdays.${weekDays[dayOfWeek - 1].translationKey}`;\n    }\n}\n"
+}

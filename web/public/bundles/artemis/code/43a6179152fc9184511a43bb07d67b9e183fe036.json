@@ -1,0 +1,7 @@
+{
+  "blob_sha": "43a6179152fc9184511a43bb07d67b9e183fe036",
+  "language": "typescript",
+  "path": "src/main/webapp/app/localci/build-queue/tables/build-jobs-header.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { HelpIconComponent } from 'app/shared-ui/components/help-icon/help-icon.component';\n\n@Component({\n    selector: 'tr[jhi-build-jobs-header]',\n    templateUrl: './build-jobs-header.component.html',\n    styleUrls: ['./build-jobs-table.css'],\n    encapsulation: ViewEncapsulation.None,\n    imports: [TranslateDirective, HelpIconComponent],\n    changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class BuildJobsHeaderComponent {\n    readonly running = input(false);\n    readonly showCourseId = input(false);\n}\n"
+}

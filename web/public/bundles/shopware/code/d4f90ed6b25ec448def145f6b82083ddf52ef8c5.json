@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d4f90ed6b25ec448def145f6b82083ddf52ef8c5",
+  "language": "php",
+  "path": "src/Core/Checkout/DocumentV2/Struct/ResolvedDocumentFile.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\DocumentV2\\Struct;\n\nuse Shopware\\Core\\Content\\Media\\MediaEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('after-sales')]\nfinal readonly class ResolvedDocumentFile\n{\n    public const SOURCE_LEGACY = 'legacy';\n\n    public const SOURCE_V2 = 'v2';\n\n    public function __construct(\n        public MediaEntity $media,\n        public string $format,\n        public string $fileExtension,\n        public string $mimeType,\n        public string $fileName,\n        public string $source,\n    ) {\n    }\n}\n"
+}

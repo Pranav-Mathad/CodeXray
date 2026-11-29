@@ -1,0 +1,7 @@
+{
+  "blob_sha": "53f840c2940a8bfcd879632e17f96e84127046cc",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/programming/domain/submissionpolicy/LockRepositoryPolicy.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.programming.domain.submissionpolicy;\n\nimport jakarta.persistence.DiscriminatorValue;\nimport jakarta.persistence.Entity;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exercise.domain.participation.Participation;\nimport de.tum.cit.aet.artemis.programming.service.SubmissionPolicyService;\n\n/**\n * Configures a Lock Repository Policy.<br>\n * The Lock Repository Policy locks a participation repository after the participant submits\n * {@link SubmissionPolicy#submissionLimit} amount of times.<br>\n * The number of submissions in one participation is determined based on multiple factors.\n * More information on submission counts can be found at {@link SubmissionPolicyService#getParticipationSubmissionCount(Participation)}.\n */\n@Entity\n@DiscriminatorValue(\"LRP\")\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic class LockRepositoryPolicy extends SubmissionPolicy {\n\n    @Override\n    public String toString() {\n        return \"LockRepositoryPolicy{id=%d, submissionLimit=%d, active=%b}\".formatted(getId(), getSubmissionLimit(), isActive());\n    }\n}\n"
+}

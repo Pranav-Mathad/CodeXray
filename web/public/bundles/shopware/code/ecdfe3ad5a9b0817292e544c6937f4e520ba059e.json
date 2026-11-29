@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ecdfe3ad5a9b0817292e544c6937f4e520ba059e",
+  "language": "php",
+  "path": "src/Core/Content/Product/SalesChannel/ProductListResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product\\SalesChannel;\n\nuse Shopware\\Core\\Content\\Product\\ProductCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<ProductCollection>>\n */\n#[Package('inventory')]\nclass ProductListResponse extends StoreApiResponse\n{\n    public function getProducts(): ProductCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

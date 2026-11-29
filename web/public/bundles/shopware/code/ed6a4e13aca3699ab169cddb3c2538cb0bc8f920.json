@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ed6a4e13aca3699ab169cddb3c2538cb0bc8f920",
+  "language": "php",
+  "path": "src/Storefront/Framework/Routing/CanonicalLinkListener.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Framework\\Routing;\n\nuse Shopware\\Core\\Framework\\Event\\BeforeSendResponseEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\SalesChannelRequest;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nclass CanonicalLinkListener\n{\n    public function __invoke(BeforeSendResponseEvent $event): void\n    {\n        if (!$event->getResponse()->isSuccessful()) {\n            return;\n        }\n\n        if ($canonical = $event->getRequest()->attributes->get(SalesChannelRequest::ATTRIBUTE_CANONICAL_LINK)) {\n            \\assert(\\is_string($canonical));\n            $canonical = \\sprintf('<%s>; rel=\"canonical\"', $canonical);\n            $event->getResponse()->headers->set('Link', $canonical);\n        }\n    }\n}\n"
+}

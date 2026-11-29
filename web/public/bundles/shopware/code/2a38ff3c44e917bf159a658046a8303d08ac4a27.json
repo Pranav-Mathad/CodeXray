@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2a38ff3c44e917bf159a658046a8303d08ac4a27",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Footer/FooterPagelet.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Footer;\n\nuse Shopware\\Core\\Checkout\\Payment\\PaymentMethodCollection;\nuse Shopware\\Core\\Checkout\\Shipping\\ShippingMethodCollection;\nuse Shopware\\Core\\Content\\Category\\CategoryCollection;\nuse Shopware\\Core\\Content\\Category\\Tree\\Tree;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Storefront\\Pagelet\\NavigationPagelet;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass FooterPagelet extends NavigationPagelet\n{\n    /**\n     * @internal\n     */\n    public function __construct(\n        ?Tree $navigation,\n        protected CategoryCollection $serviceMenu,\n        protected PaymentMethodCollection $paymentMethods,\n        protected ShippingMethodCollection $shippingMethods,\n    ) {\n        parent::__construct($navigation);\n    }\n\n    public function getServiceMenu(): CategoryCollection\n    {\n        return $this->serviceMenu;\n    }\n\n    public function getPaymentMethods(): PaymentMethodCollection\n    {\n        return $this->paymentMethods;\n    }\n\n    public function getShippingMethods(): ShippingMethodCollection\n    {\n        return $this->shippingMethods;\n    }\n}\n"
+}

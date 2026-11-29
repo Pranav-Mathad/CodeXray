@@ -1,0 +1,7 @@
+{
+  "blob_sha": "305a4e698e0874ae5e3dc65bfb015b3c38ebdc9b",
+  "language": "typescript",
+  "path": "src/main/webapp/app/hyperion/shared/hyperion-guard.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { CanActivate, Router, UrlTree } from '@angular/router';\nimport { ProfileService } from 'app/core/layouts/profiles/shared/profile.service';\nimport { MODULE_FEATURE_HYPERION } from 'app/app.constants';\n\n@Service()\nexport class HyperionGuard implements CanActivate {\n    private readonly profileService = inject(ProfileService);\n    private readonly router = inject(Router);\n\n    /**\n     * Check if the client can activate a route.\n     * @return true if Hyperion is enabled for this instance, otherwise a redirect to the start page\n     */\n    canActivate(): true | UrlTree {\n        if (!this.profileService.isModuleFeatureActive(MODULE_FEATURE_HYPERION)) {\n            return this.router.createUrlTree(['/']);\n        }\n        return true;\n    }\n}\n"
+}

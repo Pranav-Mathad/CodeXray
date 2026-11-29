@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8d6f7e4435adcac55b4874a15f8be6661d1dc15f",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/detail/exercise-detail-header.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';\nimport { Exercise, getIcon } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { TumAetUiTooltipDirective } from '@tumaet/ui-angular/tooltip';\nimport { FaIconComponent } from '@fortawesome/angular-fontawesome';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { DocumentationButtonComponent, DocumentationType } from 'app/shared-ui/components/buttons/documentation-button/documentation-button.component';\n\n@Component({\n    selector: 'jhi-exercise-detail-header',\n    templateUrl: './exercise-detail-header.component.html',\n    imports: [FaIconComponent, TranslateDirective, ArtemisTranslatePipe, TumAetUiTooltipDirective, DocumentationButtonComponent],\n    changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class ExerciseDetailHeaderComponent {\n    readonly exercise = input.required<Exercise>();\n    readonly documentationType = input.required<DocumentationType>();\n    protected readonly icon = computed(() => getIcon(this.exercise().type));\n    protected readonly typeLabel = computed(() => 'artemisApp.exerciseDetail.types.' + this.exercise().type);\n}\n"
+}

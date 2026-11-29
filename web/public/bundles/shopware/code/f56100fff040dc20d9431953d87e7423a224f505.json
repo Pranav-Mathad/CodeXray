@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f56100fff040dc20d9431953d87e7423a224f505",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Event/CartDeletedEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Event;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Event\\ShopwareSalesChannelEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass CartDeletedEvent extends Event implements ShopwareSalesChannelEvent\n{\n    public function __construct(\n        protected SalesChannelContext $context\n    ) {\n    }\n\n    public function getContext(): Context\n    {\n        return $this->context->getContext();\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->context;\n    }\n}\n"
+}

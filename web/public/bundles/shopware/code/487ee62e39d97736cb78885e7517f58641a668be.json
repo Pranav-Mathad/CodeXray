@@ -1,0 +1,7 @@
+{
+  "blob_sha": "487ee62e39d97736cb78885e7517f58641a668be",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Event/CheckoutOrderPlacedCriteriaEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Event;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Event\\ShopwareSalesChannelEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass CheckoutOrderPlacedCriteriaEvent extends Event implements ShopwareSalesChannelEvent\n{\n    public function __construct(\n        protected Criteria $criteria,\n        protected SalesChannelContext $context\n    ) {\n    }\n\n    public function getContext(): Context\n    {\n        return $this->context->getContext();\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->context;\n    }\n\n    public function getCriteria(): Criteria\n    {\n        return $this->criteria;\n    }\n}\n"
+}

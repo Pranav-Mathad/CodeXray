@@ -1,0 +1,7 @@
+{
+  "blob_sha": "23d81ca4903a5a919b02da57cea364d880e2c07f",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/athena/api/AbstractAthenaApi.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.athena.api;\n\nimport de.tum.cit.aet.artemis.core.api.AbstractApi;\n\npublic abstract class AbstractAthenaApi implements AbstractApi {\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "63abb70a567f4635cc0c9ba18512d92f5681bd76",
+  "language": "php",
+  "path": "src/Core/Framework/App/Manifest/ManifestFactory.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Manifest;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\App\\Source\\SourceResolver;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass ManifestFactory\n{\n    public function __construct(private readonly SourceResolver $sourceResolver)\n    {\n    }\n\n    public function createFromXmlFile(string $file): Manifest\n    {\n        return Manifest::createFromXmlFile($file);\n    }\n\n    public function createFromApp(AppEntity $app): Manifest\n    {\n        $filesystem = $this->sourceResolver->filesystemForApp($app);\n\n        return $this->createFromXmlFile($filesystem->path('manifest.xml'));\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "9d49b9e2701c61a4cff5d5ddce9d87d75951484e",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/course/dto/CourseQuizExerciseReferenceDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.course.dto;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.quiz.domain.QuizExercise;\n\n/**\n * Minimal quiz-exercise reference used when selecting a source course.\n *\n * @param id        the quiz exercise identifier\n * @param title     the quiz exercise title\n * @param shortName the optional exercise short name\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseQuizExerciseReferenceDTO(long id, String title, @Nullable String shortName) {\n\n    /**\n     * Maps a quiz exercise without questions, batches, grading data, or back-references.\n     *\n     * @param exercise the quiz exercise to map\n     * @return the quiz exercise reference\n     */\n    public static CourseQuizExerciseReferenceDTO of(QuizExercise exercise) {\n        return new CourseQuizExerciseReferenceDTO(exercise.getId(), exercise.getTitle(), exercise.getShortName());\n    }\n}\n"
+}

@@ -42,7 +42,9 @@ titles:
 
 bundle:
   # Evidence lines kept per grid cell (one module using another). Every cited file is
-  # copied into the bundle, so this bounds its size.
+  # copied into the bundle, so this bounds its size. 10 against 3 cost 3.2, 1.1 and 3.1
+  # MB more on Artemis, Shopware and Graylog, accepted so a reader sees more example
+  # lines per cell.
   max_refs_per_cell: 10
   # Evidence roles that mark a line as going against a decision, by their first word.
   offending_role_prefix: "offending"
@@ -60,6 +62,45 @@ bundle:
     decisions_spreading: "decisions"
     decisions_slipping: "decisions"
     decisions_broken: "decisions"
+
+# The before-and-after view and its labels (spec.md §12.3). Every value here is initial
+# and will be tuned on all three repositories.
+before_after:
+  # "Most" of something starts at this share. A layout change is a reorganisation when at
+  # least this share of its change disappears under the older layout; a new module is
+  # moved code when at least this share of its files existed at the snapshot before; a
+  # new link is expected when at least this share of its link lines join two files that
+  # both existed at the sponsor date and, under that date's layout, were already linked
+  # or in one module. Link lines in files that did not exist then count against.
+  most_share: 0.5
+  # A measure that moves by at most this share of its older value has not changed, so it
+  # cannot show a reorganisation. From an older value of 0, any move counts as a change.
+  min_change_share: 0.05
+  # A commit moved code between modules when at least this many of the files it renamed
+  # sit in a different module at the next snapshot than at the one before.
+  min_files_moved: 10
+  # A planned-restructuring commit explains a module or a link when it changed at least
+  # this share of the module's files, or of the files the link lines are written in.
+  min_changed_share: 0.5
+  # Decision documents: files at END whose path matches one of these globs (`*` crosses
+  # folders), dated by the commit that added them.
+  decision_documents:
+    - "adr/*.md"
+    - "*/adr/*.md"
+    - "adrs/*.md"
+    - "*/adrs/*.md"
+    - "decisions/*.md"
+    - "*/decisions/*.md"
+    - "decision-records/*.md"
+    - "*/decision-records/*.md"
+  # A document names a commit by its pull-request number written as #<number>, or by at
+  # least this many leading characters of the commit id.
+  commit_id_chars: 10
+  # Link changes listed per kind (added, removed), the most link lines first. The totals
+  # by kind and label are stated in the report's limits.
+  max_link_changes: 25
+  # Evidence lines shown per link change.
+  max_link_evidence: 3
 
 post_processing:
   merge_when_shared_nodes_at_least: 0.5

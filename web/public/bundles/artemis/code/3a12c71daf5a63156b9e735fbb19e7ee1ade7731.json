@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3a12c71daf5a63156b9e735fbb19e7ee1ade7731",
+  "language": null,
+  "path": "src/main/webapp/app/entities/apollon-diagram.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { UMLDiagramType } from '@ls1intum/apollon';\nimport { BaseEntity } from 'app/shared/model/base-entity';\n\nexport class ApollonDiagram implements BaseEntity {\n    public id?: number;\n    public title?: string;\n    public jsonRepresentation?: string;\n    public diagramType?: UMLDiagramType;\n    public courseId?: number;\n\n    constructor(diagramType: UMLDiagramType, courseId: number) {\n        this.diagramType = diagramType;\n        this.courseId = courseId;\n    }\n}\n"
+}

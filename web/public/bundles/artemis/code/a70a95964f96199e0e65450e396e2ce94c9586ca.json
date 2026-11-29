@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a70a95964f96199e0e65450e396e2ce94c9586ca",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/atlas/dto/CompetencyNameDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.atlas.dto;\n\nimport java.util.Optional;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.atlas.domain.competency.CompetencyProgress;\nimport de.tum.cit.aet.artemis.atlas.domain.competency.CourseCompetency;\nimport de.tum.cit.aet.artemis.atlas.service.competency.CompetencyProgressService;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CompetencyNameDTO(long id, String title, double masteryProgress) {\n\n    public static CompetencyNameDTO of(CourseCompetency competency) {\n        Optional<CompetencyProgress> optionalProgress = competency.getUserProgress().stream().findFirst();\n        return new CompetencyNameDTO(competency.getId(), competency.getTitle(), optionalProgress.map(CompetencyProgressService::getMasteryProgress).orElse(0.0));\n    }\n}\n"
+}

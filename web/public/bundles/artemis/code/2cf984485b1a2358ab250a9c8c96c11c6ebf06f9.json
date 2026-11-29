@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2cf984485b1a2358ab250a9c8c96c11c6ebf06f9",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/aiworker/config/AiWorkerMessagingConfiguration.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.aiworker.config;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_AIWORKER;\n\nimport org.springframework.boot.context.properties.EnableConfigurationProperties;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Conditional;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\n\nimport de.tum.cit.aet.artemis.aiworker.api.WorkerMessageCodecApi;\nimport de.tum.cit.aet.artemis.aiworker.service.messaging.WorkerTransport;\nimport de.tum.cit.aet.artemis.core.service.distributed.api.DistributedDataProvider;\n\n/** Registers the shared provider transport on eligible core nodes. */\n@Lazy\n@Configuration(proxyBeanMethods = false)\n@Conditional(AiWorkerEnabled.class)\n@EnableConfigurationProperties(AiWorkerProperties.class)\n@Profile(\"!\" + PROFILE_AIWORKER)\npublic class AiWorkerMessagingConfiguration {\n\n    @Bean\n    public WorkerMessageCodecApi aiWorkerMessageCodecApi() {\n        return new WorkerMessageCodecApi();\n    }\n\n    @Bean\n    public WorkerTransport aiWorkerTransport(DistributedDataProvider provider, WorkerMessageCodecApi codec) {\n        return new WorkerTransport(provider, codec);\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f65a0db0ffb8c05593148229b18442e4561ef9bf",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/integrations/aws/cloudtrail/CloudTrailApp.tsx",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport React from 'react';\n\nimport PageHeader from 'components/common/PageHeader';\nimport { ExternalLink } from 'components/common';\n\nimport EmbeddedCloudTrailApp from './EmbeddedCloudTrailApp';\n\nconst CloudTrailApp = () => (\n  <>\n    <PageHeader title=\"AWS CloudTrail Integrations\">\n      <span>This feature retrieves log records from AWS CloudTrail Platform.</span>\n      <p>\n        You need to have <ExternalLink href=\"https://aws.amazon.com/console/\">AWS CloudTrail</ExternalLink>.{' '}\n      </p>\n    </PageHeader>\n    <EmbeddedCloudTrailApp />\n  </>\n);\n\nexport default CloudTrailApp;\n"
+}

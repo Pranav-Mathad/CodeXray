@@ -1,0 +1,7 @@
+{
+  "blob_sha": "576e5f19cc2fc44cb46f72cb73d50673fda2b32d",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/in-app-purchase-checkout.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package checkout\n *\n * @private\n */\nimport 'src/app/store/in-app-purchase-checkout.store';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeInAppPurchaseCheckout(): void {\n    Shopware.ExtensionAPI.handle('iapCheckout', (entry, { _event_ }) => {\n        const extension = Object.values(Shopware.Store.get('extensions').extensionsState).find((ext) =>\n            ext.baseUrl.startsWith(_event_.origin),\n        );\n\n        if (!extension) {\n            throw new Error(`Extension with the origin \"${_event_.origin}\" not found.`);\n        }\n\n        Shopware.Store.get('inAppPurchaseCheckout').request(entry, extension.name);\n    });\n}\n"
+}

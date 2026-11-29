@@ -1,0 +1,7 @@
+{
+  "blob_sha": "75b476d5c1edc66a768ed4e6665ae5a4b8a65afc",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/shared/entities/participation/tutor-participation.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { User } from 'app/account/user/user.model';\nimport { BaseEntity } from 'app/foundation/model/base-entity';\nimport { Exercise } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { ExampleSubmission } from 'app/assessment/shared/entities/example-submission.model';\n\nexport const enum TutorParticipationStatus {\n    NOT_PARTICIPATED = 'NOT_PARTICIPATED',\n    REVIEWED_INSTRUCTIONS = 'REVIEWED_INSTRUCTIONS',\n    TRAINED = 'TRAINED',\n    COMPLETED = 'COMPLETED',\n}\n\nexport class TutorParticipation implements BaseEntity {\n    public id?: number;\n\n    public status?: TutorParticipationStatus;\n    public assessedExercise?: Exercise;\n    public tutor?: User;\n    public trainedExampleSubmissions?: ExampleSubmission[];\n}\n"
+}

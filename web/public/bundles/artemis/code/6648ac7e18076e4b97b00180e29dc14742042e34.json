@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6648ac7e18076e4b97b00180e29dc14742042e34",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/domain/FileUploadExercise.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.fileupload.domain;\n\nimport static de.tum.cit.aet.artemis.exercise.domain.ExerciseType.FILE_UPLOAD;\n\nimport jakarta.persistence.Column;\nimport jakarta.persistence.DiscriminatorValue;\nimport jakarta.persistence.Entity;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exercise.domain.ExerciseType;\nimport de.tum.cit.aet.artemis.exercise.domain.ExerciseWithExampleSolution;\n\n/**\n * A FileUploadExercise.\n */\n@Entity\n@DiscriminatorValue(value = \"F\")\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic class FileUploadExercise extends ExerciseWithExampleSolution {\n\n    // used to distinguish the type when used in collections (e.g. SearchResultPageDTO --> resultsOnPage)\n    @Override\n    public String getType() {\n        return \"file-upload\";\n    }\n\n    @Column(name = \"filePattern\")\n    private String filePattern;\n\n    public String getFilePattern() {\n        return filePattern;\n    }\n\n    public void setFilePattern(String filePattern) {\n        this.filePattern = filePattern;\n    }\n\n    @Override\n    public String toString() {\n        return \"FileUploadExercise{\" + \"id=\" + getId() + \"}\";\n    }\n\n    @Override\n    public ExerciseType getExerciseType() {\n        return FILE_UPLOAD;\n    }\n}\n"
+}

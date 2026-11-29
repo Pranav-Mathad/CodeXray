@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4ae6f7511e4f7864bc7e6a25c7e814b3a710b87f",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/telemetry.init.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { telemetryDispatch } from '@shopware-ag/meteor-admin-sdk/es/telemetry';\nimport type { TrackableType } from '../../core/telemetry/types';\n\n/**\n * @sw-package framework\n * @private\n */\nexport default function initializeTelemetry(): void {\n    Shopware.ExtensionAPI.handle('telemetryDispatch', (payload: Omit<telemetryDispatch, 'responseType'>, additionalInfo) => {\n        const event = additionalInfo._event_;\n        const sourceWindow = event.source != null ? (event.source as Window) : undefined;\n\n        Shopware.Telemetry.track({\n            eventName: payload.event,\n            ...(payload.data as Record<string, TrackableType>),\n            source: Shopware.Utils.extension.getExtensionNameByOrigin(event.origin, sourceWindow) ?? 'unknown',\n        });\n    });\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7f184a21acbba585a8345fa8c00b160957078515",
+  "language": "typescript",
+  "path": "src/main/webapp/app/lecture/manage/services/lecture-paging.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { Lecture } from 'app/lecture/shared/entities/lecture.model';\nimport { PagingService } from 'app/exercise/services/paging.service';\nimport { SearchResult, SearchTermPageableSearch } from 'app/foundation/pagination/pageable-table';\nimport { Observable, map } from 'rxjs';\nimport { LectureApi } from 'app/openapi/api/lecture-api';\nimport { toLecture } from 'app/lecture/shared/util/generated-lecture.util';\n\n@Service()\nexport class LecturePagingService extends PagingService<Lecture> {\n    private readonly lectureApi = inject(LectureApi);\n\n    override search(pageable: SearchTermPageableSearch): Observable<SearchResult<Lecture>> {\n        return this.lectureApi.getAllLecturesOnPage(pageable.page, pageable.pageSize, pageable.sortingOrder, pageable.sortedColumn, pageable.searchTerm).pipe(\n            map((page) => ({\n                resultsOnPage: (page.resultsOnPage ?? []).map(toLecture),\n                numberOfPages: page.numberOfPages ?? 0,\n            })),\n        );\n    }\n}\n"
+}

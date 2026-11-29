@@ -1,0 +1,7 @@
+{
+  "blob_sha": "89db6bf8e658361112ffcb753e352ed85ca95c60",
+  "language": "php",
+  "path": "src/Core/System/SalesChannel/Exception/NoContextDataException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\SalesChannel\\Exception;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelException;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass NoContextDataException extends SalesChannelException\n{\n}\n"
+}

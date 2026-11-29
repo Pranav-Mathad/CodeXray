@@ -1,0 +1,7715 @@
+{
+  "layouts": [
+    {
+      "finding_id": "shopware/broken_rule/M:(root)|M:(root)",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 60,
+          "y": 61
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1845,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1246,
+          "y": 108
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 937,
+          "y": 69
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 638,
+          "y": 204
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2163,
+          "y": 302
+        },
+        {
+          "node_id": "M:src/Core/Installer",
+          "x": 329,
+          "y": 301
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1550,
+          "y": 210
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:(root)|M:src/Core/(other)",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 60,
+          "y": 297
+        },
+        {
+          "node_id": "M:src/Core/(other)",
+          "x": 104,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1246,
+          "y": 233
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 937,
+          "y": 250
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 638,
+          "y": 280
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1563,
+          "y": 164
+        },
+        {
+          "node_id": "M:src/Core/Installer",
+          "x": 329,
+          "y": 137
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1872,
+          "y": 265
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:(root)|M:src/Core/Content",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 175,
+          "y": 38
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1343,
+          "y": 117
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 744,
+          "y": 151
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 435,
+          "y": 196
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1651,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 122,
+          "y": 144
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1048,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 298
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:(root)|M:src/Core/DevOps",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 184,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1647,
+          "y": 83
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 144
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 739,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 440,
+          "y": 163
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1965,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 122,
+          "y": 289
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1352,
+          "y": 224
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:(root)|M:src/Core/Framework",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 184,
+          "y": 361
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 222
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 187
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 384
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 349
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 265
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 56
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:(root)|M:src/Core/System",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 560,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 150
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 199
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 279
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 242
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 244
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 339
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 69
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/(other)|M:src/Administration/Resources/app/administration/src/module/sw-extension",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/(other)",
+          "x": 280,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/extension-tooling",
+          "x": 325,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 1038,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3287,
+          "y": 194
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1743,
+          "y": 148
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 4023,
+          "y": 164
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 4709,
+          "y": 125
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-extension",
+          "x": 2506,
+          "y": 153
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/(other)|M:src/Administration/Resources/app/administration/src/module/sw-product",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/(other)",
+          "x": 280,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 410,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 2641,
+          "y": 130
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1896,
+          "y": 150
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 3377,
+          "y": 170
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 4063,
+          "y": 218
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-bulk-edit",
+          "x": 352,
+          "y": 229
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1142,
+          "y": 179
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/build|M:src/Administration/Resources/app/administration/build",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/(root)",
+          "x": 518,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/build",
+          "x": 1160,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/eslint-rules/deprecation-rules",
+          "x": 1909,
+          "y": 124
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/codemods",
+          "x": 473,
+          "y": 228
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/generate-shopware-modules",
+          "x": 397,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 1810,
+          "y": 228
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/scripts/extensionTooling|M:src/Administration/Resources/app/administration/scripts/extensionTooling",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/codemods",
+          "x": 1128,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/entitySchemaConverter",
+          "x": 1187,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/extensionTooling",
+          "x": 356,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/scripts/generate-public-api|M:src/Administration/Resources/app/administration/scripts/generate-public-api",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/eslint-rules/deprecation-rules",
+          "x": 1218,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/(root)",
+          "x": 1146,
+          "y": 228
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/generate-public-api",
+          "x": 370,
+          "y": 48
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 1119,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/component|M:src/Administration/Resources/app/administration/src/app/component",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 96
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/adapter",
+          "x": 1743,
+          "y": 234
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 1007,
+          "y": 188
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3215,
+          "y": 189
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/mixin",
+          "x": 1746,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 2470,
+          "y": 173
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 2471,
+          "y": 69
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 3928,
+          "y": 259
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/composables|M:src/Administration/Resources/app/administration/src/app/composables",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 1772,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3251,
+          "y": 151
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/init",
+          "x": 1029,
+          "y": 116
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 2515,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 3964,
+          "y": 233
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-cms",
+          "x": 1007,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1770,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/core|M:src/Administration/Resources/app/administration/src/core",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 116
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/(root)",
+          "x": 993,
+          "y": 68
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/adapter",
+          "x": 3173,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 3933,
+          "y": 52
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/init-post",
+          "x": 1743,
+          "y": 68
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 2465,
+          "y": 82
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-order",
+          "x": 3179,
+          "y": 170
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1743,
+          "y": 148
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-customer|M:src/Administration/Resources/app/administration/src/module/sw-customer",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 78
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1788,
+          "y": 82
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 2483,
+          "y": 42
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-customer",
+          "x": 1029,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-extension|M:src/Administration/Resources/app/administration/src/module/sw-extension",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/extension-tooling",
+          "x": 325,
+          "y": 193
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 1038,
+          "y": 201
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3422,
+          "y": 207
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1851,
+          "y": 127
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 4158,
+          "y": 172
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 4844,
+          "y": 164
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-extension",
+          "x": 2641,
+          "y": 119
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-first-run-wizard",
+          "x": 1810,
+          "y": 58
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 410,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 2641,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1896,
+          "y": 82
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 3377,
+          "y": 102
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 4063,
+          "y": 150
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-bulk-edit",
+          "x": 352,
+          "y": 161
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1142,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-settings-seo|M:src/Administration/Resources/app/administration/src/module/sw-settings-seo",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-seo",
+          "x": 1047,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-users-permissions|M:src/Administration/Resources/app/administration/src/module/sw-users-permissions",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 1869,
+          "y": 39
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 1155,
+          "y": 47
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-users-permissions",
+          "x": 388,
+          "y": 39
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Core/(other)|M:src/Core/(root)",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(other)",
+          "x": 104,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1397,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 798,
+          "y": 268
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 489,
+          "y": 222
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1705,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 176,
+          "y": 282
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1102,
+          "y": 204
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 139
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Core/(other)|M:src/Core/DevOps",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 60,
+          "y": 220
+        },
+        {
+          "node_id": "M:src/Core/(other)",
+          "x": 104,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1523,
+          "y": 147
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 924,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 615,
+          "y": 283
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 316,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1831,
+          "y": 324
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1228,
+          "y": 299
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Core/(other)|M:src/Core/Framework",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(other)",
+          "x": 104,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 200
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 298
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 200
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 240
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 296
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Core/(root)|M:src/Core/Framework",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1372,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 469,
+          "y": 110
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 777,
+          "y": 275
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1680,
+          "y": 239
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1077,
+          "y": 144
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 228
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Core/Content|M:src/Core/Content",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Core/Content|M:src/Core/Framework",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Core/DevOps|M:src/Core/DevOps",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 184,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1647,
+          "y": 83
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 144
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 739,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 440,
+          "y": 163
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1965,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 122,
+          "y": 289
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1352,
+          "y": 224
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Core/Framework|M:src/Core/Framework",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/broken_rule/M:src/Storefront/Resources/app/storefront|M:src/Storefront/Resources/app/storefront",
+      "positions": [
+        {
+          "node_id": "M:.github/bin/js",
+          "x": 606,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Storefront/Resources/app/storefront",
+          "x": 208,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/cheap_loop/M:src/Administration|M:src/Core/System",
+      "positions": [
+        {
+          "node_id": "M:src/Administration",
+          "x": 507,
+          "y": 70
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 151
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 200
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 291
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 252
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 254
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 351
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 166
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/cheap_loop/M:src/Core/Checkout|M:src/Core/Migration",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/cheap_loop/M:src/Core/Content|M:src/Storefront/Framework",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1854,
+          "y": 108
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1255,
+          "y": 116
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 946,
+          "y": 113
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2162,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 633,
+          "y": 232
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1559,
+          "y": 220
+        },
+        {
+          "node_id": "M:src/Storefront/DependencyInjection",
+          "x": 185,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 606,
+          "y": 163
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/cheap_loop/M:src/Core/Framework|M:src/Core/Installer",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 454,
+          "y": 274
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1088,
+          "y": 227
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 775,
+          "y": 78
+        },
+        {
+          "node_id": "M:src/Core/Installer",
+          "x": 453,
+          "y": 51
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 288
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1388,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 96
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/cheap_loop/M:src/Core/Framework|M:src/Core/Maintenance",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 762,
+          "y": 198
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1392,
+          "y": 168
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1079,
+          "y": 129
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 435,
+          "y": 274
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 444,
+          "y": 163
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1692,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 109,
+          "y": 209
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 435,
+          "y": 38
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/cheap_loop/M:src/Core/Framework|M:src/Elasticsearch",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/cheap_loop/M:src/Core/Framework|M:src/Storefront/Controller",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1424,
+          "y": 127
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 87
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1741,
+          "y": 271
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1120,
+          "y": 167
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 512,
+          "y": 247
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 208
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1737,
+          "y": 72
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1138,
+          "y": 106
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 829,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2055,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 507,
+          "y": 255
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1442,
+          "y": 232
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 181
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 510,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+      "positions": [
+        {
+          "node_id": "M:.github/bin/js",
+          "x": 1774,
+          "y": 49
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/(root)",
+          "x": 590,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/(root)",
+          "x": 1272,
+          "y": 137
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/generate-data-set-list",
+          "x": 482,
+          "y": 228
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/generate-position-identifier-list",
+          "x": 433,
+          "y": 324
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/generate-public-api",
+          "x": 496,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Storefront/Resources/app/storefront",
+          "x": 1376,
+          "y": 41
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:.github/bin/js/waiting-on.ts",
+      "positions": [
+        {
+          "node_id": "M:.github/bin/js",
+          "x": 813,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/build/vite-8",
+          "x": 320,
+          "y": 228
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/(root)",
+          "x": 311,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Storefront/Resources/app/storefront",
+          "x": 415,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Administration/Resources/app/administration/src/app/adapter/view/vue.adapter.ts",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/scripts/codemods",
+          "x": 1002,
+          "y": 139
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 53
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/(root)",
+          "x": 1005,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/adapter",
+          "x": 1734,
+          "y": 70
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 2470,
+          "y": 95
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3888,
+          "y": 118
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/plugin",
+          "x": 2465,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 3174,
+          "y": 126
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Administration/Resources/app/administration/src/app/component/structure/sw-search-bar/index.js",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 96
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/adapter",
+          "x": 1743,
+          "y": 234
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 1007,
+          "y": 188
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3215,
+          "y": 189
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/mixin",
+          "x": 1746,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 2470,
+          "y": 173
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 2471,
+          "y": 69
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 3928,
+          "y": 259
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Administration/Resources/app/administration/src/module/sw-bulk-edit/page/sw-bulk-edit-product/index.js",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 1864,
+          "y": 129
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-bulk-edit",
+          "x": 352,
+          "y": 48
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-order",
+          "x": 1145,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1142,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Administration/Resources/app/administration/src/module/sw-order/component/sw-order-document-card/index.js",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 410,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3287,
+          "y": 42
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1878,
+          "y": 77
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 2573,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-bulk-edit",
+          "x": 352,
+          "y": 162
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-order",
+          "x": 1133,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-promotion-v2",
+          "x": 3318,
+          "y": 159
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Administration/Resources/app/administration/src/module/sw-product/page/sw-product-detail/index.js",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 410,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 2641,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1896,
+          "y": 82
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 3377,
+          "y": 102
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 4063,
+          "y": 150
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-bulk-edit",
+          "x": 352,
+          "y": 161
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1142,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Administration/Resources/app/administration/src/module/sw-sales-channel/page/sw-sales-channel-detail/index.js",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1151,
+          "y": 47
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 1846,
+          "y": 39
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-sales-channel",
+          "x": 370,
+          "y": 39
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Checkout/Customer/SalesChannel/RegisterRoute.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Content/MailTemplate/Service/MailDataSimulator.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Deprecation/BCChangeAttributeUsageRule.php",
+      "positions": [
+        {
+          "node_id": "M:(root)",
+          "x": 184,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1647,
+          "y": 83
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 144
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 739,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 440,
+          "y": 163
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1965,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 122,
+          "y": 289
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1352,
+          "y": 224
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/Adapter/Cache/CacheInvalidationSubscriber.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/Api/ApiDefinition/Generator/StoreApiGenerator.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/Api/Controller/ApiController.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/DataAbstractionLayer/AttributeEntityCompiler.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/DataAbstractionLayer/Dbal/EntityReader.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/DataAbstractionLayer/Dbal/EntityWriteGateway.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/DataAbstractionLayer/DefinitionValidator.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/DataAbstractionLayer/VersionManager.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/DependencyInjection/Configuration.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Core/Framework/Mcp/Command/DebugMcpCommand.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Elasticsearch/Framework/DataAbstractionLayer/CriteriaParser.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1960,
+          "y": 99
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1057,
+          "y": 237
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1365,
+          "y": 157
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 753,
+          "y": 85
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2268,
+          "y": 162
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 435,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1665,
+          "y": 282
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 109,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Elasticsearch/Product/ElasticsearchProductDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1960,
+          "y": 99
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1057,
+          "y": 237
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1365,
+          "y": 157
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 753,
+          "y": 85
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2268,
+          "y": 162
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 435,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1665,
+          "y": 282
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 109,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Storefront/Resources/app/administration/src/modules/sw-theme-manager/page/sw-theme-manager-detail/index.js",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/(root)",
+          "x": 822,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Storefront/Resources/app/administration",
+          "x": 226,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Storefront/Resources/app/storefront/src/plugin/cookie/cookie-configuration.plugin.js",
+      "positions": [
+        {
+          "node_id": "M:.github/bin/js",
+          "x": 606,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Storefront/Resources/app/storefront",
+          "x": 208,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/large_complex_changed/F:src/Storefront/Theme/ThemeCompiler.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2257,
+          "y": 125
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1662,
+          "y": 80
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2565,
+          "y": 121
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1962,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/DependencyInjection",
+          "x": 185,
+          "y": 257
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 1322,
+          "y": 178
+        },
+        {
+          "node_id": "M:src/Storefront/Storybook",
+          "x": 606,
+          "y": 218
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 964,
+          "y": 108
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Cart/CartException.php#CartException",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Cart/CartRuleLoader.php#CartRuleLoader",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Cart/Order/OrderConverter.php#OrderConverter",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerException.php#CustomerException",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Customer/SalesChannel/AccountService.php#AccountService",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Document/Service/DocumentGenerator.php#DocumentGenerator",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Order/OrderEntity.php#OrderEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Order/SalesChannel/OrderService.php#OrderService",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Checkout/Promotion/PromotionEntity.php#PromotionEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Content/Category/Service/CategoryBreadcrumbBuilder.php#CategoryBreadcrumbBuilder",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Content/Flow/Dispatching/Action/SendMailAction.php#SendMailAction",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Content/ImportExport/ImportExport.php#ImportExport",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Content/Media/File/FileSaver.php#FileSaver",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Content/Media/MediaEntity.php#MediaEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Content/Media/Upload/MediaUploadService.php#MediaUploadService",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Content/Product/ProductDefinition.php#ProductDefinition",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/Api/ApiException.php#ApiException",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/App/AppEntity.php#AppEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/App/AppException.php#AppException",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/App/Manifest/Manifest.php#Manifest",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php#DataAbstractionLayerException",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/DataAbstractionLayer/Dbal/EntityDefinitionQueryHelper.php#EntityDefinitionQueryHelper",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/DataAbstractionLayer/Dbal/EntityHydrator.php#EntityHydrator",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/DataAbstractionLayer/EntityDefinition.php#EntityDefinition",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/DataAbstractionLayer/EntityRepository.php#EntityRepository",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/DataAbstractionLayer/Search/RequestCriteriaBuilder.php#RequestCriteriaBuilder",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/Plugin/PluginLifecycleService.php#PluginLifecycleService",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/Framework/Store/Services/StoreClient.php#StoreClient",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/System/Language/LanguageEntity.php#LanguageEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/System/SalesChannel/Context/SalesChannelContextFactory.php#SalesChannelContextFactory",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/System/SalesChannel/Entity/SalesChannelRepository.php#SalesChannelRepository",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/System/SalesChannel/SalesChannelContext.php#SalesChannelContext",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/System/SalesChannel/SalesChannelEntity.php#SalesChannelEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/System/StateMachine/StateMachineRegistry.php#StateMachineRegistry",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/System/SystemConfig/SystemConfigService.php#SystemConfigService",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Core/System/User/UserEntity.php#UserEntity",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Storefront/Controller/StorefrontController.php#StorefrontController",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2104,
+          "y": 86
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1201,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1509,
+          "y": 226
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2412,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1809,
+          "y": 197
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 312
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 856,
+          "y": 237
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 297
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/overloaded_class/F:src/Storefront/Theme/ThemeService.php#ThemeService",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2257,
+          "y": 125
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1662,
+          "y": 80
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2565,
+          "y": 121
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1962,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/DependencyInjection",
+          "x": 185,
+          "y": 257
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 1322,
+          "y": 178
+        },
+        {
+          "node_id": "M:src/Storefront/Storybook",
+          "x": 606,
+          "y": 218
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 964,
+          "y": 108
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Administration/Resources/app/administration/src/core/data/repository.data.ts",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 116
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/(root)",
+          "x": 993,
+          "y": 68
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/adapter",
+          "x": 3173,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 3933,
+          "y": 52
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/init-post",
+          "x": 1743,
+          "y": 68
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 2465,
+          "y": 82
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-order",
+          "x": 3179,
+          "y": 170
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1743,
+          "y": 148
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Administration/Resources/app/administration/src/core/service/login.service.ts",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 116
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/(root)",
+          "x": 993,
+          "y": 68
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/adapter",
+          "x": 3173,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 3933,
+          "y": 52
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/init-post",
+          "x": 1743,
+          "y": 68
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 2465,
+          "y": 82
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-order",
+          "x": 3179,
+          "y": 170
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1743,
+          "y": 148
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Administration/Resources/app/administration/src/core/service/util.service.ts",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 116
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/(root)",
+          "x": 993,
+          "y": 68
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/adapter",
+          "x": 3173,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 3933,
+          "y": 52
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/init-post",
+          "x": 1743,
+          "y": 68
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 2465,
+          "y": 82
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-order",
+          "x": 3179,
+          "y": 170
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
+          "x": 1743,
+          "y": 148
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Administration/Resources/app/administration/src/module/sw-cms/service/cms.service.ts",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 293,
+          "y": 118
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
+          "x": 1752,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3233,
+          "y": 122
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 2488,
+          "y": 80
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
+          "x": 2489,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 3946,
+          "y": 196
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-cms",
+          "x": 1007,
+          "y": 122
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Administration/Resources/app/administration/src/module/sw-order/order.types.ts",
+      "positions": [
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
+          "x": 410,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
+          "x": 3287,
+          "y": 42
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
+          "x": 1878,
+          "y": 77
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/core",
+          "x": 2573,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-bulk-edit",
+          "x": 352,
+          "y": 162
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-order",
+          "x": 1133,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-promotion-v2",
+          "x": 3318,
+          "y": 159
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/Cart/LineItem/LineItem.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/Cart/Order/OrderConverter.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/Customer/CustomerDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/Customer/CustomerEntity.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/Document/DocumentException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/DocumentV2/DocumentDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/DocumentV2/DocumentEntity.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/DocumentV2/DocumentType.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/DocumentV2/DocumentV2Exception.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/DocumentV2/Provider/AbstractDocumentDataProvider.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/DocumentV2/Renderer/AbstractDocumentRenderer.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/Order/Aggregate/OrderDelivery/OrderDeliveryDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Checkout/Order/OrderDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1728,
+          "y": 104
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1129,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 820,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2036,
+          "y": 43
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 507,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1433,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 160
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Category/Service/CategoryBreadcrumbBuilder.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Flow/Dispatching/Action/SendMailAction.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Media/File/FileSaver.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Media/MediaDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Media/MediaEntity.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Media/MediaException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Media/Upload/MediaUploadService.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Product/ProductDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/Product/ProductEntity.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/ProductExport/ProductExportEntity.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Content/ProductStream/ProductStreamDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1719,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 816,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1124,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2027,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 498,
+          "y": 120
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1424,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 471,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 118,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Adapter/AdapterException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Adapter/Cache/CacheInvalidator.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Api/ApiException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Api/Context/AdminApiSource.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/App/AppDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/App/AppEntity.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/App/AppException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/App/Manifest/Manifest.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/App/ShopId/ShopIdProvider.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Bundle.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/Dbal/EntityDefinitionQueryHelper.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/EntityDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/Indexing/EntityIndexerRegistry.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/Search/Criteria.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/Search/EntitySearchResult.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/Search/RequestCriteriaBuilder.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Demodata/DemodataService.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Mcp/McpToolsetRegistry.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Mcp/Tool/McpToolResponse.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Migration/MigrationStep.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Plugin/PluginException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/RateLimiter/RateLimiter.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Routing/RoutingException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Struct/Collection.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Util/Database/TableHelper.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Util/HtmlSanitizer.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Util/UtilException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Framework/Uuid/Uuid.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1048,
+          "y": 100
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 444,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 1365,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 131,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 744,
+          "y": 169
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 136,
+          "y": 37
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 127,
+          "y": 261
+        },
+        {
+          "node_id": "M:src/Storefront/Theme",
+          "x": 122,
+          "y": 357
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/Kernel.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1773,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 870,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 108
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2081,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 552,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1478,
+          "y": 188
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 299
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 525,
+          "y": 154
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/PlatformRequest.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1773,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 870,
+          "y": 223
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 108
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2081,
+          "y": 186
+        },
+        {
+          "node_id": "M:src/Core/Migration",
+          "x": 552,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1478,
+          "y": 188
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 299
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 525,
+          "y": 154
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/Language/LanguageDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/Language/LanguageEntity.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/SalesChannel/Context/SalesChannelContextFactory.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/SalesChannel/Context/SalesChannelContextService.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/SalesChannel/SalesChannelContext.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/SalesChannel/SalesChannelDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/SalesChannel/SalesChannelException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/Snippet/SnippetException.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/StateMachine/StateMachineRegistry.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/SystemConfig/SystemConfigService.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Core/System/User/UserDefinition.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2086,
+          "y": 73
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1487,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1178,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2394,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1791,
+          "y": 231
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 158
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 156
+        },
+        {
+          "node_id": "M:src/Storefront/Pagelet",
+          "x": 847,
+          "y": 111
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Elasticsearch/Admin/Indexer/AbstractAdminIndexer.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1960,
+          "y": 99
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1057,
+          "y": 237
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1365,
+          "y": 157
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 753,
+          "y": 85
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2268,
+          "y": 162
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 435,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1665,
+          "y": 282
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 109,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Elasticsearch/Framework/ElasticsearchFieldBuilder.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1960,
+          "y": 99
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1057,
+          "y": 237
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1365,
+          "y": 157
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 753,
+          "y": 85
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2268,
+          "y": 162
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 435,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1665,
+          "y": 282
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 109,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Elasticsearch/Framework/ElasticsearchHelper.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 1960,
+          "y": 99
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1057,
+          "y": 237
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1365,
+          "y": 157
+        },
+        {
+          "node_id": "M:src/Core/DevOps",
+          "x": 753,
+          "y": 85
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2268,
+          "y": 162
+        },
+        {
+          "node_id": "M:src/Core/Maintenance",
+          "x": 435,
+          "y": 272
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1665,
+          "y": 282
+        },
+        {
+          "node_id": "M:src/Elasticsearch",
+          "x": 109,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Storefront/Controller/StorefrontController.php",
+      "positions": [
+        {
+          "node_id": "M:src/Core/(root)",
+          "x": 2104,
+          "y": 86
+        },
+        {
+          "node_id": "M:src/Core/Checkout",
+          "x": 1201,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/Core/Content",
+          "x": 1509,
+          "y": 226
+        },
+        {
+          "node_id": "M:src/Core/Framework",
+          "x": 2412,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/Core/System",
+          "x": 1809,
+          "y": 197
+        },
+        {
+          "node_id": "M:src/Storefront/Controller",
+          "x": 145,
+          "y": 312
+        },
+        {
+          "node_id": "M:src/Storefront/Framework",
+          "x": 856,
+          "y": 237
+        },
+        {
+          "node_id": "M:src/Storefront/Page",
+          "x": 503,
+          "y": 297
+        }
+      ]
+    },
+    {
+      "finding_id": "shopware/shaky_foundation/F:src/Storefront/Resources/app/storefront/src/plugin/google-analytics/line-item.helper.js",
+      "positions": [
+        {
+          "node_id": "M:.github/bin/js",
+          "x": 606,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/Storefront/Resources/app/storefront",
+          "x": 208,
+          "y": 36
+        }
+      ]
+    }
+  ],
+  "schema": "codexray.layouts/1"
+}

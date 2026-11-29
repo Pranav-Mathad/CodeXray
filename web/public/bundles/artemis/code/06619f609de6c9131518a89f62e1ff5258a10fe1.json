@@ -1,0 +1,7 @@
+{
+  "blob_sha": "06619f609de6c9131518a89f62e1ff5258a10fe1",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/programming/dto/ExerciseGroupIdDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.programming.dto;\n\nimport com.fasterxml.jackson.annotation.JsonIgnoreProperties;\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exam.domain.ExerciseGroup;\n\n/**\n * Reference to an exam {@link ExerciseGroup} on request bodies. The client posts a nested exercise-group object; the\n * server re-loads the group by id, so only the id is bound.\n *\n * @param id the exercise group id\n */\n@JsonIgnoreProperties(ignoreUnknown = true)\n// bare @JsonInclude(): request bodies must keep nulls and empty collections on the wire, and the shared\n// architecture rule forbids spelling out Include.ALWAYS (only NON_EMPTY or no explicit value are allowed)\n@JsonInclude()\npublic record ExerciseGroupIdDTO(Long id) {\n\n    /**\n     * Builds a transient {@link ExerciseGroup} carrying only the id, the shape the create/import handlers need before\n     * they resolve the real group from the database.\n     *\n     * @return the transient exercise group\n     */\n    public ExerciseGroup toEntity() {\n        ExerciseGroup exerciseGroup = new ExerciseGroup();\n        exerciseGroup.setId(id);\n        return exerciseGroup;\n    }\n}\n"
+}

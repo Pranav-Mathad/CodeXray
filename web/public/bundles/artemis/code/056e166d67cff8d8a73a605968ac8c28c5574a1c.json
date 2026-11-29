@@ -1,0 +1,7 @@
+{
+  "blob_sha": "056e166d67cff8d8a73a605968ac8c28c5574a1c",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/dto/IrisStatusDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.iris.service.IrisRateLimitService;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record IrisStatusDTO(boolean active, IrisRateLimitService.IrisRateLimitInformation rateLimitInfo) {\n}\n"
+}

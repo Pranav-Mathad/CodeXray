@@ -1,0 +1,7 @@
+{
+  "blob_sha": "8502d0bc68afc59b8c9745b7e47a6e6c59476fbf",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/Extension/AccountNewsletterRecipientRouteExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\Extension;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Checkout\\Customer\\SalesChannel\\AccountNewsletterRecipientRouteResponse;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Extensions\\Extension;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @public\n *\n * @codeCoverageIgnore\n *\n * @extends Extension<AccountNewsletterRecipientRouteResponse>\n */\n#[Package('checkout')]\nfinal class AccountNewsletterRecipientRouteExtension extends Extension\n{\n    public const NAME = 'account-newsletter-recipient-route.load';\n\n    /**\n     * @internal Shopware owns the constructor; the properties are public API.\n     */\n    public function __construct(\n        public readonly Request $request,\n        public readonly SalesChannelContext $context,\n        public readonly Criteria $criteria,\n        public readonly CustomerEntity $customer,\n    ) {\n    }\n}\n"
+}

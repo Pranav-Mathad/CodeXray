@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1c3e391e8b2c157f2a60c857874ec05be2a75d4c",
+  "language": "java",
+  "path": "graylog2-server/src/main/java/org/graylog2/datanode/DatanodeUpgradeStatus.java",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\npackage org.graylog2.datanode;\n\nimport org.graylog.plugins.datanode.dto.ClusterState;\nimport org.graylog2.plugin.Version;\n\nimport java.util.List;\n\npublic record DatanodeUpgradeStatus(Version serverVersion, ClusterState clusterState,\n                                    boolean clusterHealthy, boolean shardReplicationEnabled, List<DataNodeInformation> upToDateNodes,\n                                    List<DataNodeInformation> outdatedNodes, List<String> warnings) {\n}\n"
+}

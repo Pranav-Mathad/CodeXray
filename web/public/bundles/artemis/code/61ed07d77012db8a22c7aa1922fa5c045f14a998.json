@@ -1,0 +1,7 @@
+{
+  "blob_sha": "61ed07d77012db8a22c7aa1922fa5c045f14a998",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisCompetencyDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.iris.service.pyris.dto.data;\n\nimport static de.tum.cit.aet.artemis.core.util.TimeUtil.toInstant;\n\nimport java.time.Instant;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.atlas.domain.competency.Competency;\nimport de.tum.cit.aet.artemis.atlas.domain.competency.CompetencyTaxonomy;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record PyrisCompetencyDTO(long id, String title, String description, CompetencyTaxonomy taxonomy, Instant softDueDate, boolean optional) {\n\n    public static PyrisCompetencyDTO of(Competency competency) {\n        return new PyrisCompetencyDTO(competency.getId(), competency.getTitle(), competency.getDescription(), competency.getTaxonomy(), toInstant(competency.getSoftDueDate()),\n                competency.isOptional());\n    }\n}\n"
+}

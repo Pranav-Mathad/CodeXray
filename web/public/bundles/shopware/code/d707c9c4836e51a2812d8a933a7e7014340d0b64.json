@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d707c9c4836e51a2812d8a933a7e7014340d0b64",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/NavigationPagelet.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet;\n\nuse Shopware\\Core\\Content\\Category\\Tree\\Tree;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('discovery')]\nabstract class NavigationPagelet extends Pagelet\n{\n    public function __construct(\n        protected ?Tree $navigation,\n    ) {\n    }\n\n    public function getNavigation(): ?Tree\n    {\n        return $this->navigation;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2327fa54ac9a22d603ed0d99015236c6997134fa",
+  "language": "php",
+  "path": "src/Core/Framework/Api/Context/ContextSource.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Api\\Context;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\Serializer\\Attribute\\DiscriminatorMap;\n\n#[Package('framework')]\n#[DiscriminatorMap(\n    typeProperty: 'type',\n    mapping: [\n        'system' => SystemSource::class,\n        'sales-channel' => SalesChannelApiSource::class,\n        'admin-api' => AdminApiSource::class,\n        'shop-api' => ShopApiSource::class,\n        'admin-sales-channel-api' => AdminSalesChannelApiSource::class,\n    ]\n)]\ninterface ContextSource\n{\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "146df1bdbe146397ed8d10d3cb52656c0d44d5fe",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/hooks/useSearchPageLayout.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\n\nimport { useContext } from 'react';\n\nimport SearchPageLayoutContext, { DEFAULT_STATE } from 'views/components/contexts/SearchPageLayoutContext';\n\nexport default function useSearchPageLayout() {\n  let context = useContext(SearchPageLayoutContext);\n\n  if (context === undefined) {\n    context = DEFAULT_STATE;\n  }\n\n  return context;\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "38fc474e1f6993408279f644c9f3f3fd4436c826",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/component-helper.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\n\n// Vue 3 imports\nimport {\n    mapState as mapVuexState,\n    mapMutations as mapVuexMutations,\n    mapGetters as mapVuexGetters,\n    mapActions as mapVuexActions,\n} from 'vuex';\nimport { mapState, mapActions } from 'pinia';\nimport createTextEditorDataMappingButton from 'src/app/component/meteor-wrapper/mt-text-editor/sw-text-editor-toolbar-button-cms-data-mapping/index';\n\nimport * as mapErrors from 'src/app/service/map-errors.service';\n\nconst componentHelper: ComponentHelper = {\n    mapState,\n    mapActions,\n    mapVuexState,\n    mapVuexMutations,\n    mapVuexGetters,\n    mapVuexActions,\n    createTextEditorDataMappingButton,\n    ...mapErrors,\n};\n\n// Register each component helper\n(Object.entries(componentHelper) as [keyof ComponentHelper, ComponentHelper[keyof ComponentHelper]][]).forEach(\n    ([name, value]) => {\n        Shopware.Component.registerComponentHelper(name, value);\n    },\n);\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeComponentHelper() {\n    return Shopware.Component.getComponentHelper();\n}\n"
+}

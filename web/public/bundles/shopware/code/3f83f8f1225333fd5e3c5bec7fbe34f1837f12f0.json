@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3f83f8f1225333fd5e3c5bec7fbe34f1837f12f0",
+  "language": "php",
+  "path": "src/Storefront/Framework/Routing/StorybookRouteScopeAllowList.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Framework\\Routing;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Routing\\RouteScopeWhitelistInterface;\nuse Shopware\\Storefront\\Controller\\StorybookController;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nfinal class StorybookRouteScopeAllowList implements RouteScopeWhitelistInterface\n{\n    public function applies(string $controllerClass): bool\n    {\n        return $controllerClass === StorybookController::class;\n    }\n}\n"
+}

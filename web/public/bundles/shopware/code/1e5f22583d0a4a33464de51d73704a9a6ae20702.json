@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1e5f22583d0a4a33464de51d73704a9a6ae20702",
+  "language": "php",
+  "path": "src/Core/Framework/Validation/Constraint/NoHtmlValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Validation\\Constraint;\n\nuse Shopware\\Core\\Framework\\FrameworkException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Util\\HtmlSanitizer;\nuse Symfony\\Component\\Validator\\Constraint;\nuse Symfony\\Component\\Validator\\ConstraintValidator;\n\n#[Package('framework')]\nclass NoHtmlValidator extends ConstraintValidator\n{\n    /**\n     * @internal\n     */\n    public function __construct(private readonly HtmlSanitizer $sanitizer)\n    {\n    }\n\n    public function validate(mixed $value, Constraint $constraint): void\n    {\n        if (!$constraint instanceof NoHtml) {\n            throw FrameworkException::unexpectedType($constraint, NoHtml::class);\n        }\n\n        if ($value === null || $value === '') {\n            return;\n        }\n\n        if (!\\is_scalar($value) && !$value instanceof \\Stringable) {\n            return;\n        }\n\n        $value = (string) $value;\n\n        if ($this->sanitizer->stripTags($value) === $value) {\n            return;\n        }\n\n        $this->context->buildViolation($constraint->getMessage())\n            ->setCode(NoHtml::CONTAINS_HTML_ERROR)\n            ->addViolation();\n    }\n}\n"
+}

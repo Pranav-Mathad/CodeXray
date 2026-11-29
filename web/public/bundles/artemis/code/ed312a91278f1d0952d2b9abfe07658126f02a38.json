@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ed312a91278f1d0952d2b9abfe07658126f02a38",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/communication/domain/CreatedConversationMessage.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.communication.domain;\n\nimport java.util.Set;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\nimport de.tum.cit.aet.artemis.communication.domain.conversation.Conversation;\n\n/**\n * Encapsulates data needed after a new message has been created in a conversation. This data is used to send notifications to involved users about the new message asynchronously\n *\n * @param messageWithHiddenDetails the new message with hidden details, i.e. conversation details\n * @param completeConversation     the conversation without hidden details\n * @param mentionedUsers           users mentioned in the message\n * @param mentionsAllMembers       whether the message pings all members of the conversation with \"@all\", which only applies to group chats\n */\npublic record CreatedConversationMessage(Post messageWithHiddenDetails, Conversation completeConversation, Set<User> mentionedUsers, boolean mentionsAllMembers) {\n\n}\n"
+}

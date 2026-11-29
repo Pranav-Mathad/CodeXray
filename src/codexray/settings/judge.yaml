@@ -65,3 +65,22 @@ output_limits:
 stability:
   votes: 3
   retries: 1
+
+# Calls in flight at once. A finding's votes always go through one worker.
+workers: 6
+
+# Job B: the first findings of these types in the report's final order. The verdicts of
+# spec.md §8.3 are for exceptions (link findings) and overloaded classes; pressure points
+# and supporting detail have none, so they keep their template text.
+job_b:
+  max_findings: 25
+  types: ["broken_rule", "cheap_loop", "foundation_on_features", "overloaded_class"]
+
+# Job C: what each module's packet holds, and the limits on its two sentences.
+job_c:
+  max_names: 25
+  max_neighbours: 6
+  max_changed_files: 5
+  window_months: 12
+  max_sentences: 2
+  max_words: 50

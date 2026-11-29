@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e6a9d67adb14c7150b1024444b1db8be5daa902b",
+  "language": "javascript",
+  "path": "src/Administration/Resources/app/administration/src/module/sw-settings-payment/default-search-configuration.js",
+  "schema": "codexray.code/1",
+  "text": "import { searchRankingPoint } from 'src/app/service/search-ranking.service';\n\n/**\n * @sw-package checkout\n */\n\nconst defaultSearchConfiguration = {\n    _searchable: false,\n    name: {\n        _searchable: true,\n        _score: searchRankingPoint.HIGH_SEARCH_RANKING,\n    },\n};\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default defaultSearchConfiguration;\n"
+}

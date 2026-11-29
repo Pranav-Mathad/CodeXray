@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4c019e9378cf0dbe9af3ddb97044a5122f3e5a82",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/jenkins/service/JenkinsInternalUrlService.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.jenkins.service;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_JENKINS;\n\nimport java.net.URL;\nimport java.util.Optional;\n\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\nimport org.springframework.stereotype.Service;\n\nimport de.tum.cit.aet.artemis.localvc.service.InternalUrlService;\n\n// REMOVE_IN_ARTEMIS_11 (Jenkins): Jenkins support is removed in Artemis 11, delete with the whole jenkins module\n@Profile(PROFILE_JENKINS)\n@Lazy\n@Service\npublic class JenkinsInternalUrlService extends InternalUrlService {\n\n    public JenkinsInternalUrlService(@Value(\"${jenkins.internal-urls.ci-url:#{null}}\") Optional<URL> internalCiUrl,\n            @Value(\"${jenkins.internal-urls.vcs-url:#{null}}\") Optional<URL> internalVcsUrl) {\n        super(internalCiUrl, internalVcsUrl);\n    }\n\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "681c5299b306fba631e13515f5bcba34bf001eb8",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/localci/dto/BuildPlanDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.localci.dto;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.programming.domain.build.BuildPlan;\n\n/**\n * Build plan script of a programming exercise as shown in the build plan editor.\n *\n * @param id        the id of the build plan\n * @param buildPlan the build plan script\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record BuildPlanDTO(@Nullable Long id, @Nullable String buildPlan) {\n\n    /**\n     * Maps the build plan entity to the DTO.\n     *\n     * @param buildPlan the entity\n     * @return the DTO with id and script\n     */\n    public static BuildPlanDTO of(BuildPlan buildPlan) {\n        return new BuildPlanDTO(buildPlan.getId(), buildPlan.getBuildPlan());\n    }\n}\n"
+}

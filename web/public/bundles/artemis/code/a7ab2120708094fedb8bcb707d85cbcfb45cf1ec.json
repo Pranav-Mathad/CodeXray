@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a7ab2120708094fedb8bcb707d85cbcfb45cf1ec",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/localvc/service/AccessLogSubject.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.localvc.service;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\nimport de.tum.cit.aet.artemis.programming.domain.AuthenticationMechanism;\n\n/**\n * Who accessed which repository, as the authorization of a git request or command found out. It is what the access log entry of the operation is written for.\n *\n * @param user            the authenticated user\n * @param participationId the id of the participation that owns the repository\n * @param mechanism       how the user authenticated\n * @param ipAddress       the address the request or command came from\n */\npublic record AccessLogSubject(User user, long participationId, AuthenticationMechanism mechanism, String ipAddress) {\n}\n"
+}

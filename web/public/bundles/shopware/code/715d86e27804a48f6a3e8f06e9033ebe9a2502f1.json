@@ -1,0 +1,7 @@
+{
+  "blob_sha": "715d86e27804a48f6a3e8f06e9033ebe9a2502f1",
+  "language": "php",
+  "path": "src/Core/Content/Product/SalesChannel/PurchaseLimit/ProductPurchaseLimitCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Product\\SalesChannel\\PurchaseLimit;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @codeCoverageIgnore\n *\n * @extends Collection<ProductPurchaseLimit>\n */\n#[Package('inventory')]\nclass ProductPurchaseLimitCollection extends Collection\n{\n    protected function getExpectedClass(): string\n    {\n        return ProductPurchaseLimit::class;\n    }\n}\n"
+}

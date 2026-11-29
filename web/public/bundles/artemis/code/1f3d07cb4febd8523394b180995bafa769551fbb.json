@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1f3d07cb4febd8523394b180995bafa769551fbb",
+  "language": "typescript",
+  "path": "src/main/webapp/app/shared-ui/components/not-released-tag/not-released-tag.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input } from '@angular/core';\nimport dayjs from 'dayjs/esm';\nimport { Exercise } from 'app/exercise/shared/entities/exercise/exercise.model';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { TumAetUiTagComponent } from '@tumaet/ui-angular/tag';\nimport { TumAetUiTooltipDirective } from '@tumaet/ui-angular/tooltip';\nimport { ArtemisDatePipe } from 'app/foundation/pipes/artemis-date.pipe';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\n\n@Component({\n    selector: 'jhi-not-released-tag',\n    templateUrl: './not-released-tag.component.html',\n    styleUrls: ['./not-released-tag.component.css'],\n    imports: [TranslateDirective, TumAetUiTagComponent, TumAetUiTooltipDirective, ArtemisDatePipe, ArtemisTranslatePipe],\n})\nexport class NotReleasedTagComponent {\n    exercise = input.required<Exercise>();\n    noMargin = input(true);\n    readonly dayjs = dayjs;\n}\n"
+}

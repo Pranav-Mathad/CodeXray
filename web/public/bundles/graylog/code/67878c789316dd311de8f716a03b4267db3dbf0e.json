@@ -1,0 +1,7 @@
+{
+  "blob_sha": "67878c789316dd311de8f716a03b4267db3dbf0e",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/components/common/markdown/StreamTitle.tsx",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport * as React from 'react';\nimport { useContext } from 'react';\n\nimport StreamsContext from 'contexts/StreamsContext';\n\ntype Props = {\n  id: string;\n  children: React.ReactNode;\n};\n\nconst StreamTitle = ({ id, children }: Props) => {\n  const streams = useContext(StreamsContext);\n  const stream = streams?.find((candidate) => candidate.id === id);\n\n  return <>{stream?.title ?? children}</>;\n};\n\nexport default StreamTitle;\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a3db54a103369787223ecd783520c975478c62ea",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/AppXmlParsingException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass AppXmlParsingException extends AppException\n{\n    public static function cannotParseFile(string $xmlFile, string $message): self\n    {\n        return new self(\n            Response::HTTP_BAD_REQUEST,\n            self::XML_PARSE_ERROR,\n            'Unable to parse file \"{{ file }}\". Message: {{ message }}',\n            ['file' => $xmlFile, 'message' => $message],\n        );\n    }\n\n    public static function cannotParseContent(string $message): self\n    {\n        return new self(\n            Response::HTTP_BAD_REQUEST,\n            self::XML_PARSE_ERROR,\n            'Unable to parse XML content. Message: {{ message }}',\n            ['message' => $message],\n        );\n    }\n}\n"
+}

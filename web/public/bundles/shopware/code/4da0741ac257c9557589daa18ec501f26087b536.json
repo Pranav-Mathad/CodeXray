@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4da0741ac257c9557589daa18ec501f26087b536",
+  "language": "php",
+  "path": "src/Core/Framework/App/Exception/AppDownloadException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Exception;\n\nuse Shopware\\Core\\Framework\\App\\AppException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass AppDownloadException extends AppException\n{\n    public const APP_DOWNLOAD_WRITE_FAILED = 'FRAMEWORK__APP_DOWNLOAD_WRITE_FAILED';\n    public const APP_DOWNLOAD_TRANSPORT_ERROR = 'FRAMEWORK__APP_DOWNLOAD_TRANSPORT_ERROR';\n\n    public static function cannotWrite(string $file, string $error): self\n    {\n        return new self(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            self::APP_DOWNLOAD_WRITE_FAILED,\n            'App archive could not be written to \"{{ file }}\". Error: \"{{ error }}\".\"',\n            ['file' => $file, 'error' => $error]\n        );\n    }\n\n    public static function transportError(string $url, ?\\Throwable $previous = null): self\n    {\n        return new self(\n            Response::HTTP_INTERNAL_SERVER_ERROR,\n            self::APP_DOWNLOAD_TRANSPORT_ERROR,\n            'App could not be downloaded from: \"{{ url }}\".',\n            ['url' => $url],\n            $previous\n        );\n    }\n}\n"
+}

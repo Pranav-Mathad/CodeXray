@@ -1,0 +1,7 @@
+{
+  "blob_sha": "257c1a4ac080578ae8b8bebd91fc13e5cb1d8fb9",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/videosource/config/GocastInfoContributor.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.videosource.config;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.PROFILE_CORE;\n\nimport org.springframework.boot.actuate.info.Info;\nimport org.springframework.boot.actuate.info.InfoContributor;\nimport org.springframework.context.annotation.Lazy;\nimport org.springframework.context.annotation.Profile;\nimport org.springframework.core.env.Environment;\nimport org.springframework.stereotype.Component;\n\n/** Publishes whether the complete TUM.Live integration configuration is available to the client. */\n@Profile(PROFILE_CORE)\n@Component\n@Lazy\npublic class GocastInfoContributor implements InfoContributor {\n\n    private final Environment environment;\n\n    public GocastInfoContributor(Environment environment) {\n        this.environment = environment;\n    }\n\n    @Override\n    public void contribute(Info.Builder builder) {\n        builder.withDetail(\"gocastEnabled\", GocastEnabled.isEnabled(environment));\n    }\n}\n"
+}

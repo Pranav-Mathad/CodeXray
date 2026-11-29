@@ -1,0 +1,7 @@
+{
+  "blob_sha": "95309e094d343fca6a2c949c43775d7f430a758a",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Delivery/Struct/ShippingCostCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Delivery\\Struct;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @internal\n *\n * @extends Collection<ShippingCost>\n *\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass ShippingCostCollection extends Collection\n{\n    protected function getExpectedClass(): ?string\n    {\n        return ShippingCost::class;\n    }\n}\n"
+}

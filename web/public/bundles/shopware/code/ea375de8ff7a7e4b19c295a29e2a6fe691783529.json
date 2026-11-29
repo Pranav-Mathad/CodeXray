@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ea375de8ff7a7e4b19c295a29e2a6fe691783529",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/component/structure/sw-block-override/sw-block/get-block-data-scope.ts",
+  "schema": "codexray.code/1",
+  "text": "import { getCurrentInstance } from 'vue';\nimport { getScriptSetupDataScope } from 'src/app/adapter/composition-extension-system/data-scope-helper';\n\n/**\n * @sw-package framework\n * @private\n *\n * Resolves the data object exposed to `sw-block` slots for the current component instance.\n *\n * Native setup components register a proxy-compatible data scope outside Vue's public instance proxy,\n * while Options API components keep using the proxy fallback.\n */\nexport default function getBlockDataScope() {\n    const instance = getCurrentInstance();\n\n    if (!instance) {\n        return null;\n    }\n\n    return getScriptSetupDataScope(instance) ?? instance.proxy ?? null;\n}\n"
+}

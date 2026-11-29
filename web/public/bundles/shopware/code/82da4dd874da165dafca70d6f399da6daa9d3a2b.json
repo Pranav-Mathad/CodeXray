@@ -1,0 +1,7 @@
+{
+  "blob_sha": "82da4dd874da165dafca70d6f399da6daa9d3a2b",
+  "language": "php",
+  "path": "src/Core/Checkout/DocumentV2/DocumentSourceEntity.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\DocumentV2;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Language\\LanguageEntity;\n\n/**\n * Contract for entities that documents can be generated from.\n *\n * @experimental stableVersion:v6.8.0 feature:DOCUMENT_GENERATION_REWORK\n */\n#[Package('after-sales')]\ninterface DocumentSourceEntity\n{\n    public function getSalesChannelId(): string;\n\n    public function getLanguageId(): string;\n\n    public function getLanguage(): ?LanguageEntity;\n\n    public function getVersionId(): ?string;\n}\n"
+}

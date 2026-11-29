@@ -1,0 +1,7 @@
+{
+  "blob_sha": "2f833426e49f2fa918d5a0bc378a08f1cc986b78",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/plagiarism/config/PlagiarismEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.plagiarism.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the plagiarism module is enabled.\n * Based on this condition, Spring components concerning plagiarism functionality can be enabled or disabled.\n */\npublic class PlagiarismEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public PlagiarismEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isPlagiarismEnabled(context.getEnvironment());\n    }\n}\n"
+}

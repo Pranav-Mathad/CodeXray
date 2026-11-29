@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ab438d2d36e512972571d75e5c5d2e9c74116114",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exam/dto/StudentExamWorkingTimeDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exam.dto;\n\nimport java.time.ZonedDateTime;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exam.domain.Exam;\nimport de.tum.cit.aet.artemis.exam.domain.StudentExam;\n\n/**\n * The two values a student exam contributes to its individual end date. Read on its own where a caller needs nothing\n * else from the student exam, so the whole row does not have to be loaded.\n *\n * @param workingTime the working time of the student exam in seconds, null if none is set\n * @param startedDate when the student started the exam, only relevant for test exams\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record StudentExamWorkingTimeDTO(Integer workingTime, ZonedDateTime startedDate) {\n\n    /**\n     * Delegates to {@link StudentExam#individualEndDate} so this projection and the entity cannot drift apart.\n     *\n     * @param exam the exam the student exam belongs to\n     * @return the individual end date, or null if no working time is set\n     */\n    public ZonedDateTime individualEndDate(Exam exam) {\n        if (workingTime == null) {\n            return null;\n        }\n        return StudentExam.individualEndDate(exam, startedDate, workingTime);\n    }\n}\n"
+}

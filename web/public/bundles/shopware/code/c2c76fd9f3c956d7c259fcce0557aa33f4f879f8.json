@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c2c76fd9f3c956d7c259fcce0557aa33f4f879f8",
+  "language": "php",
+  "path": "src/Core/Framework/MessageQueue/Stats/Entity/MessageTypeStatsCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\MessageQueue\\Stats\\Entity;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @internal\n *\n * @extends Collection<MessageTypeStatsEntity>\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass MessageTypeStatsCollection extends Collection\n{\n    protected function getExpectedClass(): ?string\n    {\n        return MessageTypeStatsEntity::class;\n    }\n}\n"
+}

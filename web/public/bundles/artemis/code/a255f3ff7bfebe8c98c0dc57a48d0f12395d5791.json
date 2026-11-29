@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a255f3ff7bfebe8c98c0dc57a48d0f12395d5791",
+  "language": "typescript",
+  "path": "src/main/webapp/app/lecture/shared/entities/lecture.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Dayjs } from 'dayjs/esm';\nimport { BaseEntity } from 'app/foundation/model/base-entity';\nimport { Post } from 'app/communication/shared/entities/post.model';\nimport { Course } from 'app/course/shared/entities/course.model';\nimport { LectureUnit } from 'app/lecture/shared/entities/lecture-unit/lectureUnit.model';\n\nexport class Lecture implements BaseEntity {\n    id?: number;\n    title?: string;\n    description?: string;\n    startDate?: Dayjs;\n    endDate?: Dayjs;\n    posts?: Post[];\n    lectureUnits?: LectureUnit[];\n    course?: Course;\n    isTutorialLecture?: boolean;\n\n    // helper attribute\n    channelName?: string;\n    isAtLeastEditor?: boolean;\n    isAtLeastInstructor?: boolean;\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "31b6bf0f77a6bcdd31908976f92397a47f2ee40f",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Service/ProductExportFileHandlerInterface.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Service;\n\nuse Shopware\\Core\\Content\\ProductExport\\ProductExportEntity;\nuse Shopware\\Core\\Content\\ProductExport\\Struct\\ExportBehavior;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('inventory')]\ninterface ProductExportFileHandlerInterface\n{\n    public function getFilePath(ProductExportEntity $productExport, bool $partialGeneration = false): string;\n\n    public function writeProductExportContent(string $content, string $filePath, bool $append = false): bool;\n\n    public function isValidFile(string $filePath, ExportBehavior $behavior, ProductExportEntity $productExport): bool;\n\n    public function finalizePartialProductExport(string $partialFilePath, string $finalFilePath, string $headerContent, string $footerContent): bool;\n}\n"
+}

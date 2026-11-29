@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c12742ae22a3430d81a574468bc35cfe1e193d09",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/course/dto/ActiveExamForCourseDashboardDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.course.dto;\n\nimport java.time.ZonedDateTime;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.exam.domain.Exam;\nimport de.tum.cit.aet.artemis.exam.domain.ExamMode;\n\n/** Active exam shown above the course dashboard. */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ActiveExamForCourseDashboardDTO(long id, String title, ZonedDateTime startDate, ZonedDateTime endDate, ExamMode examMode, @Nullable Integer examMaxPoints,\n        ActiveExamCourseReferenceDTO course) {\n\n    /** Maps an active exam without exposing its exercise groups or registered users. */\n    public static ActiveExamForCourseDashboardDTO of(Exam exam) {\n        return new ActiveExamForCourseDashboardDTO(exam.getId(), exam.getTitle(), exam.getStartDate(), exam.getEndDate(), exam.getExamMode(), exam.getExamMaxPoints(),\n                new ActiveExamCourseReferenceDTO(exam.getCourse().getId(), exam.getCourse().getTitle()));\n    }\n\n    /** Course identity used by the active-exam navigation link. */\n    @JsonInclude(JsonInclude.Include.NON_EMPTY)\n    public record ActiveExamCourseReferenceDTO(long id, String title) {\n    }\n}\n"
+}

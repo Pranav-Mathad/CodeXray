@@ -1,0 +1,7 @@
+{
+  "blob_sha": "24fd6047e2efe913403f486940a485c17a1cc7e6",
+  "language": "typescript",
+  "path": "src/main/webapp/app/foundation/util/course.util.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Course } from 'app/course/shared/entities/course.model';\n\n/**\n * Sorts an array of Course objects alphabetically by their title.\n *\n * @param {Course[]} courses - The array of Course objects to be sorted.\n * @param {boolean} isSortAscending - Sort direction, it is ascending by default.\n * @returns {Course[]} The sorted array of Course objects.\n */\nexport function sortCourses(courses: Course[], isSortAscending: boolean = true): Course[] {\n    return courses.sort((courseA, courseB) => {\n        const sortOrder = (courseA.title ?? '').localeCompare(courseB.title ?? '');\n        return isSortAscending ? sortOrder : -sortOrder;\n    });\n}\n"
+}

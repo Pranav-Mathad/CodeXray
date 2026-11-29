@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1ab12363fa8ae76e8efb46b8fada1504725928ad",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/feedback/item/feedback-item.ts",
+  "schema": "codexray.code/1",
+  "text": "import { FeedbackColor, FeedbackNode } from 'app/exercise/feedback/node/feedback-node';\nimport { Feedback } from 'app/assessment/shared/entities/feedback.model';\n\nexport type FeedbackItemType = 'Test' | 'Static Code Analysis' | 'Reviewer' | 'Subsequent' | 'Submission Policy';\n\nexport interface FeedbackItemCodeReference {\n    filePath: string;\n    line: number;\n    lineEnd?: number;\n    lines?: FeedbackItemCodeReferenceLine[];\n}\n\nexport interface FeedbackItemCodeReferenceLine {\n    line: number;\n    code: string;\n    referenced: boolean;\n}\n\nexport class FeedbackItem implements FeedbackNode {\n    name!: string; // always provided when a FeedbackItem is built (see FeedbackItemService.createFeedbackItem)\n    credits: number | undefined;\n    maxCredits?: number;\n    type!: FeedbackItemType; // always provided when a FeedbackItem is built (see FeedbackItemService.createFeedbackItem)\n    title?: string; // this is typically feedback.text\n    text?: string; // this is typically feedback.detailText\n    positive?: boolean;\n    color?: FeedbackColor;\n    feedbackReference!: Feedback; // always provided when a FeedbackItem is built; has to be connected to a result\n    codeReference?: FeedbackItemCodeReference;\n}\n"
+}

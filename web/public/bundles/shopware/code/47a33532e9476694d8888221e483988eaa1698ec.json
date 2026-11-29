@@ -1,0 +1,7 @@
+{
+  "blob_sha": "47a33532e9476694d8888221e483988eaa1698ec",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Exception/UnableToLoadPathException.php",
+  "schema": "codexray.code/1",
+  "text": "<?php\n\ndeclare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Exception;\n\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DataAbstractionLayerException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\n/**\n * @internal\n *\n * @codeCoverageIgnore\n */\n#[Package('framework')]\nclass UnableToLoadPathException extends DataAbstractionLayerException\n{\n    /**\n     * @param array<string, string> $paths\n     */\n    public function __construct(string $path, array $paths)\n    {\n        parent::__construct(\n            Response::HTTP_BAD_REQUEST,\n            self::UNABLE_TO_LOAD_PATH,\n            'Unable to load %s: %s',\n            ['path' => $path, 'paths' => print_r($paths, true)],\n        );\n    }\n}\n"
+}

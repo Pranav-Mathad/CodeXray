@@ -1,0 +1,7 @@
+{
+  "blob_sha": "6f75fcf6b56a3bedb1c8be4a2487f083f179fb9f",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Footer/FooterPageletLoadedHook.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Footer;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Script\\Execution\\Awareness\\SalesChannelContextAwareTrait;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Page\\PageLoadedHook;\n\n/**\n * Triggered when the FooterPagelet is loaded\n *\n * @hook-use-case data_loading\n *\n * @since 6.7.0.0\n *\n * @final\n *\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass FooterPageletLoadedHook extends PageLoadedHook\n{\n    use SalesChannelContextAwareTrait;\n\n    final public const HOOK_NAME = 'footer-pagelet-loaded';\n\n    public function __construct(\n        private readonly FooterPagelet $page,\n        SalesChannelContext $context\n    ) {\n        parent::__construct($context->getContext());\n        $this->salesChannelContext = $context;\n    }\n\n    public function getName(): string\n    {\n        return self::HOOK_NAME;\n    }\n\n    public function getPage(): FooterPagelet\n    {\n        return $this->page;\n    }\n}\n"
+}

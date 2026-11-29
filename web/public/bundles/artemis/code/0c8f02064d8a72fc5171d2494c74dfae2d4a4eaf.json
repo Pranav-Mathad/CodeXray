@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0c8f02064d8a72fc5171d2494c74dfae2d4a4eaf",
+  "language": "typescript",
+  "path": "src/main/webapp/app/plagiarism/manage/instructor-view/plagiarism-instructor-view.route.ts",
+  "schema": "codexray.code/1",
+  "text": "import { IS_AT_LEAST_INSTRUCTOR } from 'app/foundation/constants/authority.constants';\nimport { UserRouteAccessService } from 'app/core/auth/user-route-access-service';\nimport { Routes } from '@angular/router';\n\nexport const plagiarismInstructorRoutes: Routes = [\n    {\n        path: '',\n        loadComponent: () => import('app/plagiarism/manage/instructor-view/plagiarism-cases-instructor-view.component').then((m) => m.PlagiarismCasesInstructorViewComponent),\n        data: {\n            authorities: IS_AT_LEAST_INSTRUCTOR,\n            pageTitle: 'artemisApp.plagiarism.cases.pageTitle',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n    {\n        path: ':plagiarismCaseId',\n        loadComponent: () =>\n            import('app/plagiarism/manage/instructor-view/detail-view/plagiarism-case-instructor-detail-view.component').then((m) => m.PlagiarismCaseInstructorDetailViewComponent),\n        data: {\n            authorities: IS_AT_LEAST_INSTRUCTOR,\n            pageTitle: 'artemisApp.plagiarism.cases.pageTitle',\n        },\n        canActivate: [UserRouteAccessService],\n    },\n];\n"
+}

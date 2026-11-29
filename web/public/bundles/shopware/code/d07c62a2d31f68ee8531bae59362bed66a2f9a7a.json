@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d07c62a2d31f68ee8531bae59362bed66a2f9a7a",
+  "language": "php",
+  "path": "src/Storefront/Page/Account/Login/AccountLoginPageLoadedHook.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Page\\Account\\Login;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Script\\Execution\\Awareness\\SalesChannelContextAwareTrait;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Page\\PageLoadedHook;\n\n/**\n * Triggered when the AccountLoginPage is loaded\n *\n * @hook-use-case data_loading\n *\n * @since 6.4.8.0\n *\n * @final\n */\n#[Package('checkout')]\nclass AccountLoginPageLoadedHook extends PageLoadedHook\n{\n    use SalesChannelContextAwareTrait;\n\n    final public const HOOK_NAME = 'account-login-page-loaded';\n\n    public function __construct(\n        private readonly AccountLoginPage $page,\n        SalesChannelContext $context\n    ) {\n        parent::__construct($context->getContext());\n        $this->salesChannelContext = $context;\n    }\n\n    public function getName(): string\n    {\n        return self::HOOK_NAME;\n    }\n\n    public function getPage(): AccountLoginPage\n    {\n        return $this->page;\n    }\n}\n"
+}

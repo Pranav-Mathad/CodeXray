@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4f23fed0a8bd47d58f2120c701683399f32856ce",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/localci/exception/LocalCIException.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.localci.exception;\n\nimport de.tum.cit.aet.artemis.programming.exception.ContinuousIntegrationException;\n\n/**\n * Exception thrown when something goes wrong with the local CI system.\n * This is an unchecked exception and should only be used, if the error is not recoverable.\n */\npublic class LocalCIException extends ContinuousIntegrationException {\n\n    public LocalCIException(String message) {\n        super(message);\n    }\n\n    public LocalCIException(String message, Throwable cause) {\n        super(message, cause);\n    }\n}\n"
+}

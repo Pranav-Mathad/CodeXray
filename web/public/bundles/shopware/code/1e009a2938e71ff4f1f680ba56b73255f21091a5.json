@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1e009a2938e71ff4f1f680ba56b73255f21091a5",
+  "language": "php",
+  "path": "src/Core/Checkout/Customer/SalesChannel/AbstractLoadWishlistRoute.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Customer\\SalesChannel;\n\nuse Shopware\\Core\\Checkout\\Customer\\CustomerEntity;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n#[Package('checkout')]\nabstract class AbstractLoadWishlistRoute\n{\n    abstract public function getDecorated(): AbstractLoadWishlistRoute;\n\n    abstract public function load(Request $request, SalesChannelContext $context, Criteria $criteria, CustomerEntity $customer): LoadWishlistRouteResponse;\n}\n"
+}

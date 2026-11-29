@@ -1,0 +1,7 @@
+{
+  "blob_sha": "adf9aca4190f36e738f5dc642c16a755e44a37fb",
+  "language": "typescript",
+  "path": "src/main/webapp/app/tutorialgroup/manage/service/tutorial-group-management.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { Observable, map } from 'rxjs';\nimport { AccountService } from 'app/core/auth/account.service';\nimport { TutorialGroup } from 'app/tutorialgroup/shared/entities/tutorial-group.model';\nimport { TutorialGroupApi } from 'app/openapi/api/tutorial-group-api';\nimport { convertTutorialGroupSummaryArrayDatesFromServer } from 'app/tutorialgroup/shared/util/convertTutorialGroupEntityDates';\n\n/** Management counterpart of the generated student tutorial-group overview API. */\n@Service()\nexport class TutorialGroupManagementService {\n    private readonly tutorialGroupApi = inject(TutorialGroupApi);\n    private readonly accountService = inject(AccountService);\n\n    getTutorialGroupsForCourse(courseId: number): Observable<TutorialGroup[]> {\n        const groups = this.accountService.isAtLeastInstructorInCourseWithId(courseId)\n            ? this.tutorialGroupApi.getTutorialGroupsForCourseForInstructor(courseId)\n            : this.tutorialGroupApi.getTutorialGroupsForCourseForTutor(courseId);\n        return groups.pipe(map(convertTutorialGroupSummaryArrayDatesFromServer));\n    }\n}\n"
+}

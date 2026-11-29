@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d625aaa5eadb4f0de2f80e11f2274cb2476498bd",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/hyperion/protocol/WorkerCommand.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.hyperion.protocol;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.aiworker.dto.WorkerCommandDTO;\n\n/** Job-level commands only. No remote shell, file operation or caller-selected sandbox handle is accepted. */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record WorkerCommand(int protocolVersion, Type type, ExecutionIdentity identity, @Nullable GenerationAssignment assignment) {\n\n    public static final int PROTOCOL_VERSION = WorkerCommandDTO.PROTOCOL_VERSION;\n\n    public WorkerCommand {\n        if (type == null || identity == null) {\n            throw new IllegalArgumentException(\"Worker commands require a type and identity\");\n        }\n        if (protocolVersion != PROTOCOL_VERSION || (type == Type.START && (assignment == null || !identity.equals(assignment.identity())))\n                || (type != Type.START && assignment != null)) {\n            throw new IllegalArgumentException(\"Incompatible or inconsistent worker command\");\n        }\n    }\n\n    /** Commands are idempotent for the exact assignment identity. */\n    public enum Type {\n        START, CANCEL, STOP_AUTHORING, RENEW\n    }\n}\n"
+}

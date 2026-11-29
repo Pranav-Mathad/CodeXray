@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a3df215417a0c02476e9c1dfd02b0ca7c8eb7dfa",
+  "language": "php",
+  "path": "src/Core/System/Consent/ConsentDefinition.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Consent;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('data-services')]\ninterface ConsentDefinition\n{\n    public function getName(): string;\n\n    public function getScopeName(): string;\n\n    public function getSince(): \\DateTimeImmutable;\n\n    /**\n     * @return array<string>\n     */\n    public function getRequiredPermissions(): array;\n\n    /**\n     * The current/latest revision of this consent.\n     * Returns null if this consent does not use revisions.\n     *\n     * The revision is an opaque string — the format is up to each definition.\n     *\n     * This method is called on every consent state read. Implementations that\n     * resolve revisions from a remote source must use some form of caching: do\n     * not make a remote call on every invocation.\n     */\n    public function getLatestRevision(): ?string;\n}\n"
+}

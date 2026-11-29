@@ -1,0 +1,7 @@
+{
+  "blob_sha": "433e5cf989483c7c6cd20331ec084ca690b90d33",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Event/CartVerifyPersistEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Event;\n\nuse Shopware\\Core\\Checkout\\Cart\\Cart;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Event\\ShopwareSalesChannelEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('checkout')]\nclass CartVerifyPersistEvent extends Event implements ShopwareSalesChannelEvent, CartEvent\n{\n    public function __construct(\n        protected SalesChannelContext $context,\n        protected Cart $cart,\n        protected bool $shouldPersist\n    ) {\n    }\n\n    public function getContext(): Context\n    {\n        return $this->context->getContext();\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->context;\n    }\n\n    public function getCart(): Cart\n    {\n        return $this->cart;\n    }\n\n    public function shouldBePersisted(): bool\n    {\n        return $this->shouldPersist;\n    }\n\n    public function setShouldPersist(bool $persist): void\n    {\n        $this->shouldPersist = $persist;\n    }\n}\n"
+}

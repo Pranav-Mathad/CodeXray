@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f143cd75032c9bc110bbd06478a7ed8c4a52d070",
+  "language": "typescript",
+  "path": "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/language-table-cell/language-table-cell.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, computed, input } from '@angular/core';\nimport { Submission } from 'app/exercise/shared/entities/submission/submission.model';\nimport { TextSubmission } from 'app/text/shared/entities/text-submission.model';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\n\n@Component({\n    selector: 'jhi-language-table-cell',\n    templateUrl: './language-table-cell.component.html',\n    imports: [ArtemisTranslatePipe],\n})\nexport class LanguageTableCellComponent {\n    readonly submission = input.required<Submission>();\n    readonly textSubmission = computed(() => this.submission() as TextSubmission);\n}\n"
+}

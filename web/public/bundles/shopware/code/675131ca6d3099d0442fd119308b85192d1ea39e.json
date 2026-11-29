@@ -1,0 +1,7 @@
+{
+  "blob_sha": "675131ca6d3099d0442fd119308b85192d1ea39e",
+  "language": "php",
+  "path": "src/Core/Framework/App/Event/AppPermissionsUpdated.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\App\\Event;\n\nuse Shopware\\Core\\Framework\\App\\AppEntity;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Event\\ShopwareEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Webhook\\AclPrivilegeCollection;\nuse Shopware\\Core\\Framework\\Webhook\\Hookable;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n#[Package('framework')]\nclass AppPermissionsUpdated extends Event implements ShopwareEvent, Hookable, AppLifecycleEvent\n{\n    final public const NAME = 'app.permissions.updated';\n\n    /**\n     * @param array<string> $permissions\n     */\n    public function __construct(\n        public readonly string $appId,\n        public readonly array $permissions,\n        private readonly Context $context,\n    ) {\n    }\n\n    public function getName(): string\n    {\n        return self::NAME;\n    }\n\n    public function getWebhookPayload(?AppEntity $app = null): array\n    {\n        return [\n            'permissions' => $this->permissions,\n        ];\n    }\n\n    public function isAllowed(string $appId, AclPrivilegeCollection $permissions): bool\n    {\n        return $appId === $this->appId;\n    }\n\n    public function getContext(): Context\n    {\n        return $this->context;\n    }\n}\n"
+}

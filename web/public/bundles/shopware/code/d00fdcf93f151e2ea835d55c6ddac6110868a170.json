@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d00fdcf93f151e2ea835d55c6ddac6110868a170",
+  "language": "php",
+  "path": "src/Core/Framework/Event/BusinessEventCollectorResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Event;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<BusinessEventDefinition>\n */\n#[Package('framework')]\nclass BusinessEventCollectorResponse extends Collection\n{\n    protected function getExpectedClass(): ?string\n    {\n        return BusinessEventDefinition::class;\n    }\n}\n"
+}

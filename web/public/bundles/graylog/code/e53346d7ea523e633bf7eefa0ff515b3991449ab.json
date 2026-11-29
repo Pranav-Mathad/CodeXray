@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e53346d7ea523e633bf7eefa0ff515b3991449ab",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/logic/message/MessageFieldsFilter.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport isFilteredField from 'views/logic/IsFilteredField';\n\nconst MessageFieldsFilter = {\n  filterFields<T extends { [key: string]: unknown }>(fields: T) {\n    const result = {};\n\n    Object.keys(fields).forEach((field) => {\n      if (!isFilteredField(field)) {\n        result[field] = fields[field];\n      }\n    });\n\n    return result as T;\n  },\n};\n\nexport default MessageFieldsFilter;\n"
+}

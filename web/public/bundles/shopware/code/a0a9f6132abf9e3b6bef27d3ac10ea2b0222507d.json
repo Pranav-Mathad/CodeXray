@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a0a9f6132abf9e3b6bef27d3ac10ea2b0222507d",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Search/AggregationResult/AggregationResultCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\AggregationResult;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\nuse Shopware\\Core\\Framework\\Struct\\StateAwareTrait;\n\n/**\n * @extends Collection<AggregationResult>\n */\n#[Package('framework')]\nclass AggregationResultCollection extends Collection\n{\n    use StateAwareTrait;\n\n    /**\n     * @param AggregationResult $result\n     */\n    public function add($result): void\n    {\n        $this->set($result->getName(), $result);\n    }\n\n    /**\n     * @param string|int $key\n     * @param AggregationResult $result\n     */\n    public function set($key, $result): void\n    {\n        parent::set($result->getName(), $result);\n    }\n\n    public function get($name): ?AggregationResult\n    {\n        return $this->elements[$name] ?? null;\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'dal_aggregation_result_cache';\n    }\n\n    protected function getExpectedClass(): ?string\n    {\n        return AggregationResult::class;\n    }\n}\n"
+}

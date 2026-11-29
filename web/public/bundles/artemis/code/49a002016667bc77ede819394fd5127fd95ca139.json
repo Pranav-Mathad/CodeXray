@@ -1,0 +1,7 @@
+{
+  "blob_sha": "49a002016667bc77ede819394fd5127fd95ca139",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/localci/dto/BuildJobInterface.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.localci.dto;\n\nimport java.util.List;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.programming.dto.TestCaseBase;\n\n/**\n * Interface for DTOs that represent a build job.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic interface BuildJobInterface {\n\n    /**\n     * Gets the failed tests of the build job.\n     *\n     * @return list of failed tests.\n     */\n    List<? extends TestCaseBase> failedTests();\n\n    /**\n     * Gets the successful tests of the build job.\n     *\n     * @return list of successful tests.\n     */\n    List<? extends TestCaseBase> successfulTests();\n}\n"
+}

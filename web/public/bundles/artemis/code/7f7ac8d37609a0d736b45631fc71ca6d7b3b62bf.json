@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7f7ac8d37609a0d736b45631fc71ca6d7b3b62bf",
+  "language": "typescript",
+  "path": "src/main/webapp/app/localci/shared/localci-guard.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Service, inject } from '@angular/core';\nimport { CanActivate, Router, UrlTree } from '@angular/router';\n\nimport { ProfileService } from 'app/core/layouts/profiles/shared/profile.service';\nimport { PROFILE_LOCALCI } from 'app/app.constants';\n\n@Service()\nexport class LocalCIGuard implements CanActivate {\n    private profileService = inject(ProfileService);\n    private router = inject(Router);\n\n    /**\n     * Check if the client can activate a route.\n     * @return true if the local CI profile is active, otherwise a redirect to the course overview\n     */\n    canActivate(): true | UrlTree {\n        if (!this.profileService.isProfileActive(PROFILE_LOCALCI)) {\n            return this.router.createUrlTree(['/courses']);\n        }\n        return true;\n    }\n}\n"
+}

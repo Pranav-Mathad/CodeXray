@@ -1,0 +1,2207 @@
+{
+  "coverage": {
+    "adoption": {
+      "detected_by": "instruction_file",
+      "detected_date": "2025-12-12",
+      "instruction_file_date": "2025-12-12",
+      "instruction_file_path": "AGENTS.md",
+      "instruction_file_sha": "749e6a02dc3c130930f1d9356f5c6db1b886f7c5",
+      "sponsor_date": "2025-03-01",
+      "strong_changes_min_per_month": 3,
+      "strong_changes_month": "2026-02-01"
+    },
+    "end": {
+      "committer_date": "2026-11-27T13:07:06",
+      "pinned_by": "repos.yaml",
+      "sha": "d8fc4519563de28366e80edd77d2020a2c7a5157"
+    },
+    "history": {
+      "bot_commits": 86,
+      "duplicate_paths": 0,
+      "first_parent_commits": 12552,
+      "first_parent_merges": 75,
+      "git_warnings": [],
+      "log_command": [
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "color.ui=false",
+        "-c",
+        "diff.algorithm=myers",
+        "-c",
+        "i18n.logOutputEncoding=UTF-8",
+        "-c",
+        "log.showRoot=true",
+        "-c",
+        "log.showSignature=false",
+        "-c",
+        "diff.renameLimit=10000",
+        "-c",
+        "core.quotepath=off",
+        "-c",
+        "mailmap.blob=d8fc4519563de28366e80edd77d2020a2c7a5157:.mailmap",
+        "-c",
+        "attr.tree=d8fc4519563de28366e80edd77d2020a2c7a5157",
+        "log",
+        "-z",
+        "--raw",
+        "--numstat",
+        "-M",
+        "--first-parent",
+        "--format=%x1e%H%x1f%P%x1f%aN%x1f%aE%x1f%at%x1f%cN%x1f%cE%x1f%ct%x1f%s%x1f%B",
+        "d8fc4519563de28366e80edd77d2020a2c7a5157"
+      ],
+      "merge_heavy": false,
+      "strong_ai_attributed_commits": 92,
+      "unresolved_renames": 0
+    },
+    "ignore_revs": {
+      "commits": 16,
+      "file": "ignore-revs.txt"
+    },
+    "line_origin": {
+      "blamed_commits": 6329,
+      "blamed_commits_mapped_to_landed_change": 62,
+      "blamed_commits_on_mainline": 6267,
+      "blamed_commits_unmapped": 0,
+      "era_boundary": "2025-03-01T00:00:00Z",
+      "files_blamed": 8954,
+      "files_line_count_mismatch": [],
+      "files_without_lines": 8,
+      "ignore_revs_commits": 16,
+      "lines": 1029656,
+      "lines_by_ai_label": {
+        "ai_attributed": 93072,
+        "no_ai_signal": 936584
+      },
+      "lines_by_era": {
+        "after_2025_03": 759333,
+        "before_2025_03": 270323
+      },
+      "lines_left_out": 0,
+      "ranges": 242787,
+      "snapshot": "end"
+    },
+    "model": {
+      "end": {
+        "areas": [
+          "src/main/java",
+          "src/main/webapp"
+        ],
+        "edges": 70727,
+        "file_ids_shared_by_two_paths": 0,
+        "files_by_kind": {
+          "generated": 438,
+          "production": 6893,
+          "test": 4211
+        },
+        "link_lines": 72401,
+        "links_crossing_by_level": {
+          "area": 17713,
+          "file": 72401,
+          "folder": 58626,
+          "module": 42149,
+          "repo": 0
+        },
+        "links_off_the_map": 275,
+        "modules": [
+          "(other)",
+          "packages/tum-aet-ui",
+          "src/main/java/(other)",
+          "src/main/java/de/tum/cit/aet/artemis/(root)",
+          "src/main/java/de/tum/cit/aet/artemis/account",
+          "src/main/java/de/tum/cit/aet/artemis/admin",
+          "src/main/java/de/tum/cit/aet/artemis/aiworker",
+          "src/main/java/de/tum/cit/aet/artemis/assessment",
+          "src/main/java/de/tum/cit/aet/artemis/athena",
+          "src/main/java/de/tum/cit/aet/artemis/atlas",
+          "src/main/java/de/tum/cit/aet/artemis/buildagent",
+          "src/main/java/de/tum/cit/aet/artemis/calendar",
+          "src/main/java/de/tum/cit/aet/artemis/communication",
+          "src/main/java/de/tum/cit/aet/artemis/config",
+          "src/main/java/de/tum/cit/aet/artemis/core",
+          "src/main/java/de/tum/cit/aet/artemis/course",
+          "src/main/java/de/tum/cit/aet/artemis/deimos",
+          "src/main/java/de/tum/cit/aet/artemis/demo",
+          "src/main/java/de/tum/cit/aet/artemis/exam",
+          "src/main/java/de/tum/cit/aet/artemis/exercise",
+          "src/main/java/de/tum/cit/aet/artemis/fileupload",
+          "src/main/java/de/tum/cit/aet/artemis/globalsearch",
+          "src/main/java/de/tum/cit/aet/artemis/hyperion",
+          "src/main/java/de/tum/cit/aet/artemis/iris",
+          "src/main/java/de/tum/cit/aet/artemis/jenkins",
+          "src/main/java/de/tum/cit/aet/artemis/lecture",
+          "src/main/java/de/tum/cit/aet/artemis/localci",
+          "src/main/java/de/tum/cit/aet/artemis/localvc",
+          "src/main/java/de/tum/cit/aet/artemis/lti",
+          "src/main/java/de/tum/cit/aet/artemis/modeling",
+          "src/main/java/de/tum/cit/aet/artemis/notification",
+          "src/main/java/de/tum/cit/aet/artemis/plagiarism",
+          "src/main/java/de/tum/cit/aet/artemis/programming",
+          "src/main/java/de/tum/cit/aet/artemis/quiz",
+          "src/main/java/de/tum/cit/aet/artemis/text",
+          "src/main/java/de/tum/cit/aet/artemis/tutorialgroup",
+          "src/main/java/de/tum/cit/aet/artemis/videosource",
+          "src/main/resources",
+          "src/main/webapp/(other)",
+          "src/main/webapp/app/(root)",
+          "src/main/webapp/app/account",
+          "src/main/webapp/app/admin",
+          "src/main/webapp/app/aiworker",
+          "src/main/webapp/app/assessment",
+          "src/main/webapp/app/atlas",
+          "src/main/webapp/app/calendar",
+          "src/main/webapp/app/communication",
+          "src/main/webapp/app/core",
+          "src/main/webapp/app/course",
+          "src/main/webapp/app/editor",
+          "src/main/webapp/app/exam",
+          "src/main/webapp/app/exercise",
+          "src/main/webapp/app/fileupload",
+          "src/main/webapp/app/foundation",
+          "src/main/webapp/app/hyperion",
+          "src/main/webapp/app/iris",
+          "src/main/webapp/app/lecture",
+          "src/main/webapp/app/localci",
+          "src/main/webapp/app/localvc",
+          "src/main/webapp/app/logos",
+          "src/main/webapp/app/lti",
+          "src/main/webapp/app/modeling",
+          "src/main/webapp/app/notification",
+          "src/main/webapp/app/plagiarism",
+          "src/main/webapp/app/presentation",
+          "src/main/webapp/app/programming",
+          "src/main/webapp/app/quiz",
+          "src/main/webapp/app/shared",
+          "src/main/webapp/app/shared-ui",
+          "src/main/webapp/app/sharing",
+          "src/main/webapp/app/text",
+          "src/main/webapp/app/tutorialgroup",
+          "src/main/webapp/app/videosource"
+        ],
+        "nodes_by_level": {
+          "area": 2,
+          "class": 13493,
+          "file": 11542,
+          "folder": 1726,
+          "function": 69332,
+          "module": 73,
+          "repo": 1
+        },
+        "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157"
+      },
+      "override_digest": null,
+      "roll_up_check": "passed at every level on 14 snapshots",
+      "rows": {
+        "edges": 569167,
+        "nodes": 684073
+      },
+      "rule_at_end": "folders",
+      "snapshots": [
+        {
+          "areas": 2,
+          "date": "2024-01-01",
+          "links_between_modules": 18032,
+          "modules": 35,
+          "rule": "folders",
+          "snapshot_sha": "319af4b4bcac1aa9416aaf113894121972f9ab54"
+        },
+        {
+          "areas": 2,
+          "date": "2024-04-01",
+          "links_between_modules": 19741,
+          "modules": 39,
+          "rule": "folders",
+          "snapshot_sha": "8d47d7b5e466f92d81b93ed7348de92a6407033c"
+        },
+        {
+          "areas": 2,
+          "date": "2024-07-01",
+          "links_between_modules": 23876,
+          "modules": 42,
+          "rule": "folders",
+          "snapshot_sha": "257eefc2db8b037038dba62d3eae1b934c09c694"
+        },
+        {
+          "areas": 2,
+          "date": "2024-10-01",
+          "links_between_modules": 22394,
+          "modules": 50,
+          "rule": "folders",
+          "snapshot_sha": "4932dc9435fc9de42d178151079fc3c6d8e31cb5"
+        },
+        {
+          "areas": 2,
+          "date": "2025-01-01",
+          "links_between_modules": 23336,
+          "modules": 49,
+          "rule": "folders",
+          "snapshot_sha": "1fd1813e1ed37fea9b7ee6a730fe06fc63698601"
+        },
+        {
+          "areas": 2,
+          "date": "2025-03-01",
+          "links_between_modules": 23519,
+          "modules": 49,
+          "rule": "folders",
+          "snapshot_sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52"
+        },
+        {
+          "areas": 2,
+          "date": "2025-04-01",
+          "links_between_modules": 22416,
+          "modules": 39,
+          "rule": "folders",
+          "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b"
+        },
+        {
+          "areas": 2,
+          "date": "2025-07-01",
+          "links_between_modules": 20843,
+          "modules": 40,
+          "rule": "folders",
+          "snapshot_sha": "27f327a06f09f28b956f9161d1fa51ca7d96cb11"
+        },
+        {
+          "areas": 2,
+          "date": "2025-10-01",
+          "links_between_modules": 21412,
+          "modules": 41,
+          "rule": "folders",
+          "snapshot_sha": "0c3135e48d3c502685331b9a792cdd7ec6af310c"
+        },
+        {
+          "areas": 2,
+          "date": "2026-01-01",
+          "links_between_modules": 22691,
+          "modules": 45,
+          "rule": "folders",
+          "snapshot_sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f"
+        },
+        {
+          "areas": 2,
+          "date": "2026-04-01",
+          "links_between_modules": 24132,
+          "modules": 48,
+          "rule": "folders",
+          "snapshot_sha": "e3000cdd6fdfd2bd1e819c9636c55d26ce38c5bb"
+        },
+        {
+          "areas": 2,
+          "date": "2026-07-01",
+          "links_between_modules": 27144,
+          "modules": 66,
+          "rule": "folders",
+          "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95"
+        },
+        {
+          "areas": 2,
+          "date": "2026-10-01",
+          "links_between_modules": 33353,
+          "modules": 68,
+          "rule": "folders",
+          "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff"
+        },
+        {
+          "areas": 2,
+          "date": "2026-11-27",
+          "links_between_modules": 42149,
+          "modules": 73,
+          "rule": "folders",
+          "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157"
+        }
+      ]
+    },
+    "parse": {
+      "accuracy": "agreement with comparison linkers (spec.md §6.4), not compiler-checked",
+      "blobs": {
+        "not_read_binary_or_too_large": 0,
+        "read": 49332,
+        "with_read_problems": 82,
+        "without_grammar": 15326
+      },
+      "end": {
+        "dependency_manifests": {
+          "files": 39,
+          "languages_with_dependencies": [
+            "java",
+            "javascript",
+            "python",
+            "typescript"
+          ],
+          "unreadable": []
+        },
+        "files_without_grammar": {
+          "files": 4540,
+          "top_extensions": [
+            [
+              ".html",
+              1026
+            ],
+            [
+              ".json",
+              664
+            ],
+            [
+              ".png",
+              596
+            ],
+            [
+              ".css",
+              480
+            ],
+            [
+              ".mdx",
+              225
+            ],
+            [
+              ".xml",
+              218
+            ],
+            [
+              ".yml",
+              152
+            ],
+            [
+              ".yaml",
+              114
+            ],
+            [
+              ".md",
+              94
+            ],
+            [
+              "(none)",
+              87
+            ]
+          ]
+        },
+        "languages": {
+          "java": {
+            "files_read": 6504,
+            "files_with_unread": 42,
+            "imports_linked": 40280,
+            "imports_outside": 36253,
+            "imports_platform": 20374,
+            "imports_total": 97617,
+            "imports_unexplained": 710,
+            "unexplained_ambiguous": 0,
+            "unexplained_most_common": [
+              [
+                "io.swagger.v3",
+                262
+              ],
+              [
+                "de.tum.cit",
+                112
+              ],
+              [
+                "com.openai.models",
+                62
+              ],
+              [
+                "com.openai.errors",
+                38
+              ],
+              [
+                "de.tum.in",
+                36
+              ],
+              [
+                "com.openai.core",
+                20
+              ],
+              [
+                "inet.ipaddr.IPAddress",
+                16
+              ],
+              [
+                "inet.ipaddr.IPAddressString",
+                15
+              ],
+              [
+                "org.thymeleaf.spring6",
+                15
+              ],
+              [
+                "org.hamcrest.Matchers",
+                13
+              ]
+            ],
+            "unexplained_no_path": 0
+          },
+          "javascript": {
+            "files_read": 182,
+            "files_with_unread": 0,
+            "imports_linked": 113,
+            "imports_outside": 125,
+            "imports_platform": 251,
+            "imports_total": 500,
+            "imports_unexplained": 11,
+            "unexplained_ambiguous": 0,
+            "unexplained_most_common": [
+              [
+                "artemis-exercise/bubblesort.js",
+                2
+              ],
+              [
+                "artemis-exercise/context.js",
+                2
+              ],
+              [
+                "artemis-exercise/mergesort.js",
+                2
+              ],
+              [
+                "artemis-exercise/policy.js",
+                2
+              ],
+              [
+                "@docusaurus/ExecutionEnvironment",
+                1
+              ],
+              [
+                "playwright-core",
+                1
+              ],
+              [
+                "rolldown",
+                1
+              ]
+            ],
+            "unexplained_no_path": 0
+          },
+          "php": {
+            "files_read": 1,
+            "files_with_unread": 0,
+            "imports_linked": 0,
+            "imports_outside": 0,
+            "imports_platform": 0,
+            "imports_total": 2,
+            "imports_unexplained": 2,
+            "unexplained_ambiguous": 0,
+            "unexplained_most_common": [
+              [
+                "bitnami/moodle",
+                1
+              ],
+              [
+                "mod/lti",
+                1
+              ]
+            ],
+            "unexplained_no_path": 0
+          },
+          "python": {
+            "files_read": 119,
+            "files_with_unread": 2,
+            "imports_linked": 106,
+            "imports_outside": 40,
+            "imports_platform": 438,
+            "imports_total": 632,
+            "imports_unexplained": 48,
+            "unexplained_ambiguous": 0,
+            "unexplained_most_common": [
+              [
+                "logging_config.logging",
+                21
+              ],
+              [
+                "db_schema",
+                2
+              ],
+              [
+                "Context",
+                1
+              ],
+              [
+                "Policy",
+                1
+              ],
+              [
+                "bs4.BeautifulSoup",
+                1
+              ],
+              [
+                "check_action_pinning",
+                1
+              ],
+              [
+                "check_docs_references",
+                1
+              ],
+              [
+                "check_exercise_image_sync",
+                1
+              ],
+              [
+                "cli",
+                1
+              ],
+              [
+                "cli.commands.variants",
+                1
+              ]
+            ],
+            "unexplained_no_path": 0
+          },
+          "typescript": {
+            "files_read": 4893,
+            "files_with_unread": 10,
+            "imports_linked": 27893,
+            "imports_outside": 15607,
+            "imports_platform": 79,
+            "imports_total": 46060,
+            "imports_unexplained": 2481,
+            "unexplained_ambiguous": 0,
+            "unexplained_most_common": [
+              [
+                "@tumaet/ui-angular",
+                2449
+              ],
+              [
+                "@docusaurus/plugin-content-docs",
+                6
+              ],
+              [
+                "@docusaurus/Link",
+                3
+              ],
+              [
+                "@docusaurus/router",
+                3
+              ],
+              [
+                "@theme/Heading",
+                3
+              ],
+              [
+                "@theme/Layout",
+                3
+              ],
+              [
+                "@docusaurus/useDocusaurusContext",
+                2
+              ],
+              [
+                "artemis-exercise/bubblesort",
+                2
+              ],
+              [
+                "artemis-exercise/context",
+                2
+              ],
+              [
+                "artemis-exercise/mergesort",
+                2
+              ]
+            ],
+            "unexplained_no_path": 0
+          }
+        },
+        "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157"
+      },
+      "gaps": {
+        "leading_dot_relative_imports": "closed: leading dots resolve from the importing file's folder, one folder up per extra dot",
+        "path_aliases_from_project_settings": "open: aliases declared in project settings are not read; an aliased path still links when its last segments match a file (rule 1)",
+        "reexports_with_source": "closed: an export that names a source is stored and linked as an import",
+        "top_level_functions_as_definitions": "closed: in a file with no class-like definition, top-level functions are definitions for the same-folder rule"
+      },
+      "grammars": {
+        "tree_sitter_java.language": "0.23.5",
+        "tree_sitter_javascript.language": "0.25.0",
+        "tree_sitter_php.language_php": "0.25.2",
+        "tree_sitter_python.language": "0.25.0",
+        "tree_sitter_typescript.language_tsx": "0.23.2",
+        "tree_sitter_typescript.language_typescript": "0.23.2"
+      },
+      "linking_settings_digest": "0d95e5b52c01b34772743d9eb3e40917692b8530fe2b81382fbfd3a9672146e5",
+      "links": {
+        "all_snapshots": {
+          "import-path": 522877,
+          "relative": 33181,
+          "same-folder": 26946
+        },
+        "end": {
+          "import-path": 64713,
+          "relative": 3667,
+          "same-folder": 4296
+        }
+      },
+      "reading_settings_digest": "d98b96735c01b3ee90791aadc4fb596ecace8bb71cf7d5af369fac330d15166e",
+      "snapshots_linked": 14
+    },
+    "prs": {
+      "asked": 37,
+      "cache": "pr-cache",
+      "candidates": 37,
+      "left_out_by_upper_bound": 0,
+      "max_fetched": 200,
+      "not_fetched": 0,
+      "scope": "structural_events",
+      "status": "fetched",
+      "stored": 37,
+      "unknown_to_host": 0
+    },
+    "rows": {
+      "ai_events": 98,
+      "commits": 12552,
+      "file_changes": 225693,
+      "line_origin": 242787,
+      "monthly_metrics": 126,
+      "path_map": 41590,
+      "prs": 37,
+      "snapshot_files": 142778,
+      "snapshots": 14,
+      "structural_events": 42
+    },
+    "snapshots": {
+      "binary_blobs": 1687,
+      "blobs_over_size_limit": 0,
+      "files_generated_by_repository_marker": 44,
+      "max_blob_bytes": 5000000,
+      "merged_dates": [],
+      "skipped_dates": [],
+      "snapshots": [
+        {
+          "date": "2024-01-01",
+          "file_count": 7873,
+          "line_count": 850215,
+          "role": "quarter",
+          "sha": "319af4b4bcac1aa9416aaf113894121972f9ab54"
+        },
+        {
+          "date": "2024-04-01",
+          "file_count": 8357,
+          "line_count": 896290,
+          "role": "quarter",
+          "sha": "8d47d7b5e466f92d81b93ed7348de92a6407033c"
+        },
+        {
+          "date": "2024-07-01",
+          "file_count": 8564,
+          "line_count": 931083,
+          "role": "quarter",
+          "sha": "257eefc2db8b037038dba62d3eae1b934c09c694"
+        },
+        {
+          "date": "2024-10-01",
+          "file_count": 8677,
+          "line_count": 949280,
+          "role": "quarter",
+          "sha": "4932dc9435fc9de42d178151079fc3c6d8e31cb5"
+        },
+        {
+          "date": "2025-01-01",
+          "file_count": 9213,
+          "line_count": 1000962,
+          "role": "quarter",
+          "sha": "1fd1813e1ed37fea9b7ee6a730fe06fc63698601"
+        },
+        {
+          "date": "2025-03-01",
+          "file_count": 9174,
+          "line_count": 1012603,
+          "role": "sponsor_date",
+          "sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52"
+        },
+        {
+          "date": "2025-04-01",
+          "file_count": 9096,
+          "line_count": 1005070,
+          "role": "quarter",
+          "sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b"
+        },
+        {
+          "date": "2025-07-01",
+          "file_count": 9346,
+          "line_count": 1028389,
+          "role": "quarter",
+          "sha": "27f327a06f09f28b956f9161d1fa51ca7d96cb11"
+        },
+        {
+          "date": "2025-10-01",
+          "file_count": 9589,
+          "line_count": 1053633,
+          "role": "quarter",
+          "sha": "0c3135e48d3c502685331b9a792cdd7ec6af310c"
+        },
+        {
+          "date": "2026-01-01",
+          "file_count": 10411,
+          "line_count": 1179729,
+          "role": "quarter",
+          "sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f"
+        },
+        {
+          "date": "2026-04-01",
+          "file_count": 11226,
+          "line_count": 1350315,
+          "role": "quarter",
+          "sha": "e3000cdd6fdfd2bd1e819c9636c55d26ce38c5bb"
+        },
+        {
+          "date": "2026-07-01",
+          "file_count": 11738,
+          "line_count": 1442274,
+          "role": "quarter",
+          "sha": "bdf6352b6bf8d7dd13533570de148b620a207e95"
+        },
+        {
+          "date": "2026-10-01",
+          "file_count": 13275,
+          "line_count": 1782740,
+          "role": "quarter",
+          "sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff"
+        },
+        {
+          "date": "2026-11-27",
+          "file_count": 16239,
+          "line_count": 2309445,
+          "role": "end",
+          "sha": "d8fc4519563de28366e80edd77d2020a2c7a5157"
+        }
+      ],
+      "submodule_entries": 0,
+      "symlink_entries": 0,
+      "unique_blobs": 64658,
+      "unique_snapshot_commits": 14
+    }
+  },
+  "end_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+  "limits": [
+    "END_SHA is d8fc4519563de28366e80edd77d2020a2c7a5157, taken from the pin in repos.yaml; every table holds history up to that commit only.",
+    "One first-parent commit is one landed change; time windows use the committer date in UTC, measured from END's date.",
+    "The mainline is not merge-heavy (1% of first-parent commits are merges), so no extra diff option was added.",
+    "Each dated snapshot is the last mainline commit, walking back from END, whose committer date is before 00:00 UTC on that date; the END snapshot is dated by END's committer date in UTC.",
+    "Lines are not counted for binary files (a NUL byte in the first 8000 bytes, 1687 unique blobs) or for files over 5000000 bytes (0 unique blobs, not read); their rows have no line count.",
+    "Generated code is recognised from the repository's own markers (git attributes at each snapshot commit, and header markers in the first 10 lines of a file) before any path rule; files without a marker are classed by path rules, which are initial guesses.",
+    "AI markers are a minimum: tools can be set to leave none. A change without an explicit marker is labelled no AI signal; that does not say who wrote it.",
+    "The detected adoption date describes when markers appear; with three repositories and no comparison group, the before-and-after view describes and does not show cause.",
+    "A file whose extension has no grammar gets history-only facts (no language).",
+    "Line origin is the last change to touch each line of a production file at END (git blame, skipping the 16 planned-restructuring commits in the ignore-revs file). That is not always the change that first wrote the line.",
+    "A line last touched by a side-branch commit is credited to the first-parent commit that brought it into the mainline: 62 of the 6329 blamed commits were credited this way.",
+    "A line's era is before or after the sponsor date (2025-03-01, 00:00 UTC), by the committer date of its landed change; its AI label is that change's label, and a change without an explicit marker is no AI signal.",
+    "Pull requests are fetched only for the landed changes in structural_events that carry a pull-request number (37), at most 200: one pull request costs three or more host requests, so fetching every pull request does not fit the host's rate limit. 37 were asked for and 37 stored.",
+    "Parse: Linking accuracy is agreement with separate language-specific linkers written for comparison (spec.md §6.4), not with a compiler: the links are not compiler-checked.",
+    "Parse: Links made while the program runs are not seen: files loaded by a computed path, parts wired together in settings files, calls made by name through reflection (spec.md §6.7). Older-style code that loads files by computed paths shows fewer links than it has.",
+    "Parse: An import whose name appears only in comments still counts as a link; this run does not record which links those are.",
+    "Parse: Imports of a language's own library are counted apart (imports_platform), from the patterns in settings; they are neither in the project nor declared dependencies.",
+    "Parse: Dependencies are compared with imports by name patterns from settings, not by a package manager, so a library whose import names differ from its declared name, or one that arrives through another library without being declared, is counted as unexplained.",
+    "Parse: An import of a whole folder (a wildcard) or of one of the project's own packages by its package name makes no link unless its path ends like a file of the project.",
+    "Parse: The same-folder rule links by name: a name that only happens to match something defined next door (a field or attribute name, or the original name in an aliased import) can make a link that is not a use.",
+    "Parse: A file whose extension has no grammar is not read: it has history facts only and no links from it.",
+    "Parse: Open gap of spec.md §6.5: path aliases from project settings (aliases declared in project settings are not read; an aliased path still links when its last segments match a file (rule 1)).",
+    "Parse: At END, 710 of 97617 java imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
+    "Parse: At END, 11 of 500 javascript imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
+    "Parse: At END, 2 of 2 php imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
+    "Parse: At END, 48 of 632 python imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
+    "Parse: At END, 2481 of 46060 typescript imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
+    "Model: Modules are found from paths alone, separately for every snapshot (modules are folders, found inside each build unit at END); a module that moves to another folder gets a new name and id.",
+    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 275 links at END have an end outside it and are left out.",
+    "Model: Test files that are not inside a module's folder are in a stray group; tests are tagged and are meant to be left out of structure measurements.",
+    "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
+    "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links."
+  ],
+  "params_hash": "78516ac3e5d47bdf91baa165442d2ef0795652b11909084928d0d8407f4ace94",
+  "repo": "ls1intum/Artemis",
+  "repo_id": "artemis",
+  "repo_url": "https://github.com/ls1intum/Artemis.git",
+  "rules_hash": null,
+  "schema": "codexray.manifest/1",
+  "settings": {
+    "analyze": {
+      "authority": {
+        "enforced": 1.0,
+        "habit": 0.8,
+        "universal": 0.7,
+        "written": 0.9
+      },
+      "emerging_hotspots": {
+        "min_recent_changes_per_month": 2,
+        "min_z": 3,
+        "prior_months": 9,
+        "recent_months": 3
+      },
+      "evidence": {
+        "max_lines_per_finding": 50
+      },
+      "gates": {
+        "cheap_loop": {
+          "max_weak_links": 3,
+          "min_strong_to_weak_ratio": 10
+        },
+        "foundation_on_features": {
+          "max_instability": 0.1,
+          "min_share_of_modules_using": 0.5
+        },
+        "hidden_partners": {
+          "ignore_commits_over_files": 30,
+          "min_share_of_changes": 0.3,
+          "min_shared_commits": 5,
+          "window_months": 24
+        },
+        "large_complex_changed": {
+          "max_findings": 25,
+          "min_non_bot_changes": 5,
+          "window_months": 12
+        },
+        "overloaded_class": {
+          "min_direct_users": 10,
+          "top_share_dependencies": 0.05,
+          "top_share_lines": 0.05
+        },
+        "shaky_foundation": {
+          "top_share_changes": 0.05,
+          "top_share_direct_users": 0.05,
+          "window_months": 12
+        }
+      },
+      "habit": {
+        "min_direction_share": 0.95,
+        "min_links": 50,
+        "role_min_module_share": 0.3
+      },
+      "link_kinds": [
+        "uses",
+        "extends",
+        "calls"
+      ],
+      "link_weight": "count",
+      "reach_steps": 2,
+      "status": {
+        "broken_below_conformance": 0.9,
+        "holding_at_least_conformance": 0.98,
+        "slipping_drop_points": 1.0
+      }
+    },
+    "grammars": {
+      "by_extension": {
+        ".cjs": {
+          "function": "language",
+          "language": "javascript",
+          "module": "tree_sitter_javascript"
+        },
+        ".java": {
+          "function": "language",
+          "language": "java",
+          "module": "tree_sitter_java"
+        },
+        ".js": {
+          "function": "language",
+          "language": "javascript",
+          "module": "tree_sitter_javascript"
+        },
+        ".jsx": {
+          "function": "language",
+          "language": "javascript",
+          "module": "tree_sitter_javascript"
+        },
+        ".mjs": {
+          "function": "language",
+          "language": "javascript",
+          "module": "tree_sitter_javascript"
+        },
+        ".php": {
+          "function": "language_php",
+          "language": "php",
+          "module": "tree_sitter_php"
+        },
+        ".py": {
+          "function": "language",
+          "language": "python",
+          "module": "tree_sitter_python"
+        },
+        ".ts": {
+          "function": "language_typescript",
+          "language": "typescript",
+          "module": "tree_sitter_typescript"
+        },
+        ".tsx": {
+          "function": "language_tsx",
+          "language": "typescript",
+          "module": "tree_sitter_typescript"
+        }
+      }
+    },
+    "judge": {
+      "gateway": {
+        "api_key_env": "LLM_API_KEY",
+        "base_url": "https://llm.hackatum.check24.de/api/v1/proxy/anthropic/auto"
+      },
+      "jobs": {
+        "A": {
+          "model": "claude-opus-5-5",
+          "price_in": 4.0,
+          "price_out": 20.0
+        },
+        "B": {
+          "model": "claude-opus-5-5",
+          "price_in": 4.0,
+          "price_out": 20.0
+        },
+        "C": {
+          "effort": "low",
+          "model": "claude-haiku-5-5",
+          "price_in": 0.12,
+          "price_out": 0.59
+        }
+      },
+      "output_limits": {
+        "claim_max_sentences": 2,
+        "claim_max_words": 60,
+        "fix_max_sentences": 2
+      },
+      "packet": {
+        "context_lines": 5,
+        "max_slice_lines_total": 250,
+        "max_slices": 4,
+        "min_slices": 2,
+        "target_tokens": 5000,
+        "whole_file_max_lines": 300
+      },
+      "request": {
+        "min_cached_prefix_tokens": 512
+      },
+      "stability": {
+        "retries": 1,
+        "votes": 3
+      }
+    },
+    "labels": {
+      "path_classes": [
+        {
+          "class": "asset",
+          "glob": "**/*.png",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.jpg",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.jpeg",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.gif",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.webp",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.svg",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.ico",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.bmp",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.tif",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.tiff",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.woff",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.woff2",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.ttf",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.eot",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.otf",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.pdf",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.zip",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.jar",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.gz",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.tgz",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.tar",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.7z",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.mp4",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.mp3",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.wav",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.webm",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.mov",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.psd",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.ai",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.sketch",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.pem",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.p12",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.jks",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.keystore",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.class",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.bin",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.exe",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.dll",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.so",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.dylib",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.wasm",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.map",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.pptx",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.docx",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.xlsx",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.odt",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.ods",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.graphml",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.drawio",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.xcf",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.bpmn",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.snap",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.csv",
+          "ignore_case": true
+        },
+        {
+          "class": "asset",
+          "glob": "**/*.tsv",
+          "ignore_case": true
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/package-lock.json"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/pnpm-lock.yaml"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/yarn.lock"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/npm-shrinkwrap.json"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/Cargo.lock"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/Gemfile.lock"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/poetry.lock"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/composer.lock"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/go.sum"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/gradle.lockfile"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/Pipfile.lock"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/uv.lock"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/bun.lockb"
+        },
+        {
+          "class": "lockfile",
+          "glob": "**/*.lock",
+          "ignore_case": true
+        },
+        {
+          "class": "vendored",
+          "glob": "**/node_modules/**",
+          "ignore_case": true
+        },
+        {
+          "class": "vendored",
+          "glob": "**/vendor/**",
+          "ignore_case": true
+        },
+        {
+          "class": "vendored",
+          "glob": "**/vendored/**",
+          "ignore_case": true
+        },
+        {
+          "class": "vendored",
+          "glob": "**/*third_party*/**",
+          "ignore_case": true
+        },
+        {
+          "class": "vendored",
+          "glob": "**/*.min.*"
+        },
+        {
+          "class": "translation",
+          "glob": "**/i18n/**/*.json"
+        },
+        {
+          "class": "translation",
+          "glob": "**/i18n/**/*.properties"
+        },
+        {
+          "class": "translation",
+          "glob": "**/i18n/**/*.yml"
+        },
+        {
+          "class": "translation",
+          "glob": "**/i18n/**/*.yaml"
+        },
+        {
+          "class": "translation",
+          "glob": "**/i18n/**/*.po"
+        },
+        {
+          "class": "translation",
+          "glob": "**/snippet/**/*.json"
+        },
+        {
+          "class": "translation",
+          "glob": "**/*.po"
+        },
+        {
+          "class": "translation",
+          "glob": "**/*.xlf"
+        },
+        {
+          "class": "translation",
+          "glob": "**/*.xliff"
+        },
+        {
+          "class": "generated",
+          "glob": "**/openapi/**/model/**"
+        },
+        {
+          "class": "generated",
+          "glob": "**/openapi/**/api/**"
+        },
+        {
+          "class": "generated",
+          "glob": "**/openapi/**/.openapi-generator/**"
+        },
+        {
+          "class": "generated",
+          "glob": "**/openapi.yaml"
+        },
+        {
+          "class": "generated",
+          "glob": "**/openapi.yml"
+        },
+        {
+          "class": "generated",
+          "glob": "**/openapi.json"
+        },
+        {
+          "class": "generated",
+          "glob": "**/swagger.json"
+        },
+        {
+          "class": "generated",
+          "glob": "**/swagger.yaml"
+        },
+        {
+          "class": "generated",
+          "glob": "**/generated/**",
+          "ignore_case": true
+        },
+        {
+          "class": "docs",
+          "glob": "**/*.md",
+          "ignore_case": true
+        },
+        {
+          "class": "docs",
+          "glob": "**/*.mdx",
+          "ignore_case": true
+        },
+        {
+          "class": "docs",
+          "glob": "**/*.rst",
+          "ignore_case": true
+        },
+        {
+          "class": "docs",
+          "glob": "**/*.adoc",
+          "ignore_case": true
+        },
+        {
+          "class": "docs",
+          "glob": "**/*.txt",
+          "ignore_case": true
+        },
+        {
+          "class": "docs",
+          "glob": "docs/**",
+          "ignore_case": true
+        },
+        {
+          "class": "docs",
+          "glob": "documentation/**",
+          "ignore_case": true
+        },
+        {
+          "class": "template",
+          "glob": "src/main/resources/templates/**"
+        },
+        {
+          "class": "template",
+          "glob": "**/*.tpl"
+        },
+        {
+          "class": "template",
+          "glob": "**/*.tmpl"
+        },
+        {
+          "class": "template",
+          "glob": "**/*.template"
+        },
+        {
+          "class": "test",
+          "glob": "**/src/test/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/__tests__/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/e2e/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/cypress/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/playwright/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.spec.ts"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.spec.tsx"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.spec.js"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.spec.jsx"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.spec.mjs"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.test.ts"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.test.tsx"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.test.js"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.test.jsx"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.test.mjs"
+        },
+        {
+          "class": "test",
+          "glob": "**/*.test.py"
+        },
+        {
+          "class": "test",
+          "glob": "**/test_*.py"
+        },
+        {
+          "class": "production",
+          "glob": "**/src/main/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/test/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/tests/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/Test/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/Tests/**"
+        },
+        {
+          "class": "test",
+          "glob": "**/*Test.java"
+        },
+        {
+          "class": "test",
+          "glob": "**/*Tests.java"
+        },
+        {
+          "class": "test",
+          "glob": "**/*IT.java"
+        },
+        {
+          "class": "test",
+          "glob": "**/*Spec.java"
+        },
+        {
+          "class": "test",
+          "glob": "**/*Test.kt"
+        },
+        {
+          "class": "test",
+          "glob": "**/*Tests.kt"
+        },
+        {
+          "class": "test",
+          "glob": "**/*IT.kt"
+        },
+        {
+          "class": "test",
+          "glob": "**/*Spec.kt"
+        },
+        {
+          "class": "test",
+          "glob": "**/*Test.php"
+        }
+      ],
+      "strong_markers": {
+        "coauthors": [
+          {
+            "pattern": "^co-authored-by:.*\\b(claude|anthropic)\\b",
+            "tool": "claude"
+          },
+          {
+            "pattern": "^co-authored-by:.*copilot-swe-agent",
+            "tool": "copilot"
+          },
+          {
+            "pattern": "^co-authored-by:.*(cursoragent|cursor\\.com|\\bcursor agent\\b)",
+            "tool": "cursor"
+          },
+          {
+            "pattern": "^co-authored-by:.*\\b(codex|openai)\\b",
+            "tool": "codex"
+          },
+          {
+            "pattern": "^co-authored-by:.*\\bgemini\\b(?!-code-assist)",
+            "tool": "gemini"
+          },
+          {
+            "pattern": "^co-authored-by:.*\\bjules\\b",
+            "tool": "jules"
+          },
+          {
+            "pattern": "^co-authored-by:.*\\bdevin\\b",
+            "tool": "devin"
+          },
+          {
+            "pattern": "^co-authored-by:.*\\baider\\b",
+            "tool": "aider"
+          },
+          {
+            "pattern": "^co-authored-by:.*ampcode\\.com",
+            "tool": "amp"
+          }
+        ],
+        "identities": [
+          {
+            "pattern": "copilot-swe-agent\\[bot\\]",
+            "tool": "copilot"
+          },
+          {
+            "pattern": "claude\\[bot\\]",
+            "tool": "claude"
+          },
+          {
+            "pattern": "devin-ai-integration\\[bot\\]",
+            "tool": "devin"
+          },
+          {
+            "pattern": "google-labs-jules\\[bot\\]",
+            "tool": "jules"
+          },
+          {
+            "pattern": "chatgpt-codex-connector\\[bot\\]",
+            "tool": "codex"
+          },
+          {
+            "pattern": "cursoragent@cursor\\.com",
+            "tool": "cursor"
+          },
+          {
+            "pattern": "\\(aider\\)$",
+            "tool": "aider"
+          }
+        ],
+        "trailers": [
+          {
+            "pattern": "generated with \\[?claude",
+            "tool": "claude"
+          },
+          {
+            "pattern": "generated with \\[?copilot",
+            "tool": "copilot"
+          },
+          {
+            "pattern": "generated with \\[?cursor",
+            "tool": "cursor"
+          },
+          {
+            "pattern": "generated with \\[?codex",
+            "tool": "codex"
+          },
+          {
+            "pattern": "generated with \\[?gemini",
+            "tool": "gemini"
+          },
+          {
+            "pattern": "generated with \\[?aider",
+            "tool": "aider"
+          },
+          {
+            "pattern": "generated with \\[?devin",
+            "tool": "devin"
+          },
+          {
+            "pattern": "^amp-thread(-id)?:",
+            "tool": "amp"
+          }
+        ]
+      },
+      "weak_markers": {
+        "coauthors": [
+          {
+            "pattern": "^co-authored-by:\\s*copilot\\s*<",
+            "tool": "copilot"
+          },
+          {
+            "pattern": "^co-authored-by:.*copilot-pull-request-reviewer",
+            "tool": "copilot"
+          },
+          {
+            "pattern": "^co-authored-by:.*coderabbit",
+            "tool": "coderabbit"
+          },
+          {
+            "pattern": "^co-authored-by:.*gemini-code-assist",
+            "tool": "gemini"
+          }
+        ]
+      }
+    },
+    "model": {
+      "edges": {
+        "max_refs": 50
+      },
+      "modules": {
+        "build_unit_files": [
+          "pom.xml",
+          "build.gradle",
+          "build.gradle.kts",
+          "package.json",
+          "composer.json",
+          "pyproject.toml",
+          "setup.py",
+          "Cargo.toml",
+          "go.mod"
+        ],
+        "dominant_folder_share": 0.9,
+        "max_area_depth": 4,
+        "max_build_unit_share": 0.5,
+        "min_build_units": 8,
+        "min_files_per_build_unit": 20,
+        "min_groups": 8,
+        "other_group_name": "(other)",
+        "root_group_name": "(root)",
+        "split_min_files": 200
+      },
+      "roles": {
+        "service_folder": "service",
+        "web_facing_folder": "web"
+      }
+    },
+    "parse": {
+      "concepts": {
+        "definitions": {
+          "labels": [
+            "(abstract_)?(?P<kind>class|interface|trait|enum|record|struct|type_alias|annotation_type)_(declaration|definition|specifier|item)"
+          ],
+          "name_field": "name",
+          "top_level_function_kind": "function",
+          "top_level_function_labels": [
+            "(\\w+_)?function_(declaration|definition)"
+          ]
+        },
+        "functions": {
+          "body_field": "body",
+          "branch_labels": [
+            "(\\w+_)?(if|elif|for|foreach|while|do|catch|except)(_\\w+)?_(statement|clause)",
+            "(\\w+_)?(ternary|conditional)_expression",
+            "(switch_)?case(_statement|_clause)?",
+            "switch_label"
+          ],
+          "comment_labels": [
+            "(\\w+_)?comment"
+          ],
+          "labels": [
+            "(\\w+_)?(function|method|constructor)_(declaration|definition)"
+          ],
+          "name_field": "name",
+          "nesting_labels": [
+            "(\\w+_)?block",
+            "compound_statement",
+            "switch_body"
+          ],
+          "not_parameter_labels": [
+            "(\\w+_)?comment",
+            "(\\w+_)?separator"
+          ],
+          "parameters_field": "parameters"
+        },
+        "imports": {
+          "keyword_parent_labels": [
+            "(\\w+_)?call(_\\w+)?"
+          ],
+          "labels": [
+            "(\\w+_)?(import|include|require|namespace_use)(_\\w+)?",
+            "use_declaration",
+            "using_directive"
+          ],
+          "reexport_labels": [
+            "(\\w+_)?export(_\\w+)?"
+          ],
+          "reexport_source_field": "source"
+        },
+        "names": {
+          "labels": [
+            "\\w*identifier",
+            "name"
+          ]
+        }
+      },
+      "dependency_manifests": [
+        {
+          "file": "package.json",
+          "json": {
+            "own_key": "name",
+            "sections": [
+              "dependencies",
+              "devDependencies",
+              "peerDependencies",
+              "optionalDependencies"
+            ]
+          },
+          "languages": [
+            "typescript",
+            "javascript"
+          ],
+          "match": {
+            "parts": "all",
+            "split": "/"
+          }
+        },
+        {
+          "file": "composer.json",
+          "json": {
+            "own_key": "name",
+            "own_sections": [
+              "replace",
+              "provide"
+            ],
+            "sections": [
+              "require",
+              "require-dev",
+              "suggest"
+            ]
+          },
+          "languages": [
+            "php"
+          ],
+          "match": {
+            "ignore": "[^a-z0-9]",
+            "parts": "any",
+            "prefix": true,
+            "split": "/"
+          },
+          "own_parts": 1
+        },
+        {
+          "file": "pom.xml",
+          "languages": [
+            "java"
+          ],
+          "match": {
+            "parts": 2,
+            "split": "\\."
+          },
+          "names": "<dependency>\\s*<groupId>\\s*([^<\\s]+)\\s*</groupId>",
+          "own_name": [
+            "<groupId>\\s*([^<\\s]+)\\s*</groupId>",
+            "</parent>\\s*(?:<\\w+>[^<]*</\\w+>\\s*)*?<groupId>\\s*([^<\\s]+)\\s*</groupId>"
+          ],
+          "own_parts": 2
+        },
+        {
+          "file": "build.gradle",
+          "languages": [
+            "java"
+          ],
+          "match": {
+            "parts": 2,
+            "split": "\\."
+          },
+          "names": "['\"]([A-Za-z][\\w.\\-]*\\.[\\w.\\-]+):[\\w.\\-]+(?::[^'\"\\s]*)?['\"]",
+          "own_name": "(?m)^\\s*group\\s*=\\s*['\"]([^'\"]+)['\"]",
+          "own_parts": 2
+        },
+        {
+          "file": "build.gradle.kts",
+          "languages": [
+            "java"
+          ],
+          "match": {
+            "parts": 2,
+            "split": "\\."
+          },
+          "names": "['\"]([A-Za-z][\\w.\\-]*\\.[\\w.\\-]+):[\\w.\\-]+(?::[^'\"\\s]*)?['\"]",
+          "own_name": "(?m)^\\s*group\\s*=\\s*['\"]([^'\"]+)['\"]",
+          "own_parts": 2
+        },
+        {
+          "file": "libs.versions.toml",
+          "languages": [
+            "java"
+          ],
+          "match": {
+            "parts": 2,
+            "split": "\\."
+          },
+          "names": "(?:module\\s*=\\s*|group\\s*=\\s*|['\"])([A-Za-z][\\w\\-]*\\.[\\w.\\-]+)[:'\"]"
+        },
+        {
+          "file": "pyproject.toml",
+          "languages": [
+            "python"
+          ],
+          "match": {
+            "ignore": "[^a-z0-9]",
+            "parts": 1
+          },
+          "names": "['\"]([A-Za-z][\\w.\\-]*)\\s*(?:\\[[^\\]]*\\])?\\s*(?:[<>=!~;@]|['\"])",
+          "own_name": "(?m)^\\s*name\\s*=\\s*['\"]([^'\"]+)['\"]"
+        },
+        {
+          "file": "requirements*.txt",
+          "languages": [
+            "python"
+          ],
+          "match": {
+            "ignore": "[^a-z0-9]",
+            "parts": 1
+          },
+          "names": "(?m)^\\s*([A-Za-z][\\w.\\-]*)"
+        }
+      ],
+      "linking": {
+        "folder_index_names": [
+          "index",
+          "__init__",
+          "mod"
+        ],
+        "import_text": {
+          "alias": "\\s+as\\s+[\\w$]+",
+          "group": "(?P<path>[\\w\\\\.:/]+?)(?:\\\\|\\.|::|/)\\{(?P<members>[^}]*)\\}",
+          "leading_dots": "^\\.+",
+          "leading_keywords": "^\\s*(?:(?:import|use|using|static|function|const|from)\\s+)*",
+          "member_list": "^\\s*from\\s+(?P<path>\\S+)\\s+import\\s+(?P<members>.*)$",
+          "member_separator": ",",
+          "path_token": "\\.*[A-Za-z_$][\\w$]*(?:(?:\\.|\\\\|::|/)(?:[A-Za-z_$][\\w$]*|\\*))*",
+          "quoted_path": "['\"`]([^'\"`\\n]+)['\"`]",
+          "quoted_relative_prefix": "(?:__DIR__|dirname\\(\\s*__FILE__\\s*\\))\\s*\\.\\s*$",
+          "quoted_separator": "/",
+          "relative_quoted": "\\.\\.?(?:/|$)",
+          "separator": "\\.|\\\\|::|/",
+          "strip": [
+            "/\\*.*?\\*/",
+            "(?m)(?:^|(?<=\\s))(?://|#)[^\\n]*"
+          ],
+          "wildcard": "*"
+        },
+        "max_trailing_segments_dropped": 2,
+        "min_matching_segments": 2,
+        "platform_imports": {
+          "java": [
+            "(?:java|javax|jakarta|jdk|sun|com\\.sun|org\\.w3c\\.dom|org\\.xml\\.sax|org\\.ietf\\.jgss|org\\.omg)(?:\\..*)?"
+          ],
+          "javascript": [
+            "node:.*",
+            "(?:assert|async_hooks|buffer|child_process|cluster|console|constants|crypto|dgram|diagnostics_channel|dns|domain|events|fs|http|http2|https|inspector|module|net|os|path|perf_hooks|process|punycode|querystring|readline|repl|stream|string_decoder|sys|test|timers|tls|trace_events|tty|url|util|v8|vm|wasi|worker_threads|zlib)(?:/.*)?"
+          ],
+          "php": [
+            "[A-Za-z_][A-Za-z0-9_]*"
+          ],
+          "python": [
+            "(?:__future__|abc|aifc|argparse|array|ast|asyncio|atexit|audioop|base64|bdb|binascii|bisect|builtins|bz2|cProfile|calendar|cgi|cgitb|chunk|cmath|cmd|code|codecs|codeop|collections|colorsys|compileall|concurrent|configparser|contextlib|contextvars|copy|copyreg|crypt|csv|ctypes|curses|dataclasses|datetime|dbm|decimal|difflib|dis|doctest|email|encodings|ensurepip|enum|errno|faulthandler|fcntl|filecmp|fileinput|fnmatch|fractions|ftplib|functools|gc|getopt|getpass|gettext|glob|graphlib|grp|gzip|hashlib|heapq|hmac|html|http|imaplib|imghdr|importlib|inspect|io|ipaddress|itertools|json|keyword|lib2to3|linecache|locale|logging|lzma|mailbox|mailcap|marshal|math|mimetypes|mmap|modulefinder|msvcrt|multiprocessing|netrc|numbers|opcode|operator|optparse|os|pathlib|pdb|pickle|pickletools|pipes|pkgutil|platform|plistlib|poplib|posix|posixpath|pprint|profile|pstats|pty|pwd|py_compile|pyclbr|pydoc|queue|quopri|random|re|readline|reprlib|resource|rlcompleter|runpy|sched|secrets|select|selectors|shelve|shlex|shutil|signal|site|smtplib|sndhdr|socket|socketserver|sqlite3|ssl|stat|statistics|string|stringprep|struct|subprocess|sunau|symtable|sys|sysconfig|syslog|tabnanny|tarfile|telnetlib|tempfile|termios|textwrap|threading|time|timeit|tkinter|token|tokenize|tomllib|trace|traceback|tracemalloc|tty|turtle|types|typing|unicodedata|unittest|urllib|uu|uuid|venv|warnings|wave|weakref|webbrowser|winreg|winsound|wsgiref|xdrlib|xml|xmlrpc|zipapp|zipfile|zipimport|zlib|zoneinfo)(?:\\..*)?"
+          ],
+          "typescript": [
+            "node:.*",
+            "(?:assert|async_hooks|buffer|child_process|cluster|console|constants|crypto|dgram|diagnostics_channel|dns|domain|events|fs|http|http2|https|inspector|module|net|os|path|perf_hooks|process|punycode|querystring|readline|repl|stream|string_decoder|sys|test|timers|tls|trace_events|tty|url|util|v8|vm|wasi|worker_threads|zlib)(?:/.*)?"
+          ]
+        }
+      }
+    },
+    "report": {
+      "before_after": {
+        "commit_id_chars": 10,
+        "decision_documents": [
+          "adr/*.md",
+          "*/adr/*.md",
+          "adrs/*.md",
+          "*/adrs/*.md",
+          "decisions/*.md",
+          "*/decisions/*.md",
+          "decision-records/*.md",
+          "*/decision-records/*.md"
+        ],
+        "max_link_changes": 25,
+        "max_link_evidence": 3,
+        "min_change_share": 0.05,
+        "min_changed_share": 0.5,
+        "min_files_moved": 10,
+        "most_share": 0.5
+      },
+      "bundle": {
+        "exception_types": [
+          "broken_rule",
+          "cheap_loop",
+          "foundation_on_features"
+        ],
+        "max_refs_per_cell": 10,
+        "offending_role_prefix": "offending",
+        "yardstick_units": {
+          "against_grain_links": "links",
+          "against_grain_share": "share",
+          "cross_module_links": "links",
+          "decisions_broken": "decisions",
+          "decisions_holding": "decisions",
+          "decisions_mostly_holding": "decisions",
+          "decisions_slipping": "decisions",
+          "decisions_spreading": "decisions",
+          "exceptions_per_kloc": "per 1,000 lines",
+          "two_way_module_pairs": "pairs"
+        }
+      },
+      "post_processing": {
+        "excluded_from_top": [
+          "large_complex_changed"
+        ],
+        "max_overloaded_class_in_top": 2,
+        "max_per_module_in_top": 2,
+        "max_per_type_in_top": 3,
+        "merge_when_shared_nodes_at_least": 0.5,
+        "top_n": 10
+      },
+      "ranking": {
+        "breach_fact": {
+          "broken_rule": "violating_links",
+          "cheap_loop": "weak_links",
+          "foundation_on_features": "feature_links",
+          "hidden_partners": "shared_commits",
+          "large_complex_changed": "changes_12m",
+          "overloaded_class": "lines",
+          "shaky_foundation": "direct_users"
+        },
+        "change_pressure_window_months": 12,
+        "ease": [
+          {
+            "max_places": 3,
+            "value": 1.0
+          },
+          {
+            "max_places": 20,
+            "value": 0.8
+          },
+          {
+            "max_places": null,
+            "value": 0.6
+          }
+        ],
+        "overloaded_class": {
+          "authority": 0.8,
+          "ease": 0.6
+        },
+        "places_fact": {
+          "broken_rule": "files",
+          "cheap_loop": "weak_links",
+          "foundation_on_features": "feature_links"
+        },
+        "pressure_fact": "pressure",
+        "pressure_point_authority": 0.8,
+        "reach_fact": "reach",
+        "weights": {
+          "P": 0.2,
+          "R": 0.4,
+          "S": 0.4
+        }
+      },
+      "stability": {
+        "commit_drop_seed": 20261128,
+        "commit_drop_share": 0.05,
+        "end_date_shift_months": 1,
+        "rbo_p": 0.9,
+        "target_top5_unchanged": 4,
+        "weight_change_share": 0.2
+      },
+      "titles": {
+        "broken_rule": "{source} uses {target} in {violating_links} place(s), against a decision",
+        "cheap_loop": "{source} uses {target} through {weak_links} link(s); {target} uses {source} {strong_links} times",
+        "fallback": "{type} in {first}",
+        "foundation_on_features": "{source} is widely used and itself uses {target} through {feature_links} link(s)",
+        "hidden_partners": "{a} and {b} changed together in {shared_commits} commits and have no link between them",
+        "large_complex_changed": "{file} changed {changes_12m} times in 12 months and has {branch_count} branches",
+        "overloaded_class": "{class} has {lines} lines, depends on {dependencies} project files and is used by {direct_users} files",
+        "shaky_foundation": "{file} is used by {direct_users} files and changed {changes_12m} times in 12 months"
+      }
+    },
+    "repository": {
+      "ai_evidence": {
+        "adoption_min_strong_changes_per_month": 3,
+        "agent_instruction_files": [
+          "AGENTS.md",
+          "CLAUDE.md",
+          ".github/copilot-instructions.md",
+          ".cursor*",
+          "GEMINI.md"
+        ],
+        "sponsor_date": "2025-03-01",
+        "strong_markers": [],
+        "weak_markers": []
+      },
+      "cleaning": {
+        "bot_author_patterns": [
+          "\\[bot\\]",
+          "dependabot",
+          "renovate",
+          "github-actions"
+        ],
+        "generated_markers": [
+          "linguist-generated",
+          "@generated"
+        ],
+        "noise": {
+          "max_changed_lines": 50000,
+          "max_files": 500
+        },
+        "path_classes": [
+          "production",
+          "test",
+          "generated",
+          "vendored",
+          "lockfile",
+          "translation",
+          "docs",
+          "template",
+          "asset"
+        ],
+        "restructuring_subject_patterns": [
+          "restructure",
+          "upgrade",
+          "migrate",
+          "rename",
+          "format",
+          "restructuring",
+          "migrating",
+          "\\bmove",
+          "organize",
+          "organise",
+          "split",
+          "extract",
+          "refactor",
+          "lint",
+          "convert",
+          "transition"
+        ]
+      },
+      "git": {
+        "clone_env": {
+          "GIT_LFS_SKIP_SMUDGE": "1"
+        },
+        "config": {
+          "core.quotepath": "off",
+          "diff.renameLimit": "10000"
+        },
+        "log_args": [
+          "-z",
+          "--raw",
+          "--numstat",
+          "-M",
+          "--first-parent"
+        ],
+        "merge_heavy_extra_args": [
+          "--diff-merges=first-parent"
+        ],
+        "merge_heavy_min_share": 0.5
+      },
+      "history": {
+        "pr_number_patterns": [
+          "\\(#(\\d+)\\)$",
+          "^Merge pull request #(\\d+) from "
+        ],
+        "unmatched_structural_label": "unlabelled"
+      },
+      "line_origin": {
+        "workers": 8
+      },
+      "prs": {
+        "footer_marker_groups": [
+          "coauthors",
+          "trailers"
+        ],
+        "host": "github.com",
+        "max_fetched": 200,
+        "scope": "structural_events",
+        "token_env": "GITHUB_TOKEN"
+      },
+      "run": {
+        "versioned_packages": [
+          "duckdb",
+          "pydantic",
+          "pyyaml",
+          "tree-sitter"
+        ]
+      },
+      "snapshots": {
+        "binary_probe_bytes": 8000,
+        "extra_dates": [
+          "2025-03-01"
+        ],
+        "first_quarter": "2024-01-01",
+        "header_marker_lines": 10,
+        "include_end": true,
+        "last_quarter": "2026-10-01",
+        "max_blob_bytes": 5000000
+      }
+    }
+  },
+  "tool_versions": {
+    "codexray": "0.1.0",
+    "codexray.repository source": "e080acb2288684aca94331fdab45fb72851b5deefa167407cb1211f8061faeff",
+    "cpython": "3.12",
+    "duckdb": "2.0.1",
+    "git": "2.51.1",
+    "pydantic": "2.14.4",
+    "pyyaml": "6.0.4",
+    "tree-sitter": "0.27.0",
+    "tree-sitter-java": "0.23.5",
+    "tree-sitter-javascript": "0.25.0",
+    "tree-sitter-php": "0.25.2",
+    "tree-sitter-python": "0.25.0",
+    "tree-sitter-typescript": "0.23.2"
+  }
+}

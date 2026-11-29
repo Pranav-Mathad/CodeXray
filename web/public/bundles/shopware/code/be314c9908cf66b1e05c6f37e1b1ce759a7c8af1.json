@@ -1,0 +1,7 @@
+{
+  "blob_sha": "be314c9908cf66b1e05c6f37e1b1ce759a7c8af1",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/LineItem/Group/RulesMatcher/AbstractAnyRuleLineItemMatcher.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\LineItem\\Group\\RulesMatcher;\n\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\Group\\LineItemGroupDefinition;\nuse Shopware\\Core\\Checkout\\Cart\\LineItem\\LineItem;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\nabstract class AbstractAnyRuleLineItemMatcher\n{\n    abstract public function getDecorated(): AbstractAnyRuleLineItemMatcher;\n\n    abstract public function isMatching(LineItemGroupDefinition $groupDefinition, LineItem $item, SalesChannelContext $context): bool;\n}\n"
+}

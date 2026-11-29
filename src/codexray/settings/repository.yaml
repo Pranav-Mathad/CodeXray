@@ -28,7 +28,12 @@ cleaning:
   noise:
     max_files: 500
     max_changed_lines: 50000
-  restructuring_subject_patterns: ["restructure", "upgrade", "migrate", "rename", "format"]
+  # The spec's five words, the -ing forms two of them miss, and general words for moving,
+  # reshaping or mechanically rewriting code. Case is ignored; the first match is the label.
+  restructuring_subject_patterns:
+    ["restructure", "upgrade", "migrate", "rename", "format", "restructuring", "migrating",
+     '\bmove', "organize", "organise", "split", "extract", "refactor", "lint", "convert",
+     "transition"]
   path_classes:
     ["production", "test", "generated", "vendored", "lockfile", "translation", "docs", "template", "asset"]
   # The repo's own markers win over any path guess.
@@ -58,6 +63,33 @@ snapshots:
   # Generated markers that are not git attribute names (such as "@generated") are looked
   # for in this many first lines of each file.
   header_marker_lines: 10
+
+line_origin:
+  # Parallel `git blame` processes over the production files at END (spec.md §5.6). Does
+  # not change what is written. Measured on Artemis (8,954 files, 1.03 million lines, on a
+  # 10-core machine): 104 s with 8 workers, 164 s with 4.
+  workers: 8
+
+prs:
+  # Pull requests are fetched from this host's API only when the repository URL is on this
+  # host. Any other host, or a local folder, gives an empty `prs` table and a complete run.
+  host: "github.com"
+  # The token is read from this environment variable; it is never written or logged.
+  # Without it nothing is fetched (pull requests already in the run's cache are read):
+  # the limit without a token is 60 requests an hour, about 20 pull requests.
+  token_env: "GITHUB_TOKEN"
+  # Which pull requests to fetch. One pull request costs three or more host requests, and
+  # these repositories have 6,000 to 13,600 landed changes with a pull-request number, so
+  # fetching all of them does not fit the host's rate limit.
+  #   structural_events  only those behind the commits in `structural_events`, the
+  #                      changes the bonus labels as planned or not (spec.md §12.3)
+  #   none               fetch nothing
+  scope: structural_events
+  # At most this many pull requests are asked for; above it the lowest numbers are kept.
+  max_fetched: 200
+  # A description line is an AI footer when it matches a pattern in these groups of
+  # `strong_markers` in labels.yaml (co-author lines and agent trailers).
+  footer_marker_groups: ["coauthors", "trailers"]
 
 run:
   # Installed packages whose versions can change what Stage 1 or Stage 2 writes. Their

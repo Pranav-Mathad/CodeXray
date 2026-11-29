@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cd2d447eb85a90267c83946288e9f62686591a56",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/directive.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/* istanbul ignore file */\n\n/**\n * @sw-package framework\n */\n\nimport directives from 'src/app/directive';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function createAppDirectives(): void {\n    directives();\n}\n"
+}

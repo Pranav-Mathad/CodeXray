@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b0d3080a913043b1d05b16fc0aa91f699e2097f2",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Rating.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.assessment.domain;\n\nimport jakarta.persistence.Column;\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.JoinColumn;\nimport jakarta.persistence.OneToOne;\nimport jakarta.persistence.Table;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.core.domain.DomainObject;\nimport de.tum.cit.aet.artemis.core.domain.Parent;\n\n/**\n * A Rating.\n */\n@Entity\n@Table(name = \"result_rating\")\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic class Rating extends DomainObject {\n\n    @Column(name = \"rating\")\n    private Integer rating;\n\n    @OneToOne\n    @JoinColumn(name = \"result_id\", nullable = false)\n    @Parent\n    private Result result;\n\n    public Integer getRating() {\n        return rating;\n    }\n\n    public void setRating(Integer rating) {\n        this.rating = rating;\n    }\n\n    public Result getResult() {\n        return result;\n    }\n\n    public void setResult(Result result) {\n        this.result = result;\n    }\n\n    @Override\n    public String toString() {\n        return \"Rating{\" + \"id=\" + getId() + \", rating='\" + getRating() + \"'}\";\n    }\n}\n"
+}

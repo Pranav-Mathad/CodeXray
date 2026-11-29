@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3a4962910a097b5d4a8398a54147faa138f07da1",
+  "language": "php",
+  "path": "src/Core/Content/ProductExport/Validator/XmlValidator.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\ProductExport\\Validator;\n\nuse Shopware\\Core\\Content\\ProductExport\\Error\\ErrorCollection;\nuse Shopware\\Core\\Content\\ProductExport\\Error\\XmlValidationError;\nuse Shopware\\Core\\Content\\ProductExport\\ProductExportEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('inventory')]\nclass XmlValidator implements ValidatorInterface\n{\n    public function validate(ProductExportEntity $productExportEntity, string $productExportContent, ErrorCollection $errors): void\n    {\n        if ($productExportEntity->getFileFormat() !== ProductExportEntity::FILE_FORMAT_XML) {\n            return;\n        }\n\n        $backup_errors = libxml_use_internal_errors(true);\n\n        if (simplexml_load_string($productExportContent) === false) {\n            $errors->add(new XmlValidationError($productExportEntity->getId(), libxml_get_errors()));\n        }\n\n        libxml_use_internal_errors($backup_errors);\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "870ec21d30a8debfc0b79de3877e4f49b08d3078",
+  "language": "php",
+  "path": "src/Core/Checkout/DocumentV2/Type/CreditNoteDocumentType.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\DocumentV2\\Type;\n\nuse Shopware\\Core\\Checkout\\DocumentV2\\DocumentFormat;\nuse Shopware\\Core\\Checkout\\DocumentV2\\DocumentType;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n *\n * @codeCoverageIgnore\n */\n#[Package('after-sales')]\nfinal readonly class CreditNoteDocumentType extends AbstractDocumentType\n{\n    public function getTechnicalName(): string\n    {\n        return DocumentType::CREDIT_NOTE->value;\n    }\n\n    public function getSupportedFormats(): array\n    {\n        return [\n            DocumentFormat::HTML->value,\n            DocumentFormat::PDF->value,\n            DocumentFormat::ZUGFERD_XML->value,\n            DocumentFormat::ZUGFERD_EMBEDDED_PDF->value,\n        ];\n    }\n}\n"
+}

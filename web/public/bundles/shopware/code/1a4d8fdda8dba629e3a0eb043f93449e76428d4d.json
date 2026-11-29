@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1a4d8fdda8dba629e3a0eb043f93449e76428d4d",
+  "language": "php",
+  "path": "src/Core/Framework/DataAbstractionLayer/Pricing/PriceCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\DataAbstractionLayer\\Pricing;\n\nuse Shopware\\Core\\Defaults;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<Price>\n */\n#[Package('framework')]\nclass PriceCollection extends Collection\n{\n    public function add($element): void\n    {\n        $this->set($element->getCurrencyId(), $element);\n    }\n\n    public function set($key, $element): void\n    {\n        parent::set($element->getCurrencyId(), $element);\n    }\n\n    public function getCurrencyPrice(string $currencyId, bool $fallback = true): ?Price\n    {\n        $price = $this->get($currencyId);\n\n        if ($price) {\n            return $price;\n        }\n\n        if ($currencyId === Defaults::CURRENCY) {\n            return null;\n        }\n\n        if (!$fallback) {\n            return null;\n        }\n\n        return $this->get(Defaults::CURRENCY);\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'price_collection';\n    }\n\n    protected function getExpectedClass(): ?string\n    {\n        return Price::class;\n    }\n}\n"
+}

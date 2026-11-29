@@ -1,0 +1,7 @@
+{
+  "blob_sha": "ad11fe98f1842ce3595e6144a0ac60cf6c5b81d3",
+  "language": "php",
+  "path": "src/Core/Migration/Structs/MailTemplateTypeCreateStruct.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\Structs;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n */\n#[Package('after-sales')]\nclass MailTemplateTypeCreateStruct\n{\n    /**\n     * Example for available entities:\n     *\n     * $availableEntities = [\n     *      'order' => 'order',\n     *      'previousState' => 'state_machine_state',\n     *      'newState' => 'state_machine_state',\n     *      'salesChannel' => 'sales_channel',\n     * ]\n     *\n     * @param array<string, string> $availableEntities\n     */\n    public function __construct(\n        protected string $technicalName,\n        protected string $enName,\n        protected string $deName,\n        protected array $availableEntities = [],\n    ) {\n    }\n\n    public function getTechnicalName(): string\n    {\n        return $this->technicalName;\n    }\n\n    public function getEnName(): string\n    {\n        return $this->enName;\n    }\n\n    public function getDeName(): string\n    {\n        return $this->deName;\n    }\n\n    /**\n     * @return array<string, string>\n     */\n    public function getAvailableEntities(): array\n    {\n        return $this->availableEntities;\n    }\n}\n"
+}

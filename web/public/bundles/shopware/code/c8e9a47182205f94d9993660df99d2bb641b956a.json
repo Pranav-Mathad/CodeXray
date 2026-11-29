@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c8e9a47182205f94d9993660df99d2bb641b956a",
+  "language": "php",
+  "path": "src/Core/Content/Seo/SalesChannel/SeoUrlRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Seo\\SalesChannel;\n\nuse Shopware\\Core\\Content\\Seo\\SeoUrl\\SeoUrlCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<EntitySearchResult<SeoUrlCollection>>\n */\n#[Package('inventory')]\nclass SeoUrlRouteResponse extends StoreApiResponse\n{\n    public function getSeoUrls(): SeoUrlCollection\n    {\n        return $this->object->getEntities();\n    }\n}\n"
+}

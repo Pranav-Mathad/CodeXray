@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d8f6453b6584f762857be517677ba8567094a960",
+  "language": "typescript",
+  "path": "graylog2-web-interface/src/components/common/markdown/entityLinkResolvers.ts",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\nimport type { PluginExports } from 'graylog-web-plugin/plugin';\n\nimport StreamTitle from 'components/common/markdown/StreamTitle';\n\nconst entityLinkResolvers: PluginExports['markdown.entityLinkResolvers'] = [\n  {\n    uriSegment: 'streams',\n    resolve: ([id]) => (id ? { grnType: 'stream', id, Title: StreamTitle } : null),\n  },\n  { uriSegment: 'dashboards', resolve: ([id]) => (id ? { grnType: 'dashboard', id } : null) },\n  { uriSegment: 'searches', resolve: ([id]) => (id ? { grnType: 'search', id } : null) },\n];\n\nexport default entityLinkResolvers;\n"
+}

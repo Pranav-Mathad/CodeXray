@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cd2f7b0d17a09cd43ff9d1b750f4f3fe6f2aefb4",
+  "language": "php",
+  "path": "src/Core/Checkout/Cart/Price/Struct/PriceDefinitionCollection.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Checkout\\Cart\\Price\\Struct;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Struct\\Collection;\n\n/**\n * @extends Collection<PriceDefinitionInterface>\n */\n#[Package('checkout')]\nclass PriceDefinitionCollection extends Collection\n{\n    public function get($key): ?PriceDefinitionInterface\n    {\n        $key = (int) $key;\n\n        if ($this->has($key)) {\n            return $this->elements[$key];\n        }\n\n        return null;\n    }\n\n    public function getApiAlias(): string\n    {\n        return 'cart_price_definition_collection';\n    }\n\n    protected function getExpectedClass(): ?string\n    {\n        return PriceDefinitionInterface::class;\n    }\n}\n"
+}

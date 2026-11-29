@@ -1,0 +1,7 @@
+{
+  "blob_sha": "287606ebd7cc935e027564c52392327cf0bf15ee",
+  "language": "php",
+  "path": "src/Core/Content/Media/Cms/AbstractDefaultMediaResolver.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Media\\Cms;\n\nuse Shopware\\Core\\Content\\Media\\MediaEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('discovery')]\nabstract class AbstractDefaultMediaResolver\n{\n    abstract public function getDecorated(): AbstractDefaultMediaResolver;\n\n    abstract public function getDefaultCmsMediaEntity(string $mediaAssetFilePath): ?MediaEntity;\n}\n"
+}

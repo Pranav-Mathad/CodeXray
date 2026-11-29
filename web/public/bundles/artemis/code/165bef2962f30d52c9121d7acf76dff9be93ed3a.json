@@ -1,0 +1,7 @@
+{
+  "blob_sha": "165bef2962f30d52c9121d7acf76dff9be93ed3a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/deimos/config/DeimosEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.deimos.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/**\n * Condition to check if the Deimos module is enabled.\n * Based on this condition, Spring components concerning Deimos functionality can be enabled or disabled.\n */\npublic class DeimosEnabled implements Condition {\n\n    private final ArtemisConfigHelper artemisConfigHelper;\n\n    public DeimosEnabled() {\n        this.artemisConfigHelper = new ArtemisConfigHelper();\n    }\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return artemisConfigHelper.isDeimosEnabled(context.getEnvironment());\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "81fe3521a986b05ddbe0becb5db9e280bbd035f3",
+  "language": "typescript",
+  "path": "src/main/webapp/app/admin/organization-management/organization.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { BaseEntity } from 'app/foundation/model/base-entity';\n\nexport class Organization implements BaseEntity {\n    id?: number;\n    name?: string;\n    shortName?: string;\n    url?: string;\n    description?: string;\n    logoUrl?: string;\n    emailPattern?: string;\n    numberOfUsers?: number;\n    numberOfCourses?: number;\n}\n"
+}

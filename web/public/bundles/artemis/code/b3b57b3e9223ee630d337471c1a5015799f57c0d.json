@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b3b57b3e9223ee630d337471c1a5015799f57c0d",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/aiworker/config/AiWorkerEnabled.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.aiworker.config;\n\nimport org.springframework.context.annotation.Condition;\nimport org.springframework.context.annotation.ConditionContext;\nimport org.springframework.core.type.AnnotatedTypeMetadata;\n\nimport de.tum.cit.aet.artemis.core.config.ArtemisConfigHelper;\n\n/** Enables coordinator-side worker infrastructure for an active workload or an explicit standalone setting. */\npublic class AiWorkerEnabled implements Condition {\n\n    @Override\n    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {\n        return new ArtemisConfigHelper().isAiWorkerEnabled(context.getEnvironment());\n    }\n}\n"
+}
