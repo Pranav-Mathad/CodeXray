@@ -303,6 +303,10 @@ def _cheap_loops(ctx: _Context, gate: dict[str, Any], decision_id: str | None) -
 
 
 def _foundations(ctx: _Context, gate: dict[str, Any], decision_id: str | None) -> list[dict]:
+    """A foundation is used by at least the gate's share of the other modules of its own
+    area, counting the areas nested inside it (a module outside any area: of the other
+    modules outside any area), because separate areas of one repository rarely use each
+    other's modules."""
     smap = ctx.smap
     files = smap.files
     weights = smap.module_weights()
@@ -310,6 +314,7 @@ def _foundations(ctx: _Context, gate: dict[str, Any], decision_id: str | None) -
     total = len(modules)
     if total < 2:
         return []
+    peers = {m: {p for p in modules if p != m and _same_area(smap, m, p)} for m in modules}
     incoming: Counter[str] = Counter()
     outgoing: Counter[str] = Counter()
     users: dict[str, set[str]] = defaultdict(set)
@@ -321,11 +326,13 @@ def _foundations(ctx: _Context, gate: dict[str, Any], decision_id: str | None) -
         m: (outgoing[m] / (incoming[m] + outgoing[m]) if incoming[m] + outgoing[m] else 0.0)
         for m in modules
     }
+    area_users = {m: users[m] & peers[m] for m in modules}
     foundations = {
         m
         for m in modules
-        if instability[m] <= gate["max_instability"]
-        and len(users[m]) >= gate["min_share_of_modules_using"] * (total - 1)
+        if peers[m]
+        and instability[m] <= gate["max_instability"]
+        and len(area_users[m]) >= gate["min_share_of_modules_using"] * len(peers[m])
     }
     rows = []
     for m in sorted(foundations):
@@ -344,6 +351,18 @@ def _foundations(ctx: _Context, gate: dict[str, Any], decision_id: str | None) -
                 ),
                 Fact(key="modules_total", value=total, unit="modules", source="stage3.nodes"),
                 Fact(
+                    key="user_modules_in_area",
+                    value=len(area_users[m]),
+                    unit="modules",
+                    source="stage3.edges",
+                ),
+                Fact(
+                    key="other_modules_in_area",
+                    value=len(peers[m]),
+                    unit="modules",
+                    source="stage3.nodes",
+                ),
+                Fact(
                     key="feature_links", value=weights[(m, t)], unit="links", source="stage3.edges"
                 ),
             ]
@@ -359,6 +378,12 @@ def _foundations(ctx: _Context, gate: dict[str, Any], decision_id: str | None) -
             if row:
                 rows.append(row)
     return rows
+
+
+def _same_area(smap: SnapshotMap, module: str, other: str) -> bool:
+    """`other` is in `module`'s area or an area inside it; both outside any area also match."""
+    own, theirs = smap.areas.get(module, ()), smap.areas.get(other, ())
+    return own[0] in theirs if own else not theirs
 
 
 def _overloaded(ctx: _Context, gate: dict[str, Any]) -> list[dict[str, Any]]:

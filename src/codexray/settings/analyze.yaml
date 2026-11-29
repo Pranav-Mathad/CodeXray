@@ -21,11 +21,18 @@ habit:
 evidence:
   # Offending lines kept per finding; the facts still count every link.
   max_lines_per_finding: 50
+  # Commits kept per commit-evidence record of a history-based finding.
+  max_commits_per_record: 100
 
 # Checked in this order; the first match wins (§9.2).
 status:
   broken_below_conformance: 0.90
   slipping_drop_points: 1.0 # over the last two snapshots
+  # Initial. Exceptions per 1,000 lines must rise above the pre-2025 maximum by more than
+  # this to count as slipping. 0.01 is one exception per 100,000 lines, 4 to 10 exceptions
+  # on the three repos. Over every snapshot after 2025 on all three, the rises above the
+  # maximum were 0.0003 to 0.0087 (1 to 9 exceptions more), then 0.018 and up.
+  slipping_rise_margin_per_kloc: 0.01
   holding_at_least_conformance: 0.98
 
 gates:

@@ -3,7 +3,9 @@
 Every reader takes the repository's full name and a snapshot commit; nothing here assumes
 the snapshot is the newest one.
 
-- A file's module is the nearest `module` node above it (spec.md §7.2).
+- A file's module is the nearest `module` node above it (spec.md §7.2). A module's areas
+  are the `area` nodes above it, nearest first; a module directly under the repository
+  has none.
 - A file's role is the folder directly under its module's folder (spec.md §7.3), or ""
   for a file directly in the module folder.
 - Links are the file-to-file edges of the configured kinds. Edges are stored once, at
@@ -74,6 +76,7 @@ class SnapshotMap:
     blobs: dict[str, tuple[str, int | None]] = field(default_factory=dict)  # path -> blob, lines
     names: dict[tuple[str, str], list[str]] = field(default_factory=dict)  # file pair -> names
     functions: dict[str, list[FunctionInfo]] = field(default_factory=dict)  # by blob_sha
+    areas: dict[str, tuple[str, ...]] = field(default_factory=dict)  # module -> areas above
 
     def weight(self, link: Link) -> int:
         return 1 if self.weight_mode == "pairs" else link.count
@@ -229,6 +232,24 @@ def load_snapshot(
         ).fetchall():
             functions[blob].append(FunctionInfo(name, start, end, length, branches))
 
+    above = {
+        node_id: (parent_id, level)
+        for node_id, parent_id, level in con.execute(
+            "SELECT id, parent_id, level FROM nodes WHERE repo = ? AND snapshot_sha = ? "
+            "AND level IN ('repo', 'area', 'module') ORDER BY id",
+            [repo, sha],
+        ).fetchall()
+    }
+    areas = {}
+    for node_id, (parent_id, level) in above.items():
+        if level != "module":
+            continue
+        chain: list[str] = []
+        while parent_id in above and above[parent_id][1] == "area" and parent_id not in chain:
+            chain.append(parent_id)
+            parent_id = above[parent_id][0]
+        areas[node_id] = tuple(chain)
+
     return SnapshotMap(
         repo=repo,
         sha=sha,
@@ -242,6 +263,7 @@ def load_snapshot(
         blobs=blobs,
         names=dict(names),
         functions=dict(functions),
+        areas=areas,
     )
 
 

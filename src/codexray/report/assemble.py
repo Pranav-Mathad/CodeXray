@@ -74,15 +74,25 @@ class _Fill(dict):
 
 
 def _title(record: Mapping[str, Any], titles: Mapping[str, str]) -> str:
+    """The headline from `titles`: by role, by position (`first`, `second`) and by fact.
+
+    A finding whose targets are all one node uses `<type>_inside` when it is given, so a
+    finding inside one module does not read as the module using itself.
+    """
     targets = record["targets"]
     names = short_names([t["node_id"] for t in targets])
     values = _Fill({f["key"]: f["value"] for f in record["facts"]})
     for target in targets:
         values.setdefault(target["role"], names[target["node_id"]])
     values["type"] = record["type"].replace("_", " ").capitalize()
-    values["first"] = names[targets[0]["node_id"]] if targets else ""
+    for key, target in zip(("first", "second"), targets, strict=False):
+        values[key] = names[target["node_id"]]
+    values.setdefault("first", "")
+    key = record["type"]
+    if len({t["node_id"] for t in targets}) == 1 and f"{key}_inside" in titles:
+        key = f"{key}_inside"
     try:
-        return titles[record["type"]].format_map(values)
+        return titles[key].format_map(values)
     except (KeyError, IndexError):
         return titles["fallback"].format_map(values)
 

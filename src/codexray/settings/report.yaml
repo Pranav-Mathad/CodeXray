@@ -29,14 +29,17 @@ ranking:
   pressure_fact: pressure
 
 # The one-line headline of a finding. Names in braces are the short names of the targets,
-# by role, and the finding's facts. A headline that cannot be filled uses `fallback`.
+# by role or by position (`first`, `second`), and the finding's facts. A finding whose
+# targets are all one node uses `<type>_inside` when there is one. A headline that cannot
+# be filled uses `fallback`.
 titles:
   broken_rule: "{source} uses {target} in {violating_links} place(s), against a decision"
+  broken_rule_inside: "Inside {source}, {violating_links} link(s) go against a decision"
   cheap_loop: "{source} uses {target} through {weak_links} link(s); {target} uses {source} {strong_links} times"
   foundation_on_features: "{source} is widely used and itself uses {target} through {feature_links} link(s)"
   overloaded_class: "{class} has {lines} lines, depends on {dependencies} project files and is used by {direct_users} files"
   shaky_foundation: "{file} is used by {direct_users} files and changed {changes_12m} times in 12 months"
-  hidden_partners: "{a} and {b} changed together in {shared_commits} commits and have no link between them"
+  hidden_partners: "{first} and {second} changed together in {shared_commits} commits and have no link between them"
   large_complex_changed: "{file} changed {changes_12m} times in 12 months and has {branch_count} branches"
   fallback: "{type} in {first}"
 
@@ -46,6 +49,9 @@ bundle:
   # MB more on Artemis, Shopware and Graylog, accepted so a reader sees more example
   # lines per cell.
   max_refs_per_cell: 10
+  # Emerging hotspots listed in the report, highest z first. The total at END is stated
+  # in the report's limits when it is larger.
+  max_hotspots: 25
   # Evidence roles that mark a line as going against a decision, by their first word.
   offending_role_prefix: "offending"
   # Finding types whose offending lines count as exceptions in the node numbers.

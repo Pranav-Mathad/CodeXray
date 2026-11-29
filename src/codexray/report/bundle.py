@@ -104,12 +104,14 @@ def build_map(
     cfg: Mapping[str, Any],
     blob_paths: dict[str, str],
     origin: LineOrigin,
+    limits: list[str] | None = None,
 ) -> c.MapFile:
     """`map.json`: the repo, its modules and files; links between modules; the numbers.
 
     `blob_paths` says under which path each cited blob is shown. Two files with the same
     content share one blob and one code file, so a cell keeps an evidence line only if it
-    cites the blob under that path; the first path to cite a blob claims it.
+    cites the blob under that path; the first path to cite a blob claims it. A "Report:"
+    limit saying how many cells show fewer lines for that reason is added to `limits`.
 
     `share_after_2025_03` comes from line origin (`line_shares`): a file's lines with a
     recorded origin, and for a module all such lines of its files. Only production files
@@ -138,6 +140,7 @@ def build_map(
     cell_count: dict[Pair, int] = defaultdict(int)
     cell_rules: dict[Pair, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     cell_refs: dict[Pair, list[dict]] = defaultdict(list)
+    shared_blob: set[Pair] = set()  # cells that left out a line shown under another path
     keep = int(cfg["max_refs_per_cell"])
     for src, dst, count, how, refs in _production_links(con, repo, end.sha):
         links_out[src] += count
@@ -154,7 +157,17 @@ def build_map(
                 break
             if blob_paths.setdefault(ref["blob_sha"], ref["path"]) == ref["path"]:
                 cell_refs[pair].append(ref)
+            else:
+                shared_blob.add(pair)
 
+    short = [p for p in sorted(shared_blob) if len(cell_refs[p]) < min(cell_count[p], keep)]
+    if short and limits is not None:
+        limits.append(
+            f"Report: {len(short)} of {len(cell_count)} grid cells show fewer example lines "
+            f"than they have links, below the {keep} kept per cell: a file with the same "
+            "content as a file already shown is shown under that one path, so its lines are "
+            "not listed again."
+        )
     edges = []
     for pair in sorted(cell_count):
         how = max(sorted(cell_rules[pair]), key=lambda rule: cell_rules[pair][rule])
@@ -284,13 +297,26 @@ def build_report(
     settings: Mapping[str, Any],
     origin: LineOrigin,
     before_after_limits: Sequence[str] = (),
+    map_limits: Sequence[str] = (),
 ) -> c.ReportFile:
-    """`report.json`: yardsticks, weights, coverage, limits and the AI usage ledger.
+    """`report.json`: yardsticks, weights, coverage, limits, hotspots and the AI usage ledger.
 
-    `before_after_limits` are the limits of the before-and-after view (`before_after`).
-    The stability table and the hotspot list are filled by later stages; they are empty here.
+    `before_after_limits` are the limits of the before-and-after view (`before_after`),
+    `map_limits` those of the map (`build_map`). The hotspots are the END snapshot's
+    `hotspots` rows, highest z first, then by path, at most `bundle.max_hotspots` of them.
+    The stability table is filled by a later stage; it is empty here.
     """
     repo, report = manifest.repo, settings["report"]
+    hotspot_rows = con.execute(
+        "SELECT node_id, path, recent, prior, z FROM hotspots WHERE repo = ? AND snapshot_sha = ? "
+        "ORDER BY z DESC, path, node_id",
+        [repo, end.sha],
+    ).fetchall()
+    max_hotspots = int(report["bundle"]["max_hotspots"])
+    hotspots = [
+        c.Hotspot(node_id=node_id, path=path, recent=int(recent), prior=float(prior), z=float(z))
+        for node_id, path, recent, prior, z in hotspot_rows[:max_hotspots]
+    ]
     units = report["bundle"]["yardstick_units"]
     yardsticks = [
         c.Yardstick(name=name, value=float(value), unit=units.get(name, ""))
@@ -335,8 +361,14 @@ def build_report(
         "Report: imports counted as outside the project include the language's own library.",
         *origin.limits(),
         "Report: exceptions per file count the evidence lines kept.",
+        *map_limits,
         *before_after_limits,
     ]
+    if len(hotspot_rows) > len(hotspots):
+        limits.append(
+            f"Report: {len(hotspot_rows)} files are emerging hotspots at END; the "
+            f"{len(hotspots)} with the highest z are listed."
+        )
     if not any("does not show cause" in limit for limit in limits):
         limits.append(
             "Report: with three repositories and no comparison group, the before-and-after "
@@ -362,7 +394,7 @@ def build_report(
             )  # fmt: skip
             for (job, model), row in sorted(usage.items())
         ],
-        hotspots=[],
+        hotspots=hotspots,
     )
 
 
@@ -418,7 +450,7 @@ def write(run: runs.RunPaths, records: Mapping[str, c.Record]) -> None:
 
 
 def bundle_list(bundles_dir: Path, first: Sequence[c.BundleListEntry] = ()) -> c.BundleList:
-    """`bundles/index.json`: `first`, then every other bundle folder already installed."""
+    """`bundles/index.json`: `first`, then every other bundle folder installed, by name."""
     entries = list(first)
     taken = {entry.repo_id for entry in entries}
     for index_path in sorted(bundles_dir.glob("*/index.json")):
@@ -433,7 +465,12 @@ def bundle_list(bundles_dir: Path, first: Sequence[c.BundleListEntry] = ()) -> c
 
 
 def install(repo_id: str, runs_dir: Path, bundles_dir: Path) -> Path:
-    """Copy the current run's bundle into the web app and list it in `bundles/index.json`."""
+    """Copy the current run's bundle into the web app and list it in `bundles/index.json`.
+
+    The list is the synthetic bundles already listed, in their listed order, then every
+    other installed bundle by folder name: the order `scripts/make_fixture_bundle.py`
+    writes, whatever order bundles are installed in.
+    """
     run = runs.current_run(runs_dir, repo_id)
     if not (run.web / "index.json").is_file():
         raise CodeXrayError(f"{run.web} holds no bundle; run `codexray report --repo {repo_id}`")
@@ -445,9 +482,15 @@ def install(repo_id: str, runs_dir: Path, bundles_dir: Path) -> Path:
     kept = []
     if list_path.is_file():
         listed = c.BundleList.model_validate_json(list_path.read_text("utf-8")).bundles
-        kept = [e for e in listed if e.repo_id != repo_id and (bundles_dir / e.path).is_file()]
+        kept = [e for e in listed if e.repo_id != repo_id and _synthetic(bundles_dir / e.path)]
     runs.write_json(list_path, c.to_plain(bundle_list(bundles_dir, kept)))
     return target
+
+
+def _synthetic(index_path: Path) -> bool:
+    if not index_path.is_file():
+        return False
+    return c.BundleIndex.model_validate_json(index_path.read_text("utf-8")).synthetic
 
 
 def main() -> None:

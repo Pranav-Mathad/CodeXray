@@ -5,9 +5,9 @@ Spec: spec.md §11.
 Ranks findings by arithmetic alone, writes findings.json and builds the web bundle. The
 AI has no influence on order, and the result is complete with no AI call.
 
-Reads:   candidate_findings, decision_checks, yardsticks, module_order (Stage 5); nodes,
-         edges, links (Stage 3); commits, file_changes, structural_events, snapshot_files,
-         line_origin (Stage 1); parse_coverage
+Reads:   candidate_findings, decision_checks, yardsticks, module_order, hotspots
+         (Stage 5); nodes, edges, links (Stage 3); commits, file_changes,
+         structural_events, snapshot_files, line_origin (Stage 1); parse_coverage
          (Stage 2); decisions.yaml; judgements/, usage.json and simulation_batch.json when
          present.
 Writes:  findings.json in the run folder, and web/ holding index.json, findings.json,
@@ -113,13 +113,18 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
             for evidence in finding.evidence:
                 if evidence.kind == "lines":
                     blob_paths.setdefault(evidence.blob_sha, evidence.path)
-        the_map = bundle.build_map(con, repo, end, tree, findings, cfg, blob_paths, origin)
+        map_limits: list[str] = []
+        the_map = bundle.build_map(
+            con, repo, end, tree, findings, cfg, blob_paths, origin, map_limits
+        )
         adoption = (manifest.coverage.get("adoption") or {}).get("detected_date")
         compared = before_after.build_before_after(
             con, repo, all_snapshots, end, the_map, adoption, decisions, settings,
             blob_paths, clone_dir,
         )  # fmt: skip
-        report = bundle.build_report(con, run, manifest, end, settings, origin, compared.limits)
+        report = bundle.build_report(
+            con, run, manifest, end, settings, origin, compared.limits, map_limits
+        )
         cited = [e for f in findings for e in f.evidence]
         cited += [e for edge in the_map.edges for e in edge.refs]
         cited += [e for change in compared.file.changes for e in change.evidence]
