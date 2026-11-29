@@ -1,11 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
-import { Shell } from "./components/Shell";
+import { App } from "./App";
+import { statusCounts } from "./cx/meta";
 import { expectSchema, loadBundle, loadBundleList } from "./data/bundle";
-import { Decisions, verdictSentence } from "./screens/Decisions";
+import { serveBundlesFromDisk } from "./data/testing";
+import { VerdictSentence } from "./routes/Overview";
 
 afterEach(cleanup);
 
@@ -34,34 +36,41 @@ describe("bundle loader", () => {
   });
 });
 
-describe("decisions screen", () => {
+describe("report screens", () => {
   it("states the verdict from the checks at the end snapshot", async () => {
     const { decisions, index } = await fixture();
     const atEnd = decisions.checks.filter((check) => check.snapshot_sha === index.end_sha);
-    expect(verdictSentence(decisions.decisions, atEnd)).toBe(
-      "1 of 2 checkable decisions is holding.",
-    );
+    render(<VerdictSentence counts={statusCounts(atEnd)} total={atEnd.length} />);
+    expect(document.body.textContent).toBe("1 broken\u00a0— 1 of 2 still holding.");
   });
 
   it("opens a finding's evidence and labels template text as computed", async () => {
-    const bundle = await fixture();
-    render(
-      <MemoryRouter>
-        <Shell index={bundle.index}>
-          <Decisions bundle={bundle} />
-        </Shell>
-      </MemoryRouter>,
-    );
-    expect(screen.getByRole("note").textContent).toContain("Synthetic fixture data");
-    expect(screen.queryByLabelText("Selected finding")).toBeNull();
+    const restore = serveBundlesFromDisk();
+    try {
+      render(
+        <MemoryRouter initialEntries={["/r/fixture/findings"]}>
+          <App />
+        </MemoryRouter>,
+      );
+      const first = await screen.findByRole("link", {
+        name: /shared uses billing through 1 link/,
+      });
+      expect(screen.getByRole("note").textContent).toContain("Synthetic fixture data");
 
-    fireEvent.click(screen.getByText(/shared uses billing through 1 link/));
+      fireEvent.click(first);
 
-    const detail = screen.getByLabelText("Selected finding");
-    expect(detail.textContent).toContain("shared/money/Rounding.src:3");
-    expect(detail.textContent).toContain("Computed");
-    expect(detail.textContent).toContain("loops 1 to 0");
-    expect(detail.textContent).toContain("no AI signal");
-    expect(detail.querySelector(".badge--ai")).toBeNull();
+      const summary = await screen.findByRole("region", { name: "Computed summary" });
+      const page = screen.getByRole("article");
+      const evidence = screen.getByRole("region", { name: "Evidence" });
+      expect(evidence.textContent).toContain("shared/money/Rounding.src:3");
+      // The cited lines themselves, read from the bundle's code file.
+      expect(await within(evidence).findByText(/import billing\.tax\.TaxTable/)).toBeTruthy();
+      expect(summary.querySelector('[data-source="computed"]')).not.toBeNull();
+      expect(summary.textContent).toContain("1 → 0");
+      expect(page.textContent).toContain("no AI signal");
+      expect(summary.querySelector('[data-source="ai"]')).toBeNull();
+    } finally {
+      restore();
+    }
   });
 });

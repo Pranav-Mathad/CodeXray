@@ -1,71 +1,44 @@
-import { useEffect, useState } from "react";
-import { Navigate, Route, Routes, useParams } from "react-router";
-import { Shell } from "./components/Shell";
-import type { BundleList } from "./contracts/generated";
-import { type Bundle, loadBundle, loadBundleList } from "./data/bundle";
-import { BundlesProvider } from "./data/context";
-import { SCREENS } from "./screens";
+import { Route, Routes } from "react-router";
+import { SitePage } from "./components/cx/site-header";
+import { Change } from "./routes/Change";
+import { Decisions } from "./routes/Decisions";
+import { FindingDetail } from "./routes/FindingDetail";
+import { Findings } from "./routes/Findings";
+import { Journeys } from "./routes/Journeys";
+import { Landing } from "./routes/Landing";
+import { MapPage } from "./routes/MapPage";
+import { NotFound } from "./routes/NotFound";
+import { Overview } from "./routes/Overview";
+import { RepoLayout } from "./routes/RepoLayout";
+import { Size } from "./routes/Size";
+import { Trust } from "./routes/Trust";
 
-type Loaded<T> =
-  { state: "loading" } | { state: "ready"; value: T } | { state: "failed"; why: string };
-
-function useLoaded<T>(load: () => Promise<T>, key: string): Loaded<T> {
-  const [result, setResult] = useState<Loaded<T>>({ state: "loading" });
-  useEffect(() => {
-    let current = true;
-    setResult({ state: "loading" });
-    load().then(
-      (value) => current && setResult({ state: "ready", value }),
-      (error: unknown) => current && setResult({ state: "failed", why: String(error) }),
-    );
-    return () => {
-      current = false;
-    };
-    // `load` is rebuilt on every render; `key` says when the request really changes.
-  }, [key]);
-  return result;
-}
-
-// Routes are /<repo>/<screen>, kept in the address bar after the "#", so every view has
-// a permanent link and the app works from any static host (spec.md §10.3).
+// Every view has its own address after the "#", so each one can be linked to and the app
+// works from any static host (spec.md §10.3).
 export function App() {
-  const list = useLoaded(() => loadBundleList(), "list");
-  if (list.state === "loading") return <main>Loading…</main>;
-  if (list.state === "failed") return <main role="alert">{list.why}</main>;
-  const first = list.value.bundles[0];
-  if (!first) return <main>No repository bundles found in bundles/index.json.</main>;
-
   return (
-    <BundlesProvider bundles={list.value.bundles}>
-      <Routes>
-        <Route path="/:repoId/:screen" element={<RepoScreen list={list.value} />} />
-        <Route
-          path="*"
-          element={<Navigate to={`/${first.repo_id}/${SCREENS[0]!.path}`} replace />}
-        />
-      </Routes>
-    </BundlesProvider>
-  );
-}
-
-function RepoScreen({ list }: { list: BundleList }) {
-  const { repoId, screen: screenPath } = useParams();
-  const entry = list.bundles.find((bundle) => bundle.repo_id === repoId);
-  const screen = SCREENS.find((candidate) => candidate.path === screenPath);
-  const bundle = useLoaded<Bundle | null>(
-    () => (entry ? loadBundle(entry.path) : Promise.resolve(null)),
-    entry?.path ?? "",
-  );
-
-  if (!entry || !screen) return <Navigate to="/" replace />;
-  if (bundle.state === "loading") return <main>Loading…</main>;
-  if (bundle.state === "failed") return <main role="alert">{bundle.why}</main>;
-  if (!bundle.value) return <Navigate to="/" replace />;
-
-  const Screen = screen.component;
-  return (
-    <Shell index={bundle.value.index}>
-      <Screen bundle={bundle.value} />
-    </Shell>
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/r/:repo" element={<RepoLayout />}>
+        <Route index element={<Overview />} />
+        <Route path="journeys" element={<Journeys />} />
+        <Route path="decisions" element={<Decisions />} />
+        <Route path="findings" element={<Findings />} />
+        <Route path="findings/:slug" element={<FindingDetail />} />
+        <Route path="map" element={<MapPage />} />
+        <Route path="change" element={<Change />} />
+        <Route path="trust" element={<Trust />} />
+        <Route path="size" element={<Size />} />
+        <Route path="*" element={<NotFound inRepo />} />
+      </Route>
+      <Route
+        path="*"
+        element={
+          <SitePage>
+            <NotFound />
+          </SitePage>
+        }
+      />
+    </Routes>
   );
 }

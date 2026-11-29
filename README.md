@@ -20,12 +20,12 @@ writes prose on top of those facts, and the app marks every AI sentence as AI.
 | Stage 3, `model`: the map of modules per snapshot | Works on all three repositories |
 | Stage 5, `analyze`: decisions, finding types, before and after | Works on all three repositories |
 | Stage 7, `report`: ranking, `findings.json`, the web bundle | Works on all three repositories |
-| Web app: Decisions, Structure grid, Close-up, Code, Before and after, Size, Report | Works on the three bundles in `web/public/bundles/` |
+| Web app: the tabs Report, Findings (with finding detail), Map, Before and after, Approach, and the Decisions and Size screens | Works on the three bundles and the two synthetic fixtures in `web/public/bundles/`; see [Web app](#web-app) |
 | Stage 6, `judge`: AI text for the shown findings | Works with `LLM_API_KEY` set; answers are cached in the run folder, so a re-run makes no call |
 | `decisions propose`: rules proposed from written decision documents | Works with `LLM_API_KEY` set; writes `proposals.yaml` for review, and the reviewed rules are in `rules/` |
 | `check <base>..<head>`: decisions a change breaks | Works; lists each broken decision with file and line, and exits 1 when there is one |
 | Stability table (spec.md §11.3) | Measured on all three repositories: `make robustness REPO=<id>` after `report` measures it and rebuilds the report |
-| Emerging-hotspots list (spec.md §12.2) | Filled on all three repositories; the Report screen lists up to 25 files, highest z first (25 on Artemis, 18 on Shopware, 1 on Graylog) |
+| Emerging-hotspots list (spec.md §12.2) | Filled on all three repositories; the Change screen lists up to 25 files, highest z first (25 on Artemis, 18 on Shopware, 1 on Graylog) |
 
 The results in this repository include AI text. On each repository `judge` judged the 25
 highest-ranked findings of four types (broken rule, cheap loop, foundation depending on
@@ -127,7 +127,7 @@ does not depend on test code". A decision that is written but not checkable by m
 ## Token usage per analysis
 
 The ledger of every AI call the gateway answered for these three runs, summed from
-`results/<id>/usage.json`. The Report screen shows the same rows. Job B writes the claim
+`results/<id>/usage.json`. The Trust screen shows the same rows. Job B writes the claim
 and fix for the 25 judged findings (three votes per finding, and one more call for a vote
 whose answer fails a check that allows a retry); job C writes a two-sentence description
 of each module.
@@ -155,14 +155,14 @@ of each module.
 - A re-run of `judge` answers from the cache in the run folder (`judgements/cache/`) and
   makes no call; the ledger counts only calls the gateway answered, so it does not grow.
   The stability step makes no AI call.
-- With AI text switched off (the "AI text" switch in the app, kept in the address as
-  `ai=off`), every finding shows the fixed sentence built from the facts. Without `judge`
-  the report is complete with those sentences (spec.md §8.7).
+- A finding without an AI answer that passed every check shows the fixed sentence built
+  from the facts, marked as computed. Without `judge` the report is complete with those
+  sentences (spec.md §8.7).
 
 ## Stability of the ranking
 
 `make robustness REPO=<id>` runs the five tests of spec.md §11.3 and writes
-`robustness.json`; the Report screen shows the same rows. Each cell says how many of the
+`robustness.json`; the Trust screen shows the same rows. Each cell says how many of the
 top 5 and of the top 10 are still in the top 5 and top 10 under the test.
 
 | Test | Artemis top 5 | Artemis top 10 | Shopware top 5 | Shopware top 10 | Graylog top 5 | Graylog top 10 |
@@ -185,6 +185,50 @@ top 5 and of the top 10 are still in the top 5 and top 10 under the test.
 - The step took 12.2 minutes on Artemis, 14.1 on Shopware and 10.4 on Graylog on a
   10-core machine while other runs shared it.
 
+## Web app
+
+The web app shows one report per repository from the files in `web/public/bundles/`. It
+loads static files only: it needs no server of its own and never calls an AI model. Every
+AI sentence it shows was written by `judge` and stored in the bundle, and carries an "AI"
+badge; everything else is marked as computed.
+
+```sh
+make web                                    # development server at http://localhost:5173
+cd web && npm run build && npm run preview  # build the static app into web/dist and serve it
+```
+
+`web/dist` works offline and from any static host, opened at its `index.html`: every view
+lives after the `#` of the address. `make bundle REPO=<id>` copies a run's bundle into
+`web/public/bundles/<id>/` and lists it in `web/public/bundles/index.json`; build again
+to include it in `web/dist`.
+
+| Address (after `#`) | Screen |
+|---|---|
+| `/` | every repository, with the finding to fix first and its decisions by status; how the pipeline works |
+| `/r/<id>` | Report: verdict, yardsticks, decisions, the simulated fix batch, the top findings |
+| `/r/<id>/decisions` | Decisions, reached from Report: each checked decision with its conformance over time, and the written ones that cannot be checked |
+| `/r/<id>/findings` | Findings: the ranked list and how the ranking is worked out |
+| `/r/<id>/findings/<slug>` | one finding: the reading of the code, the cited lines, the simulation, the priority |
+| `/r/<id>/map` | Map: the module grid. `?view=before\|now\|after`, `?cell=<src>,<dst>`, `?finding=<slug>`, `?fix=<slug>` |
+| `/r/<id>/change` | Before and after: before and after the compared date, structural events, hotspots |
+| `/r/<id>/trust` | Approach: coverage, limits, stability of the ranking, AI calls and their cost |
+| `/r/<id>/size` | Size, reached from Map: lines by module and file, and where the new lines landed |
+
+Some values show "not measured in this run" because the bundle does not carry them yet:
+
+- the rules hash;
+- the evidence behind the AI adoption date;
+- the authority of a decision that no finding cites;
+- the share of commits with an AI marker;
+- the expected and found labels of module links;
+- AI-marked changes against changes with no AI signal, by size band;
+- agreement of the links, and of the file to module assignment, with the comparison
+  linkers;
+- the share of silent misses;
+- the after-fixes grid recoloured for the real repositories: the simulation counts links
+  between modules on a different basis from the grid, so its changes are listed but not
+  drawn on it.
+
 ## Limits
 
 - Shopware and Graylog have no measured habit: no folder role met the settings for one
@@ -194,7 +238,7 @@ top 5 and of the top 10 are still in the top 5 and top 10 under the test.
   answers. It does not make a new call, so it does not show how the AI text would change
   on a run with the cache off.
 - A simulated fix that leaves its target link on the map is shown as "Simulated: the link
-  remains" (on the grid, "Fix simulated: the link remains"), not as checked: 29 of the 50
+  remains" (on the finding page, "Fix simulated: the link remains."), not as checked: 29 of the 50
   simulated fixes on Artemis, 1 of 19 on Shopware and 22 of 50 on Graylog.
 - The simulation works on link counts between modules, and a move moves the whole
   declaring file. Of the 119 simulated fixes, 14 are fixes that remove a link (Artemis 8,
@@ -215,7 +259,7 @@ top 5 and of the top 10 are still in the top 5 and top 10 under the test.
   Links made while the program runs (computed paths, settings files, reflection) are not
   seen.
 - Thresholds and ranking weights are judgements, kept in `src/codexray/settings/`.
-- Every run writes its own limits into `manifest.json` and the Report screen.
+- Every run writes its own limits into `manifest.json`; the Trust screen lists them.
 
 ## Layout
 
@@ -236,7 +280,14 @@ schemas/                 JSON Schema generated from contracts.py
 rules/                   reviewed decisions per analysed repository
 repos.yaml               the three repositories and their pinned commits
 results/                 findings, manifest, decisions, AI usage and stability of each repository's run
-web/                     the static web app (React, Vite, TypeScript)
+web/                     the static web app (React, Vite, TypeScript, Tailwind)
+  src/App.tsx              the routes
+  src/routes/              one file per screen: Landing, Overview, Decisions, Findings,
+                           FindingDetail, MapPage, Change, Trust, Size
+  src/components/cx/       shared parts: header, map grid, close-up, code pane, badges
+  src/cx/                  the shapes the screens read, addresses, labels
+  src/data/                the bundle loader and the adapter from bundle to screens
+  scripts/                 contract types and the stored map layouts, run at bundle-build time
   public/bundles/        the bundles it loads: the three repositories and two synthetic fixtures
 probes/                  measurement scripts behind the spec's numbers; kept as measured
 docs/research/           the team's research documents and starter kits
