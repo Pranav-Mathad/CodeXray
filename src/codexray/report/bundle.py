@@ -106,6 +106,7 @@ def build_map(
     blob_paths: dict[str, str],
     origin: LineOrigin,
     limits: list[str] | None = None,
+    ai_descriptions: Mapping[str, c.NodeDescription] | None = None,
 ) -> c.MapFile:
     """`map.json`: the repo, its modules and files; links between modules; the numbers.
 
@@ -117,6 +118,10 @@ def build_map(
     `share_after_2025_03` comes from line origin (`line_shares`): a file's lines with a
     recorded origin, and for a module all such lines of its files. Only production files
     have one, so other files show 0.
+
+    A module with a description in `ai_descriptions` (job C, `source: "ai"`) shows it;
+    every other module shows the computed one. A "Report:" limit says how many stored
+    descriptions name no module on this map, which are not shown.
     """
     rows = con.execute(
         "SELECT id, level, path, kind, loc FROM nodes WHERE repo = ? AND snapshot_sha = ? "
@@ -237,9 +242,16 @@ def build_map(
                 f"{files_in[node.id]} files and {node.loc} lines. Uses {len(using[node.id])} "
                 f"other modules and is used by {len(used_by[node.id])}."
             )
-            descriptions.append(c.NodeDescription(node_id=node.id, text=text, source="computed"))
+            computed = c.NodeDescription(node_id=node.id, text=text, source="computed")
+            descriptions.append((ai_descriptions or {}).get(node.id) or computed)
 
     modules = {node.id for node in nodes if node.level == "module"}
+    unknown = sorted(set(ai_descriptions or {}) - modules)
+    if unknown and limits is not None:
+        limits.append(
+            f"Report: {len(unknown)} stored module descriptions name no module on this map "
+            "and are not shown; `codexray judge` writes them again."
+        )
     order = [
         row[0]
         for row in con.execute(
@@ -299,11 +311,13 @@ def build_report(
     origin: LineOrigin,
     before_after_limits: Sequence[str] = (),
     map_limits: Sequence[str] = (),
+    judge_limits: Sequence[str] = (),
 ) -> c.ReportFile:
     """`report.json`: yardsticks, weights, coverage, limits, hotspots and the AI usage ledger.
 
     `before_after_limits` are the limits of the before-and-after view (`before_after`),
-    `map_limits` those of the map (`build_map`). The hotspots are the END snapshot's
+    `map_limits` those of the map (`build_map`), `judge_limits` those of the stored
+    Stage 6 output the report shows. The hotspots are the END snapshot's
     `hotspots` rows, highest z first, then by path, at most `bundle.max_hotspots` of them.
     The stability table comes from robustness.json when `make robustness` has measured it
     (`report.robustness`); it is empty until then.
@@ -364,6 +378,7 @@ def build_report(
         *origin.limits(),
         "Report: exceptions per file count the evidence lines kept.",
         *map_limits,
+        *judge_limits,
         *before_after_limits,
     ]
     if len(hotspot_rows) > len(hotspots):
