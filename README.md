@@ -148,10 +148,10 @@ of each module.
 - Input tokens are fresh input plus tokens written to the prompt cache. Tokens read from
   the prompt cache are counted apart and not priced. The cost is worked out from these
   counts at the prices in `src/codexray/settings/judge.yaml`; it is not taken from a bill.
-- Not covered: AI job A. The rules in `rules/<id>.yaml` were proposed by `decisions
-  propose` in an earlier run and then reviewed by a person. No ledger of that run is
-  committed, so its calls, tokens and cost are not in this table and this repository
-  cannot state them.
+- Not in this table: AI job A. The rules in `rules/<id>.yaml` were proposed by `decisions
+  propose` in an earlier run and then reviewed by a person. That run's ledger is in
+  `results/<id>/usage_job_a.json`: 458 calls in all (Artemis 59, Shopware 393, Graylog 6),
+  1,083,824 input and 90,402 output tokens, $6.14. See `results/README.md`.
 - A re-run of `judge` answers from the cache in the run folder (`judgements/cache/`) and
   makes no call; the ledger counts only calls the gateway answered, so it does not grow.
   The stability step makes no AI call.
