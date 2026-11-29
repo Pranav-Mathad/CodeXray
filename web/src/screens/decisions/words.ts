@@ -63,7 +63,7 @@ export const ACTION_LABEL: Record<Fix["action"], string> = {
   invert_dependency: "Invert the dependency",
   extract_interface: "Extract an interface",
   split_by_responsibility: "Split by responsibility",
-  none: "No fix proposed",
+  none: "No improvement proposed",
 };
 
 export const num = (value: number) => value.toLocaleString("en-US");
