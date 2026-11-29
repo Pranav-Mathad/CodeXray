@@ -20,7 +20,7 @@ import type { Finding, RepoBundle } from "../../cx/types";
 
 const GOOD = STATUS.holding.color;
 
-const headCls = "font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase";
+const headCls = "text-sm font-semibold text-foreground";
 
 /**
  * The computed summary without the template's fix sentence when the fix is shown on its own

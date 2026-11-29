@@ -1,7 +1,7 @@
 // Every view has an address (spec.md §10.3). These build the paths after the "#" and read
 // and write the Map's search parameters, so reloading or sharing a link restores the view.
 
-export type RepoTab = "decisions" | "findings" | "map" | "change" | "trust" | "size";
+export type RepoTab = "journeys" | "decisions" | "findings" | "map" | "change" | "trust" | "size";
 
 const seg = (s: string) => encodeURIComponent(s);
 

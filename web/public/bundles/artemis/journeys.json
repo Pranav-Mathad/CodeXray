@@ -1,0 +1,769 @@
+{
+  "lanes": [
+    "Browser",
+    "Web entry",
+    "Feature services",
+    "Course core",
+    "Queues & workers"
+  ],
+  "journeys": [
+    {
+      "id": "push",
+      "name": "A student pushes code for a programming exercise",
+      "summary": "8 stops · 4 modules · 1 queue · ends with a live score in the browser",
+      "stops": [
+        {
+          "lane": 0,
+          "module": "client",
+          "label": "git push",
+          "caption": "The student pushes their solution with git. Artemis hosts the repository itself, so the push goes straight to the server.",
+          "file": "git client → /git/ARTEMIS101/artemis101-alice.git",
+          "method": "HTTP POST · git-receive-pack",
+          "via": null,
+          "findingRank": null,
+          "payload": {
+            "type": "GitPush",
+            "definedIn": "git smart HTTP",
+            "fields": [
+              {
+                "key": "ref",
+                "value": "\"refs/heads/main\""
+              },
+              {
+                "key": "commit",
+                "value": "\"8f2c1e4\""
+              },
+              {
+                "key": "changedFiles",
+                "value": "3"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 1,
+          "module": "programming",
+          "label": "accept push",
+          "caption": "The git servlet checks that the student is allowed to push and finds which participation the repository belongs to.",
+          "file": "programming/service/localvc/LocalVCServletService.java:412",
+          "method": "processNewPush(commitHash, repository)",
+          "via": {
+            "kind": "call",
+            "label": "HTTP request"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "PushContext",
+            "definedIn": "LocalVCServletService.java",
+            "fields": [
+              {
+                "key": "commit",
+                "value": "\"8f2c1e4\""
+              },
+              {
+                "key": "participationId",
+                "value": "48213"
+              },
+              {
+                "key": "exerciseId",
+                "value": "3071"
+              },
+              {
+                "key": "branch",
+                "value": "\"main\""
+              }
+            ]
+          }
+        },
+        {
+          "lane": 2,
+          "module": "programming",
+          "label": "save submission",
+          "caption": "A submission record is saved for this commit, so the build result can be attached to it later.",
+          "file": "programming/service/ProgrammingSubmissionService.java:118",
+          "method": "processNewProgrammingSubmission(participation, commit)",
+          "via": {
+            "kind": "call",
+            "label": "method call"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "ProgrammingSubmission",
+            "definedIn": "programming/domain/ProgrammingSubmission.java",
+            "fields": [
+              {
+                "key": "id",
+                "value": "902114"
+              },
+              {
+                "key": "commitHash",
+                "value": "\"8f2c1e4\""
+              },
+              {
+                "key": "participationId",
+                "value": "48213"
+              },
+              {
+                "key": "type",
+                "value": "\"MANUAL\""
+              },
+              {
+                "key": "submissionDate",
+                "value": "\"2026-11-27T14:02:11Z\""
+              }
+            ]
+          }
+        },
+        {
+          "lane": 4,
+          "module": "programming",
+          "label": "queue build",
+          "caption": "Instead of building right away, the job goes onto a shared queue so that any free build agent can pick it up.",
+          "file": "programming/service/localci/LocalCITriggerService.java:96",
+          "method": "triggerBuild(participation, commitHash)",
+          "via": {
+            "kind": "queue",
+            "label": "Hazelcast queue buildJobQueue"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "BuildJobQueueItem",
+            "definedIn": "buildagent/dto/BuildJobQueueItem.java",
+            "fields": [
+              {
+                "key": "id",
+                "value": "\"bj-77a1\""
+              },
+              {
+                "key": "participationId",
+                "value": "48213"
+              },
+              {
+                "key": "repositoryUri",
+                "value": "\"…/artemis101-alice.git\""
+              },
+              {
+                "key": "commitHash",
+                "value": "\"8f2c1e4\""
+              },
+              {
+                "key": "priority",
+                "value": "2"
+              },
+              {
+                "key": "buildConfig",
+                "value": "{ dockerImage: \"ls1tum/artemis-maven\", timeoutSec: 120 }"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 4,
+          "module": "buildagent",
+          "label": "run tests",
+          "caption": "A build agent takes the job, runs the instructor's tests in a container, and reports which tests passed.",
+          "file": "buildagent/service/BuildJobExecutionService.java:201",
+          "method": "runBuildJob(buildJob, containerName)",
+          "via": {
+            "kind": "queue",
+            "label": "polled from buildJobQueue"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "BuildResult",
+            "definedIn": "buildagent/dto/BuildResult.java",
+            "fields": [
+              {
+                "key": "jobId",
+                "value": "\"bj-77a1\""
+              },
+              {
+                "key": "successful",
+                "value": "false"
+              },
+              {
+                "key": "testResults",
+                "value": "[ 17 passed, 3 failed ]"
+              },
+              {
+                "key": "buildLogs",
+                "value": "\"214 lines\""
+              },
+              {
+                "key": "durationMs",
+                "value": "38412"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 3,
+          "module": "assessment",
+          "label": "score result",
+          "caption": "The test results become a score with one piece of feedback per test, and it is stored against the submission.",
+          "file": "assessment/service/ResultService.java:233",
+          "method": "processNewProgrammingExerciseResult(participation, buildResult)",
+          "via": {
+            "kind": "queue",
+            "label": "Hazelcast result queue"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "Result",
+            "definedIn": "assessment/domain/Result.java",
+            "fields": [
+              {
+                "key": "id",
+                "value": "1500872"
+              },
+              {
+                "key": "submissionId",
+                "value": "902114"
+              },
+              {
+                "key": "score",
+                "value": "85.0"
+              },
+              {
+                "key": "successful",
+                "value": "false"
+              },
+              {
+                "key": "feedbacks",
+                "value": "[ 20 items ]"
+              },
+              {
+                "key": "completionDate",
+                "value": "\"2026-11-27T14:02:52Z\""
+              }
+            ]
+          }
+        },
+        {
+          "lane": 1,
+          "module": "communication",
+          "label": "push to browser",
+          "caption": "The new result is sent over a websocket to the topic the student's browser is already listening on.",
+          "file": "communication/service/WebsocketMessagingService.java:58",
+          "method": "sendMessage(\"/topic/participation/48213/newResults\", result)",
+          "via": {
+            "kind": "call",
+            "label": "method call"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "ResultDTO",
+            "definedIn": "assessment/dto/ResultDTO.java",
+            "fields": [
+              {
+                "key": "topic",
+                "value": "\"/topic/participation/48213/newResults\""
+              },
+              {
+                "key": "score",
+                "value": "85.0"
+              },
+              {
+                "key": "successful",
+                "value": "false"
+              },
+              {
+                "key": "testCaseCount",
+                "value": "20"
+              },
+              {
+                "key": "passedTestCaseCount",
+                "value": "17"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 0,
+          "module": "client",
+          "label": "show score",
+          "caption": "The exercise page updates without a reload and shows 85% with the three failing tests listed.",
+          "file": "webapp/app/programming/…/result.component.ts",
+          "method": "subscribe → onNewResult(result)",
+          "via": {
+            "kind": "ws",
+            "label": "websocket"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "UI state",
+            "definedIn": "Angular component",
+            "fields": [
+              {
+                "key": "badge",
+                "value": "\"85 %\""
+              },
+              {
+                "key": "passed",
+                "value": "\"17 of 20 tests\""
+              },
+              {
+                "key": "failing",
+                "value": "[\"testSortEmpty\", \"testSortNull\", \"testStable\"]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "name": "An instructor starts an exam for 412 students",
+      "summary": "7 stops · 3 modules · 1 step is a finding",
+      "stops": [
+        {
+          "lane": 0,
+          "module": "client",
+          "label": "click Start",
+          "caption": "The instructor clicks Start exercises on the exam page.",
+          "file": "webapp/app/exam/manage/exam-checklist.component.ts",
+          "method": "POST /api/exam/courses/12/exams/77/student-exams/start-exercises",
+          "via": null,
+          "findingRank": null,
+          "payload": {
+            "type": "HTTP request",
+            "definedIn": "REST",
+            "fields": [
+              {
+                "key": "courseId",
+                "value": "12"
+              },
+              {
+                "key": "examId",
+                "value": "77"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 1,
+          "module": "exam",
+          "label": "exam endpoint",
+          "caption": "The exam endpoint checks the instructor's role and hands the work to the exam service.",
+          "file": "exam/web/StudentExamResource.java:340",
+          "method": "startExercises(courseId, examId)",
+          "via": {
+            "kind": "call",
+            "label": "HTTP request"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "StartRequest",
+            "definedIn": "exam/web/StudentExamResource.java",
+            "fields": [
+              {
+                "key": "courseId",
+                "value": "12"
+              },
+              {
+                "key": "examId",
+                "value": "77"
+              },
+              {
+                "key": "requestedBy",
+                "value": "\"instructor42\""
+              }
+            ]
+          }
+        },
+        {
+          "lane": 2,
+          "module": "exam",
+          "label": "plan participations",
+          "caption": "The service loads every student exam and works out which exercises each student gets.",
+          "file": "exam/service/StudentExamService.java:512",
+          "method": "startExercises(examId)",
+          "via": {
+            "kind": "call",
+            "label": "method call"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "List<StudentExam>",
+            "definedIn": "exam/domain/StudentExam.java",
+            "fields": [
+              {
+                "key": "examId",
+                "value": "77"
+              },
+              {
+                "key": "studentExams",
+                "value": "412"
+              },
+              {
+                "key": "exercisesPerStudent",
+                "value": "5"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 4,
+          "module": "programming",
+          "label": "read repo table",
+          "caption": "Exam reads programming's repository class directly to load the exercise templates. That repository is used by 107 files and changed 30 times in 12 months, which is finding #22.",
+          "file": "exam/service/StudentExamService.java:548 → programming/repository/ProgrammingExerciseRepository.java",
+          "method": "findByIdWithTemplateAndSolutionParticipationElseThrow(id)",
+          "via": {
+            "kind": "find",
+            "label": "direct repository access"
+          },
+          "findingRank": 22,
+          "payload": {
+            "type": "ProgrammingExercise",
+            "definedIn": "programming/domain/ProgrammingExercise.java",
+            "fields": [
+              {
+                "key": "id",
+                "value": "3071"
+              },
+              {
+                "key": "templateParticipation",
+                "value": "{ id: 901 }"
+              },
+              {
+                "key": "solutionParticipation",
+                "value": "{ id: 902 }"
+              },
+              {
+                "key": "buildConfig",
+                "value": "{ … }"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 2,
+          "module": "programming",
+          "label": "create participations",
+          "caption": "For each student, a personal repository is copied from the template and a participation is created.",
+          "file": "programming/service/ParticipationService.java:190",
+          "method": "startExercise(exercise, student)",
+          "via": {
+            "kind": "call",
+            "label": "method call"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "StudentParticipation",
+            "definedIn": "exercise/domain/participation/StudentParticipation.java",
+            "fields": [
+              {
+                "key": "created",
+                "value": "412"
+              },
+              {
+                "key": "failed",
+                "value": "0"
+              },
+              {
+                "key": "repositoriesCopied",
+                "value": "412"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 1,
+          "module": "communication",
+          "label": "report progress",
+          "caption": "Progress is pushed to the instructor's page while students are processed.",
+          "file": "exam/service/StudentExamService.java:603",
+          "method": "convertAndSend(\"/topic/exams/77/exercise-start-status\")",
+          "via": {
+            "kind": "call",
+            "label": "method call"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "ExerciseStartStatus",
+            "definedIn": "exam/dto/ExamExerciseStartPreparationStatus.java",
+            "fields": [
+              {
+                "key": "finished",
+                "value": "412"
+              },
+              {
+                "key": "failed",
+                "value": "0"
+              },
+              {
+                "key": "participationCount",
+                "value": "2060"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 0,
+          "module": "client",
+          "label": "show 100%",
+          "caption": "The progress bar reaches 412 of 412 and the exam can open.",
+          "file": "webapp/app/exam/manage/exam-checklist.component.ts",
+          "method": "subscribe → updateProgress(status)",
+          "via": {
+            "kind": "ws",
+            "label": "websocket"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "UI state",
+            "definedIn": "Angular component",
+            "fields": [
+              {
+                "key": "progress",
+                "value": "\"412 / 412\""
+              },
+              {
+                "key": "readyToOpen",
+                "value": "true"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "grade",
+      "name": "A tutor grades a text answer",
+      "summary": "7 stops · 4 modules · ends with a notification to the student",
+      "stops": [
+        {
+          "lane": 0,
+          "module": "client",
+          "label": "submit grade",
+          "caption": "The tutor highlights parts of the answer, adds comments, and clicks Submit.",
+          "file": "webapp/app/text/manage/assess/text-submission-assessment.component.ts",
+          "method": "PUT /api/text/participations/5521/results/889/submit-text-assessment",
+          "via": null,
+          "findingRank": null,
+          "payload": {
+            "type": "HTTP body",
+            "definedIn": "REST",
+            "fields": [
+              {
+                "key": "feedbacks",
+                "value": "[ 4 items ]"
+              },
+              {
+                "key": "textBlocks",
+                "value": "[ 6 items ]"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 1,
+          "module": "text",
+          "label": "grading endpoint",
+          "caption": "The text endpoint checks that this tutor holds the lock on the submission.",
+          "file": "text/web/TextAssessmentResource.java:171",
+          "method": "submitTextAssessment(participationId, resultId, dto)",
+          "via": {
+            "kind": "call",
+            "label": "HTTP request"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "TextAssessmentDTO",
+            "definedIn": "text/dto/TextAssessmentDTO.java",
+            "fields": [
+              {
+                "key": "participationId",
+                "value": "5521"
+              },
+              {
+                "key": "resultId",
+                "value": "889"
+              },
+              {
+                "key": "feedbacks",
+                "value": "[ 4 items ]"
+              },
+              {
+                "key": "textBlocks",
+                "value": "[ 6 items ]"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 2,
+          "module": "text",
+          "label": "store feedback",
+          "caption": "Each comment is tied to the highlighted text block so it can be shown in place later.",
+          "file": "text/service/TextAssessmentService.java:84",
+          "method": "saveFeedback(textBlocks, feedbacks)",
+          "via": {
+            "kind": "call",
+            "label": "method call"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "List<Feedback>",
+            "definedIn": "assessment/domain/Feedback.java",
+            "fields": [
+              {
+                "key": "resultId",
+                "value": "889"
+              },
+              {
+                "key": "feedbacks",
+                "value": "[ 4 items ]"
+              },
+              {
+                "key": "linkedBlocks",
+                "value": "4"
+              },
+              {
+                "key": "totalCredits",
+                "value": "7.5"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 3,
+          "module": "assessment",
+          "label": "finalise result",
+          "caption": "The result is scored, marked as rated, and locked against further edits.",
+          "file": "assessment/service/ResultService.java:301",
+          "method": "submitManualAssessment(resultId)",
+          "via": {
+            "kind": "call",
+            "label": "method call"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "Result",
+            "definedIn": "assessment/domain/Result.java",
+            "fields": [
+              {
+                "key": "id",
+                "value": "889"
+              },
+              {
+                "key": "score",
+                "value": "75.0"
+              },
+              {
+                "key": "rated",
+                "value": "true"
+              },
+              {
+                "key": "assessor",
+                "value": "\"tutor17\""
+              },
+              {
+                "key": "completionDate",
+                "value": "\"2026-11-27T16:40:03Z\""
+              }
+            ]
+          }
+        },
+        {
+          "lane": 2,
+          "module": "athena",
+          "label": "share for learning",
+          "caption": "If the course allows it, the graded feedback is sent to Athena so it can suggest feedback for similar answers.",
+          "file": "athena/service/AthenaFeedbackSendingService.java:72",
+          "method": "sendFeedback(exercise, submission, feedbacks)",
+          "via": {
+            "kind": "call",
+            "label": "method call (async)"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "AthenaFeedbackDTO",
+            "definedIn": "athena/dto/TextFeedbackDTO.java",
+            "fields": [
+              {
+                "key": "exerciseId",
+                "value": "2210"
+              },
+              {
+                "key": "submissionId",
+                "value": "5521"
+              },
+              {
+                "key": "feedbacks",
+                "value": "[ 4 items ]"
+              },
+              {
+                "key": "module",
+                "value": "\"module_text_cofee\""
+              }
+            ]
+          }
+        },
+        {
+          "lane": 1,
+          "module": "communication",
+          "label": "notify student",
+          "caption": "The student gets a notification that their answer was graded.",
+          "file": "communication/service/notifications/SingleUserNotificationService.java:140",
+          "method": "notifyUserAboutAssessedExerciseSubmission(exercise, user)",
+          "via": {
+            "kind": "call",
+            "label": "method call"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "SingleUserNotification",
+            "definedIn": "communication/domain/notification/SingleUserNotification.java",
+            "fields": [
+              {
+                "key": "recipient",
+                "value": "\"alice\""
+              },
+              {
+                "key": "title",
+                "value": "\"Exercise assessed\""
+              },
+              {
+                "key": "exerciseId",
+                "value": "2210"
+              },
+              {
+                "key": "score",
+                "value": "75.0"
+              }
+            ]
+          }
+        },
+        {
+          "lane": 0,
+          "module": "client",
+          "label": "see feedback",
+          "caption": "The student opens the notification and sees each comment next to the sentence it is about.",
+          "file": "webapp/app/text/overview/text-result.component.ts",
+          "method": "subscribe → onNotification(n)",
+          "via": {
+            "kind": "ws",
+            "label": "websocket"
+          },
+          "findingRank": null,
+          "payload": {
+            "type": "UI state",
+            "definedIn": "Angular component",
+            "fields": [
+              {
+                "key": "score",
+                "value": "\"75 %\""
+              },
+              {
+                "key": "inlineComments",
+                "value": "4"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
