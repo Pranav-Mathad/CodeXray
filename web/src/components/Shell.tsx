@@ -105,3 +105,8 @@ export function formatDate(iso: string): string {
   if (!year || !month || !day) return iso;
   return `${day} ${MONTHS[month - 1]} ${year}`;
 }
+
+/** The sponsor date as shown in running text; a bundle without one gets the plain name. */
+export function formatSponsorDate(iso: string | null): string {
+  return iso ? formatDate(iso) : "the sponsor date";
+}

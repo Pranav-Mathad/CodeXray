@@ -1,30 +1,43 @@
 // The size numbers per module, sortable by any column.
 import { Link } from "react-router";
+import { formatSponsorDate } from "../../components/Shell";
 import type { NodeStats } from "../../contracts/generated";
 import { viewLink } from "../../data/view";
 import { type SortKey, sortStats } from "./tree";
 
-const COLUMNS: { key: SortKey; label: string }[] = [
+/** The columns after the module name; the last one is headed with the bundle's sponsor date. */
+const columns = (sponsor: string | null): { key: SortKey; label: string }[] => [
   { key: "files", label: "Files" },
   { key: "loc", label: "Lines" },
   { key: "links_in", label: "Links in" },
   { key: "links_out", label: "Links out" },
   { key: "changes_12m", label: "Changes, 12 months" },
   { key: "exceptions", label: "Exceptions" },
-  { key: "share_after_2025_03", label: "After 1 Mar 2025" },
+  { key: "share_after_2025_03", label: `After ${formatSponsorDate(sponsor)}` },
 ];
 
 interface Props {
   rows: NodeStats[];
   labels: Record<string, string>;
   repoId: string;
+  /** The sponsor date from the bundle (ISO), or null when it has none. */
+  sponsor: string | null;
   sort: { key: SortKey; descending: boolean };
   onSort: (sort: { key: SortKey; descending: boolean }) => void;
   selected?: string;
   onSelect: (id: string) => void;
 }
 
-export function StatsTable({ rows, labels, repoId, sort, onSort, selected, onSelect }: Props) {
+export function StatsTable({
+  rows,
+  labels,
+  repoId,
+  sponsor,
+  sort,
+  onSort,
+  selected,
+  onSelect,
+}: Props) {
   const sorted = sortStats(rows, sort.key, sort.descending);
   return (
     <div className="table-scroll">
@@ -32,7 +45,7 @@ export function StatsTable({ rows, labels, repoId, sort, onSort, selected, onSel
         <thead>
           <tr>
             <th scope="col">Module</th>
-            {COLUMNS.map((column) => {
+            {columns(sponsor).map((column) => {
               const active = sort.key === column.key;
               return (
                 <th

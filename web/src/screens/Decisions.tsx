@@ -5,7 +5,7 @@ import { Link, useSearchParams } from "react-router";
 import { formatDate } from "../components/Shell";
 import { STATUSES, StatusGlyph } from "../components/Status";
 import type { Decision, DecisionCheck } from "../contracts/generated";
-import type { Bundle } from "../data/bundle";
+import { type Bundle, sponsorDate } from "../data/bundle";
 import { useView, viewLink } from "../data/view";
 import { DecisionsTable, Healthy } from "./decisions/DecisionsTable";
 import { FixFirst } from "./decisions/FixFirst";
@@ -160,6 +160,7 @@ export function Decisions({ bundle }: { bundle: Bundle }) {
           onSelect={select}
           repoId={index.repo_id}
           aiOff={aiOff}
+          sponsor={sponsorDate(index)}
         />
       </section>
 

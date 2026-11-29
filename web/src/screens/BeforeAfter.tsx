@@ -3,7 +3,7 @@
 import "./beforeafter/beforeafter.css";
 import { useMemo } from "react";
 import { formatDate } from "../components/Shell";
-import type { Bundle } from "../data/bundle";
+import { type Bundle, sponsorDate } from "../data/bundle";
 import { useSetView, useView } from "../data/view";
 import { Changes } from "./beforeafter/Changes";
 import {
@@ -24,6 +24,7 @@ export function BeforeAfter({ bundle }: { bundle: Bundle }) {
   const file = bundle.beforeAfter;
   const side: Side = view.snapshot === file.before.date ? "before" : "after";
   const date = side === "before" ? file.before.date : file.after.date;
+  const sponsor = sponsorDate(bundle.index);
 
   const labels = useMemo(() => {
     const out: Record<string, string> = {};
@@ -124,15 +125,20 @@ export function BeforeAfter({ bundle }: { bundle: Bundle }) {
         <h2 id="series-title" className="section-title">
           Each decision over time
         </h2>
-        <SeriesKey adoption={file.adoption_date} />
+        <SeriesKey sponsor={sponsor} adoption={file.adoption_date} />
         <DecisionSeries
           decisions={bundle.decisions.decisions}
           checks={bundle.decisions.checks}
           order={order}
+          sponsor={sponsor}
           adoption={file.adoption_date}
         />
         <h2 className="section-title ba-series__second">The project yardsticks</h2>
-        <YardstickSeriesList yardsticks={file.yardsticks} adoption={file.adoption_date} />
+        <YardstickSeriesList
+          yardsticks={file.yardsticks}
+          sponsor={sponsor}
+          adoption={file.adoption_date}
+        />
       </section>
     </div>
   );
