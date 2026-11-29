@@ -1,5 +1,7 @@
+import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
+import { FOCUS, cn } from "../components/cx/cn";
 import {
   GRID_ORDER_NOTE,
   GridNumbers,
@@ -18,7 +20,13 @@ import {
 import { type Cell, Matrix } from "../components/cx/matrix";
 import { Eyebrow } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
-import { type MapState, type MapView, readMapState, withMapState } from "../cx/address";
+import {
+  type MapState,
+  type MapView,
+  readMapState,
+  repoPath,
+  withMapState,
+} from "../cx/address";
 import { fmt } from "../cx/meta";
 import { useRepo } from "./RepoLayout";
 import { CellPanel } from "./map/CellPanel";
@@ -63,12 +71,17 @@ export function MapPage() {
     return out;
   }, [highlighted, index, n]);
 
+  // Modules that exist only at the before date are listed only in the Before view.
+  const listsBeforeOnly = !trying && view === "before";
+  const pickedShown =
+    picked !== null && (listsBeforeOnly || repo.modules[picked]?.presentAtEnd) ? picked : null;
+
   const selected: Cell | null = state.cell
     ? [index.get(state.cell[0])!, index.get(state.cell[1])!]
     : null;
   const select = (cell: Cell | null) => {
     if (cell && cell[0] === cell[1]) {
-      setPicked(picked === cell[0] ? null : cell[0]);
+      setPicked(pickedShown === cell[0] ? null : cell[0]);
       update({ cell: null });
       return;
     }
@@ -101,16 +114,27 @@ export function MapPage() {
       <div className="flex max-w-3xl flex-col gap-3">
         <Eyebrow>
           Map · {fmt(present)} {present === 1 ? "module" : "modules"}
-          {beforeOnly > 0 && ` · ${fmt(beforeOnly)} more only at the before date`}
+          {listsBeforeOnly &&
+            beforeOnly > 0 &&
+            ` · ${fmt(beforeOnly)} more only at the before date`}
         </Eyebrow>
         <h2 className="text-3xl font-semibold tracking-tight text-balance">
-          Modules ordered foundation-last. Anything below the diagonal points against the grain.
+          Which module uses which
         </h2>
         <p className="leading-relaxed text-muted-foreground">
-          Each row uses the columns it has links into. Switch between the code at the before date,
-          now, and now with the simulated fix batch; the layout stays the same and only the colours
-          change.
+          Each row uses the columns it has links into, and cells below the diagonal point against
+          the main direction of dependencies (against the grain). Click a cell to list the code
+          links behind it.
         </p>
+        <Link
+          to={repoPath(repo.id, "size")}
+          className={cn(
+            "inline-flex items-center gap-1 self-start rounded-sm text-sm hover:underline",
+            FOCUS,
+          )}
+        >
+          Lines of code by module and file <ArrowRight className="size-3.5" aria-hidden />
+        </Link>
       </div>
 
       {highlighted && (
@@ -162,7 +186,7 @@ export function MapPage() {
             changeSource={changeSource}
             selected={selected}
             onSelect={select}
-            picked={picked}
+            picked={pickedShown}
             label={gridLabel}
             footer={
               <MapLegend
@@ -172,9 +196,7 @@ export function MapPage() {
               />
             }
           />
-          <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
-            {GRID_ORDER_NOTE}
-          </p>
+          <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">{GRID_ORDER_NOTE}</p>
           {picture.changes.length > 0 && (
             <ChangeList
               repo={repo}
@@ -204,7 +226,12 @@ export function MapPage() {
               onClose={() => select(null)}
             />
           ) : (
-            <ModulePanel repo={repo} picked={picked} onPick={setPicked} />
+            <ModulePanel
+              repo={repo}
+              picked={pickedShown}
+              onPick={setPicked}
+              beforeOnly={listsBeforeOnly}
+            />
           )}
         </aside>
       </div>

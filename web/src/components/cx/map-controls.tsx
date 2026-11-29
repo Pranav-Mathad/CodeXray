@@ -5,11 +5,10 @@ import { type KeyboardEvent, useRef } from "react";
 import type { MapView } from "../../cx/address";
 import { fmt, pct } from "../../cx/meta";
 import type { Finding, RepoBundle, Yardstick } from "../../cx/types";
-import { NotMeasured } from "./badges";
 import { FOCUS, cn } from "./cn";
 
 export const GRID_ORDER_NOTE =
-  "The grid uses one module order for both dates so the picture does not move. Yardstick totals use each date's own order, so they can differ from a count of the cells below the diagonal.";
+  "The grid keeps one module order for every view, so its cells below the diagonal can differ from the stored totals above it, which use each date's own order.";
 
 export function viewLabel(repo: RepoBundle, view: MapView): string {
   if (view === "before") return `Before · ${repo.beforeDate.slice(0, 7)}`;
@@ -101,27 +100,12 @@ export function ViewToggle({
   );
 }
 
-function Value({
-  value,
-  format,
-  className,
-}: {
-  value: number | null;
-  format: (v: number) => string;
-  className?: string;
-}) {
-  return value === null ? (
-    <NotMeasured />
-  ) : (
-    <span className={cn("font-semibold tabular", className)}>{format(value)}</span>
-  );
-}
-
 const at = (y: Yardstick, view: "before" | "now") => (view === "before" ? y.before : y.now);
 
 /**
  * The stored numbers for the view: the yardsticks at the end snapshot or at the before
- * date; for the fix batch and a tried fix, the simulation's own loop counts.
+ * date; for the fix batch and a tried fix, the simulation's own loop counts. A value the
+ * bundle does not hold is left out.
  */
 export function GridNumbers({
   repo,
@@ -138,18 +122,13 @@ export function GridNumbers({
   const cls = cn("flex flex-wrap gap-x-5 gap-y-1 font-mono", small ? "text-[11px]" : "text-xs");
   if (fix?.simulation) {
     const s = fix.simulation;
+    if (s.loopsBefore === null || s.loopsAfter === null) return null;
     return (
       <dl className={cls}>
         <div className="flex gap-1.5">
           <dt className="text-muted-foreground">loops in this simulation</dt>
-          <dd>
-            {s.loopsBefore === null || s.loopsAfter === null ? (
-              <NotMeasured />
-            ) : (
-              <span className="font-semibold tabular">
-                {fmt(s.loopsBefore)} → {fmt(s.loopsAfter)}
-              </span>
-            )}
+          <dd className="font-semibold tabular">
+            {fmt(s.loopsBefore)} → {fmt(s.loopsAfter)}
           </dd>
         </div>
       </dl>
@@ -157,24 +136,13 @@ export function GridNumbers({
   }
   if (view === "after") {
     const b = repo.batch;
+    if (!b) return null;
     return (
       <dl className={cls}>
         <div className="flex gap-1.5">
           <dt className="text-muted-foreground">loops, simulation's count</dt>
-          <dd>
-            {b ? (
-              <span className="font-semibold tabular">
-                {fmt(b.loopsBefore)} → {fmt(b.loopsAfter)}
-              </span>
-            ) : (
-              <NotMeasured />
-            )}
-          </dd>
-        </div>
-        <div className="flex gap-1.5">
-          <dt className="text-muted-foreground">against grain after fixes</dt>
-          <dd>
-            <NotMeasured />
+          <dd className="font-semibold tabular">
+            {fmt(b.loopsBefore)} → {fmt(b.loopsAfter)}
           </dd>
         </div>
       </dl>
@@ -183,6 +151,7 @@ export function GridNumbers({
   const share = at(y.againstGrainShare, view);
   const links = at(y.againstGrain, view);
   const pairs = at(y.twoWayPairs, view);
+  if (share === null && pairs === null) return null;
   return (
     <dl
       className={cls}
@@ -192,21 +161,23 @@ export function GridNumbers({
           : `Stored values at ${repo.snapshotDate}`
       }
     >
-      <div className="flex gap-1.5">
-        <dt className="text-muted-foreground">against grain</dt>
-        <dd className="flex gap-1.5">
-          <Value value={share} format={(v) => pct(v)} className="text-accent" />
-          {!small && links !== null && (
-            <span className="text-muted-foreground tabular">· {fmt(links)} links</span>
-          )}
-        </dd>
-      </div>
-      <div className="flex gap-1.5">
-        <dt className="text-muted-foreground">two-way pairs</dt>
-        <dd>
-          <Value value={pairs} format={fmt} />
-        </dd>
-      </div>
+      {share !== null && (
+        <div className="flex gap-1.5">
+          <dt className="text-muted-foreground">against grain</dt>
+          <dd className="flex gap-1.5">
+            <span className="font-semibold text-accent tabular">{pct(share)}</span>
+            {!small && links !== null && (
+              <span className="text-muted-foreground tabular">· {fmt(links)} links</span>
+            )}
+          </dd>
+        </div>
+      )}
+      {pairs !== null && (
+        <div className="flex gap-1.5">
+          <dt className="text-muted-foreground">two-way pairs</dt>
+          <dd className="font-semibold tabular">{fmt(pairs)}</dd>
+        </div>
+      )}
     </dl>
   );
 }
