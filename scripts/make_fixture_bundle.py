@@ -479,7 +479,7 @@ def cheap_loop_summary(src: str, dst: str, n: int, at: str, m: int, users: int, 
     return (
         f"`{src}` has {n} link(s) into `{dst}` ({at}), while `{dst}` uses `{src}` {m} times. "
         f"`{src}` is used by {users} files, so the loop couples them. "
-        f"Moving `{symbol}` removes the link."
+        f"The candidate fix is to move `{symbol}` into `{src}`."
     )
 
 
@@ -744,7 +744,7 @@ def build_fixture() -> dict[str, c.Record]:
             facts_used=["weak_links", "strong_links", "direct_users"],
             citations=[c.Citation(evidence_id="E1", start_line=3, end_line=3)],
             fix=c.Fix(
-                text="Moving `TaxTable` removes the link.",
+                text="The candidate fix is to move `TaxTable` into `shared`.",
                 action="move_symbol",
                 symbol="TaxTable",
                 from_="M:billing",
@@ -1424,7 +1424,7 @@ def build_wide() -> dict[str, c.Record]:
                     for e in offending
                 ],
                 fix=c.Fix(
-                    text=f"Moving `{symbol}` removes the link.",
+                    text=f"The candidate fix is to move `{symbol}` into `{weak}`.",
                     action="move_symbol",
                     symbol=symbol,
                     from_=f"M:{strong}",

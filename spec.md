@@ -506,7 +506,7 @@ The record is stored as `simulation_batch.json` in the run folder (§4.3).
 
 Every finding type has a fixed sentence built only from facts. Example for a cheap loop:
 
-> `{src}` has {n} link(s) into `{dst}` ({file}:{line}), while `{dst}` uses `{src}` {m} times. `{src}` is used by {users} files, so the loop couples them. Moving `{symbol}` removes the link.
+> `{src}` has {n} link(s) into `{dst}` ({file}:{line}), while `{dst}` uses `{src}` {m} times. `{src}` is used by {users} files, so the loop couples them. The candidate fix is to move `{symbol}` into `{src}`.
 
 For an overloaded class:
 
