@@ -4,17 +4,20 @@ import { Link } from "react-router";
 import { ComputedMark, NotMeasured } from "../components/cx/badges";
 import { FOCUS, cn } from "../components/cx/cn";
 import { FindingRow } from "../components/cx/finding-row";
-import { OverviewMap } from "../components/cx/overview-map";
 import { Eyebrow, Panel, SectionHead, StatusDot, StatusPill } from "../components/cx/primitives";
 import { Sparkline, markIndex } from "../components/cx/sparkline";
 import { useTitle } from "../components/cx/use-page";
 import { repoPath } from "../cx/address";
 import { BATCH_LOOPS_NOTE, STATUS, STATUS_ORDER, fmt, pct, statusCounts } from "../cx/meta";
 import type { Batch, RepoBundle, Status, Yardstick } from "../cx/types";
+import { Structure } from "./overview/Structure";
+import { TrustStrip } from "./overview/TrustStrip";
 import { useRepo } from "./RepoLayout";
 
 /** How many "got right" cards the overview shows before linking to all decisions. */
-const HEALTHY_SHOWN = 6;
+const HEALTHY_SHOWN = 3;
+/** How many decisions the overview lists before linking to the Decisions tab. */
+const DECISIONS_SHOWN = 8;
 /** The statuses that count as not holding in the verdict sentence, worst first. */
 const NOT_HOLDING: Status[] = ["broken", "slipping", "spreading"];
 
@@ -30,16 +33,10 @@ export function Overview() {
 
   return (
     <div className="flex flex-col gap-14">
-      <VerdictBand repo={repo} compareDate={compareDate} />
-
-      <section className="grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-[minmax(0,1fr)_auto]">
-        <DecisionList repo={repo} compareDate={compareDate} />
-        <div className="xl:w-[460px]">
-          <OverviewMap repo={repo} />
-        </div>
-      </section>
-
-      <BatchBand batch={repo.batch} />
+      <div className="flex flex-col gap-6">
+        <VerdictBand repo={repo} compareDate={compareDate} />
+        <TrustStrip repo={repo} />
+      </div>
 
       <section className="flex flex-col gap-2" aria-labelledby="top-findings">
         <SectionHead
@@ -62,6 +59,12 @@ export function Overview() {
           </ol>
         )}
       </section>
+
+      <BatchBand batch={repo.batch} />
+
+      <Structure repo={repo} />
+
+      <DecisionList repo={repo} compareDate={compareDate} />
 
       <Healthy repo={repo} />
     </div>
@@ -292,22 +295,30 @@ function DecisionList({ repo, compareDate }: { repo: RepoBundle; compareDate: st
     (a, b) =>
       STATUS[a.status].order - STATUS[b.status].order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
+  const shown = ordered.slice(0, DECISIONS_SHOWN);
+  const total = ordered.length;
   return (
-    <div className="flex min-w-0 flex-col gap-4">
+    <section className="flex min-w-0 flex-col gap-4" aria-labelledby="overview-decisions">
       <SectionHead
-        eyebrow="Decisions"
+        eyebrow={
+          total > shown.length
+            ? `Decisions · ${shown.length} of ${total}, not holding first`
+            : "Decisions · not holding first"
+        }
         title="Rules the code is meant to keep"
+        id="overview-decisions"
         aside={
           <Link to={repoPath(repo.id, "decisions")} className={linkCls}>
-            Details <ArrowRight className="size-3.5" aria-hidden />
+            All {total} {total === 1 ? "decision" : "decisions"}{" "}
+            <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         }
       />
-      {ordered.length === 0 ? (
+      {total === 0 ? (
         <p className="text-sm text-muted-foreground">No decision could be checked in this run.</p>
       ) : (
         <ul className="flex flex-col divide-y">
-          {ordered.map((d) => {
+          {shown.map((d) => {
             const values = d.series.map((s) => s.conformance);
             const lo = Math.min(0.75, ...values);
             return (
@@ -348,7 +359,7 @@ function DecisionList({ repo, compareDate }: { repo: RepoBundle; compareDate: st
           })}
         </ul>
       )}
-    </div>
+    </section>
   );
 }
 
