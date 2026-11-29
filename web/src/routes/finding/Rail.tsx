@@ -30,9 +30,9 @@ export function CloseupPanel({ repo, f }: { repo: RepoBundle; f: Finding }) {
         <>
           <CloseupLegend partners={f.type === "hidden_partners"} />
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Numbers are links between modules. Vermilion goes against the grain. Only links
-            that touch this finding&rsquo;s modules are drawn. Positions were stored when the
-            bundle was built.
+            Numbers are links between modules. Vermilion goes against the grain. Only links that
+            touch this finding&rsquo;s modules are drawn. Positions were stored when the bundle was
+            built.
           </p>
         </>
       )}
@@ -145,7 +145,10 @@ export function TrendPanel({ repo, f }: { repo: RepoBundle; f: Finding }) {
         <span>{series.at(-1)?.date.slice(0, 7) ?? ""}</span>
       </div>
       <p className="flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
-        <span className="inline-block h-3 border-l border-dashed border-foreground/40" aria-hidden />
+        <span
+          className="inline-block h-3 border-l border-dashed border-foreground/40"
+          aria-hidden
+        />
         dashed line: {compareDate.slice(0, 7)}
       </p>
       <dl className="grid grid-cols-2 gap-3 border-t pt-3 font-mono text-xs">
@@ -181,7 +184,11 @@ export function FactsPanel({ f }: { f: Finding }) {
       </div>
       <dl className="flex flex-col divide-y font-mono text-xs">
         {f.facts.map((x) => (
-          <div key={x.key} className="flex justify-between gap-3 py-1.5" title={`Source: ${x.source}`}>
+          <div
+            key={x.key}
+            className="flex justify-between gap-3 py-1.5"
+            title={`Source: ${x.source}`}
+          >
             <dt className="shrink-0 text-muted-foreground">{x.key}</dt>
             <dd className="min-w-0 text-right font-semibold tabular [overflow-wrap:anywhere]">
               {factValue(x.value)}

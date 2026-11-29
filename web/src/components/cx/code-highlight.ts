@@ -9,13 +9,11 @@ let highlighter: Promise<HighlighterCore> | null = null;
 
 function getHighlighter(): Promise<HighlighterCore> {
   highlighter ??= (async () => {
-    const [{ createHighlighterCore }, { createJavaScriptRegexEngine }, theme] = await Promise.all(
-      [
-        import("shiki/core"),
-        import("shiki/engine/javascript"),
-        import("shiki/themes/github-light.mjs"),
-      ],
-    );
+    const [{ createHighlighterCore }, { createJavaScriptRegexEngine }, theme] = await Promise.all([
+      import("shiki/core"),
+      import("shiki/engine/javascript"),
+      import("shiki/themes/github-light.mjs"),
+    ]);
     return createHighlighterCore({
       themes: [theme.default],
       langs: [],
@@ -76,7 +74,11 @@ export function splitLines(text: string): string[] {
 }
 
 /** Inline style of one token. Shiki packs font styles into bits: 1 italic, 2 bold. */
-export function tokenStyle(token: ThemedToken): { color?: string; fontStyle?: string; fontWeight?: number } {
+export function tokenStyle(token: ThemedToken): {
+  color?: string;
+  fontStyle?: string;
+  fontWeight?: number;
+} {
   const style: { color?: string; fontStyle?: string; fontWeight?: number } = { color: token.color };
   const font = token.fontStyle ?? 0;
   if (font & 1) style.fontStyle = "italic";

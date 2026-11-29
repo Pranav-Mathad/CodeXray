@@ -6,7 +6,7 @@ import { weightOf } from "../components/cx/finding-fix";
 import { FindingCompactRow, FindingListRow } from "../components/cx/finding-list-row";
 import { Eyebrow, Panel, SectionHead } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
-import { TYPE, fmt } from "../cx/meta";
+import { BATCH_LOOPS_NOTE, TYPE, fmt } from "../cx/meta";
 import type { Batch, Finding, RepoBundle } from "../cx/types";
 import { useRepo } from "./RepoLayout";
 
@@ -56,10 +56,9 @@ export function Findings() {
             One list, ranked by what pays back first.
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            The order is arithmetic on stored numbers: how large the problem is, how far it
-            reaches, how much change pressure sits on it, how firmly the rule is held and how
-            cheap the fix is. No AI model changes the order. Each finding carries its own
-            evidence and caveats.
+            The order is arithmetic on stored numbers: how large the problem is, how far it reaches,
+            how much change pressure sits on it, how firmly the rule is held and how cheap the fix
+            is. No AI model changes the order. Each finding carries its own evidence and caveats.
           </p>
         </div>
         {groups.length > 0 && (
@@ -91,7 +90,10 @@ export function Findings() {
               type="button"
               aria-pressed={hideLegit}
               onClick={() => setParam(HIDE_PARAM, hideLegit ? null : HIDE_VALUE)}
-              className={cn(buttonCls, hideLegit && "border-foreground bg-ink text-ink-foreground hover:bg-ink")}
+              className={cn(
+                buttonCls,
+                hideLegit && "border-foreground bg-ink text-ink-foreground hover:bg-ink",
+              )}
             >
               <EyeOff className="size-3.5" aria-hidden />
               Hide legitimate wiring
@@ -197,8 +199,8 @@ function Formula({ repo }: { repo: RepoBundle }) {
           ))}
         </dl>
         <p className="leading-relaxed">
-          The weights are stored with the run; they are a judgement, not a standard. The top 10
-          then holds at most 3 findings of one type and 2 from one module.
+          The weights are stored with the run; they are a judgement, not a standard. The top 10 then
+          holds at most 3 findings of one type and 2 from one module.
         </p>
       </div>
     </Panel>
@@ -233,7 +235,8 @@ function BatchStrip({ batch }: { batch: Batch | null }) {
             Every cheap-loop fix whose own simulation succeeded with no new exception, applied
             together on a copy of the map. Nothing is applied to the code.
             {batch.newExceptions.length > 0 &&
-              ` The batch creates ${fmt(batch.newExceptions.length)} new ${batch.newExceptions.length === 1 ? "exception" : "exceptions"}.`}
+              ` The batch creates ${fmt(batch.newExceptions.length)} new ${batch.newExceptions.length === 1 ? "exception" : "exceptions"}.`}{" "}
+            {BATCH_LOOPS_NOTE}
           </p>
         </>
       ) : (

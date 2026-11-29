@@ -1,4 +1,4 @@
-// Where a sentence or a value comes from (spec.md §10.3): every AI-written sentence carries
+// Where a sentence or a value comes from (spec.md §10.3): every sentence an AI model wrote carries
 // a small "AI" badge, everything else is marked computed, and a value the bundle does not
 // hold says so instead of showing a zero.
 import { cn } from "./cn";

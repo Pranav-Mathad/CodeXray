@@ -3,7 +3,13 @@
 // context, the cited lines highlighted; the text loads only when a file is opened, and its
 // colours after that. Every block links to the host, pinned to the snapshot commit, and to
 // the reader's own editor once the reader has given the clone folder.
-import { ChevronRight, ExternalLink, FolderOpen, GitCommitHorizontal, SquareCode } from "lucide-react";
+import {
+  ChevronRight,
+  ExternalLink,
+  FolderOpen,
+  GitCommitHorizontal,
+  SquareCode,
+} from "lucide-react";
 import { type FormEvent, useEffect, useId, useState } from "react";
 import type { ThemedToken } from "shiki/core";
 import { readCloneRoot, writeCloneRoot } from "../../cx/clone";
@@ -59,7 +65,9 @@ function rangesText(records: Evidence[], max = 4): string {
   const parts = records
     .filter((r) => r.startLine !== null)
     .map((r) =>
-      r.endLine !== null && r.endLine !== r.startLine ? `${r.startLine}–${r.endLine}` : `${r.startLine}`,
+      r.endLine !== null && r.endLine !== r.startLine
+        ? `${r.startLine}–${r.endLine}`
+        : `${r.startLine}`,
     );
   const unique = [...new Set(parts)];
   if (unique.length <= max) return unique.join(", ");
@@ -98,7 +106,8 @@ export function EvidencePane({ repo, evidence }: { repo: RepoBundle; evidence: E
         </h3>
         <span className="font-mono text-xs text-muted-foreground">
           {evidence.length} {evidence.length === 1 ? "record" : "records"}
-          {files.length > 0 && ` in ${files.length} ${files.length === 1 ? "file" : "files"}`} @{" "}
+          {files.length > 0 &&
+            ` in ${files.length} ${files.length === 1 ? "file" : "files"}`} @{" "}
           {repo.endSha.slice(0, 7)}
         </span>
       </div>
@@ -156,7 +165,10 @@ export function EvidencePane({ repo, evidence }: { repo: RepoBundle; evidence: E
                     <span className="min-w-0 [overflow-wrap:anywhere]">
                       {g.path}
                       <span className="text-accent">:{rangesText(g.records)}</span>
-                      <span className="font-sans text-muted-foreground"> · {rolesText(g.records)}</span>
+                      <span className="font-sans text-muted-foreground">
+                        {" "}
+                        · {rolesText(g.records)}
+                      </span>
                     </span>
                   </button>
                   {open && (
@@ -209,7 +221,10 @@ function CloneFolder({
         <button
           type="button"
           onClick={() => onEdit(true)}
-          className={cn("rounded-sm font-medium text-foreground underline-offset-2 hover:underline", FOCUS)}
+          className={cn(
+            "rounded-sm font-medium text-foreground underline-offset-2 hover:underline",
+            FOCUS,
+          )}
         >
           {root ? "Change" : "Set clone folder"}
         </button>
@@ -239,7 +254,10 @@ function CloneFolder({
       />
       <button
         type="submit"
-        className={cn("rounded-md border bg-ink px-2.5 py-1 font-medium text-ink-foreground", FOCUS)}
+        className={cn(
+          "rounded-md border bg-ink px-2.5 py-1 font-medium text-ink-foreground",
+          FOCUS,
+        )}
       >
         Save
       </button>
@@ -315,9 +333,7 @@ function FileBlock({
   );
 }
 
-type Row =
-  | { kind: "line"; n: number; hl: boolean }
-  | { kind: "gap"; from: number; to: number };
+type Row = { kind: "line"; n: number; hl: boolean } | { kind: "gap"; from: number; to: number };
 
 /** The excerpt windows around each cited range, merged where they touch. */
 function windowsOf(records: Evidence[], total: number, step: number): [number, number][] {
@@ -355,7 +371,8 @@ function FileCode({
   const code = loaded.state === "ready" ? loaded.value : null;
   const lines = code ? splitLines(code.text) : [];
   const total = lines.length;
-  const windows: [number, number][] = whole || total === 0 ? [[1, total]] : windowsOf(records, total, step);
+  const windows: [number, number][] =
+    whole || total === 0 ? [[1, total]] : windowsOf(records, total, step);
   const windowKey = windows.map((w) => w.join("-")).join(",");
   const [tokens, setTokens] = useState<Map<number, ThemedToken[]>>(() => new Map());
 
@@ -382,7 +399,9 @@ function FileCode({
   }, [code, blobSha, windowKey]);
 
   if (loaded.state === "loading") {
-    return <p className="px-3 py-3 font-mono text-xs text-muted-foreground">Loading the cited lines…</p>;
+    return (
+      <p className="px-3 py-3 font-mono text-xs text-muted-foreground">Loading the cited lines…</p>
+    );
   }
   if (loaded.state === "failed") {
     return (
@@ -393,7 +412,9 @@ function FileCode({
   }
 
   const cited = (n: number) =>
-    records.some((r) => r.startLine !== null && n >= r.startLine && n <= (r.endLine ?? r.startLine));
+    records.some(
+      (r) => r.startLine !== null && n >= r.startLine && n <= (r.endLine ?? r.startLine),
+    );
   const rows: Row[] = [];
   windows.forEach(([from, to], i) => {
     const prevEnd = i === 0 ? 0 : windows[i - 1]![1];
@@ -439,14 +460,20 @@ function FileCode({
           <button
             type="button"
             onClick={() => setStep((s) => s + 1)}
-            className={cn("rounded-sm font-medium text-foreground underline-offset-2 hover:underline", FOCUS)}
+            className={cn(
+              "rounded-sm font-medium text-foreground underline-offset-2 hover:underline",
+              FOCUS,
+            )}
           >
             Show more lines
           </button>
           <button
             type="button"
             onClick={() => setWhole(true)}
-            className={cn("rounded-sm text-muted-foreground underline-offset-2 hover:text-foreground hover:underline", FOCUS)}
+            className={cn(
+              "rounded-sm text-muted-foreground underline-offset-2 hover:text-foreground hover:underline",
+              FOCUS,
+            )}
           >
             Show the whole file ({total.toLocaleString("en-US")} lines)
           </button>
@@ -469,7 +496,9 @@ function CommitsBlock({ repo, ev }: { repo: RepoBundle; ev: Evidence }) {
           <span className="font-sans text-muted-foreground">· {ev.role}</span>
         </span>
         {!base && (
-          <span className="text-muted-foreground">No public host: open the commits in your clone.</span>
+          <span className="text-muted-foreground">
+            No public host: open the commits in your clone.
+          </span>
         )}
       </figcaption>
       <ul className="grid gap-x-6 gap-y-1 px-3 py-3 font-mono text-xs sm:grid-cols-2 xl:grid-cols-3">
@@ -498,7 +527,10 @@ function CommitsBlock({ repo, ev }: { repo: RepoBundle; ev: Evidence }) {
             type="button"
             aria-expanded={all}
             onClick={() => setAll((on) => !on)}
-            className={cn("rounded-sm font-medium text-foreground underline-offset-2 hover:underline", FOCUS)}
+            className={cn(
+              "rounded-sm font-medium text-foreground underline-offset-2 hover:underline",
+              FOCUS,
+            )}
           >
             {all ? `Show the first ${COMMITS_SHOWN}` : `Show all ${ev.commits.length} commits`}
           </button>

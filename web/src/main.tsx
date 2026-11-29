@@ -1,5 +1,4 @@
 import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "./styles/globals.css";
 

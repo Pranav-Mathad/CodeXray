@@ -91,9 +91,10 @@ export function RepoLayout() {
 
 function RepoBody({ repo }: { repo: RepoBundle }) {
   const modules = repo.modules.filter((m) => m.presentAtEnd).length;
+  // Two names and a count keep the line short; the full list is the line's tooltip.
   const langs =
-    repo.languages.length > 3
-      ? `${repo.languages.slice(0, 3).join(" + ")} +${repo.languages.length - 3}`
+    repo.languages.length > 2
+      ? `${repo.languages.slice(0, 2).join(" + ")} +${repo.languages.length - 2}`
       : repo.languages.join(" + ");
   const facts = [
     repo.host ? repo.host.replace(/^[a-z]+:\/\//i, "").replace(/\/+$/, "") : "private repository",
@@ -147,7 +148,18 @@ function RepoBody({ repo }: { repo: RepoBundle }) {
                     {repo.rulesHash.slice(0, 8)}
                   </dd>
                 ) : (
-                  <dd className="italic">not in bundle</dd>
+                  // Short visible text keeps the header on one line; the full wording is
+                  // the tooltip and what a screen reader announces.
+                  <dd title="not measured in this run">
+                    <span
+                      data-state="not-measured"
+                      aria-hidden="true"
+                      className="font-mono text-[11px] text-muted-foreground italic"
+                    >
+                      not measured
+                    </span>
+                    <span className="sr-only">not measured in this run</span>
+                  </dd>
                 )}
               </div>
             </dl>
@@ -201,7 +213,9 @@ function RepoNav({ repoId, counts }: { repoId: string; counts: Record<string, nu
               active
                 ? "border-foreground font-medium text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",
-              FOCUS,
+              // The focus ring is drawn inside the tab: the tab row scrolls, which would cut
+              // a ring drawn outside it.
+              "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
             )}
           >
             {t.label}

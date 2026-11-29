@@ -20,7 +20,7 @@ export function FindingDetail() {
   const slug = useParams().slug ?? "";
   const finding =
     repo.findings.find((f) => f.slug === slug) ?? repo.supporting.find((f) => f.slug === slug);
-  if (!finding) return <NotFound what={`${repo.name} has no finding "${slug}".`} />;
+  if (!finding) return <NotFound inRepo what={`${repo.name} has no finding "${slug}".`} />;
   return <FindingPage key={finding.id} repo={repo} f={finding} />;
 }
 
@@ -39,7 +39,10 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
 
   return (
     <article className="flex flex-col gap-10">
-      <nav className="flex items-center justify-between gap-4 text-sm" aria-label="Finding navigation">
+      <nav
+        className="flex items-center justify-between gap-4 text-sm"
+        aria-label="Finding navigation"
+      >
         <Link
           to={repoPath(repo.id, "findings")}
           className={cn(
@@ -112,8 +115,14 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
               </h3>
               <ul className="flex flex-col gap-2">
                 {f.caveats.map((c) => (
-                  <li key={c} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-                    <span className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground" aria-hidden />
+                  <li
+                    key={c}
+                    className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                  >
+                    <span
+                      className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground"
+                      aria-hidden
+                    />
                     <Prose text={c} />
                   </li>
                 ))}

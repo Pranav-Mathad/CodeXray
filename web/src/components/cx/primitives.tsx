@@ -123,8 +123,25 @@ export function Chip({
   );
 }
 
-export function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-lg border bg-card", className)}>{children}</div>;
+export function Panel({
+  children,
+  className,
+  labelledBy,
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Id of the panel's own title; the panel is then a named region. */
+  labelledBy?: string;
+}) {
+  return (
+    <div
+      className={cn("rounded-lg border bg-card", className)}
+      role={labelledBy ? "region" : undefined}
+      aria-labelledby={labelledBy}
+    >
+      {children}
+    </div>
+  );
 }
 
 /** Renders `backticked` spans in computed or AI prose as code identifiers. */

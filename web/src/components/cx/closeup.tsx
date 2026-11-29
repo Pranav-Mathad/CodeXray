@@ -57,7 +57,10 @@ export function closeupPicture(repo: RepoBundle, finding: Finding) {
       path: m?.path ?? p.nodeId,
       w,
       x: maxY === minY ? W / 2 : 66 + ((p.y - minY) / (maxY - minY)) * (W - 132),
-      y: maxX === minX ? H / 2 : PAD_Y + BOX_H / 2 + ((p.x - minX) / (maxX - minX)) * (H - 2 * PAD_Y - BOX_H),
+      y:
+        maxX === minX
+          ? H / 2
+          : PAD_Y + BOX_H / 2 + ((p.x - minX) / (maxX - minX)) * (H - 2 * PAD_Y - BOX_H),
       core: core.has(p.nodeId),
     };
   });
@@ -69,10 +72,7 @@ export function closeupPicture(repo: RepoBundle, finding: Finding) {
     // crowd a picture this narrow.
     .filter(
       (c) =>
-        ids.has(c.src) &&
-        ids.has(c.dst) &&
-        c.count > 0 &&
-        (core.has(c.src) || core.has(c.dst)),
+        ids.has(c.src) && ids.has(c.dst) && c.count > 0 && (core.has(c.src) || core.has(c.dst)),
     )
     .map((c) => ({
       src: c.src,
@@ -81,13 +81,14 @@ export function closeupPicture(repo: RepoBundle, finding: Finding) {
       against: (byId.get(c.src)?.index ?? -1) > (byId.get(c.dst)?.index ?? -1),
       // With no link between the finding's own modules, its links to neighbours lead.
       hot:
-        hotCells.size > 0 ? hotCells.has(cellKey(c.src, c.dst)) : core.has(c.src) || core.has(c.dst),
+        hotCells.size > 0
+          ? hotCells.has(cellKey(c.src, c.dst))
+          : core.has(c.src) || core.has(c.dst),
     }))
     // Faded links first, so the finding's own links are drawn on top.
     .sort(
       (a, b) =>
-        Number(a.hot) - Number(b.hot) ||
-        cellKey(a.src, a.dst).localeCompare(cellKey(b.src, b.dst)),
+        Number(a.hot) - Number(b.hot) || cellKey(a.src, a.dst).localeCompare(cellKey(b.src, b.dst)),
     );
   return { boxes, arrows, H };
 }
@@ -96,7 +97,10 @@ export function closeupPicture(repo: RepoBundle, finding: Finding) {
 function edgePoint(a: Box, dx: number, dy: number, gap: number) {
   const hw = a.w / 2 + gap;
   const hh = BOX_H / 2 + gap;
-  const t = Math.min(dx === 0 ? Infinity : hw / Math.abs(dx), dy === 0 ? Infinity : hh / Math.abs(dy));
+  const t = Math.min(
+    dx === 0 ? Infinity : hw / Math.abs(dx),
+    dy === 0 ? Infinity : hh / Math.abs(dy),
+  );
   return { x: a.x + dx * t, y: a.y + dy * t };
 }
 
@@ -234,7 +238,10 @@ export function CloseupLegend({ partners }: { partners: boolean }) {
         this finding
       </li>
       <li className="flex items-center gap-1.5">
-        <span className="inline-block h-3 w-5 rounded-[3px] border border-foreground/25 bg-card" aria-hidden />
+        <span
+          className="inline-block h-3 w-5 rounded-[3px] border border-foreground/25 bg-card"
+          aria-hidden
+        />
         neighbour
       </li>
       <li className="flex items-center gap-1.5">
@@ -247,7 +254,10 @@ export function CloseupLegend({ partners }: { partners: boolean }) {
       </li>
       {partners && (
         <li className="flex items-center gap-1.5">
-          <span className="inline-block w-5 border-t border-dashed border-foreground/60" aria-hidden />
+          <span
+            className="inline-block w-5 border-t border-dashed border-foreground/60"
+            aria-hidden
+          />
           changed together, no link
         </li>
       )}

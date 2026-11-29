@@ -112,6 +112,10 @@ export const SIMULATION: Record<SimulationKind, { short: string; long: string }>
 /** The sentence shown where a finding has no fix (spec.md §8.7). */
 export const NO_FIX_TEXT = "No improvement proposed.";
 
+/** Said next to the simulated batch's loop counts, which are not the yardstick's pairs. */
+export const BATCH_LOOPS_NOTE =
+  "Loop counts here are the simulation's own, on its set of module links, so they differ from the two-way pairs yardstick.";
+
 export const fmt = (n: number) => n.toLocaleString("en-US");
 export const pct = (n: number, d = 1) => `${(n * 100).toFixed(d)}%`;
 

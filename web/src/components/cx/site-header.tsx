@@ -21,7 +21,7 @@ export function SiteHeader({ current }: { current?: string }) {
   const fixtures = all.filter((r) => r.synthetic);
   return (
     <header className="border-b bg-background">
-      <div className="mx-auto flex h-12 max-w-[1320px] items-center gap-6 px-4 md:px-6">
+      <div className="mx-auto flex min-h-12 max-w-[1320px] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 md:flex-nowrap md:py-0 md:px-6">
         <Link
           to="/"
           className={cn(
@@ -34,7 +34,7 @@ export function SiteHeader({ current }: { current?: string }) {
         </Link>
         <nav
           aria-label="Repositories"
-          className="flex min-w-0 items-center gap-1 overflow-x-auto py-1 text-sm"
+          className="flex min-w-0 flex-wrap items-center gap-1 py-1 text-sm"
         >
           {real.map((r) => (
             <Link
@@ -54,7 +54,7 @@ export function SiteHeader({ current }: { current?: string }) {
             </Link>
           ))}
           {fixtures.length > 0 && (
-            <span className="ml-2 flex items-center gap-1 border-l pl-3">
+            <span className="flex items-center gap-1 border-l pl-3 sm:ml-2">
               <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground/80 uppercase">
                 fixtures
               </span>

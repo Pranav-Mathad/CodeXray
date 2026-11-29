@@ -171,7 +171,9 @@ export function FindingCompactRow({ repoId, f }: { repoId: string; f: Finding })
           {TYPE[f.type].label}
         </span>
         <span className="col-start-2 row-start-1 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 md:col-start-3">
-          <span className="min-w-0 text-sm leading-snug text-pretty [overflow-wrap:anywhere]">{f.title}</span>
+          <span className="min-w-0 text-sm leading-snug text-pretty [overflow-wrap:anywhere]">
+            {f.title}
+          </span>
           {f.judgement?.verdict === "legitimate_wiring" && (
             <span className="inline-flex items-center gap-1">
               <LegitimateBadge />

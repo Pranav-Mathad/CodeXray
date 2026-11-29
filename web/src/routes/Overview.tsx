@@ -9,7 +9,7 @@ import { Eyebrow, Panel, SectionHead, StatusDot, StatusPill } from "../component
 import { Sparkline, markIndex } from "../components/cx/sparkline";
 import { useTitle } from "../components/cx/use-page";
 import { repoPath } from "../cx/address";
-import { STATUS, STATUS_ORDER, fmt, pct, statusCounts } from "../cx/meta";
+import { BATCH_LOOPS_NOTE, STATUS, STATUS_ORDER, fmt, pct, statusCounts } from "../cx/meta";
 import type { Batch, RepoBundle, Status, Yardstick } from "../cx/types";
 import { useRepo } from "./RepoLayout";
 
@@ -32,7 +32,7 @@ export function Overview() {
     <div className="flex flex-col gap-14">
       <VerdictBand repo={repo} compareDate={compareDate} />
 
-      <section className="grid gap-10 xl:grid-cols-[1fr_auto]">
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-[minmax(0,1fr)_auto]">
         <DecisionList repo={repo} compareDate={compareDate} />
         <div className="xl:w-[460px]">
           <OverviewMap repo={repo} />
@@ -80,7 +80,14 @@ function joined(items: ReactNode[]): ReactNode {
   ));
 }
 
-function VerdictSentence({ counts, total }: { counts: Record<Status, number>; total: number }) {
+/** The verdict of the overview, from the decisions' statuses at the end snapshot. */
+export function VerdictSentence({
+  counts,
+  total,
+}: {
+  counts: Record<Status, number>;
+  total: number;
+}) {
   if (total === 0) return <>No decision could be checked in this run.</>;
   const failing = NOT_HOLDING.filter((s) => counts[s] > 0);
   const holding = counts.holding + counts.mostly_holding;
@@ -306,12 +313,14 @@ function DecisionList({ repo, compareDate }: { repo: RepoBundle; compareDate: st
             return (
               <li
                 key={d.id}
-                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 sm:grid-cols-[7.5rem_1fr_auto_auto]"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto_auto]"
               >
                 <span className="order-3 sm:order-none">
                   <StatusPill status={d.status} />
                 </span>
-                <p className="text-sm leading-snug text-pretty">{d.statement}</p>
+                <p className="text-sm leading-snug text-pretty [overflow-wrap:anywhere]">
+                  {d.statement}
+                </p>
                 <span className="hidden w-[72px] sm:block">
                   <Sparkline
                     values={values}
@@ -369,7 +378,8 @@ function BatchBand({ batch }: { batch: Batch | null }) {
                 {batch.fixesSkipped > 0 &&
                   ` ${fmt(batch.fixesSkipped)} ${batch.fixesSkipped === 1 ? "fix was" : "fixes were"} left out.`}
                 {batch.newExceptions.length > 0 &&
-                  ` The batch creates ${fmt(batch.newExceptions.length)} new ${batch.newExceptions.length === 1 ? "exception" : "exceptions"}.`}
+                  ` The batch creates ${fmt(batch.newExceptions.length)} new ${batch.newExceptions.length === 1 ? "exception" : "exceptions"}.`}{" "}
+                {BATCH_LOOPS_NOTE}
               </p>
             </>
           ) : (

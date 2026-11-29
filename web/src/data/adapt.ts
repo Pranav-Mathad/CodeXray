@@ -422,8 +422,7 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
       caveats: [...f.caveats],
       cells,
       related: [...related].sort((a, b) => position.get(a)! - position.get(b)!),
-      layout:
-        layouts.get(f.id)?.map((p) => ({ nodeId: p.node_id, x: p.x, y: p.y })) ?? null,
+      layout: layouts.get(f.id)?.map((p) => ({ nodeId: p.node_id, x: p.x, y: p.y })) ?? null,
     };
   };
   const adapted = allFindings.map(findingOf);

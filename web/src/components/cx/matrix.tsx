@@ -291,7 +291,8 @@ export function Matrix({
           ref={scrollRef}
           className={cn(
             "relative max-w-full",
-            !compact && "overflow-auto overscroll-contain",
+            // A grid wider than its panel scrolls inside it, never the page.
+            compact ? "overflow-x-auto overscroll-x-contain" : "overflow-auto overscroll-contain",
             !compact && density === "names" && "max-h-[78vh]",
           )}
         >

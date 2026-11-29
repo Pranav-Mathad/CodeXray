@@ -100,8 +100,10 @@ These were needed to make the pieces fit. Each is open to change by the lanes it
 6. **The web bundle** is `index.json`, `findings.json`, `decisions.json` and `map.json`.
    Only the finding record is fixed by the spec; the rest is a first draft for the report
    and web lanes to settle. Code slices for the code pane are not in it yet.
-7. **Web navigation** lists the six screens of spec.md §10.2. The prototype has five tabs;
-   the web lane decides which screens are tabs and which open from a finding.
+7. **Web navigation** has seven tabs per repository: Overview, Decisions, Findings, Map,
+   Change, Trust and Size. A finding opens on its own page from the Findings tab, and the
+   Map shows a finding or its simulated fix from a link on that page. The routes are in
+   `web/src/App.tsx` and the screens in `web/src/routes/`.
 8. **Python 3.12**, pinned in `.python-version`, because every dependency has ready-built
    packages for it.
 

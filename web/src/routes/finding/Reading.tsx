@@ -7,7 +7,12 @@ import { Link } from "react-router";
 import { AiBadge, ComputedMark, NotMeasured } from "../../components/cx/badges";
 import { FOCUS, cn } from "../../components/cx/cn";
 import { LegitimateBadge } from "../../components/cx/finding-list-row";
-import { type ProposedFix, fixOf, hasSimulatedFix, moduleLabel } from "../../components/cx/finding-fix";
+import {
+  type ProposedFix,
+  fixOf,
+  hasSimulatedFix,
+  moduleLabel,
+} from "../../components/cx/finding-fix";
 import { Chip, Panel, Prose } from "../../components/cx/primitives";
 import { repoPath } from "../../cx/address";
 import { ACTION, NO_FIX_TEXT, SIMULATION, STATUS, VERDICT, fmt } from "../../cx/meta";
@@ -15,19 +20,20 @@ import type { Finding, RepoBundle } from "../../cx/types";
 
 const GOOD = STATUS.holding.color;
 
-const headCls =
-  "font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase";
+const headCls = "font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase";
 
 export function Reading({ repo, f }: { repo: RepoBundle; f: Finding }) {
   const j = f.judgement;
   const fix = fixOf(f);
   return (
-    <Panel className="overflow-hidden">
+    <Panel className="overflow-hidden" labelledBy="reading-title">
       {j ? (
         <>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={headCls}>Reading of the code</span>
+              <span id="reading-title" className={headCls}>
+                Reading of the code
+              </span>
               {j.verdict === "legitimate_wiring" ? (
                 <LegitimateBadge />
               ) : (
@@ -49,8 +55,8 @@ export function Reading({ repo, f }: { repo: RepoBundle; f: Finding }) {
               <Prose text={j.claim} className="text-[17px]" />
             </div>
             <p className="-mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <AiBadge /> Written by {j.model ?? "an AI model"} from the cited lines; every
-              number and name in it was checked against the facts and the code.
+              <AiBadge /> Written by {j.model ?? "an AI model"} from the cited lines; every number
+              and name in it was checked against the facts and the code.
             </p>
             {fix ? (
               <FixBlock repo={repo} fix={fix} symbol={j.symbol} from={j.from} to={j.to} />
@@ -63,19 +69,19 @@ export function Reading({ repo, f }: { repo: RepoBundle; f: Finding }) {
         <>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
             <div className="flex items-center gap-2">
-              <span className={headCls}>Computed summary</span>
+              <span id="reading-title" className={headCls}>
+                Computed summary
+              </span>
               <ComputedMark />
             </div>
-            <span className="font-mono text-[11px] text-muted-foreground">
-              no AI reading
-            </span>
+            <span className="font-mono text-[11px] text-muted-foreground">no AI reading</span>
           </div>
           <div className="flex flex-col gap-4 p-5">
             <p className="text-sm leading-relaxed text-muted-foreground">
               The summary above is the fixed sentence for this finding type, filled in with the
-              stored facts. This finding has no AI reading that passed every check: the model
-              does not read pressure points or supporting detail, and a reading that fails a
-              check is not shown. Every sentence on this page is computed.
+              stored facts. This finding has no AI reading that passed every check: the model does
+              not read pressure points or supporting detail, and a reading that fails a check is not
+              shown. Every sentence on this page is computed.
             </p>
             {fix ? <FixBlock repo={repo} fix={fix} /> : <NoFix note={null} />}
           </div>
@@ -140,7 +146,8 @@ function SimulationStrip({ repo, f }: { repo: RepoBundle; f: Finding }) {
   const fix = fixOf(f);
   const sim = f.simulation;
   const kind = sim?.kind ?? "not-simulated";
-  const shown = fix !== null && sim !== null && kind !== "not-simulated" && kind !== "nothing-changed";
+  const shown =
+    fix !== null && sim !== null && kind !== "not-simulated" && kind !== "nothing-changed";
   const mapBase = repoPath(repo.id, "map");
   const links = (
     <div className="flex flex-wrap items-center gap-2">
@@ -172,7 +179,9 @@ function SimulationStrip({ repo, f }: { repo: RepoBundle; f: Finding }) {
           <Cell
             k="module loops"
             good={
-              sim.loopsBefore !== null && sim.loopsAfter !== null && sim.loopsAfter < sim.loopsBefore
+              sim.loopsBefore !== null &&
+              sim.loopsAfter !== null &&
+              sim.loopsAfter < sim.loopsBefore
             }
           >
             {sim.loopsBefore === null || sim.loopsAfter === null ? (

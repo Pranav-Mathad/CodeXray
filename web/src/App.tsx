@@ -27,7 +27,7 @@ export function App() {
         <Route path="change" element={<Change />} />
         <Route path="trust" element={<Trust />} />
         <Route path="size" element={<Size />} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<NotFound inRepo />} />
       </Route>
       <Route
         path="*"

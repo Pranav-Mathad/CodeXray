@@ -1,6 +1,6 @@
 import { Check, Minus } from "lucide-react";
 import type { ReactNode } from "react";
-import { AiBadge, NotMeasured } from "../components/cx/badges";
+import { AiBadge, ComputedMark, NotMeasured } from "../components/cx/badges";
 import { Eyebrow, Panel, SectionHead } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
 import { fmt, pct } from "../cx/meta";
@@ -117,7 +117,12 @@ function Coverage({ repo }: { repo: RepoBundle }) {
         eyebrow="Coverage"
         title="Files read and linked, by language"
         id="coverage"
-        aside="File and module agreement are against comparison linkers, not a compiler."
+        aside={
+          <span className="inline-flex flex-wrap items-center gap-2">
+            File and module agreement are against comparison linkers, not a compiler.
+            <ComputedMark />
+          </span>
+        }
       />
       <div className="overflow-x-auto">
         <table className="w-full min-w-[960px] text-sm">
@@ -215,6 +220,7 @@ function Stability({ rows }: { rows: StabilityRow[] }) {
         eyebrow="Stability"
         title="Does the ranking survive perturbation?"
         id="stability"
+        aside={<ComputedMark />}
       />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed text-muted-foreground">
         <span>
@@ -307,7 +313,11 @@ function Usage({ rows }: { rows: UsageRow[] }) {
         eyebrow="AI usage ledger"
         title="Every AI call, logged and priced"
         id="usage"
-        aside={`${fmt(sum("calls"))} calls · ${usd(sum("cost"))} total`}
+        aside={
+          <span className="inline-flex flex-wrap items-center gap-2">
+            {fmt(sum("calls"))} calls · {usd(sum("cost"))} total <ComputedMark />
+          </span>
+        }
       />
       <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
         Text written by an AI model carries the <AiBadge className="mx-0.5 align-middle" /> badge:
