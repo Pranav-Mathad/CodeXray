@@ -204,6 +204,11 @@ Corners are gently rounded and stay small: 3px for badges, 6px for chips and tag
 
 ## Components
 
+### Logo
+- **Form:** a broken X of three square-ended bars beside the CodeXray wordmark (`web/public/brand/`). In the top bar it is drawn 20px tall in the text colour.
+- **Colour:** black ink only, never vermilion; vermilion stays reserved for code that goes against a decision.
+- **Space:** keep clear space of at least one bar's thickness around it. The mark alone is used only where the lockup cannot fit, such as the favicon and touch icon.
+
 ### Buttons
 - **Shape:** gently rounded (8px), 40px tall.
 - **Primary:** ink ground with paper text, 600 weight. It is the one call to action per view, such as "Open the top exception". A trailing arrow icon nudges 2px right on hover.

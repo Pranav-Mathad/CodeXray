@@ -45,7 +45,7 @@ CodeXray leads with architecture decisions, not warnings. It finds decisions in 
 
 ## Brand Commitments
 
-- The name is CodeXray. There are no logo or brand assets yet.
+- The name is CodeXray. The logo is a broken X mark beside the CodeXray wordmark, in black, and its files are in `web/public/brand/`.
 - Voice: calm, factual and evidence-first. State limits openly, report what is healthy as well as what is wrong, and never blame individuals.
 - Never guess AI authorship. Code without an explicit AI marker is labelled "no AI signal", never "written by a human".
 

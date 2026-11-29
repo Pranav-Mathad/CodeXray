@@ -20,15 +20,8 @@ export function SiteHeader({ current }: { current?: string }) {
   return (
     <header className="border-b bg-background">
       <div className="mx-auto flex min-h-12 max-w-[1320px] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 md:flex-nowrap md:py-0 md:px-6">
-        <Link
-          to="/"
-          className={cn(
-            "flex shrink-0 items-center gap-2 rounded-sm font-semibold tracking-tight",
-            FOCUS,
-          )}
-        >
+        <Link to="/" className={cn("flex shrink-0 items-center rounded-sm text-foreground", FOCUS)}>
           <Logo />
-          CodeXray
         </Link>
         <nav
           aria-label="Repositories"
