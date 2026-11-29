@@ -1,11 +1,10 @@
-// The side rail of a finding page: close-up, priority with its formula, the finding over
-// time with where its lines came from, and the decision it breaks. The stored facts, shown
-// at the top of the main column, are defined here too.
-import { ChevronRight } from "lucide-react";
+// The side rail of a finding page: the priority formula worked through for the finding, the
+// finding over time with where its lines came from, and the decision it breaks. The stored
+// facts, shown at the top of the main column, are defined here too.
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ComputedMark } from "../../components/cx/badges";
 import { FOCUS, cn } from "../../components/cx/cn";
-import { Closeup, CloseupLegend } from "../../components/cx/closeup";
 import { weightOf } from "../../components/cx/finding-fix";
 import { Panel, StatusPill } from "../../components/cx/primitives";
 import { Sparkline, markIndex } from "../../components/cx/sparkline";
@@ -13,108 +12,144 @@ import { repoPath } from "../../cx/address";
 import { FACT_LABEL, FACT_SHARE, STATUS, fmt, pct } from "../../cx/meta";
 import type { Decision, Fact, Finding, RepoBundle } from "../../cx/types";
 
-const PRIORITY: ["S" | "R" | "P" | "A" | "ease", string, string][] = [
-  ["S", "Size", "Size of the breach, as a percentile within the finding type"],
-  ["R", "Reach", "How much code depends on it, as a percentile"],
-  ["P", "Change pressure", "Changes to the affected code in 12 months, as a percentile"],
-  ["A", "Authority", "How firmly the rule is held; 0.8 for pressure points"],
-  ["ease", "Ease", "How cheap the fix is: 1.0 for 1 to 3 places, less for more"],
-];
+type Term = "A" | "S" | "R" | "P" | "ease";
+
+const TERM: Record<Term, { label: string; hint: string }> = {
+  A: { label: "Authority", hint: "How firmly the rule is held; 0.8 for pressure points" },
+  S: { label: "Size", hint: "Size of the breach, as a percentile within the finding type" },
+  R: { label: "Reach", hint: "How much code depends on it, as a percentile" },
+  P: {
+    label: "Change pressure",
+    hint: "Changes to the affected code in 12 months, as a percentile",
+  },
+  ease: { label: "Ease", hint: "How cheap the fix is: 1.0 for 1 to 3 places, less for more" },
+};
 
 const panelHead = "text-xs font-medium";
+const n2 = (v: number) => v.toFixed(2);
+const w1 = (v: number | null) => (v === null ? "–" : v.toFixed(1));
 
-export function CloseupPanel({ repo, f }: { repo: RepoBundle; f: Finding }) {
+/** One term of the formula: its operator, its symbol, what it means, and this finding's value. */
+function TermRow({ op, sym, k, value }: { op?: string; sym: string; k: Term; value: number }) {
   return (
-    <Panel className="flex flex-col gap-3 p-4">
-      <p className={panelHead}>Close-up</p>
-      <Closeup repo={repo} finding={f} />
-      {f.layout && f.layout.length > 0 && (
-        <>
-          <CloseupLegend partners={f.type === "hidden_partners"} />
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Numbers count the links between modules; only links that touch this finding&rsquo;s
-            modules are drawn.
-          </p>
-        </>
-      )}
-    </Panel>
+    <div
+      className="grid grid-cols-[0.75rem_2.75rem_minmax(0,1fr)_2.5rem_2rem] items-center gap-1.5"
+      title={TERM[k].hint}
+    >
+      <span className="font-mono text-xs text-muted-foreground">{op}</span>
+      <span className="font-mono text-xs font-semibold">{sym}</span>
+      <span className="truncate text-xs text-muted-foreground">{TERM[k].label}</span>
+      <span className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+        <span
+          className="block h-full rounded-full bg-foreground"
+          style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }}
+        />
+      </span>
+      <span className="text-right font-mono text-xs tabular">{n2(value)}</span>
+    </div>
   );
 }
 
-export function PriorityPanel({ repo, f }: { repo: RepoBundle; f: Finding }) {
+/** The operator column and the row beside it, so the formula reads top to bottom. */
+function Line({
+  op,
+  children,
+  className,
+}: {
+  op?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-1", className)}>
+      <span className="font-mono text-xs text-muted-foreground">{op}</span>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * The ranking formula with the run's weights, worked through with this finding's stored
+ * values down to its priority. Plain arithmetic; no AI model takes part in the order.
+ */
+export function FormulaPanel({ repo, f }: { repo: RepoBundle; f: Finding }) {
   const p = f.priority;
   const ws = weightOf(repo, "S");
   const wr = weightOf(repo, "R");
   const wp = weightOf(repo, "P");
-  const impact =
-    ws !== null && wr !== null && wp !== null ? p.A * (ws * p.S + wr * p.R + wp * p.P) : null;
-  const n2 = (v: number) => v.toFixed(2);
-  const w1 = (v: number | null) => (v === null ? "–" : v.toFixed(1));
+  const worked =
+    ws !== null && wr !== null && wp !== null
+      ? p.A * (ws * p.S + wr * p.R + wp * p.P) * p.ease
+      : null;
+  const sym = "font-semibold text-foreground";
   return (
-    <Panel className="flex flex-col gap-3 p-4">
-      <div className="flex items-baseline justify-between">
-        <p className={panelHead}>Priority</p>
-        <p className="font-mono text-2xl font-semibold tabular" title="Stored priority score">
-          {p.score.toFixed(2)}
-        </p>
+    <Panel className="flex flex-col gap-4 p-4" labelledBy="formula">
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 id="formula" className={panelHead}>
+          Priority formula
+        </h3>
+        <ComputedMark />
       </div>
-      <ul className="flex flex-col gap-2.5">
-        {PRIORITY.map(([k, label, hint]) => (
-          <li
-            key={k}
-            className="grid grid-cols-[7.5rem_1fr_2.5rem] items-center gap-2"
-            title={hint}
-          >
+
+      <p className="rounded-md bg-muted px-3 py-2.5 font-mono text-[13px] leading-relaxed text-muted-foreground">
+        <span className="whitespace-nowrap">priority =</span>{" "}
+        <span className="whitespace-nowrap">
+          <span className={sym}>A</span> × ({w1(ws)}·<span className={sym}>S</span> + {w1(wr)}·
+          <span className={sym}>R</span> + {w1(wp)}·<span className={sym}>P</span>) ×{" "}
+          <span className={sym}>ease</span>
+        </span>
+      </p>
+
+      <div
+        className="flex flex-col gap-1.5"
+        role="group"
+        aria-label={`Worked through for finding ${f.rank}`}
+      >
+        <Line>
+          <div className="px-2">
+            <TermRow sym="A" k="A" value={p.A} />
+          </div>
+        </Line>
+        <Line op="×">
+          <div className="flex flex-col gap-1.5 rounded-md border px-2 py-1.5">
+            <TermRow sym={`${w1(ws)}·S`} k="S" value={p.S} />
+            <TermRow op="+" sym={`${w1(wr)}·R`} k="R" value={p.R} />
+            <TermRow op="+" sym={`${w1(wp)}·P`} k="P" value={p.P} />
+          </div>
+        </Line>
+        <Line op="×">
+          <div className="px-2">
+            <TermRow sym="ease" k="ease" value={p.ease} />
+          </div>
+        </Line>
+        <Line op="=" className="mt-1.5 border-t pt-3">
+          <div className="flex items-baseline justify-between gap-2 px-2">
             <span className="text-xs text-muted-foreground">
-              {label} <span className="font-mono">({k === "ease" ? "ease" : k})</span>
+              priority, rank <span className="font-mono text-foreground">#{f.rank}</span>
             </span>
-            <span className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
-              <span
-                className="block h-full rounded-full bg-foreground"
-                style={{ width: `${Math.max(0, Math.min(1, p[k])) * 100}%` }}
-              />
+            <span
+              className="font-mono text-2xl font-semibold tabular"
+              title="Stored priority score"
+            >
+              {n2(p.score)}
             </span>
-            <span className="text-right font-mono text-xs tabular">{n2(p[k])}</span>
-          </li>
-        ))}
-      </ul>
-      <details className="group border-t pt-3">
-        <summary
-          className={cn(
-            "flex cursor-pointer list-none items-center gap-1.5 rounded-sm text-xs font-medium [&::-webkit-details-marker]:hidden",
-            FOCUS,
-          )}
+          </div>
+        </Line>
+      </div>
+
+      <p className="text-[11px] leading-relaxed text-muted-foreground">
+        Plain arithmetic on stored facts, with the weights stored with the run. No AI model changes
+        the order; ties go by finding id.
+        {worked !== null && Math.abs(worked - p.score) > 0.006 && (
+          <> The stored score is shown; the values above are rounded to 2 places.</>
+        )}{" "}
+        <Link
+          to={repoPath(repo.id, "trust")}
+          className={cn("rounded-sm text-foreground underline underline-offset-2", FOCUS)}
         >
-          <ChevronRight
-            className="size-3.5 text-muted-foreground transition-transform group-open:rotate-90"
-            aria-hidden
-          />
-          How this score is computed
-        </summary>
-        <div className="mt-2 flex flex-col gap-1 font-mono text-[11px] leading-relaxed text-muted-foreground">
-          <p>
-            impact = A × ({w1(ws)}·S + {w1(wr)}·R + {w1(wp)}·P)
-          </p>
-          {impact !== null && (
-            <p className="text-foreground">
-              = {n2(p.A)} × ({w1(ws)}·{n2(p.S)} + {w1(wr)}·{n2(p.R)} + {w1(wp)}·{n2(p.P)}) ={" "}
-              {impact.toFixed(3)}
-            </p>
-          )}
-          <p>
-            priority = impact × ease
-            {impact !== null && (
-              <span className="text-foreground">
-                {" "}
-                = {impact.toFixed(3)} × {n2(p.ease)} → {p.score.toFixed(2)}
-              </span>
-            )}
-          </p>
-          <p className="flex items-center gap-2">
-            Weights from the run; order by priority, then finding id. <ComputedMark />
-          </p>
-        </div>
-      </details>
+          How ranking works
+        </Link>
+      </p>
     </Panel>
   );
 }

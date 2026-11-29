@@ -1,7 +1,7 @@
-import { useSearchParams } from "react-router";
+import { Navigate, useSearchParams } from "react-router";
 import { JourneyPlayer } from "../components/cx/journeys";
 import { useTitle } from "../components/cx/use-page";
-import { NotFound } from "./NotFound";
+import { repoPath } from "../cx/address";
 import { useJourneys, useRepo } from "./RepoLayout";
 
 /** Journeys: follow one user action through the code, the quickest way into a new codebase. */
@@ -14,7 +14,8 @@ export function Journeys() {
     stop: Math.max(0, Number(params.get("s") ?? 1) - 1 || 0),
   };
   useTitle(`Journeys · ${repo.name}`);
-  if (!journeys) return <NotFound inRepo />;
+  // The repository cards open here; a repository with no journeys opens on its report.
+  if (!journeys) return <Navigate replace to={repoPath(repo.id)} />;
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

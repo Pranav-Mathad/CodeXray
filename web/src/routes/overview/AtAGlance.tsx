@@ -57,7 +57,11 @@ export function AtAGlance({ repo, compareDate }: { repo: RepoBundle; compareDate
 
   return (
     <aside aria-label="At a glance" className="flex flex-col gap-2">
-      <h2 className="text-sm font-medium text-muted-foreground">At a glance</h2>
+      {/* Same height and rule as the "What to fix first" heading beside it, so the two labels
+          share a line and both columns start below the same rule. */}
+      <div className="flex h-7 items-end border-b pb-3 box-content">
+        <h2 className="text-sm font-medium text-muted-foreground">At a glance</h2>
+      </div>
       <ul className="flex flex-col divide-y overflow-hidden rounded-lg border bg-card">
         <Item
           to={path("findings")}

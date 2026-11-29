@@ -58,7 +58,7 @@ export function Landing() {
           <section className="flex flex-col gap-4" aria-labelledby="repos">
             <div className="flex items-end justify-between gap-4 border-b pb-2">
               <h2 id="repos" className="text-lg font-semibold tracking-tight">
-                Reports
+                Repositories
               </h2>
               {dates.length === 1 && (
                 <p className="font-mono text-xs text-muted-foreground">snapshot {dates[0]}</p>
@@ -166,7 +166,7 @@ function RepoCardView({ id, summary }: { id: string; summary: RepoSummary }) {
 
   return (
     <Link
-      to={repoPath(id)}
+      to={repoPath(id, "journeys")}
       className={cn(
         "group flex h-full flex-col gap-4 rounded-lg border bg-card p-5 transition-colors hover:border-foreground/40",
         FOCUS,

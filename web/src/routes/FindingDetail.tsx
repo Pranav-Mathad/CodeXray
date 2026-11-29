@@ -11,7 +11,7 @@ import { TYPE, fmt } from "../cx/meta";
 import type { Finding, RepoBundle } from "../cx/types";
 import { ShowMoreButton, useShowMore } from "./decisions/show-more";
 import { Reading } from "./finding/Reading";
-import { CloseupPanel, DecisionCard, FactsPanel, PriorityPanel, TrendPanel } from "./finding/Rail";
+import { DecisionCard, FactsPanel, FormulaPanel, TrendPanel } from "./finding/Rail";
 import { NotFound } from "./NotFound";
 import { useJourneys, useRepo } from "./RepoLayout";
 
@@ -147,8 +147,7 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
         </div>
 
         <aside className="flex min-w-0 flex-col gap-5">
-          <CloseupPanel repo={repo} f={f} />
-          <PriorityPanel repo={repo} f={f} />
+          <FormulaPanel repo={repo} f={f} />
           <TrendPanel repo={repo} f={f} />
           {decision && <DecisionCard repo={repo} decision={decision} />}
         </aside>
