@@ -22,12 +22,12 @@ export function useRepo(): RepoBundle {
 
 const TABS: { tab?: RepoTab; label: string }[] = [
   { label: "Overview" },
-  { tab: "decisions", label: "Decisions" },
   { tab: "findings", label: "Findings" },
+  { tab: "decisions", label: "Decisions" },
   { tab: "map", label: "Map" },
+  { tab: "size", label: "Size" },
   { tab: "change", label: "Change" },
   { tab: "trust", label: "Trust" },
-  { tab: "size", label: "Size" },
 ];
 
 type Load = { state: "missing" } | { state: "found"; repo: RepoBundle };
@@ -141,27 +141,14 @@ function RepoBody({ repo }: { repo: RepoBundle }) {
                   {repo.paramsHash.slice(0, 8)}
                 </dd>
               </div>
-              <div className="flex gap-1.5">
-                <dt>rules</dt>
-                {repo.rulesHash ? (
+              {repo.rulesHash && (
+                <div className="flex gap-1.5">
+                  <dt>rules</dt>
                   <dd className="text-foreground tabular" title={repo.rulesHash}>
                     {repo.rulesHash.slice(0, 8)}
                   </dd>
-                ) : (
-                  // Short visible text keeps the header on one line; the full wording is
-                  // the tooltip and what a screen reader announces.
-                  <dd title="not measured in this run">
-                    <span
-                      data-state="not-measured"
-                      aria-hidden="true"
-                      className="font-mono text-[11px] text-muted-foreground italic"
-                    >
-                      not measured
-                    </span>
-                    <span className="sr-only">not measured in this run</span>
-                  </dd>
-                )}
-              </div>
+                </div>
+              )}
             </dl>
           </div>
           {repo.synthetic && (

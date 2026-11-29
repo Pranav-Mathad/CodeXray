@@ -11,14 +11,13 @@ import { useLoaded } from "./use-page";
 const shortName = (name: string) => name.slice(name.lastIndexOf("/") + 1);
 
 /**
- * The top bar: logo, one button per real repository in the order of `bundles/index.json`,
- * and the synthetic bundles as a small, secondary group at the end.
+ * The top bar: logo and one button per real repository in the order of
+ * `bundles/index.json`. Synthetic bundles are linked from the landing page only.
  */
 export function SiteHeader({ current }: { current?: string }) {
   const summaries = useLoaded<RepoSummary[]>(() => loadRepoSummaries(), "summaries");
   const all = summaries.state === "ready" ? summaries.value : [];
   const real = all.filter((r) => !r.synthetic);
-  const fixtures = all.filter((r) => r.synthetic);
   return (
     <header className="border-b bg-background">
       <div className="mx-auto flex min-h-12 max-w-[1320px] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 md:flex-nowrap md:py-0 md:px-6">
@@ -53,30 +52,6 @@ export function SiteHeader({ current }: { current?: string }) {
               {shortName(r.name)}
             </Link>
           ))}
-          {fixtures.length > 0 && (
-            <span className="flex items-center gap-1 border-l pl-3 sm:ml-2">
-              <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground/80 uppercase">
-                fixtures
-              </span>
-              {fixtures.map((r) => (
-                <Link
-                  key={r.id}
-                  to={repoPath(r.id)}
-                  title={r.label}
-                  aria-current={current === r.id ? "true" : undefined}
-                  className={cn(
-                    "rounded-sm px-1.5 py-0.5 font-mono text-[11px] whitespace-nowrap transition-colors",
-                    current === r.id
-                      ? "bg-foreground text-background"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                    FOCUS,
-                  )}
-                >
-                  {r.id}
-                </Link>
-              ))}
-            </span>
-          )}
         </nav>
         <div className="ml-auto hidden shrink-0 items-center gap-2 font-mono text-[11px] text-muted-foreground md:flex">
           <span

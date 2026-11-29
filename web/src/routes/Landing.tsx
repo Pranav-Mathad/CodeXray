@@ -56,19 +56,32 @@ export function Landing() {
                 exceptions to fix first.
               </p>
             </div>
-            <ol className="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
-              {STEPS.map(([t, d], i) => (
-                <li
-                  key={t}
-                  className="cx-rise flex flex-col gap-1.5 bg-card p-4"
-                  style={{ animationDelay: `${120 + i * 70}ms` }}
-                >
-                  <span className="font-mono text-[11px] text-muted-foreground">step {i + 1}</span>
-                  <span className="text-sm font-semibold">{t}</span>
-                  <span className="text-xs leading-relaxed text-muted-foreground">{d}</span>
-                </li>
-              ))}
-            </ol>
+            <div className="flex flex-col gap-3">
+              <ol className="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
+                {STEPS.map(([t, d], i) => (
+                  <li
+                    key={t}
+                    className="cx-rise flex flex-col gap-1.5 bg-card p-4"
+                    style={{ animationDelay: `${120 + i * 70}ms` }}
+                  >
+                    <span className="font-mono text-[11px] text-muted-foreground">
+                      step {i + 1}
+                    </span>
+                    <span className="text-sm font-semibold">{t}</span>
+                    <span className="text-xs leading-relaxed text-muted-foreground">{d}</span>
+                  </li>
+                ))}
+              </ol>
+              <p
+                className="cx-rise text-xs leading-relaxed text-pretty text-muted-foreground"
+                style={{ animationDelay: `${120 + STEPS.length * 70}ms` }}
+              >
+                Finding, counting and ranking are computed, with no AI model. An AI model writes
+                prose in three places only: reading written decisions, judging the code behind an
+                exception, and describing a module. Each of its sentences is checked against the
+                stored facts and marked AI.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -185,7 +198,12 @@ function RepoCardView({ id, summary }: { id: string; summary: RepoSummary }) {
 
       <div className="flex min-h-[76px] items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">against the grain</span>
+          <span
+            className="text-xs text-muted-foreground"
+            title="Share of links between modules that point against the main direction of dependencies."
+          >
+            links against the grain
+          </span>
           {card.state === "failed" ? (
             <span className="font-mono text-[11px] text-muted-foreground">could not be loaded</span>
           ) : !grain ? (
