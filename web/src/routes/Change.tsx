@@ -9,6 +9,7 @@ import { findingPath } from "../cx/address";
 import { fmt, hostLink, pct } from "../cx/meta";
 import type { RepoBundle, StructuralEvent } from "../cx/types";
 import { Drift } from "./change/drift";
+import { Impact } from "./change/impact";
 import { LabelChip, StructuralEvents, labelCounts } from "./change/events";
 import { ShowMoreButton, useShowMore } from "./decisions/show-more";
 import { useRepo } from "./RepoLayout";
@@ -34,6 +35,10 @@ export function Change() {
   return (
     <div className="flex flex-col gap-14">
       <Header repo={repo} />
+      <section className="flex flex-col gap-5" aria-labelledby="impact">
+        <SectionHead title="The impact at a glance" id="impact" />
+        <Impact repo={repo} compareDate={repo.beforeDate} />
+      </section>
       <Drift repo={repo} />
       <StructuralEvents repo={repo} />
       <div className="grid gap-12 lg:grid-cols-2">
