@@ -6,6 +6,8 @@ import type { ModuleInfo, RepoBundle } from "../../cx/types";
 
 /** How many modules the structure list shows. */
 const MODULES_SHOWN = 8;
+/** How many the report's short list shows. */
+const MODULES_SHORT = 6;
 
 /** The module's number as the Map's axes show it. */
 const pad = (i: number, n: number) => String(i + 1).padStart(n >= 100 ? 3 : 2, "0");
@@ -100,5 +102,38 @@ export function Structure({ repo }: { repo: RepoBundle }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** The report's short list: the six largest modules, what each does, and how linked it is. */
+export function MainModules({ repo }: { repo: RepoBundle }) {
+  const all = mainModules(repo);
+  const shown = all.slice(0, MODULES_SHORT);
+  if (shown.length === 0) return null;
+  return (
+    <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-2">
+      {shown.map((m) => (
+        <li key={m.id} className="flex min-w-0 flex-col gap-1.5 bg-card p-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="truncate font-mono text-sm font-semibold" title={m.path}>
+              {m.name}
+            </span>
+            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular">
+              {m.loc !== null ? `${fmt(Math.round(m.loc / 1000))}k lines` : ""}
+            </span>
+          </div>
+          {m.description && (
+            <p className="line-clamp-2 text-sm leading-relaxed text-pretty text-muted-foreground">
+              {m.description.source === "ai" && <AiBadge className="mr-1.5 align-middle" />}
+              {m.description.text}
+            </p>
+          )}
+          <p className="mt-auto flex flex-wrap gap-x-4 font-mono text-[11px] text-muted-foreground">
+            <Stat value={m.linksIn} label="links in" />
+            <Stat value={m.linksOut} label="links out" />
+          </p>
+        </li>
+      ))}
+    </ol>
   );
 }

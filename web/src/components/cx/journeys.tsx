@@ -87,7 +87,7 @@ function Wave({
   const n = stops.length;
   // The still preview packs the lanes closer so the drawing stays short on the report page.
   const laneH = compact ? 50 : LANE_H;
-  const laneY = (i: number) => (compact ? 40 : 46) + i * laneH;
+  const laneY = (i: number) => (compact ? 54 : 46) + i * laneH;
   const pts = stops.map((s, i) => ({
     x: X0 + (i * (X1 - X0)) / Math.max(1, n - 1),
     y: laneY(s.lane),

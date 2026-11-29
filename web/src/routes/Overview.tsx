@@ -11,7 +11,7 @@ import type { JourneyBundle } from "../data/journeys";
 import type { RepoBundle, Status } from "../cx/types";
 import { BeforeAfter } from "./overview/BeforeAfter";
 import { FixFirst } from "./overview/FixFirst";
-import { Structure } from "./overview/Structure";
+import { MainModules } from "./overview/Structure";
 import { TrustStrip } from "./overview/TrustStrip";
 import { useJourneys, useRepo } from "./RepoLayout";
 
@@ -32,7 +32,7 @@ export function Overview() {
   return (
     <div className="flex flex-col gap-14">
       <FixFirst repo={repo} compareDate={compareDate} />
-      {journeys ? <FollowOne repo={repo} journeys={journeys} /> : <Structure repo={repo} />}
+      <HowItFits repo={repo} journeys={journeys} />
       <BeforeAfter repo={repo} compareDate={compareDate} />
       <DecisionList repo={repo} />
       <TrustStrip repo={repo} />
@@ -155,35 +155,42 @@ function DecisionList({ repo }: { repo: RepoBundle }) {
   );
 }
 
-/** The understandability step: one request followed through the code, or the module list. */
-function FollowOne({ repo, journeys }: { repo: RepoBundle; journeys: JourneyBundle }) {
-  const first = journeys.journeys[0];
+/** Understandability: the main modules, then one request followed through them. */
+function HowItFits({ repo, journeys }: { repo: RepoBundle; journeys: JourneyBundle | null }) {
+  const first = journeys?.journeys[0];
   return (
-    <section className="flex min-w-0 flex-col gap-4" aria-labelledby="overview-journey">
+    <section className="flex min-w-0 flex-col gap-5" aria-labelledby="overview-structure">
       <SectionHead
-        title="Follow one request through the code"
-        id="overview-journey"
+        title="The main modules and how they connect"
+        id="overview-structure"
         aside={
-          <Link to={repoPath(repo.id, "journeys")} className={linkCls}>
-            Play the {journeys.journeys.length} journeys{" "}
-            <ArrowRight className="size-3.5" aria-hidden />
+          <Link to={repoPath(repo.id, "map")} className={linkCls}>
+            Open the full map <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         }
       />
-      <p className="max-w-3xl text-pretty text-muted-foreground">
-        New to {repo.name}? {first.name}: the line dips as the request goes down through the layers
-        and rises as the result comes back.
-      </p>
-      <Link
-        to={repoPath(repo.id, "journeys")}
-        className={cn(
-          "block overflow-x-auto rounded-lg border bg-card transition-colors hover:border-foreground/40",
-          FOCUS,
-        )}
-        aria-label={`Open the journey: ${first.name}`}
-      >
-        <JourneyPreview bundle={journeys} journey={first} />
-      </Link>
+      <MainModules repo={repo} />
+      {journeys && first && (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="font-semibold">How they work together: {first.name.toLowerCase()}</h3>
+            <Link to={repoPath(repo.id, "journeys")} className={cn(linkCls, "text-sm")}>
+              Play the {journeys.journeys.length} journeys{" "}
+              <ArrowRight className="size-3.5" aria-hidden />
+            </Link>
+          </div>
+          <Link
+            to={repoPath(repo.id, "journeys")}
+            className={cn(
+              "block overflow-x-auto rounded-lg border bg-card transition-colors hover:border-foreground/40",
+              FOCUS,
+            )}
+            aria-label={`Open the journey: ${first.name}`}
+          >
+            <JourneyPreview bundle={journeys} journey={first} />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
