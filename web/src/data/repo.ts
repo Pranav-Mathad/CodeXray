@@ -3,14 +3,23 @@
 // or screens never fetches the same bundle twice.
 import type { BundleListEntry, CodeFile } from "../contracts/generated";
 import { statusCounts } from "../cx/meta";
-import type { RepoBundle, RepoSummary } from "../cx/types";
-import { adaptBundle, decisionStatusCounts } from "./adapt";
+import type { FixFirst, RepoBundle, RepoCard, RepoSummary } from "../cx/types";
+import {
+  adaptBundle,
+  againstGrainShareOf,
+  decisionStatusCounts,
+  fixFirstOf,
+  languagesOf,
+} from "./adapt";
 import {
   type FetchJson,
   loadBundle,
+  loadBundleCard,
+  loadBundleFindings,
   loadBundleList,
   loadBundleSummary,
   loadCodeAt,
+  sponsorDate,
 } from "./bundle";
 
 export interface RepoSource {
@@ -22,6 +31,10 @@ export interface RepoSource {
   summary(id: string): Promise<RepoSummary>;
   /** The full repository, adapted for the screens. */
   repo(id: string): Promise<RepoBundle>;
+  /** A landing-page card: four small files, never the map or the findings. */
+  card(id: string): Promise<RepoCard>;
+  /** The rank-1 finding, from the findings file alone; null when there is none. */
+  fixFirst(id: string): Promise<FixFirst | null>;
 }
 
 /** Keeps a promise per key; a failed load is dropped so the screen can try again. */
@@ -42,6 +55,8 @@ export function createRepoSource(root?: string, get?: FetchJson): RepoSource {
   let listing: Promise<BundleListEntry[]> | null = null;
   const fulls = new Map<string, Promise<RepoBundle>>();
   const summaries = new Map<string, Promise<RepoSummary>>();
+  const cards = new Map<string, Promise<RepoCard>>();
+  const tops = new Map<string, Promise<FixFirst | null>>();
 
   const list = (): Promise<BundleListEntry[]> => {
     if (!listing) {
@@ -93,7 +108,46 @@ export function createRepoSource(root?: string, get?: FetchJson): RepoSource {
   const all = async (): Promise<RepoSummary[]> =>
     Promise.all((await list()).map((b) => summary(b.repo_id)));
 
-  return { list, summaries: all, summary, repo };
+  const card = (id: string): Promise<RepoCard> =>
+    cached(cards, id, async () => {
+      const e = await entry(id);
+      const full = fulls.get(id);
+      if (full) {
+        const r = await full;
+        return {
+          ...(await summary(id)),
+          languages: r.languages,
+          sponsorDate: r.sponsorDate,
+          beforeDate: r.beforeDate,
+          againstGrainShare: r.yardsticks.againstGrainShare,
+        };
+      }
+      const { index, decisions, report, beforeAfter } = await loadBundleCard(e.path, root, get);
+      return {
+        id: index.repo_id,
+        label: e.label,
+        name: index.repo,
+        synthetic: index.synthetic,
+        snapshotDate: index.snapshots.find((s) => s.role === "end")?.date ?? null,
+        statusCounts: decisionStatusCounts(index, decisions),
+        languages: languagesOf(report),
+        sponsorDate: sponsorDate(index),
+        beforeDate: beforeAfter.before.date,
+        againstGrainShare: againstGrainShareOf(report, beforeAfter),
+      };
+    });
+
+  const fixFirst = (id: string): Promise<FixFirst | null> =>
+    cached(tops, id, async () => {
+      const full = fulls.get(id);
+      if (full) {
+        const top = (await full).findings.find((f) => f.rank === 1);
+        return top ? { rank: top.rank, title: top.title, slug: top.slug } : null;
+      }
+      return fixFirstOf(await loadBundleFindings((await entry(id)).path, root, get));
+    });
+
+  return { list, summaries: all, summary, repo, card, fixFirst };
 }
 
 let appSource: RepoSource | null = null;
@@ -104,6 +158,10 @@ export const loadRepoList = (): Promise<BundleListEntry[]> => source().list();
 /** Summaries for the landing page and the repository switcher. */
 export const loadRepoSummaries = (): Promise<RepoSummary[]> => source().summaries();
 export const loadRepoSummary = (id: string): Promise<RepoSummary> => source().summary(id);
+/** One landing-page card per id, without the map or the findings. */
+export const loadRepoCard = (id: string): Promise<RepoCard> => source().card(id);
+/** The rank-1 finding of one repository, loaded after its card. */
+export const loadRepoFixFirst = (id: string): Promise<FixFirst | null> => source().fixFirst(id);
 /** One full repository, fetched once per id. */
 export const loadRepo = (id: string): Promise<RepoBundle> => source().repo(id);
 

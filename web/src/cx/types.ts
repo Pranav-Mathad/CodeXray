@@ -413,3 +413,22 @@ export interface RepoSummary {
   snapshotDate: string | null;
   statusCounts: Record<Status, number>;
 }
+
+/**
+ * A repository card on the landing page: the summary plus what `report.json` and
+ * `before_after.json` hold. Lines and module counts need the map and are not part of it.
+ */
+export interface RepoCard extends RepoSummary {
+  languages: string[];
+  sponsorDate: string | null;
+  /** The before date of the comparison. */
+  beforeDate: string;
+  againstGrainShare: Yardstick;
+}
+
+/** The rank-1 finding of a repository, read from `findings.json` alone. */
+export interface FixFirst {
+  rank: number;
+  title: string;
+  slug: string;
+}

@@ -234,6 +234,53 @@ function healthySentence(d: Decision, date: string): string {
   return `${head} Source: ${d.source.path}${lines}.`;
 }
 
+/** The languages the run read, as stored in the coverage rows, once each, sorted. */
+export function languagesOf(report: C.ReportFile): string[] {
+  return [...new Set(report.coverage.map((c) => c.language))].sort(byText);
+}
+
+/** Every stored yardstick series, by stored name, oldest point first. */
+function yardstickSeriesOf(ba: C.BeforeAfterFile): Record<string, SeriesPoint[]> {
+  const out: Record<string, SeriesPoint[]> = {};
+  for (const y of [...ba.yardsticks].sort((a, b) => byText(a.name, b.name))) {
+    out[y.name] = seriesOf(y.series);
+  }
+  return out;
+}
+
+/** One yardstick: the stored value now, and the stored series value at the before date. */
+function yardstickFrom(
+  report: C.ReportFile,
+  ba: C.BeforeAfterFile,
+  allSeries: Record<string, SeriesPoint[]>,
+  name: string,
+): Yardstick {
+  const stored = report.yardsticks.find((y) => y.name === name);
+  const series = allSeries[name] ?? [];
+  return {
+    name,
+    unit: stored?.unit ?? null,
+    now: stored?.value ?? null,
+    before: series.find((p) => p.date === ba.before.date)?.value ?? null,
+    series,
+  };
+}
+
+/** The against-the-grain share yardstick, from `report.json` and `before_after.json` alone. */
+export function againstGrainShareOf(report: C.ReportFile, ba: C.BeforeAfterFile): Yardstick {
+  return yardstickFrom(report, ba, yardstickSeriesOf(ba), YARDSTICK.againstGrainShare);
+}
+
+/** The rank-1 finding, with the same slug the full adapter gives it; null with no findings. */
+export function fixFirstOf(
+  file: C.FindingsFile,
+): { rank: number; title: string; slug: string } | null {
+  const top = file.findings.find((f) => f.priority.rank === 1);
+  if (!top) return null;
+  const slug = findingSlugs(file.findings.map((f) => f.id)).get(top.id)!;
+  return { rank: top.priority.rank, title: top.title, slug };
+}
+
 export function adaptBundle(bundle: Bundle): RepoBundle {
   const { index, map, beforeAfter: ba, report, decisions: decisionsFile } = bundle;
   const order = ba.module_order;
@@ -456,21 +503,8 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
     .map((d) => ({ decisionId: d.id, evidence: healthySentence(d, snapshotDate) }));
 
   // Yardsticks: the stored values, never recounted from the grid.
-  const stored = new Map(report.yardsticks.map((y) => [y.name, y]));
-  const yardstickSeries: Record<string, SeriesPoint[]> = {};
-  for (const y of [...ba.yardsticks].sort((a, b) => byText(a.name, b.name))) {
-    yardstickSeries[y.name] = seriesOf(y.series);
-  }
-  const yardstick = (name: string): Yardstick => {
-    const series = yardstickSeries[name] ?? [];
-    return {
-      name,
-      unit: stored.get(name)?.unit ?? null,
-      now: stored.get(name)?.value ?? null,
-      before: series.find((p) => p.date === ba.before.date)?.value ?? null,
-      series,
-    };
-  };
+  const yardstickSeries = yardstickSeriesOf(ba);
+  const yardstick = (name: string): Yardstick => yardstickFrom(report, ba, yardstickSeries, name);
 
   const batch: Batch | null = batchFile
     ? {
@@ -525,7 +559,7 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
     synthetic: index.synthetic,
     host: index.host_url,
     folder: bundle.folder,
-    languages: [...new Set(report.coverage.map((c) => c.language))].sort(byText),
+    languages: languagesOf(report),
     endSha: index.end_sha,
     snapshotDate,
     paramsHash: index.params_hash,

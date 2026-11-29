@@ -120,6 +120,43 @@ export async function loadBundleSummary(
   return { index, decisions, folder };
 }
 
+/**
+ * What a repository card on the landing page needs: `index.json`, `decisions.json`,
+ * `report.json` and `before_after.json`. The map and the findings are left out, so the
+ * card never waits for the largest files.
+ */
+export async function loadBundleCard(
+  indexPath: string,
+  root = bundlesRoot(),
+  get: FetchJson = fetchJson,
+): Promise<Pick<Bundle, "index" | "decisions" | "report" | "beforeAfter" | "folder">> {
+  const { index, decisions, folder } = await loadBundleSummary(indexPath, root, get);
+  const part = async <T extends { schema: string }>(key: string, schema: T["schema"]) => {
+    const file = index.files[key];
+    if (!file) throw new Error(`${folder}index.json lists no "${key}" file`);
+    return expectSchema<T>(await get(folder + file), schema, folder + file);
+  };
+  const [report, beforeAfter] = await Promise.all([
+    part<ReportFile>("report", "codexray.report/1"),
+    part<BeforeAfterFile>("before_after", "codexray.before_after/1"),
+  ]);
+  return { index, decisions, report, beforeAfter, folder };
+}
+
+/** Only `findings.json` of one bundle, for the "fix first" line of a repository card. */
+export async function loadBundleFindings(
+  indexPath: string,
+  root = bundlesRoot(),
+  get: FetchJson = fetchJson,
+): Promise<FindingsFile> {
+  const indexUrl = `${root}${indexPath}`;
+  const folder = indexUrl.slice(0, indexUrl.lastIndexOf("/") + 1);
+  const index = expectSchema<BundleIndex>(await get(indexUrl), "codexray.bundle/1", indexUrl);
+  const file = index.files["findings"];
+  if (!file) throw new Error(`${indexUrl} lists no "findings" file`);
+  return expectSchema<FindingsFile>(await get(folder + file), "codexray.findings/1", folder + file);
+}
+
 // Keyed by file URL. A blob's content never changes, so a cached file stays correct.
 const codeCache = new Map<string, Promise<CodeFile>>();
 
