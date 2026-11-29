@@ -1,4 +1,4 @@
-.PHONY: setup check lint fmt test contracts bundle web web-check help
+.PHONY: setup check lint fmt test contracts bundle robustness web web-check help
 
 help:
 	@echo "make setup      install Python and web dependencies"
@@ -8,6 +8,7 @@ help:
 	@echo "make fmt        format Python and web code"
 	@echo "make contracts  regenerate schemas/, the fixture bundle and the web types"
 	@echo "make bundle REPO=<id>  copy that repo's report bundle into the web app"
+	@echo "make robustness REPO=<id>  measure the stability table, then rebuild the report"
 	@echo "make web        run the web app against the bundles in web/public/bundles"
 
 setup:
@@ -40,6 +41,12 @@ bundle:
 	@test -n "$(REPO)" || (echo "usage: make bundle REPO=<repo id>"; exit 2)
 	uv run python -c 'from codexray.report.bundle import main; main()' $(REPO)
 	@if [ -f web/scripts/layout.mjs ]; then node web/scripts/layout.mjs web/public/bundles/$(REPO); fi
+
+# After `codexray report --repo <id>`: the stability table of spec.md §11.3. Re-runs analyze
+# twice on copies and the whole pipeline once with END a month earlier, then the report.
+robustness:
+	@test -n "$(REPO)" || (echo "usage: make robustness REPO=<repo id>"; exit 2)
+	uv run python -c 'from codexray.report.robustness import main; main()' $(REPO)
 
 web:
 	cd web && npm run dev

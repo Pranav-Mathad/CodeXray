@@ -28,6 +28,7 @@ from codexray.core import contracts as c
 from codexray.core import runs
 from codexray.core.errors import CodeXrayError
 from codexray.model.rollup import Tree
+from codexray.report import robustness
 from codexray.report.assemble import Snapshot, module_of
 from codexray.report.line_shares import LineOrigin, share
 from codexray.repository import git
@@ -288,7 +289,8 @@ def build_report(
     """`report.json`: yardsticks, weights, coverage, limits and the AI usage ledger.
 
     `before_after_limits` are the limits of the before-and-after view (`before_after`).
-    The stability table and the hotspot list are filled by later stages; they are empty here.
+    The stability table comes from robustness.json when `make robustness` has measured it
+    (`report.robustness`); the hotspot list is filled by a later stage and is empty here.
     """
     repo, report = manifest.repo, settings["report"]
     units = report["bundle"]["yardstick_units"]
@@ -348,7 +350,7 @@ def build_report(
         batch_simulation=batch,
         coverage=coverage,
         limits=limits,
-        stability=[],
+        stability=robustness.stability_rows(run.robustness),
         usage=[
             c.UsageRow(
                 job=job,
