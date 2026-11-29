@@ -50,6 +50,15 @@ export function Trust() {
   const files = repo.coverage.reduce((s, c) => s + c.files, 0);
   const unread = repo.coverage.reduce((s, c) => s + c.unread, 0);
   const cost = repo.usage.reduce((s, u) => s + u.cost, 0);
+  const rerun = repo.stability.find((r) => r.test === "identical_rerun");
+  // The silent-miss share when the bundle holds it, else the identical re-run's top 10, else
+  // no third tile.
+  const thirdTile: [string, string | null][] =
+    repo.silentMiss !== null
+      ? [["silent-miss share", pct(repo.silentMiss)]]
+      : rerun
+        ? [["top 10 unchanged on identical re-run", `${Math.round(rerun.top10 * 10)} of 10`]]
+        : [];
 
   return (
     <div className="flex flex-col gap-14">
@@ -64,14 +73,20 @@ export function Trust() {
             acts on the findings.
           </p>
         </div>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border font-mono sm:grid-cols-4 lg:grid-cols-2">
+        <dl
+          className={`grid gap-px overflow-hidden rounded-lg border bg-border font-mono ${
+            thirdTile.length > 0
+              ? "grid-cols-2 sm:grid-cols-4 lg:grid-cols-2"
+              : "grid-cols-1 sm:grid-cols-3"
+          }`}
+        >
           {(
             [
               ["files read", fmt(files)],
               ["with unread parts", fmt(unread)],
-              ["silent-miss share", repo.silentMiss === null ? null : pct(repo.silentMiss)],
+              ...thirdTile,
               ["AI cost", usd(cost)],
-            ] as const
+            ] as [string, string | null][]
           ).map(([k, v]) => (
             <div key={k} className="flex min-w-[9.5rem] flex-col gap-1 bg-card px-5 py-4">
               <dt className="text-[11px] text-muted-foreground">{k}</dt>
@@ -95,22 +110,76 @@ export function Trust() {
   );
 }
 
+type CoverageRow = RepoBundle["coverage"][number];
+
+/** A coverage column: heading, legend text, the cell, and for an agreement check its stored value. */
+interface CoverageColumn {
+  head: string;
+  hint: string;
+  cell: (c: CoverageRow) => ReactNode;
+  /** Agreement checks may be absent from a run; the column is dropped when no row has a value. */
+  value?: (c: CoverageRow) => number | null;
+  /** How the legend under the table names the check when it was not measured. */
+  missing?: string;
+  strong?: boolean;
+}
+
+const share = (v: number | null) => (v === null ? <NotMeasured /> : pct(v));
+
+const COVERAGE: CoverageColumn[] = [
+  { head: "files read", hint: "", cell: (c) => fmt(c.files) },
+  {
+    head: "files with unread parts",
+    hint: "Files the reader could not read completely.",
+    cell: (c) => fmt(c.unread),
+  },
+  {
+    head: "imports linked",
+    hint: "Share of imports linked to a file in the project.",
+    cell: (c) => pct(c.linked),
+  },
+  {
+    head: "imports outside",
+    hint: "Share of imports left outside the project, to a declared dependency.",
+    cell: (c) => pct(c.outside),
+  },
+  {
+    head: "unexplained imports",
+    hint: "Imports that match neither a project file nor a declared dependency: the silent-miss count.",
+    cell: (c) => fmt(c.unexplained),
+    strong: true,
+  },
+  {
+    head: "link agreement",
+    hint: "Agreement with a compiler-accurate index, where the project builds.",
+    cell: (c) => share(c.linkAgreement),
+    value: (c) => c.linkAgreement,
+    missing: "agreement with a compiler-accurate index",
+  },
+  {
+    head: "file links agree",
+    hint: "Agreement with a separate language-specific linker, file links.",
+    cell: (c) => share(c.fileAgreement),
+    value: (c) => c.fileAgreement,
+    missing: "file-link agreement with a separate linker",
+  },
+  {
+    head: "module links agree",
+    hint: "Agreement with a separate language-specific linker, module links.",
+    cell: (c) => share(c.moduleAgreement),
+    value: (c) => c.moduleAgreement,
+    missing: "module-link agreement with a separate linker",
+  },
+];
+
 function Coverage({ repo }: { repo: RepoBundle }) {
-  const share = (v: number | null) => (v === null ? <NotMeasured /> : pct(v));
-  const head: [string, string][] = [
-    ["language", ""],
-    ["files read", ""],
-    ["files with unread parts", "Files the reader could not read completely."],
-    ["imports linked", "Share of imports linked to a file in the project."],
-    ["imports outside", "Share of imports left outside the project, to a declared dependency."],
-    [
-      "unexplained imports",
-      "Imports that match neither a project file nor a declared dependency: the silent-miss count.",
-    ],
-    ["link agreement", "Agreement with a compiler-accurate index, where the project builds."],
-    ["file links agree", "Agreement with a separate language-specific linker, file links."],
-    ["module links agree", "Agreement with a separate language-specific linker, module links."],
-  ];
+  const measured = (col: CoverageColumn) =>
+    !col.value || repo.coverage.some((c) => col.value!(c) !== null);
+  const cols = COVERAGE.filter(measured);
+  const dropped = COVERAGE.filter((col) => !measured(col)).map((col) => col.missing!);
+  const linkerShown = cols.some(
+    (col) => col.head === "file links agree" || col.head === "module links agree",
+  );
   return (
     <section className="flex flex-col gap-4" aria-labelledby="coverage">
       <SectionHead
@@ -119,23 +188,27 @@ function Coverage({ repo }: { repo: RepoBundle }) {
         id="coverage"
         aside={
           <span className="inline-flex flex-wrap items-center gap-2">
-            File and module agreement are against comparison linkers, not a compiler.
+            {linkerShown &&
+              "File and module agreement are against comparison linkers, not a compiler."}
             <ComputedMark />
           </span>
         }
       />
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[960px] text-sm">
+        <table className={`w-full text-sm ${cols.length > 6 ? "min-w-[960px]" : "min-w-[720px]"}`}>
           <thead>
             <tr className="border-b text-left font-mono text-[11px] text-muted-foreground">
-              {head.map(([h, hint], i) => (
+              <th scope="col" className="py-2 pr-4 align-bottom font-normal">
+                language
+              </th>
+              {cols.map((col) => (
                 <th
-                  key={h}
+                  key={col.head}
                   scope="col"
-                  title={hint || undefined}
-                  className={`py-2 pr-4 align-bottom font-normal ${i > 0 ? "text-right" : ""}`}
+                  title={col.hint || undefined}
+                  className="py-2 pr-4 text-right align-bottom font-normal"
                 >
-                  {h}
+                  {col.head}
                 </th>
               ))}
             </tr>
@@ -146,31 +219,42 @@ function Coverage({ repo }: { repo: RepoBundle }) {
                 <th scope="row" className="py-3 pr-4 text-left font-sans text-sm font-medium">
                   {c.language}
                 </th>
-                <td className="py-3 pr-4 text-right tabular">{fmt(c.files)}</td>
-                <td className="py-3 pr-4 text-right tabular">{fmt(c.unread)}</td>
-                <td className="py-3 pr-4 text-right tabular">{pct(c.linked)}</td>
-                <td className="py-3 pr-4 text-right tabular">{pct(c.outside)}</td>
-                <td className="py-3 pr-4 text-right font-semibold tabular">{fmt(c.unexplained)}</td>
-                <td className="py-3 pr-4 text-right">{share(c.linkAgreement)}</td>
-                <td className="py-3 pr-4 text-right">{share(c.fileAgreement)}</td>
-                <td className="py-3 pr-4 text-right">{share(c.moduleAgreement)}</td>
+                {cols.map((col) => (
+                  <td
+                    key={col.head}
+                    className={`py-3 pr-4 text-right tabular ${col.strong ? "font-semibold" : ""}`}
+                  >
+                    {col.cell(c)}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <dl className="grid gap-x-8 gap-y-1.5 text-xs leading-relaxed text-muted-foreground md:grid-cols-2">
-        {head
-          .filter(([, hint]) => hint)
-          .map(([h, hint]) => (
-            <div key={h} className="flex gap-2">
-              <dt className="shrink-0 font-mono text-foreground">{h}</dt>
-              <dd>{hint}</dd>
+        {cols
+          .filter((col) => col.hint)
+          .map((col) => (
+            <div key={col.head} className="flex gap-2">
+              <dt className="shrink-0 font-mono text-foreground">{col.head}</dt>
+              <dd>{col.hint}</dd>
             </div>
           ))}
       </dl>
+      {dropped.length > 0 && (
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Not measured in this run, so not shown: {joinList(dropped)}.
+        </p>
+      )}
     </section>
   );
+}
+
+/** "a", "a and b", "a, b and c". */
+function joinList(items: string[]): string {
+  if (items.length < 2) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
 function BlindSpots({ repo }: { repo: RepoBundle }) {

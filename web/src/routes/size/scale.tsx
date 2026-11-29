@@ -1,5 +1,5 @@
 // The one colour scale of the size screen: cividis for the share of lines that arrived after
-// the sponsor date (spec.md §10.5), shown as ten flat steps so no gradient is drawn.
+// the comparison date (spec.md §10.5), shown as ten flat steps so no gradient is drawn.
 import { interpolateCividis } from "d3-scale-chromatic";
 import { cn } from "../../components/cx/cn";
 

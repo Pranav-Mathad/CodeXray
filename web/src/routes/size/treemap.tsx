@@ -1,5 +1,5 @@
 // Where the code mass is (spec.md §10.2 screen 6): one rectangle per file, grouped by module,
-// area is lines of code and colour the share of lines that arrived after the sponsor date.
+// area is lines of code and colour the share of lines that arrived after the comparison date.
 // Drawn on canvas with d3-hierarchy; the positions depend only on the stored sizes.
 import { type HierarchyRectangularNode, hierarchy, treemap } from "d3-hierarchy";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";

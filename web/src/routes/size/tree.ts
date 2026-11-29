@@ -64,7 +64,7 @@ export interface SizeRow {
   m: ModuleInfo;
   /** Lines in the module's production files; null without file nodes. */
   prodLoc: number | null;
-  /** Production lines that arrived after the sponsor date: production lines × stored share. */
+  /** Production lines that arrived after the comparison date: production lines × stored share. */
   afterLines: number | null;
 }
 

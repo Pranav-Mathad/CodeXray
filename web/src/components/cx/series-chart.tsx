@@ -1,4 +1,4 @@
-// A small line chart over dated snapshots with two labelled vertical marks: the sponsor date
+// A small line chart over dated snapshots with two labelled vertical marks: the comparison date
 // and the detected adoption date (spec.md §12.1 asks for both on every chart). The x axis is
 // in calendar time, so a mark between two snapshots sits where its date falls.
 import { useLayoutEffect, useRef, useState } from "react";
@@ -31,6 +31,8 @@ function useWidth(initial: number) {
 
 interface Mark {
   key: "sponsor" | "adoption";
+  /** What the mark is called in text a reader sees. */
+  name: string;
   day: number;
   label: string;
   dash: string;
@@ -52,7 +54,7 @@ export function SeriesChart({
   adoptionDate: string | null;
   /** Height of the plot itself; the mark labels and the dated axis are added around it. */
   height?: number;
-  /** Short mark labels ("sponsor", "adoption") and month-only axis ends, for small charts. */
+  /** Short mark labels ("comparison", "adoption") and month-only axis ends, for small charts. */
   compact?: boolean;
   color?: string;
   domain?: [number, number];
@@ -93,14 +95,16 @@ export function SeriesChart({
   if (sponsorDate) {
     marks.push({
       key: "sponsor",
+      name: "comparison",
       day: dayOf(sponsorDate),
-      label: compact ? "sponsor" : `sponsor ${sponsorDate}`,
+      label: compact ? "comparison" : `comparison date ${sponsorDate}`,
       dash: "3 3",
     });
   }
   if (adoptionDate) {
     marks.push({
       key: "adoption",
+      name: "adoption",
       day: dayOf(adoptionDate),
       label: compact ? "adoption" : `adoption ${adoptionDate}`,
       dash: "1 2",
@@ -148,8 +152,8 @@ export function SeriesChart({
   const aria = [
     label,
     `from ${points[0]!.date} to ${points.at(-1)!.date}`,
-    ...inRange.map((m) => `${m.key} date marked`),
-    ...outside.map((m) => `${m.key} date outside the series`),
+    ...inRange.map((m) => `${m.name} date marked`),
+    ...outside.map((m) => `${m.name} date outside the series`),
   ].join(", ");
 
   return (
@@ -256,7 +260,7 @@ export function SeriesLegend({
     >
       <li className="flex items-center gap-1.5">
         {sample("3 3")}
-        sponsor date{" "}
+        comparison date{" "}
         <span className="text-foreground tabular">{sponsorDate ?? "not in the bundle"}</span>
       </li>
       <li className="flex items-center gap-1.5">

@@ -18,14 +18,14 @@ const FIRST = 8;
 
 const pathLinkCls = cn("rounded-sm hover:underline decoration-border underline-offset-2", FOCUS);
 
-/** The Change screen: before and after the sponsor date (spec.md §12), descriptive only. */
+/** The Change screen: before and after the comparison date (spec.md §12), descriptive only. */
 export function Change() {
   const repo = useRepo();
   useTitle(`Change · ${repo.name}`);
   return (
     <div className="flex flex-col gap-14">
       <Header repo={repo} />
-      <Note />
+      <Note repo={repo} />
       <Drift repo={repo} />
       <StructuralEvents repo={repo} />
       <div className="grid gap-12 lg:grid-cols-2">
@@ -40,15 +40,21 @@ export function Change() {
 function Header({ repo }: { repo: RepoBundle }) {
   const series = repo.aiShareSeries;
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_380px] lg:items-end">
+    <div
+      className={cn(
+        "grid gap-8 lg:items-end",
+        series ? "lg:grid-cols-[1fr_380px]" : "lg:grid-cols-1",
+      )}
+    >
       <div className="flex max-w-3xl flex-col gap-3">
         <Eyebrow>Change</Eyebrow>
         <h2 className="text-3xl font-semibold tracking-tight text-balance">
-          What moved in the structure around the sponsor date, and whether anyone meant it to.
+          What changed in the structure before and after the comparison date, and whether it was
+          planned.
         </h2>
         <dl className="flex flex-col gap-1 leading-relaxed text-muted-foreground">
           <div className="flex flex-wrap gap-x-2">
-            <dt>Sponsor date:</dt>
+            <dt>Comparison date:</dt>
             <dd className="font-mono text-foreground tabular">
               {repo.sponsorDate ?? <NotMeasured />}
             </dd>
@@ -61,22 +67,24 @@ function Header({ repo }: { repo: RepoBundle }) {
               )}
             </dd>
           </div>
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <dt>Adoption evidence:</dt>
-            <dd className="text-foreground">{repo.adoptionEvidence ?? <NotMeasured />}</dd>
-          </div>
+          {repo.adoptionEvidence && (
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <dt>Adoption evidence:</dt>
+              <dd className="text-foreground">{repo.adoptionEvidence}</dd>
+            </div>
+          )}
         </dl>
       </div>
-      <Panel className="flex flex-col gap-2 p-4">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-xs font-medium">Share of commits with an explicit AI marker</p>
-          {series && series.length > 0 && (
-            <p className="font-mono text-lg font-semibold tabular">
-              {pct(series.at(-1)!.value, 0)}
-            </p>
-          )}
-        </div>
-        {series ? (
+      {series && (
+        <Panel className="flex flex-col gap-2 p-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-xs font-medium">Share of commits with an explicit AI marker</p>
+            {series.length > 0 && (
+              <p className="font-mono text-lg font-semibold tabular">
+                {pct(series.at(-1)!.value, 0)}
+              </p>
+            )}
+          </div>
           <SeriesChart
             series={series}
             sponsorDate={repo.sponsorDate}
@@ -85,20 +93,26 @@ function Header({ repo }: { repo: RepoBundle }) {
             domain={[0, Math.max(...series.map((p) => p.value), 0.1)]}
             label="Share of commits with an explicit AI marker"
           />
-        ) : (
-          <div className="flex h-[88px] items-center justify-center rounded-md border border-dashed">
-            <NotMeasured />
-          </div>
-        )}
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          Markers are a lower bound: a commit without one has no AI signal, nothing more.
-        </p>
-      </Panel>
+          <p className="text-[11px] leading-relaxed text-muted-foreground">
+            Markers are a lower bound: a commit without one has no AI signal, nothing more.
+          </p>
+        </Panel>
+      )}
     </div>
   );
 }
 
-function Note() {
+/** One sentence naming the AI-marker comparisons this bundle does not hold; null when it holds both. */
+function missingAiData(repo: RepoBundle): string | null {
+  const gaps: string[] = [];
+  if (repo.aiShareSeries === null) gaps.push("no series of AI-marked commits over time");
+  if (repo.aiRisk === null) gaps.push("no comparison of AI-marked and no-signal changes by size");
+  if (gaps.length === 0) return null;
+  return `This report holds ${gaps.join(" and ")}.`;
+}
+
+function Note({ repo }: { repo: RepoBundle }) {
+  const missing = missingAiData(repo);
   return (
     <aside
       role="note"
@@ -110,6 +124,7 @@ function Note() {
         This page describes what changed between dates. Three repositories with no comparison group
         cannot show cause, so no change here is attributed to AI tools. Code without an explicit AI
         marker is counted as no AI signal, and marked changes are a lower bound.
+        {missing && ` ${missing}`}
       </p>
     </aside>
   );
@@ -127,8 +142,8 @@ function Hotspots({ repo }: { repo: RepoBundle }) {
       />
       <div className="flex flex-col gap-1 text-xs leading-relaxed text-muted-foreground">
         <p>
-          Rule (spec §12.2): z = (recent − prior) ÷ √(prior + 1) of at least 3, with at least 2
-          changes per month recently; new files and restructuring commits are left out.
+          Rule: z = (recent − prior) ÷ √(prior + 1) of at least 3, with at least 2 changes per month
+          recently; new files and restructuring commits are left out.
         </p>
         <p>
           <span className="font-mono text-foreground">recent</span>: changes in the last 3 months.{" "}
@@ -218,6 +233,11 @@ function NewLinks({ repo }: { repo: RepoBundle }) {
   const added = repo.events.filter((e) => e.kind === "link_added");
   const { shown, all, toggle } = useShowMore(added, FIRST);
   const c = labelCounts(added);
+  const plan = repo.linkChanges && {
+    expected_found: repo.linkChanges.filter((l) => l.label === "expected_found").length,
+    found_not_expected: repo.linkChanges.filter((l) => l.label === "found_not_expected").length,
+    expected_missing: repo.linkChanges.filter((l) => l.label === "expected_missing").length,
+  };
   return (
     <section className="flex min-w-0 flex-col gap-4" aria-labelledby="new-links">
       <SectionHead
@@ -231,10 +251,13 @@ function NewLinks({ repo }: { repo: RepoBundle }) {
           {fmt(c.planned)} planned, {fmt(c.none)} with no stated intent. Each one's evidence is
           listed under structural events.
         </p>
-        <p className="flex flex-wrap items-baseline gap-x-1.5">
-          Against the written plan (expected and found, found but not expected, expected but
-          missing): <NotMeasured />
-        </p>
+        {plan && (
+          <p>
+            Against the written plan, by module pair: {fmt(plan.expected_found)} expected and found,{" "}
+            {fmt(plan.found_not_expected)} found but not expected, {fmt(plan.expected_missing)}{" "}
+            expected but missing.
+          </p>
+        )}
       </div>
       {added.length === 0 ? (
         <p className="text-sm text-muted-foreground">No new link between modules in this run.</p>
@@ -284,22 +307,18 @@ function NewLinks({ repo }: { repo: RepoBundle }) {
 function AiRisk({ repo }: { repo: RepoBundle }) {
   const sponsor = repo.sponsorDate ?? repo.beforeDate;
   return (
-    <section className="flex flex-col gap-10" aria-labelledby="ai-risk">
-      <div className="flex flex-col gap-4">
-        <SectionHead
-          eyebrow="AI-marked against no signal"
-          title="Exceptions per change, compared within size bands"
-          id="ai-risk"
-          aside="Markers are a lower bound: a change without one has no AI signal."
-        />
-        {repo.aiRisk === null ? (
-          <Panel className="flex flex-col gap-1 p-5 text-sm">
-            <NotMeasured />
-            <p className="text-muted-foreground">
-              The comparison of AI-marked and no-signal changes by size band is not in this bundle.
-            </p>
-          </Panel>
-        ) : (
+    <section
+      className="flex flex-col gap-10"
+      aria-labelledby={repo.aiRisk ? "ai-risk" : "per-finding"}
+    >
+      {repo.aiRisk && (
+        <div className="flex flex-col gap-4">
+          <SectionHead
+            eyebrow="AI-marked against no signal"
+            title="Exceptions per change, compared within size bands"
+            id="ai-risk"
+            aside="Markers are a lower bound: a change without one has no AI signal."
+          />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-sm">
               <thead>
@@ -326,13 +345,14 @@ function AiRisk({ repo }: { repo: RepoBundle }) {
               </tbody>
             </table>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="flex flex-col gap-4">
         <SectionHead
           eyebrow="Per finding"
           title="When the lines behind each top finding last changed"
+          id="per-finding"
           aside={<ComputedMark />}
         />
         <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">

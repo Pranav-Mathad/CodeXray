@@ -118,8 +118,8 @@ function StatusLegend({ decisions, compareDate }: { decisions: Decision[]; compa
         ))}
       </ul>
       <p className="text-xs text-muted-foreground">
-        Statuses are checked in this order and the first match wins (spec §9.2). Each trend line
-        runs over the stored snapshots; the dashed line marks{" "}
+        Statuses are checked in this order and the first match wins. Each trend line runs over the
+        stored snapshots; the dashed line marks{" "}
         <span className="font-mono text-foreground">{compareDate}</span>.
       </p>
     </div>
