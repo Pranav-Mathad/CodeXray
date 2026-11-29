@@ -2575,7 +2575,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-web-interface/src/stores` has 2 link(s) into `graylog2-web-interface/src/views` (graylog2-web-interface/src/stores/search/UniversalSearch.ts:23), while `graylog2-web-interface/src/views` uses `graylog2-web-interface/src/stores` 29 times. `graylog2-web-interface/src/stores` is used by 222 files, so the loop couples them. Moving `views/Constants` removes the link.",
+      "summary": "`graylog2-web-interface/src/stores` has 2 link(s) into `graylog2-web-interface/src/views` (graylog2-web-interface/src/stores/search/UniversalSearch.ts:23), while `graylog2-web-interface/src/views` uses `graylog2-web-interface/src/stores` 29 times. `graylog2-web-interface/src/stores` is used by 222 files, so the loop couples them. The candidate fix is to move `views/Constants` into `graylog2-web-interface/src/stores`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/stores",
@@ -3618,7 +3618,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog/events` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/migrations` (graylog2-server/src/main/java/org/graylog/events/legacy/V20190722150700_LegacyAlertConditionMigration.java:23), while `graylog2-server/src/main/java/org/graylog2/migrations` uses `graylog2-server/src/main/java/org/graylog/events` 23 times. `graylog2-server/src/main/java/org/graylog/events` is used by 56 files, so the loop couples them. Moving `Migration` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog/events` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/migrations` (graylog2-server/src/main/java/org/graylog/events/legacy/V20190722150700_LegacyAlertConditionMigration.java:23), while `graylog2-server/src/main/java/org/graylog2/migrations` uses `graylog2-server/src/main/java/org/graylog/events` 23 times. `graylog2-server/src/main/java/org/graylog/events` is used by 56 files, so the loop couples them. The candidate fix is to move `Migration` into `graylog2-server/src/main/java/org/graylog/events`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog/events",
@@ -3973,7 +3973,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/search` has 3 link(s) into `graylog2-server/src/main/java/org/graylog2/rest` (graylog2-server/src/main/java/org/graylog2/search/AttributeFieldSorts.java:22), while `graylog2-server/src/main/java/org/graylog2/rest` uses `graylog2-server/src/main/java/org/graylog2/search` 37 times. `graylog2-server/src/main/java/org/graylog2/search` is used by 78 files, so the loop couples them. Moving `EntityAttribute` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/search` has 3 link(s) into `graylog2-server/src/main/java/org/graylog2/rest` (graylog2-server/src/main/java/org/graylog2/search/AttributeFieldSorts.java:22), while `graylog2-server/src/main/java/org/graylog2/rest` uses `graylog2-server/src/main/java/org/graylog2/search` 37 times. `graylog2-server/src/main/java/org/graylog2/search` is used by 78 files, so the loop couples them. The candidate fix is to move `EntityAttribute` into `graylog2-server/src/main/java/org/graylog2/search`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/search",
@@ -10202,7 +10202,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-web-interface/src/theme` has 2 link(s) into `graylog2-web-interface/src/components` (graylog2-web-interface/src/theme/GlobalThemeStyles.ts:19), while `graylog2-web-interface/src/components` uses `graylog2-web-interface/src/theme` 57 times. `graylog2-web-interface/src/theme` is used by 74 files, so the loop couples them. Moving `components/bootstrap/Row` removes the link.",
+      "summary": "`graylog2-web-interface/src/theme` has 2 link(s) into `graylog2-web-interface/src/components` (graylog2-web-interface/src/theme/GlobalThemeStyles.ts:19), while `graylog2-web-interface/src/components` uses `graylog2-web-interface/src/theme` 57 times. `graylog2-web-interface/src/theme` is used by 74 files, so the loop couples them. The candidate fix is to move `components/bootstrap/Row` into `graylog2-web-interface/src/theme`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/theme",
@@ -10536,7 +10536,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-web-interface/src/routing` has 3 link(s) into `graylog2-web-interface/src/views` (graylog2-web-interface/src/routing/ApiRoutes.ts:19), while `graylog2-web-interface/src/views` uses `graylog2-web-interface/src/routing` 61 times. `graylog2-web-interface/src/routing` is used by 385 files, so the loop couples them. Moving `views/logic/queries/Query` removes the link.",
+      "summary": "`graylog2-web-interface/src/routing` has 3 link(s) into `graylog2-web-interface/src/views` (graylog2-web-interface/src/routing/ApiRoutes.ts:19), while `graylog2-web-interface/src/views` uses `graylog2-web-interface/src/routing` 61 times. `graylog2-web-interface/src/routing` is used by 385 files, so the loop couples them. The candidate fix is to move `views/logic/queries/Query` into `graylog2-web-interface/src/routing`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/routing",
@@ -16750,7 +16750,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/security` (graylog2-server/src/main/java/org/graylog2/plugin/configuration/Configuration.java:27), while `graylog2-server/src/main/java/org/graylog2/security` uses `graylog2-server/src/main/java/org/graylog2/plugin` 21 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `EncryptedValue` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/security` (graylog2-server/src/main/java/org/graylog2/plugin/configuration/Configuration.java:27), while `graylog2-server/src/main/java/org/graylog2/security` uses `graylog2-server/src/main/java/org/graylog2/plugin` 21 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `EncryptedValue` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -16994,7 +16994,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-web-interface/src/util` has 2 link(s) into `graylog2-web-interface/src/components` (graylog2-web-interface/src/util/ISODurationUtils.ts:20), while `graylog2-web-interface/src/components` uses `graylog2-web-interface/src/util` 495 times. `graylog2-web-interface/src/util` is used by 652 files, so the loop couples them. Moving `components/common/Icon/Icon` removes the link.",
+      "summary": "`graylog2-web-interface/src/util` has 2 link(s) into `graylog2-web-interface/src/components` (graylog2-web-interface/src/util/ISODurationUtils.ts:20), while `graylog2-web-interface/src/components` uses `graylog2-web-interface/src/util` 495 times. `graylog2-web-interface/src/util` is used by 652 files, so the loop couples them. The candidate fix is to move `components/common/Icon/Icon` into `graylog2-web-interface/src/util`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/util",
@@ -18970,7 +18970,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/migrations` (graylog2-server/src/main/java/org/graylog2/plugin/PluginModule.java:65), while `graylog2-server/src/main/java/org/graylog2/migrations` uses `graylog2-server/src/main/java/org/graylog2/plugin` 94 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `Migration` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/migrations` (graylog2-server/src/main/java/org/graylog2/plugin/PluginModule.java:65), while `graylog2-server/src/main/java/org/graylog2/migrations` uses `graylog2-server/src/main/java/org/graylog2/plugin` 94 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `Migration` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -21404,7 +21404,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 3 link(s) into `graylog2-server/src/main/java/org/graylog2/streams` (graylog2-server/src/main/java/org/graylog2/plugin/PluginModule.java:87), while `graylog2-server/src/main/java/org/graylog2/streams` uses `graylog2-server/src/main/java/org/graylog2/plugin` 81 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `StreamDeletionGuard` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 3 link(s) into `graylog2-server/src/main/java/org/graylog2/streams` (graylog2-server/src/main/java/org/graylog2/plugin/PluginModule.java:87), while `graylog2-server/src/main/java/org/graylog2/streams` uses `graylog2-server/src/main/java/org/graylog2/plugin` 81 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `StreamDeletionGuard` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -30488,7 +30488,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog/mcp",
           "symbol": "ResourceProvider",
-          "text": "Moving `ResourceProvider` removes the link.",
+          "text": "The candidate fix is to move `ResourceProvider` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/plugin"
         },
         "model": null,
@@ -30551,7 +30551,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog/mcp` (graylog2-server/src/main/java/org/graylog2/plugin/PluginModule.java:39), while `graylog2-server/src/main/java/org/graylog/mcp` uses `graylog2-server/src/main/java/org/graylog2/plugin` 28 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `ResourceProvider` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog/mcp` (graylog2-server/src/main/java/org/graylog2/plugin/PluginModule.java:39), while `graylog2-server/src/main/java/org/graylog/mcp` uses `graylog2-server/src/main/java/org/graylog2/plugin` 28 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `ResourceProvider` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -33372,7 +33372,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/bindings",
           "symbol": "MongoJackObjectMapperProvider",
-          "text": "Moving `MongoJackObjectMapperProvider` removes the link.",
+          "text": "The candidate fix is to move `MongoJackObjectMapperProvider` into `graylog2-server/src/main/java/org/graylog2/cluster`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/cluster"
         },
         "model": null,
@@ -33561,7 +33561,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/cluster` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/bindings` (graylog2-server/src/main/java/org/graylog2/cluster/ClusterConfigServiceImpl.java:30), while `graylog2-server/src/main/java/org/graylog2/bindings` uses `graylog2-server/src/main/java/org/graylog2/cluster` 21 times. `graylog2-server/src/main/java/org/graylog2/cluster` is used by 128 files, so the loop couples them. Moving `MongoJackObjectMapperProvider` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/cluster` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/bindings` (graylog2-server/src/main/java/org/graylog2/cluster/ClusterConfigServiceImpl.java:30), while `graylog2-server/src/main/java/org/graylog2/bindings` uses `graylog2-server/src/main/java/org/graylog2/cluster` 21 times. `graylog2-server/src/main/java/org/graylog2/cluster` is used by 128 files, so the loop couples them. The candidate fix is to move `MongoJackObjectMapperProvider` into `graylog2-server/src/main/java/org/graylog2/cluster`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/cluster",
@@ -33728,7 +33728,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/bindings",
           "symbol": "MongoJackObjectMapperProvider",
-          "text": "Moving `MongoJackObjectMapperProvider` removes the link.",
+          "text": "The candidate fix is to move `MongoJackObjectMapperProvider` into `graylog2-server/src/main/java/org/graylog2/database`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/database"
         },
         "model": null,
@@ -33917,7 +33917,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/database` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/bindings` (graylog2-server/src/main/java/org/graylog2/database/MongoCollections.java:26), while `graylog2-server/src/main/java/org/graylog2/bindings` uses `graylog2-server/src/main/java/org/graylog2/database` 11 times. `graylog2-server/src/main/java/org/graylog2/database` is used by 404 files, so the loop couples them. Moving `MongoJackObjectMapperProvider` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/database` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/bindings` (graylog2-server/src/main/java/org/graylog2/database/MongoCollections.java:26), while `graylog2-server/src/main/java/org/graylog2/bindings` uses `graylog2-server/src/main/java/org/graylog2/database` 11 times. `graylog2-server/src/main/java/org/graylog2/database` is used by 404 files, so the loop couples them. The candidate fix is to move `MongoJackObjectMapperProvider` into `graylog2-server/src/main/java/org/graylog2/database`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
@@ -34101,7 +34101,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/bootstrap",
           "symbol": "PreflightCheck",
-          "text": "Moving `PreflightCheck` removes the link.",
+          "text": "The candidate fix is to move `PreflightCheck` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/plugin"
         },
         "model": null,
@@ -34164,7 +34164,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/bootstrap` (graylog2-server/src/main/java/org/graylog2/plugin/inject/Graylog2Module.java:40), while `graylog2-server/src/main/java/org/graylog2/bootstrap` uses `graylog2-server/src/main/java/org/graylog2/plugin` 38 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `PreflightCheck` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/bootstrap` (graylog2-server/src/main/java/org/graylog2/plugin/inject/Graylog2Module.java:40), while `graylog2-server/src/main/java/org/graylog2/bootstrap` uses `graylog2-server/src/main/java/org/graylog2/plugin` 38 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `PreflightCheck` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -36142,7 +36142,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-web-interface/src/views",
           "symbol": "views/components/contexts/SearchPageLayoutContext",
-          "text": "Moving `views/components/contexts/SearchPageLayoutContext` removes the link.",
+          "text": "The candidate fix is to move `views/components/contexts/SearchPageLayoutContext` into `graylog2-web-interface/src/hooks`.",
           "to": "M:graylog2-web-interface/src/hooks"
         },
         "model": null,
@@ -36217,7 +36217,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-web-interface/src/hooks` has 2 link(s) into `graylog2-web-interface/src/views` (graylog2-web-interface/src/hooks/usePluggableLicenseCheck.ts:17), while `graylog2-web-interface/src/views` uses `graylog2-web-interface/src/hooks` 133 times. `graylog2-web-interface/src/hooks` is used by 515 files, so the loop couples them. Moving `views/components/contexts/SearchPageLayoutContext` removes the link.",
+      "summary": "`graylog2-web-interface/src/hooks` has 2 link(s) into `graylog2-web-interface/src/views` (graylog2-web-interface/src/hooks/usePluggableLicenseCheck.ts:17), while `graylog2-web-interface/src/views` uses `graylog2-web-interface/src/hooks` 133 times. `graylog2-web-interface/src/hooks` is used by 515 files, so the loop couples them. The candidate fix is to move `views/components/contexts/SearchPageLayoutContext` into `graylog2-web-interface/src/hooks`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/hooks",
@@ -37237,7 +37237,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/rest",
           "symbol": "SearchResponse",
-          "text": "Moving `SearchResponse` removes the link.",
+          "text": "The candidate fix is to move `SearchResponse` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/plugin"
         },
         "model": null,
@@ -37366,7 +37366,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/rest` (graylog2-server/src/main/java/org/graylog2/plugin/database/users/User.java:22), while `graylog2-server/src/main/java/org/graylog2/rest` uses `graylog2-server/src/main/java/org/graylog2/plugin` 153 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `SearchResponse` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/rest` (graylog2-server/src/main/java/org/graylog2/plugin/database/users/User.java:22), while `graylog2-server/src/main/java/org/graylog2/rest` uses `graylog2-server/src/main/java/org/graylog2/plugin` 153 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `SearchResponse` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -38422,7 +38422,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/rest",
           "symbol": "RemoteInterfaceProvider",
-          "text": "Moving `RemoteInterfaceProvider` removes the link.",
+          "text": "The candidate fix is to move `RemoteInterfaceProvider` into `graylog2-server/src/main/java/org/graylog2/system`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/system"
         },
         "model": null,
@@ -38539,7 +38539,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/system` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/rest` (graylog2-server/src/main/java/org/graylog2/system/processing/control/ClusterProcessingControl.java:30), while `graylog2-server/src/main/java/org/graylog2/rest` uses `graylog2-server/src/main/java/org/graylog2/system` 25 times. `graylog2-server/src/main/java/org/graylog2/system` is used by 58 files, so the loop couples them. Moving `RemoteInterfaceProvider` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/system` has 2 link(s) into `graylog2-server/src/main/java/org/graylog2/rest` (graylog2-server/src/main/java/org/graylog2/system/processing/control/ClusterProcessingControl.java:30), while `graylog2-server/src/main/java/org/graylog2/rest` uses `graylog2-server/src/main/java/org/graylog2/system` 25 times. `graylog2-server/src/main/java/org/graylog2/system` is used by 58 files, so the loop couples them. The candidate fix is to move `RemoteInterfaceProvider` into `graylog2-server/src/main/java/org/graylog2/system`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/system",
@@ -42701,7 +42701,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog/events",
           "symbol": "SystemNotificationRenderService",
-          "text": "Moving `SystemNotificationRenderService` removes the link.",
+          "text": "The candidate fix is to move `SystemNotificationRenderService` into `graylog2-server/src/main/java/org/graylog2/rest`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/rest"
         },
         "model": null,
@@ -42818,7 +42818,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/rest` has 2 link(s) into `graylog2-server/src/main/java/org/graylog/events` (graylog2-server/src/main/java/org/graylog2/rest/resources/system/NotificationsResource.java:46), while `graylog2-server/src/main/java/org/graylog/events` uses `graylog2-server/src/main/java/org/graylog2/rest` 26 times. `graylog2-server/src/main/java/org/graylog2/rest` is used by 230 files, so the loop couples them. Moving `SystemNotificationRenderService` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/rest` has 2 link(s) into `graylog2-server/src/main/java/org/graylog/events` (graylog2-server/src/main/java/org/graylog2/rest/resources/system/NotificationsResource.java:46), while `graylog2-server/src/main/java/org/graylog/events` uses `graylog2-server/src/main/java/org/graylog2/rest` 26 times. `graylog2-server/src/main/java/org/graylog2/rest` is used by 230 files, so the loop couples them. The candidate fix is to move `SystemNotificationRenderService` into `graylog2-server/src/main/java/org/graylog2/rest`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/rest",
@@ -42985,7 +42985,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/bindings",
           "symbol": "NamedBindingOverride",
-          "text": "Moving `NamedBindingOverride` removes the link.",
+          "text": "The candidate fix is to move `NamedBindingOverride` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/plugin"
         },
         "model": null,
@@ -43066,7 +43066,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/bindings` (graylog2-server/src/main/java/org/graylog2/plugin/KafkaJournalConfiguration.java:23), while `graylog2-server/src/main/java/org/graylog2/bindings` uses `graylog2-server/src/main/java/org/graylog2/plugin` 26 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `NamedBindingOverride` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/bindings` (graylog2-server/src/main/java/org/graylog2/plugin/KafkaJournalConfiguration.java:23), while `graylog2-server/src/main/java/org/graylog2/bindings` uses `graylog2-server/src/main/java/org/graylog2/plugin` 26 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `NamedBindingOverride` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -44894,7 +44894,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog/collectors",
           "symbol": "CollectorLogsIndexTemplateProvider",
-          "text": "Moving `CollectorLogsIndexTemplateProvider` removes the link.",
+          "text": "The candidate fix is to move `CollectorLogsIndexTemplateProvider` into `graylog2-server/src/main/java/org/graylog2/indexer`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/indexer"
         },
         "model": null,
@@ -44957,7 +44957,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/indexer` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/collectors` (graylog2-server/src/main/java/org/graylog2/indexer/indexset/IndexSetConfig.java:29), while `graylog2-server/src/main/java/org/graylog/collectors` uses `graylog2-server/src/main/java/org/graylog2/indexer` 20 times. `graylog2-server/src/main/java/org/graylog2/indexer` is used by 287 files, so the loop couples them. Moving `CollectorLogsIndexTemplateProvider` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/indexer` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/collectors` (graylog2-server/src/main/java/org/graylog2/indexer/indexset/IndexSetConfig.java:29), while `graylog2-server/src/main/java/org/graylog/collectors` uses `graylog2-server/src/main/java/org/graylog2/indexer` 20 times. `graylog2-server/src/main/java/org/graylog2/indexer` is used by 287 files, so the loop couples them. The candidate fix is to move `CollectorLogsIndexTemplateProvider` into `graylog2-server/src/main/java/org/graylog2/indexer`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/indexer",
@@ -45788,7 +45788,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-web-interface/src/hooks",
           "symbol": "hooks/useExternalStore",
-          "text": "Moving `hooks/useExternalStore` removes the link.",
+          "text": "The candidate fix is to move `hooks/useExternalStore` into `graylog2-web-interface/src/logic`.",
           "to": "M:graylog2-web-interface/src/logic"
         },
         "model": null,
@@ -45869,7 +45869,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-web-interface/src/logic` has 2 link(s) into `graylog2-web-interface/src/hooks` (graylog2-web-interface/src/logic/telemetry/TelemetryInit.tsx:21), while `graylog2-web-interface/src/hooks` uses `graylog2-web-interface/src/logic` 45 times. `graylog2-web-interface/src/logic` is used by 720 files, so the loop couples them. Moving `hooks/useExternalStore` removes the link.",
+      "summary": "`graylog2-web-interface/src/logic` has 2 link(s) into `graylog2-web-interface/src/hooks` (graylog2-web-interface/src/logic/telemetry/TelemetryInit.tsx:21), while `graylog2-web-interface/src/hooks` uses `graylog2-web-interface/src/logic` 45 times. `graylog2-web-interface/src/logic` is used by 720 files, so the loop couples them. The candidate fix is to move `hooks/useExternalStore` into `graylog2-web-interface/src/logic`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/logic",
@@ -48475,7 +48475,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog/security",
           "symbol": "Capability",
-          "text": "Moving `Capability` removes the link.",
+          "text": "The candidate fix is to move `Capability` into `graylog2-server/src/main/java/org/graylog2/database`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/database"
         },
         "model": null,
@@ -48580,7 +48580,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/database` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/security` (graylog2-server/src/main/java/org/graylog2/database/pagination/EntityPaginationHelper.java:22), while `graylog2-server/src/main/java/org/graylog/security` uses `graylog2-server/src/main/java/org/graylog2/database` 27 times. `graylog2-server/src/main/java/org/graylog2/database` is used by 404 files, so the loop couples them. Moving `Capability` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/database` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/security` (graylog2-server/src/main/java/org/graylog2/database/pagination/EntityPaginationHelper.java:22), while `graylog2-server/src/main/java/org/graylog/security` uses `graylog2-server/src/main/java/org/graylog2/database` 27 times. `graylog2-server/src/main/java/org/graylog2/database` is used by 404 files, so the loop couples them. The candidate fix is to move `Capability` into `graylog2-server/src/main/java/org/graylog2/database`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
@@ -48747,7 +48747,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/decorators",
           "symbol": "Decorator",
-          "text": "Moving `Decorator` removes the link.",
+          "text": "The candidate fix is to move `Decorator` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/plugin"
         },
         "model": null,
@@ -48852,7 +48852,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/decorators` (graylog2-server/src/main/java/org/graylog2/plugin/decorators/SearchResponseDecorator.java:19), while `graylog2-server/src/main/java/org/graylog2/decorators` uses `graylog2-server/src/main/java/org/graylog2/plugin` 30 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `Decorator` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/decorators` (graylog2-server/src/main/java/org/graylog2/plugin/decorators/SearchResponseDecorator.java:19), while `graylog2-server/src/main/java/org/graylog2/decorators` uses `graylog2-server/src/main/java/org/graylog2/plugin` 30 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `Decorator` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -49019,7 +49019,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/telemetry",
           "symbol": "TelemetryMetricSupplier",
-          "text": "Moving `TelemetryMetricSupplier` removes the link.",
+          "text": "The candidate fix is to move `TelemetryMetricSupplier` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/plugin"
         },
         "model": null,
@@ -49082,7 +49082,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/telemetry` (graylog2-server/src/main/java/org/graylog2/plugin/PluginModule.java:88), while `graylog2-server/src/main/java/org/graylog2/telemetry` uses `graylog2-server/src/main/java/org/graylog2/plugin` 12 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `TelemetryMetricSupplier` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/telemetry` (graylog2-server/src/main/java/org/graylog2/plugin/PluginModule.java:88), while `graylog2-server/src/main/java/org/graylog2/telemetry` uses `graylog2-server/src/main/java/org/graylog2/plugin` 12 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `TelemetryMetricSupplier` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -49249,7 +49249,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/users",
           "symbol": "UserImpl",
-          "text": "Moving `UserImpl` removes the link.",
+          "text": "The candidate fix is to move `UserImpl` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/plugin"
         },
         "model": null,
@@ -49462,7 +49462,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/users` (graylog2-server/src/main/java/org/graylog2/plugin/quickjump/QuickJumpModule.java:38), while `graylog2-server/src/main/java/org/graylog2/users` uses `graylog2-server/src/main/java/org/graylog2/plugin` 14 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `UserImpl` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/users` (graylog2-server/src/main/java/org/graylog2/plugin/quickjump/QuickJumpModule.java:38), while `graylog2-server/src/main/java/org/graylog2/users` uses `graylog2-server/src/main/java/org/graylog2/plugin` 14 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `UserImpl` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -50332,7 +50332,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog/plugins",
           "symbol": "ViewService",
-          "text": "Moving `ViewService` removes the link.",
+          "text": "The candidate fix is to move `ViewService` into `graylog2-server/src/main/java/org/graylog/grn`.",
           "to": "M:graylog2-server/src/main/java/org/graylog/grn"
         },
         "model": null,
@@ -50509,7 +50509,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog/grn` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/plugins` (graylog2-server/src/main/java/org/graylog/grn/providers/ViewGRNDescriptorProvider.java:22), while `graylog2-server/src/main/java/org/graylog/plugins` uses `graylog2-server/src/main/java/org/graylog/grn` 23 times. `graylog2-server/src/main/java/org/graylog/grn` is used by 80 files, so the loop couples them. Moving `ViewService` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog/grn` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/plugins` (graylog2-server/src/main/java/org/graylog/grn/providers/ViewGRNDescriptorProvider.java:22), while `graylog2-server/src/main/java/org/graylog/plugins` uses `graylog2-server/src/main/java/org/graylog/grn` 23 times. `graylog2-server/src/main/java/org/graylog/grn` is used by 80 files, so the loop couples them. The candidate fix is to move `ViewService` into `graylog2-server/src/main/java/org/graylog/grn`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog/grn",
@@ -50676,7 +50676,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog/plugins",
           "symbol": "Sort",
-          "text": "Moving `Sort` removes the link.",
+          "text": "The candidate fix is to move `Sort` into `graylog2-server/src/main/java/org/graylog2/database`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/database"
         },
         "model": null,
@@ -50805,7 +50805,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/database` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/plugins` (graylog2-server/src/main/java/org/graylog2/database/export/MongoCollectionExportService.java:29), while `graylog2-server/src/main/java/org/graylog/plugins` uses `graylog2-server/src/main/java/org/graylog2/database` 229 times. `graylog2-server/src/main/java/org/graylog2/database` is used by 404 files, so the loop couples them. Moving `Sort` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/database` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/plugins` (graylog2-server/src/main/java/org/graylog2/database/export/MongoCollectionExportService.java:29), while `graylog2-server/src/main/java/org/graylog/plugins` uses `graylog2-server/src/main/java/org/graylog2/database` 229 times. `graylog2-server/src/main/java/org/graylog2/database` is used by 404 files, so the loop couples them. The candidate fix is to move `Sort` into `graylog2-server/src/main/java/org/graylog2/database`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/database",
@@ -50989,7 +50989,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog/plugins",
           "symbol": "BeatsInputPluginModule",
-          "text": "Moving `BeatsInputPluginModule` removes the link.",
+          "text": "The candidate fix is to move `BeatsInputPluginModule` into `graylog2-server/src/main/java/org/graylog2/shared`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/shared"
         },
         "model": null,
@@ -51052,7 +51052,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/shared` has 2 link(s) into `graylog2-server/src/main/java/org/graylog/plugins` (graylog2-server/src/main/java/org/graylog2/shared/bindings/MessageInputBindings.java:21), while `graylog2-server/src/main/java/org/graylog/plugins` uses `graylog2-server/src/main/java/org/graylog2/shared` 116 times. `graylog2-server/src/main/java/org/graylog2/shared` is used by 575 files, so the loop couples them. Moving `BeatsInputPluginModule` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/shared` has 2 link(s) into `graylog2-server/src/main/java/org/graylog/plugins` (graylog2-server/src/main/java/org/graylog2/shared/bindings/MessageInputBindings.java:21), while `graylog2-server/src/main/java/org/graylog/plugins` uses `graylog2-server/src/main/java/org/graylog2/shared` 116 times. `graylog2-server/src/main/java/org/graylog2/shared` is used by 575 files, so the loop couples them. The candidate fix is to move `BeatsInputPluginModule` into `graylog2-server/src/main/java/org/graylog2/shared`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
@@ -55684,7 +55684,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/rest",
           "symbol": "getPathFromResource",
-          "text": "Moving `getPathFromResource` removes the link.",
+          "text": "The candidate fix is to move `getPathFromResource` into `graylog2-server/src/main/java/org/graylog2/audit`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/audit"
         },
         "model": null,
@@ -55825,7 +55825,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/audit` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/rest` (graylog2-server/src/main/java/org/graylog2/audit/jersey/AuditEventModelProcessor.java:39), while `graylog2-server/src/main/java/org/graylog2/rest` uses `graylog2-server/src/main/java/org/graylog2/audit` 158 times. `graylog2-server/src/main/java/org/graylog2/audit` is used by 166 files, so the loop couples them. Moving `getPathFromResource` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/audit` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/rest` (graylog2-server/src/main/java/org/graylog2/audit/jersey/AuditEventModelProcessor.java:39), while `graylog2-server/src/main/java/org/graylog2/rest` uses `graylog2-server/src/main/java/org/graylog2/audit` 158 times. `graylog2-server/src/main/java/org/graylog2/audit` is used by 166 files, so the loop couples them. The candidate fix is to move `getPathFromResource` into `graylog2-server/src/main/java/org/graylog2/audit`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/audit",
@@ -58277,7 +58277,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog/mcp",
           "symbol": "McpRestResource",
-          "text": "Moving `McpRestResource` removes the link.",
+          "text": "The candidate fix is to move `McpRestResource` into `graylog2-server/src/main/java/org/graylog2/shared`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/shared"
         },
         "model": null,
@@ -58370,7 +58370,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/shared` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/mcp` (graylog2-server/src/main/java/org/graylog2/shared/bindings/RestApiBindings.java:22), while `graylog2-server/src/main/java/org/graylog/mcp` uses `graylog2-server/src/main/java/org/graylog2/shared` 33 times. `graylog2-server/src/main/java/org/graylog2/shared` is used by 575 files, so the loop couples them. Moving `McpRestResource` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/shared` has 1 link(s) into `graylog2-server/src/main/java/org/graylog/mcp` (graylog2-server/src/main/java/org/graylog2/shared/bindings/RestApiBindings.java:22), while `graylog2-server/src/main/java/org/graylog/mcp` uses `graylog2-server/src/main/java/org/graylog2/shared` 33 times. `graylog2-server/src/main/java/org/graylog2/shared` is used by 575 files, so the loop couples them. The candidate fix is to move `McpRestResource` into `graylog2-server/src/main/java/org/graylog2/shared`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
@@ -58537,7 +58537,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/contentpacks",
           "symbol": "Parameter",
-          "text": "Moving `Parameter` removes the link.",
+          "text": "The candidate fix is to move `Parameter` into `graylog2-server/src/main/java/org/graylog2/shared`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/shared"
         },
         "model": null,
@@ -58594,7 +58594,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/shared` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/contentpacks` (graylog2-server/src/main/java/org/graylog2/shared/rest/documentation/openapi/CustomReader.java:30), while `graylog2-server/src/main/java/org/graylog2/contentpacks` uses `graylog2-server/src/main/java/org/graylog2/shared` 26 times. `graylog2-server/src/main/java/org/graylog2/shared` is used by 575 files, so the loop couples them. Moving `Parameter` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/shared` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/contentpacks` (graylog2-server/src/main/java/org/graylog2/shared/rest/documentation/openapi/CustomReader.java:30), while `graylog2-server/src/main/java/org/graylog2/contentpacks` uses `graylog2-server/src/main/java/org/graylog2/shared` 26 times. `graylog2-server/src/main/java/org/graylog2/shared` is used by 575 files, so the loop couples them. The candidate fix is to move `Parameter` into `graylog2-server/src/main/java/org/graylog2/shared`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
@@ -61221,7 +61221,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/periodical",
           "symbol": "IndexRetentionThread",
-          "text": "Moving `IndexRetentionThread` removes the link.",
+          "text": "The candidate fix is to move `IndexRetentionThread` into `graylog2-server/src/main/java/org/graylog2/indexer`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/indexer"
         },
         "model": null,
@@ -61338,7 +61338,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/indexer` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/periodical` (graylog2-server/src/main/java/org/graylog2/indexer/retention/executors/RetentionExecutor.java:22), while `graylog2-server/src/main/java/org/graylog2/periodical` uses `graylog2-server/src/main/java/org/graylog2/indexer` 31 times. `graylog2-server/src/main/java/org/graylog2/indexer` is used by 287 files, so the loop couples them. Moving `IndexRetentionThread` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/indexer` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/periodical` (graylog2-server/src/main/java/org/graylog2/indexer/retention/executors/RetentionExecutor.java:22), while `graylog2-server/src/main/java/org/graylog2/periodical` uses `graylog2-server/src/main/java/org/graylog2/indexer` 31 times. `graylog2-server/src/main/java/org/graylog2/indexer` is used by 287 files, so the loop couples them. The candidate fix is to move `IndexRetentionThread` into `graylog2-server/src/main/java/org/graylog2/indexer`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/indexer",
@@ -61505,7 +61505,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/outputs",
           "symbol": "FilteredMessage",
-          "text": "Moving `FilteredMessage` removes the link.",
+          "text": "The candidate fix is to move `FilteredMessage` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/plugin"
         },
         "model": null,
@@ -61586,7 +61586,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/outputs` (graylog2-server/src/main/java/org/graylog2/plugin/outputs/FilteredMessageOutput.java:19), while `graylog2-server/src/main/java/org/graylog2/outputs` uses `graylog2-server/src/main/java/org/graylog2/plugin` 62 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. Moving `FilteredMessage` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/plugin` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/outputs` (graylog2-server/src/main/java/org/graylog2/plugin/outputs/FilteredMessageOutput.java:19), while `graylog2-server/src/main/java/org/graylog2/outputs` uses `graylog2-server/src/main/java/org/graylog2/plugin` 62 times. `graylog2-server/src/main/java/org/graylog2/plugin` is used by 1252 files, so the loop couples them. The candidate fix is to move `FilteredMessage` into `graylog2-server/src/main/java/org/graylog2/plugin`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/plugin",
@@ -61753,7 +61753,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-web-interface/src/integrations",
           "symbol": "integrations/event-notifications/types",
-          "text": "Moving `integrations/event-notifications/types` removes the link.",
+          "text": "The candidate fix is to move `integrations/event-notifications/types` into `graylog2-web-interface/src/components`.",
           "to": "M:graylog2-web-interface/src/components"
         },
         "model": null,
@@ -61810,7 +61810,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-web-interface/src/components` has 1 link(s) into `graylog2-web-interface/src/integrations` (graylog2-web-interface/src/components/event-notifications/types.ts:20), while `graylog2-web-interface/src/integrations` uses `graylog2-web-interface/src/components` 63 times. `graylog2-web-interface/src/components` is used by 469 files, so the loop couples them. Moving `integrations/event-notifications/types` removes the link.",
+      "summary": "`graylog2-web-interface/src/components` has 1 link(s) into `graylog2-web-interface/src/integrations` (graylog2-web-interface/src/components/event-notifications/types.ts:20), while `graylog2-web-interface/src/integrations` uses `graylog2-web-interface/src/components` 63 times. `graylog2-web-interface/src/components` is used by 469 files, so the loop couples them. The candidate fix is to move `integrations/event-notifications/types` into `graylog2-web-interface/src/components`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/components",
@@ -62578,7 +62578,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-server/src/main/java/org/graylog2/streams",
           "symbol": "StreamMetrics",
-          "text": "Moving `StreamMetrics` removes the link.",
+          "text": "The candidate fix is to move `StreamMetrics` into `graylog2-server/src/main/java/org/graylog2/shared`.",
           "to": "M:graylog2-server/src/main/java/org/graylog2/shared"
         },
         "model": null,
@@ -62659,7 +62659,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-server/src/main/java/org/graylog2/shared` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/streams` (graylog2-server/src/main/java/org/graylog2/shared/buffers/processors/ProcessBufferProcessor.java:40), while `graylog2-server/src/main/java/org/graylog2/streams` uses `graylog2-server/src/main/java/org/graylog2/shared` 18 times. `graylog2-server/src/main/java/org/graylog2/shared` is used by 575 files, so the loop couples them. Moving `StreamMetrics` removes the link.",
+      "summary": "`graylog2-server/src/main/java/org/graylog2/shared` has 1 link(s) into `graylog2-server/src/main/java/org/graylog2/streams` (graylog2-server/src/main/java/org/graylog2/shared/buffers/processors/ProcessBufferProcessor.java:40), while `graylog2-server/src/main/java/org/graylog2/streams` uses `graylog2-server/src/main/java/org/graylog2/shared` 18 times. `graylog2-server/src/main/java/org/graylog2/shared` is used by 575 files, so the loop couples them. The candidate fix is to move `StreamMetrics` into `graylog2-server/src/main/java/org/graylog2/shared`.",
       "targets": [
         {
           "node_id": "M:graylog2-server/src/main/java/org/graylog2/shared",
@@ -64090,7 +64090,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-web-interface/src/views",
           "symbol": "views/logic/IsFilteredField",
-          "text": "Moving `views/logic/IsFilteredField` removes the link.",
+          "text": "The candidate fix is to move `views/logic/IsFilteredField` into `graylog2-web-interface/src/logic`.",
           "to": "M:graylog2-web-interface/src/logic"
         },
         "model": null,
@@ -64141,7 +64141,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`graylog2-web-interface/src/logic` has 1 link(s) into `graylog2-web-interface/src/views` (graylog2-web-interface/src/logic/message/MessageFieldsFilter.ts:17), while `graylog2-web-interface/src/views` uses `graylog2-web-interface/src/logic` 184 times. `graylog2-web-interface/src/logic` is used by 720 files, so the loop couples them. Moving `views/logic/IsFilteredField` removes the link.",
+      "summary": "`graylog2-web-interface/src/logic` has 1 link(s) into `graylog2-web-interface/src/views` (graylog2-web-interface/src/logic/message/MessageFieldsFilter.ts:17), while `graylog2-web-interface/src/views` uses `graylog2-web-interface/src/logic` 184 times. `graylog2-web-interface/src/logic` is used by 720 files, so the loop couples them. The candidate fix is to move `views/logic/IsFilteredField` into `graylog2-web-interface/src/logic`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/logic",
@@ -66141,7 +66141,7 @@
           "action": "move_symbol",
           "from": "M:graylog2-web-interface/src/pages",
           "symbol": "pages/UserHasNoStreamAccess",
-          "text": "Moving `pages/UserHasNoStreamAccess` removes the link.",
+          "text": "The candidate fix is to move `pages/UserHasNoStreamAccess` into `graylog2-web-interface/src/views`.",
           "to": "M:graylog2-web-interface/src/views"
         },
         "model": null,
@@ -66210,7 +66210,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`graylog2-web-interface/src/views` has 1 link(s) into `graylog2-web-interface/src/pages` (graylog2-web-interface/src/views/components/IfUserHasAccessToAnyStream.tsx:20), while `graylog2-web-interface/src/pages` uses `graylog2-web-interface/src/views` 12 times. `graylog2-web-interface/src/views` is used by 131 files, so the loop couples them. Moving `pages/UserHasNoStreamAccess` removes the link.",
+      "summary": "`graylog2-web-interface/src/views` has 1 link(s) into `graylog2-web-interface/src/pages` (graylog2-web-interface/src/views/components/IfUserHasAccessToAnyStream.tsx:20), while `graylog2-web-interface/src/pages` uses `graylog2-web-interface/src/views` 12 times. `graylog2-web-interface/src/views` is used by 131 files, so the loop couples them. The candidate fix is to move `pages/UserHasNoStreamAccess` into `graylog2-web-interface/src/views`.",
       "targets": [
         {
           "node_id": "M:graylog2-web-interface/src/views",

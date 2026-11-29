@@ -3498,7 +3498,7 @@
         "simulated": false,
         "target_link_removed": false
       },
-      "summary": "`src/Core/System` has 1 link(s) into `src/Core/Maintenance` (src/Core/System/Consent/Subscriber/SetupStagingEventSubscriber.php:7), while `src/Core/Maintenance` uses `src/Core/System` 23 times. `src/Core/System` is used by 1341 files, so the loop couples them. Moving `SetupStagingEvent` removes the link.",
+      "summary": "`src/Core/System` has 1 link(s) into `src/Core/Maintenance` (src/Core/System/Consent/Subscriber/SetupStagingEventSubscriber.php:7), while `src/Core/Maintenance` uses `src/Core/System` 23 times. `src/Core/System` is used by 1341 files, so the loop couples them. The candidate fix is to move `SetupStagingEvent` into `src/Core/System`.",
       "targets": [
         {
           "node_id": "M:src/Core/System",
@@ -35562,7 +35562,7 @@
         "simulated": false,
         "target_link_removed": false
       },
-      "summary": "`src/Core/Framework` has 1 link(s) into `src/Elasticsearch` (src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php:41), while `src/Elasticsearch` uses `src/Core/Framework` 592 times. `src/Core/Framework` is used by 4948 files, so the loop couples them. Moving `ElasticsearchProductException` removes the link.",
+      "summary": "`src/Core/Framework` has 1 link(s) into `src/Elasticsearch` (src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php:41), while `src/Elasticsearch` uses `src/Core/Framework` 592 times. `src/Core/Framework` is used by 4948 files, so the loop couples them. The candidate fix is to move `ElasticsearchProductException` into `src/Core/Framework`.",
       "targets": [
         {
           "node_id": "M:src/Core/Framework",
@@ -39405,7 +39405,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/Core/Framework` has 3 link(s) into `src/Storefront/Controller` (src/Core/Framework/DependencyInjection/script.php:20), while `src/Storefront/Controller` uses `src/Core/Framework` 139 times. `src/Core/Framework` is used by 4948 files, so the loop couples them. Moving `ScriptController` removes the link.",
+      "summary": "`src/Core/Framework` has 3 link(s) into `src/Storefront/Controller` (src/Core/Framework/DependencyInjection/script.php:20), while `src/Storefront/Controller` uses `src/Core/Framework` 139 times. `src/Core/Framework` is used by 4948 files, so the loop couples them. The candidate fix is to move `ScriptController` into `src/Core/Framework`.",
       "targets": [
         {
           "node_id": "M:src/Core/Framework",
@@ -44406,7 +44406,7 @@
           "action": "move_symbol",
           "from": "M:src/Storefront/Framework",
           "symbol": "CookieProviderInterface",
-          "text": "Moving `CookieProviderInterface` removes the link.",
+          "text": "The candidate fix is to move `CookieProviderInterface` into `src/Core/Content`.",
           "to": "M:src/Core/Content"
         },
         "model": null,
@@ -44499,7 +44499,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/Core/Content` has 2 link(s) into `src/Storefront/Framework` (src/Core/Content/Cookie/Service/CookieProvider.php:17), while `src/Storefront/Framework` uses `src/Core/Content` 67 times. `src/Core/Content` is used by 463 files, so the loop couples them. Moving `CookieProviderInterface` removes the link.",
+      "summary": "`src/Core/Content` has 2 link(s) into `src/Storefront/Framework` (src/Core/Content/Cookie/Service/CookieProvider.php:17), while `src/Storefront/Framework` uses `src/Core/Content` 67 times. `src/Core/Content` is used by 463 files, so the loop couples them. The candidate fix is to move `CookieProviderInterface` into `src/Core/Content`.",
       "targets": [
         {
           "node_id": "M:src/Core/Content",
@@ -45290,7 +45290,7 @@
           "action": "move_symbol",
           "from": "M:src/Core/Maintenance",
           "symbol": "SetupStagingEvent",
-          "text": "Moving `SetupStagingEvent` removes the link.",
+          "text": "The candidate fix is to move `SetupStagingEvent` into `src/Core/Framework`.",
           "to": "M:src/Core/Framework"
         },
         "model": null,
@@ -45395,7 +45395,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/Core/Framework` has 1 link(s) into `src/Core/Maintenance` (src/Core/Framework/Api/Controller/InfoController.php:32), while `src/Core/Maintenance` uses `src/Core/Framework` 123 times. `src/Core/Framework` is used by 4948 files, so the loop couples them. Moving `SetupStagingEvent` removes the link.",
+      "summary": "`src/Core/Framework` has 1 link(s) into `src/Core/Maintenance` (src/Core/Framework/Api/Controller/InfoController.php:32), while `src/Core/Maintenance` uses `src/Core/Framework` 123 times. `src/Core/Framework` is used by 4948 files, so the loop couples them. The candidate fix is to move `SetupStagingEvent` into `src/Core/Framework`.",
       "targets": [
         {
           "node_id": "M:src/Core/Framework",
@@ -50756,7 +50756,7 @@
           "action": "move_symbol",
           "from": "M:src/Administration",
           "symbol": "Administration",
-          "text": "Moving `Administration` removes the link.",
+          "text": "The candidate fix is to move `Administration` into `src/Core/System`.",
           "to": "M:src/Core/System"
         },
         "model": null,
@@ -50831,7 +50831,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/Core/System` has 1 link(s) into `src/Administration` (src/Core/System/Snippet/SnippetFileHandler.php:5), while `src/Administration` uses `src/Core/System` 29 times. `src/Core/System` is used by 1341 files, so the loop couples them. Moving `Administration` removes the link.",
+      "summary": "`src/Core/System` has 1 link(s) into `src/Administration` (src/Core/System/Snippet/SnippetFileHandler.php:5), while `src/Administration` uses `src/Core/System` 29 times. `src/Core/System` is used by 1341 files, so the loop couples them. The candidate fix is to move `Administration` into `src/Core/System`.",
       "targets": [
         {
           "node_id": "M:src/Core/System",
@@ -56141,7 +56141,7 @@
           "action": "move_symbol",
           "from": "M:src/Core/Migration",
           "symbol": "Migration1610439375AddEUStatesAsDefaultForIntraCommunityDeliveryLabel",
-          "text": "Moving `Migration1610439375AddEUStatesAsDefaultForIntraCommunityDeliveryLabel` removes the link.",
+          "text": "The candidate fix is to move `Migration1610439375AddEUStatesAsDefaultForIntraCommunityDeliveryLabel` into `src/Core/Checkout`.",
           "to": "M:src/Core/Checkout"
         },
         "model": null,
@@ -56210,7 +56210,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/Core/Checkout` has 1 link(s) into `src/Core/Migration` (src/Core/Checkout/DocumentV2/Config/DocumentDisplayOptions.php:6), while `src/Core/Migration` uses `src/Core/Checkout` 64 times. `src/Core/Checkout` is used by 335 files, so the loop couples them. Moving `Migration1610439375AddEUStatesAsDefaultForIntraCommunityDeliveryLabel` removes the link.",
+      "summary": "`src/Core/Checkout` has 1 link(s) into `src/Core/Migration` (src/Core/Checkout/DocumentV2/Config/DocumentDisplayOptions.php:6), while `src/Core/Migration` uses `src/Core/Checkout` 64 times. `src/Core/Checkout` is used by 335 files, so the loop couples them. The candidate fix is to move `Migration1610439375AddEUStatesAsDefaultForIntraCommunityDeliveryLabel` into `src/Core/Checkout`.",
       "targets": [
         {
           "node_id": "M:src/Core/Checkout",
@@ -56377,7 +56377,7 @@
           "action": "move_symbol",
           "from": "M:src/Core/Installer",
           "symbol": "Installer",
-          "text": "Moving `Installer` removes the link.",
+          "text": "The candidate fix is to move `Installer` into `src/Core/Framework`.",
           "to": "M:src/Core/Framework"
         },
         "model": null,
@@ -56440,7 +56440,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/Core/Framework` has 1 link(s) into `src/Core/Installer` (src/Core/Framework/Adapter/Asset/AssetInstallCommand.php:11), while `src/Core/Installer` uses `src/Core/Framework` 50 times. `src/Core/Framework` is used by 4948 files, so the loop couples them. Moving `Installer` removes the link.",
+      "summary": "`src/Core/Framework` has 1 link(s) into `src/Core/Installer` (src/Core/Framework/Adapter/Asset/AssetInstallCommand.php:11), while `src/Core/Installer` uses `src/Core/Framework` 50 times. `src/Core/Framework` is used by 4948 files, so the loop couples them. The candidate fix is to move `Installer` into `src/Core/Framework`.",
       "targets": [
         {
           "node_id": "M:src/Core/Framework",

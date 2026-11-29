@@ -2610,7 +2610,7 @@
         "simulated": false,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/shared-ui` has 3 link(s) into `src/main/webapp/app/course` (src/main/webapp/app/shared-ui/components/buttons/course-exam-archive-button/course-exam-archive-button.component.ts:3), while `src/main/webapp/app/course` uses `src/main/webapp/app/shared-ui` 99 times. `src/main/webapp/app/shared-ui` is used by 347 files, so the loop couples them. Moving `app/course/manage/services/course-management.service` removes the link.",
+      "summary": "`src/main/webapp/app/shared-ui` has 3 link(s) into `src/main/webapp/app/course` (src/main/webapp/app/shared-ui/components/buttons/course-exam-archive-button/course-exam-archive-button.component.ts:3), while `src/main/webapp/app/course` uses `src/main/webapp/app/shared-ui` 99 times. `src/main/webapp/app/shared-ui` is used by 347 files, so the loop couples them. The candidate fix is to move `app/course/manage/services/course-management.service` into `src/main/webapp/app/shared-ui`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/shared-ui",
@@ -3054,7 +3054,7 @@
         "simulated": false,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/notification` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/programming` (src/main/java/de/tum/cit/aet/artemis/notification/service/notifications/GroupNotificationService.java:37), while `src/main/java/de/tum/cit/aet/artemis/programming` uses `src/main/java/de/tum/cit/aet/artemis/notification` 13 times. `src/main/java/de/tum/cit/aet/artemis/notification` is used by 61 files, so the loop couples them. Moving `ProgrammingExercise` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/notification` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/programming` (src/main/java/de/tum/cit/aet/artemis/notification/service/notifications/GroupNotificationService.java:37), while `src/main/java/de/tum/cit/aet/artemis/programming` uses `src/main/java/de/tum/cit/aet/artemis/notification` 13 times. `src/main/java/de/tum/cit/aet/artemis/notification` is used by 61 files, so the loop couples them. The candidate fix is to move `ProgrammingExercise` into `src/main/java/de/tum/cit/aet/artemis/notification`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/notification",
@@ -3597,7 +3597,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/(root)` (src/main/webapp/app/foundation/service/file.service.ts:7), while `src/main/webapp/app/(root)` uses `src/main/webapp/app/foundation` 10 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/app.constants` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/(root)` (src/main/webapp/app/foundation/service/file.service.ts:7), while `src/main/webapp/app/(root)` uses `src/main/webapp/app/foundation` 10 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/app.constants` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -10074,7 +10074,7 @@
         "simulated": false,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/foundation` has 2 link(s) into `src/main/webapp/app/course` (src/main/webapp/app/foundation/util/course.util.ts:1), while `src/main/webapp/app/course` uses `src/main/webapp/app/foundation` 333 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/course/shared/entities/course.model` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 2 link(s) into `src/main/webapp/app/course` (src/main/webapp/app/foundation/util/course.util.ts:1), while `src/main/webapp/app/course` uses `src/main/webapp/app/foundation` 333 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/course/shared/entities/course.model` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -19160,7 +19160,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 3 link(s) into `src/main/java/de/tum/cit/aet/artemis/notification` (src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java:25), while `src/main/java/de/tum/cit/aet/artemis/notification` uses `src/main/java/de/tum/cit/aet/artemis/core` 129 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `MailRecipientDTO` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 3 link(s) into `src/main/java/de/tum/cit/aet/artemis/notification` (src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java:25), while `src/main/java/de/tum/cit/aet/artemis/notification` uses `src/main/java/de/tum/cit/aet/artemis/core` 129 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `MailRecipientDTO` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -20828,7 +20828,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/account` has 2 link(s) into `src/main/webapp/app/admin` (src/main/webapp/app/account/user/shared/admin-user.service.ts:9), while `src/main/webapp/app/admin` uses `src/main/webapp/app/account` 23 times. `src/main/webapp/app/account` is used by 127 files, so the loop couples them. Moving `app/admin/organization-management/organization.model` removes the link.",
+      "summary": "`src/main/webapp/app/account` has 2 link(s) into `src/main/webapp/app/admin` (src/main/webapp/app/account/user/shared/admin-user.service.ts:9), while `src/main/webapp/app/admin` uses `src/main/webapp/app/account` 23 times. `src/main/webapp/app/account` is used by 127 files, so the loop couples them. The candidate fix is to move `app/admin/organization-management/organization.model` into `src/main/webapp/app/account`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/account",
@@ -22536,7 +22536,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/programming` has 3 link(s) into `src/main/java/de/tum/cit/aet/artemis/hyperion` (src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseImportService.java:25), while `src/main/java/de/tum/cit/aet/artemis/hyperion` uses `src/main/java/de/tum/cit/aet/artemis/programming` 141 times. `src/main/java/de/tum/cit/aet/artemis/programming` is used by 315 files, so the loop couples them. Moving `HyperionExerciseMutationApi` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/programming` has 3 link(s) into `src/main/java/de/tum/cit/aet/artemis/hyperion` (src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseImportService.java:25), while `src/main/java/de/tum/cit/aet/artemis/hyperion` uses `src/main/java/de/tum/cit/aet/artemis/programming` 141 times. `src/main/java/de/tum/cit/aet/artemis/programming` is used by 315 files, so the loop couples them. The candidate fix is to move `HyperionExerciseMutationApi` into `src/main/java/de/tum/cit/aet/artemis/programming`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
@@ -23765,7 +23765,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/core` has 2 link(s) into `src/main/webapp/app/programming` (src/main/webapp/app/core/layouts/profiles/profile-info.model.ts:1), while `src/main/webapp/app/programming` uses `src/main/webapp/app/core` 35 times. `src/main/webapp/app/core` is used by 322 files, so the loop couples them. Moving `app/programming/shared/code-editor/model/code-editor.model` removes the link.",
+      "summary": "`src/main/webapp/app/core` has 2 link(s) into `src/main/webapp/app/programming` (src/main/webapp/app/core/layouts/profiles/profile-info.model.ts:1), while `src/main/webapp/app/programming` uses `src/main/webapp/app/core` 35 times. `src/main/webapp/app/core` is used by 322 files, so the loop couples them. The candidate fix is to move `app/programming/shared/code-editor/model/code-editor.model` into `src/main/webapp/app/core`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/core",
@@ -24159,7 +24159,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/foundation` has 2 link(s) into `src/main/webapp/app/programming` (src/main/webapp/app/foundation/service/file.service.ts:6), while `src/main/webapp/app/programming` uses `src/main/webapp/app/foundation` 310 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/programming/shared/code-editor/model/code-editor.model` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 2 link(s) into `src/main/webapp/app/programming` (src/main/webapp/app/foundation/service/file.service.ts:6), while `src/main/webapp/app/programming` uses `src/main/webapp/app/foundation` 310 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/programming/shared/code-editor/model/code-editor.model` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -26497,7 +26497,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/exam` (src/main/java/de/tum/cit/aet/artemis/account/domain/User.java:55), while `src/main/java/de/tum/cit/aet/artemis/exam` uses `src/main/java/de/tum/cit/aet/artemis/account` 40 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. Moving `ExamUser` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/exam` (src/main/java/de/tum/cit/aet/artemis/account/domain/User.java:55), while `src/main/java/de/tum/cit/aet/artemis/exam` uses `src/main/java/de/tum/cit/aet/artemis/account` 40 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. The candidate fix is to move `ExamUser` into `src/main/java/de/tum/cit/aet/artemis/account`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
@@ -26729,7 +26729,7 @@
         "simulated": false,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/iris` (src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java:22), while `src/main/java/de/tum/cit/aet/artemis/iris` uses `src/main/java/de/tum/cit/aet/artemis/core` 195 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `IrisEnabled` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/iris` (src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java:22), while `src/main/java/de/tum/cit/aet/artemis/iris` uses `src/main/java/de/tum/cit/aet/artemis/core` 195 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `IrisEnabled` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -27252,7 +27252,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/webapp/app/account` has 1 link(s) into `src/main/webapp/app/exercise` (src/main/webapp/app/account/user/settings/learning/feedback-learner-profile/onboarding-modal/feedback-examples.ts:1), while `src/main/webapp/app/exercise` uses `src/main/webapp/app/account` 24 times. `src/main/webapp/app/account` is used by 127 files, so the loop couples them. Moving `app/exercise/shared/entities/result/result.model` removes the link.",
+      "summary": "`src/main/webapp/app/account` has 1 link(s) into `src/main/webapp/app/exercise` (src/main/webapp/app/account/user/settings/learning/feedback-learner-profile/onboarding-modal/feedback-examples.ts:1), while `src/main/webapp/app/exercise` uses `src/main/webapp/app/account` 24 times. `src/main/webapp/app/account` is used by 127 files, so the loop couples them. The candidate fix is to move `app/exercise/shared/entities/result/result.model` into `src/main/webapp/app/account`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/account",
@@ -27479,7 +27479,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/webapp/app/shared-ui` has 1 link(s) into `src/main/webapp/app/tutorialgroup` (src/main/webapp/app/shared-ui/user-import/dialog/users-import-dialog.component.ts:16), while `src/main/webapp/app/tutorialgroup` uses `src/main/webapp/app/shared-ui` 19 times. `src/main/webapp/app/shared-ui` is used by 347 files, so the loop couples them. Moving `app/tutorialgroup/shared/entities/tutorial-group.model` removes the link.",
+      "summary": "`src/main/webapp/app/shared-ui` has 1 link(s) into `src/main/webapp/app/tutorialgroup` (src/main/webapp/app/shared-ui/user-import/dialog/users-import-dialog.component.ts:16), while `src/main/webapp/app/tutorialgroup` uses `src/main/webapp/app/shared-ui` 19 times. `src/main/webapp/app/shared-ui` is used by 347 files, so the loop couples them. The candidate fix is to move `app/tutorialgroup/shared/entities/tutorial-group.model` into `src/main/webapp/app/shared-ui`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/shared-ui",
@@ -28266,7 +28266,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/lecture",
           "symbol": "LectureUnitCompletion",
-          "text": "Moving `LectureUnitCompletion` removes the link.",
+          "text": "The candidate fix is to move `LectureUnitCompletion` into `src/main/java/de/tum/cit/aet/artemis/account`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/account"
         },
         "model": null,
@@ -28353,7 +28353,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/lecture` (src/main/java/de/tum/cit/aet/artemis/account/domain/User.java:57), while `src/main/java/de/tum/cit/aet/artemis/lecture` uses `src/main/java/de/tum/cit/aet/artemis/account` 14 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. Moving `LectureUnitCompletion` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/lecture` (src/main/java/de/tum/cit/aet/artemis/account/domain/User.java:57), while `src/main/java/de/tum/cit/aet/artemis/lecture` uses `src/main/java/de/tum/cit/aet/artemis/account` 14 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. The candidate fix is to move `LectureUnitCompletion` into `src/main/java/de/tum/cit/aet/artemis/account`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
@@ -28520,7 +28520,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup",
           "symbol": "TutorialGroupRegistration",
-          "text": "Moving `TutorialGroupRegistration` removes the link.",
+          "text": "The candidate fix is to move `TutorialGroupRegistration` into `src/main/java/de/tum/cit/aet/artemis/account`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/account"
         },
         "model": null,
@@ -28613,7 +28613,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/tutorialgroup` (src/main/java/de/tum/cit/aet/artemis/account/domain/User.java:59), while `src/main/java/de/tum/cit/aet/artemis/tutorialgroup` uses `src/main/java/de/tum/cit/aet/artemis/account` 15 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. Moving `TutorialGroupRegistration` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/tutorialgroup` (src/main/java/de/tum/cit/aet/artemis/account/domain/User.java:59), while `src/main/java/de/tum/cit/aet/artemis/tutorialgroup` uses `src/main/java/de/tum/cit/aet/artemis/account` 15 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. The candidate fix is to move `TutorialGroupRegistration` into `src/main/java/de/tum/cit/aet/artemis/account`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
@@ -28814,7 +28814,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/assessment",
           "symbol": "app/assessment/manage/grading/grading.component",
-          "text": "Moving `app/assessment/manage/grading/grading.component` removes the link.",
+          "text": "The candidate fix is to move `app/assessment/manage/grading/grading.component` into `src/main/webapp/app/foundation`.",
           "to": "M:src/main/webapp/app/foundation"
         },
         "model": null,
@@ -28969,7 +28969,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/foundation` has 3 link(s) into `src/main/webapp/app/assessment` (src/main/webapp/app/foundation/pipes/feedback-content.pipe.ts:2), while `src/main/webapp/app/assessment` uses `src/main/webapp/app/foundation` 145 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/assessment/manage/grading/grading.component` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 3 link(s) into `src/main/webapp/app/assessment` (src/main/webapp/app/foundation/pipes/feedback-content.pipe.ts:2), while `src/main/webapp/app/assessment` uses `src/main/webapp/app/foundation` 145 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/assessment/manage/grading/grading.component` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -30570,7 +30570,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/athena",
           "symbol": "AthenaApi",
-          "text": "Moving `AthenaApi` removes the link.",
+          "text": "The candidate fix is to move `AthenaApi` into `src/main/java/de/tum/cit/aet/artemis/core`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/core"
         },
         "model": null,
@@ -30705,7 +30705,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 3 link(s) into `src/main/java/de/tum/cit/aet/artemis/athena` (src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java:20), while `src/main/java/de/tum/cit/aet/artemis/athena` uses `src/main/java/de/tum/cit/aet/artemis/core` 40 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `AthenaApi` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 3 link(s) into `src/main/java/de/tum/cit/aet/artemis/athena` (src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java:20), while `src/main/java/de/tum/cit/aet/artemis/athena` uses `src/main/java/de/tum/cit/aet/artemis/core` 40 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `AthenaApi` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -33395,7 +33395,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/fileupload",
           "symbol": "FileUploadApi",
-          "text": "Moving `FileUploadApi` removes the link.",
+          "text": "The candidate fix is to move `FileUploadApi` into `src/main/java/de/tum/cit/aet/artemis/core`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/core"
         },
         "model": null,
@@ -33458,7 +33458,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 3 link(s) into `src/main/java/de/tum/cit/aet/artemis/fileupload` (src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java:76), while `src/main/java/de/tum/cit/aet/artemis/fileupload` uses `src/main/java/de/tum/cit/aet/artemis/core` 70 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `FileUploadApi` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 3 link(s) into `src/main/java/de/tum/cit/aet/artemis/fileupload` (src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java:76), while `src/main/java/de/tum/cit/aet/artemis/fileupload` uses `src/main/java/de/tum/cit/aet/artemis/core` 70 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `FileUploadApi` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -36869,7 +36869,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/exam",
           "symbol": "app/exam/shared/entities/student-exam.model",
-          "text": "Moving `app/exam/shared/entities/student-exam.model` removes the link.",
+          "text": "The candidate fix is to move `app/exam/shared/entities/student-exam.model` into `src/main/webapp/app/foundation`.",
           "to": "M:src/main/webapp/app/foundation"
         },
         "model": null,
@@ -37010,7 +37010,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/exam` (src/main/webapp/app/foundation/types/sidebar.ts:7), while `src/main/webapp/app/exam` uses `src/main/webapp/app/foundation` 296 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/exam/shared/entities/student-exam.model` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/exam` (src/main/webapp/app/foundation/types/sidebar.ts:7), while `src/main/webapp/app/exam` uses `src/main/webapp/app/foundation` 296 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/exam/shared/entities/student-exam.model` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -37211,7 +37211,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/exam",
           "symbol": "app/exam/manage/exercise-groups/exercise-group.service",
-          "text": "Moving `app/exam/manage/exercise-groups/exercise-group.service` removes the link.",
+          "text": "The candidate fix is to move `app/exam/manage/exercise-groups/exercise-group.service` into `src/main/webapp/app/programming`.",
           "to": "M:src/main/webapp/app/programming"
         },
         "model": null,
@@ -37328,7 +37328,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/programming` has 3 link(s) into `src/main/webapp/app/exam` (src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:24), while `src/main/webapp/app/exam` uses `src/main/webapp/app/programming` 47 times. `src/main/webapp/app/programming` is used by 127 files, so the loop couples them. Moving `app/exam/manage/exercise-groups/exercise-group.service` removes the link.",
+      "summary": "`src/main/webapp/app/programming` has 3 link(s) into `src/main/webapp/app/exam` (src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:24), while `src/main/webapp/app/exam` uses `src/main/webapp/app/programming` 47 times. `src/main/webapp/app/programming` is used by 127 files, so the loop couples them. The candidate fix is to move `app/exam/manage/exercise-groups/exercise-group.service` into `src/main/webapp/app/programming`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/programming",
@@ -37495,7 +37495,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/quiz",
           "symbol": "app/quiz/shared/entities/quiz-question.model",
-          "text": "Moving `app/quiz/shared/entities/quiz-question.model` removes the link.",
+          "text": "The candidate fix is to move `app/quiz/shared/entities/quiz-question.model` into `src/main/webapp/app/foundation`.",
           "to": "M:src/main/webapp/app/foundation"
         },
         "model": null,
@@ -37600,7 +37600,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/quiz` (src/main/webapp/app/foundation/util/markdown.util.ts:1), while `src/main/webapp/app/quiz` uses `src/main/webapp/app/foundation` 166 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/quiz/shared/entities/quiz-question.model` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/quiz` (src/main/webapp/app/foundation/util/markdown.util.ts:1), while `src/main/webapp/app/quiz` uses `src/main/webapp/app/foundation` 166 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/quiz/shared/entities/quiz-question.model` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -39150,7 +39150,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/assessment",
           "symbol": "app/assessment/manage/structured-grading-instructions-assessment-layout/structured-grading-instructions-assessment-layout.component",
-          "text": "Moving `app/assessment/manage/structured-grading-instructions-assessment-layout/structured-grading-instructions-assessment-layout.component` removes the link.",
+          "text": "The candidate fix is to move `app/assessment/manage/structured-grading-instructions-assessment-layout/structured-grading-instructions-assessment-layout.component` into `src/main/webapp/app/shared-ui`.",
           "to": "M:src/main/webapp/app/shared-ui"
         },
         "model": null,
@@ -39225,7 +39225,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/shared-ui` has 2 link(s) into `src/main/webapp/app/assessment` (src/main/webapp/app/shared-ui/detail-overview-list/detail-overview-list.component.ts:15), while `src/main/webapp/app/assessment` uses `src/main/webapp/app/shared-ui` 26 times. `src/main/webapp/app/shared-ui` is used by 347 files, so the loop couples them. Moving `app/assessment/manage/structured-grading-instructions-assessment-layout/structured-grading-instructions-assessment-layout.component` removes the link.",
+      "summary": "`src/main/webapp/app/shared-ui` has 2 link(s) into `src/main/webapp/app/assessment` (src/main/webapp/app/shared-ui/detail-overview-list/detail-overview-list.component.ts:15), while `src/main/webapp/app/assessment` uses `src/main/webapp/app/shared-ui` 26 times. `src/main/webapp/app/shared-ui` is used by 347 files, so the loop couples them. The candidate fix is to move `app/assessment/manage/structured-grading-instructions-assessment-layout/structured-grading-instructions-assessment-layout.component` into `src/main/webapp/app/shared-ui`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/shared-ui",
@@ -42316,7 +42316,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
           "symbol": "Complaint",
-          "text": "Moving `Complaint` removes the link.",
+          "text": "The candidate fix is to move `Complaint` into `src/main/java/de/tum/cit/aet/artemis/account`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/account"
         },
         "model": null,
@@ -42457,7 +42457,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/assessment` (src/main/java/de/tum/cit/aet/artemis/account/repository/cleanup/AssessmentDataCleanupRepository.java:16), while `src/main/java/de/tum/cit/aet/artemis/assessment` uses `src/main/java/de/tum/cit/aet/artemis/account` 53 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. Moving `Complaint` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/assessment` (src/main/java/de/tum/cit/aet/artemis/account/repository/cleanup/AssessmentDataCleanupRepository.java:16), while `src/main/java/de/tum/cit/aet/artemis/assessment` uses `src/main/java/de/tum/cit/aet/artemis/account` 53 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. The candidate fix is to move `Complaint` into `src/main/java/de/tum/cit/aet/artemis/account`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
@@ -42641,7 +42641,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/programming",
           "symbol": "ParticipationVCSAccessToken",
-          "text": "Moving `ParticipationVCSAccessToken` removes the link.",
+          "text": "The candidate fix is to move `ParticipationVCSAccessToken` into `src/main/java/de/tum/cit/aet/artemis/account`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/account"
         },
         "model": null,
@@ -42740,7 +42740,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/programming` (src/main/java/de/tum/cit/aet/artemis/account/repository/cleanup/ProgrammingDataCleanupRepository.java:17), while `src/main/java/de/tum/cit/aet/artemis/programming` uses `src/main/java/de/tum/cit/aet/artemis/account` 79 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. Moving `ParticipationVCSAccessToken` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/programming` (src/main/java/de/tum/cit/aet/artemis/account/repository/cleanup/ProgrammingDataCleanupRepository.java:17), while `src/main/java/de/tum/cit/aet/artemis/programming` uses `src/main/java/de/tum/cit/aet/artemis/account` 79 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. The candidate fix is to move `ParticipationVCSAccessToken` into `src/main/java/de/tum/cit/aet/artemis/account`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
@@ -44774,7 +44774,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/lti",
           "symbol": "LtiApi",
-          "text": "Moving `LtiApi` removes the link.",
+          "text": "The candidate fix is to move `LtiApi` into `src/main/java/de/tum/cit/aet/artemis/account`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/account"
         },
         "model": null,
@@ -44927,7 +44927,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/lti` (src/main/java/de/tum/cit/aet/artemis/account/web/UserResource.java:34), while `src/main/java/de/tum/cit/aet/artemis/lti` uses `src/main/java/de/tum/cit/aet/artemis/account` 15 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. Moving `LtiApi` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/lti` (src/main/java/de/tum/cit/aet/artemis/account/web/UserResource.java:34), while `src/main/java/de/tum/cit/aet/artemis/lti` uses `src/main/java/de/tum/cit/aet/artemis/account` 15 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. The candidate fix is to move `LtiApi` into `src/main/java/de/tum/cit/aet/artemis/account`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
@@ -45094,7 +45094,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/communication",
           "symbol": "app/communication/shared/entities/conversation/conversation.model",
-          "text": "Moving `app/communication/shared/entities/conversation/conversation.model` removes the link.",
+          "text": "The candidate fix is to move `app/communication/shared/entities/conversation/conversation.model` into `src/main/webapp/app/foundation`.",
           "to": "M:src/main/webapp/app/foundation"
         },
         "model": null,
@@ -45199,7 +45199,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/communication` (src/main/webapp/app/foundation/types/sidebar.ts:6), while `src/main/webapp/app/communication` uses `src/main/webapp/app/foundation` 177 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/communication/shared/entities/conversation/conversation.model` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/communication` (src/main/webapp/app/foundation/types/sidebar.ts:6), while `src/main/webapp/app/communication` uses `src/main/webapp/app/foundation` 177 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/communication/shared/entities/conversation/conversation.model` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -45366,7 +45366,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/tutorialgroup",
           "symbol": "app/tutorialgroup/shared/util/weekdays",
-          "text": "Moving `app/tutorialgroup/shared/util/weekdays` removes the link.",
+          "text": "The candidate fix is to move `app/tutorialgroup/shared/util/weekdays` into `src/main/webapp/app/foundation`.",
           "to": "M:src/main/webapp/app/foundation"
         },
         "model": null,
@@ -45423,7 +45423,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/tutorialgroup` (src/main/webapp/app/foundation/pipes/artemis-date.pipe.ts:6), while `src/main/webapp/app/tutorialgroup` uses `src/main/webapp/app/foundation` 105 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/tutorialgroup/shared/util/weekdays` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/tutorialgroup` (src/main/webapp/app/foundation/pipes/artemis-date.pipe.ts:6), while `src/main/webapp/app/tutorialgroup` uses `src/main/webapp/app/foundation` 105 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/tutorialgroup/shared/util/weekdays` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -47409,7 +47409,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/localci",
           "symbol": "BuildJobRepository",
-          "text": "Moving `BuildJobRepository` removes the link.",
+          "text": "The candidate fix is to move `BuildJobRepository` into `src/main/java/de/tum/cit/aet/artemis/assessment`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/assessment"
         },
         "model": null,
@@ -47574,7 +47574,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/assessment` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/localci` (src/main/java/de/tum/cit/aet/artemis/assessment/service/ResultService.java:76), while `src/main/java/de/tum/cit/aet/artemis/localci` uses `src/main/java/de/tum/cit/aet/artemis/assessment` 15 times. `src/main/java/de/tum/cit/aet/artemis/assessment` is used by 242 files, so the loop couples them. Moving `BuildJobRepository` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/assessment` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/localci` (src/main/java/de/tum/cit/aet/artemis/assessment/service/ResultService.java:76), while `src/main/java/de/tum/cit/aet/artemis/localci` uses `src/main/java/de/tum/cit/aet/artemis/assessment` 15 times. `src/main/java/de/tum/cit/aet/artemis/assessment` is used by 242 files, so the loop couples them. The candidate fix is to move `BuildJobRepository` into `src/main/java/de/tum/cit/aet/artemis/assessment`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
@@ -47758,7 +47758,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/lti",
           "symbol": "CustomLti13Configurer",
-          "text": "Moving `CustomLti13Configurer` removes the link.",
+          "text": "The candidate fix is to move `CustomLti13Configurer` into `src/main/java/de/tum/cit/aet/artemis/core`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/core"
         },
         "model": null,
@@ -47839,7 +47839,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/lti` (src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java:68), while `src/main/java/de/tum/cit/aet/artemis/lti` uses `src/main/java/de/tum/cit/aet/artemis/core` 68 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `CustomLti13Configurer` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/lti` (src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java:68), while `src/main/java/de/tum/cit/aet/artemis/lti` uses `src/main/java/de/tum/cit/aet/artemis/core` 68 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `CustomLti13Configurer` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -48004,7 +48004,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/hyperion",
           "symbol": "HyperionExerciseMutationApi",
-          "text": "Moving `HyperionExerciseMutationApi` removes the link.",
+          "text": "The candidate fix is to move `HyperionExerciseMutationApi` into `src/main/java/de/tum/cit/aet/artemis/localvc`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/localvc"
         },
         "model": null,
@@ -48115,7 +48115,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/localvc` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/hyperion` (src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCPushProcessingService.java:27), while `src/main/java/de/tum/cit/aet/artemis/hyperion` uses `src/main/java/de/tum/cit/aet/artemis/localvc` 14 times. `src/main/java/de/tum/cit/aet/artemis/localvc` is used by 73 files, so the loop couples them. Moving `HyperionExerciseMutationApi` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/localvc` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/hyperion` (src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCPushProcessingService.java:27), while `src/main/java/de/tum/cit/aet/artemis/hyperion` uses `src/main/java/de/tum/cit/aet/artemis/localvc` 14 times. `src/main/java/de/tum/cit/aet/artemis/localvc` is used by 73 files, so the loop couples them. The candidate fix is to move `HyperionExerciseMutationApi` into `src/main/java/de/tum/cit/aet/artemis/localvc`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/localvc",
@@ -49865,7 +49865,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/localvc",
           "symbol": "AbstractVersionControlService",
-          "text": "Moving `AbstractVersionControlService` removes the link.",
+          "text": "The candidate fix is to move `AbstractVersionControlService` into `src/main/java/de/tum/cit/aet/artemis/core`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/core"
         },
         "model": null,
@@ -49934,7 +49934,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/localvc` (src/main/java/de/tum/cit/aet/artemis/core/config/LoggingAspect.java:18), while `src/main/java/de/tum/cit/aet/artemis/localvc` uses `src/main/java/de/tum/cit/aet/artemis/core` 115 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `AbstractVersionControlService` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/localvc` (src/main/java/de/tum/cit/aet/artemis/core/config/LoggingAspect.java:18), while `src/main/java/de/tum/cit/aet/artemis/localvc` uses `src/main/java/de/tum/cit/aet/artemis/core` 115 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `AbstractVersionControlService` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -52284,7 +52284,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/iris",
           "symbol": "NewResultEvent",
-          "text": "Moving `NewResultEvent` removes the link.",
+          "text": "The candidate fix is to move `NewResultEvent` into `src/main/java/de/tum/cit/aet/artemis/programming`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/programming"
         },
         "model": null,
@@ -52359,7 +52359,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/programming` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/iris` (src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingMessagingService.java:25), while `src/main/java/de/tum/cit/aet/artemis/iris` uses `src/main/java/de/tum/cit/aet/artemis/programming` 31 times. `src/main/java/de/tum/cit/aet/artemis/programming` is used by 315 files, so the loop couples them. Moving `NewResultEvent` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/programming` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/iris` (src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingMessagingService.java:25), while `src/main/java/de/tum/cit/aet/artemis/iris` uses `src/main/java/de/tum/cit/aet/artemis/programming` 31 times. `src/main/java/de/tum/cit/aet/artemis/programming` is used by 315 files, so the loop couples them. The candidate fix is to move `NewResultEvent` into `src/main/java/de/tum/cit/aet/artemis/programming`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
@@ -53201,7 +53201,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/(root)",
           "symbol": "ArtemisApp",
-          "text": "Moving `ArtemisApp` removes the link.",
+          "text": "The candidate fix is to move `ArtemisApp` into `src/main/java/de/tum/cit/aet/artemis/core`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/core"
         },
         "model": null,
@@ -53270,7 +53270,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/(root)` (src/main/java/de/tum/cit/aet/artemis/core/ApplicationWebXml.java:6), while `src/main/java/de/tum/cit/aet/artemis/(root)` uses `src/main/java/de/tum/cit/aet/artemis/core` 24 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `ArtemisApp` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/(root)` (src/main/java/de/tum/cit/aet/artemis/core/ApplicationWebXml.java:6), while `src/main/java/de/tum/cit/aet/artemis/(root)` uses `src/main/java/de/tum/cit/aet/artemis/core` 24 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `ArtemisApp` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -59375,7 +59375,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/athena",
           "symbol": "AthenaApi",
-          "text": "Moving `AthenaApi` removes the link.",
+          "text": "The candidate fix is to move `AthenaApi` into `src/main/java/de/tum/cit/aet/artemis/exercise`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/exercise"
         },
         "model": null,
@@ -59504,7 +59504,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/exercise` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/athena` (src/main/java/de/tum/cit/aet/artemis/exercise/service/SubmissionService.java:43), while `src/main/java/de/tum/cit/aet/artemis/athena` uses `src/main/java/de/tum/cit/aet/artemis/exercise` 23 times. `src/main/java/de/tum/cit/aet/artemis/exercise` is used by 473 files, so the loop couples them. Moving `AthenaApi` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/exercise` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/athena` (src/main/java/de/tum/cit/aet/artemis/exercise/service/SubmissionService.java:43), while `src/main/java/de/tum/cit/aet/artemis/athena` uses `src/main/java/de/tum/cit/aet/artemis/exercise` 23 times. `src/main/java/de/tum/cit/aet/artemis/exercise` is used by 473 files, so the loop couples them. The candidate fix is to move `AthenaApi` into `src/main/java/de/tum/cit/aet/artemis/exercise`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
@@ -59688,7 +59688,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/modeling",
           "symbol": "ApollonEnabled",
-          "text": "Moving `ApollonEnabled` removes the link.",
+          "text": "The candidate fix is to move `ApollonEnabled` into `src/main/java/de/tum/cit/aet/artemis/core`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/core"
         },
         "model": null,
@@ -59757,7 +59757,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/modeling` (src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java:25), while `src/main/java/de/tum/cit/aet/artemis/modeling` uses `src/main/java/de/tum/cit/aet/artemis/core` 99 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `ApollonEnabled` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 2 link(s) into `src/main/java/de/tum/cit/aet/artemis/modeling` (src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java:25), while `src/main/java/de/tum/cit/aet/artemis/modeling` uses `src/main/java/de/tum/cit/aet/artemis/core` 99 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `ApollonEnabled` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -65402,7 +65402,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/account",
           "symbol": "app/account/user/settings/profile/science-settings/science-settings.service",
-          "text": "Moving `app/account/user/settings/profile/science-settings/science-settings.service` removes the link.",
+          "text": "The candidate fix is to move `app/account/user/settings/profile/science-settings/science-settings.service` into `src/main/webapp/app/foundation`.",
           "to": "M:src/main/webapp/app/foundation"
         },
         "model": null,
@@ -65495,7 +65495,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/account` (src/main/webapp/app/foundation/science/science.service.ts:9), while `src/main/webapp/app/account` uses `src/main/webapp/app/foundation` 113 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/account/user/settings/profile/science-settings/science-settings.service` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/account` (src/main/webapp/app/foundation/science/science.service.ts:9), while `src/main/webapp/app/account` uses `src/main/webapp/app/foundation` 113 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/account/user/settings/profile/science-settings/science-settings.service` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -66936,7 +66936,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/admin",
           "symbol": "app/admin/metrics/metrics.model",
-          "text": "Moving `app/admin/metrics/metrics.model` removes the link.",
+          "text": "The candidate fix is to move `app/admin/metrics/metrics.model` into `src/main/webapp/app/foundation`.",
           "to": "M:src/main/webapp/app/foundation"
         },
         "model": null,
@@ -66993,7 +66993,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/admin` (src/main/webapp/app/foundation/service/base-api-http.service.ts:1), while `src/main/webapp/app/admin` uses `src/main/webapp/app/foundation` 216 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. Moving `app/admin/metrics/metrics.model` removes the link.",
+      "summary": "`src/main/webapp/app/foundation` has 1 link(s) into `src/main/webapp/app/admin` (src/main/webapp/app/foundation/service/base-api-http.service.ts:1), while `src/main/webapp/app/admin` uses `src/main/webapp/app/foundation` 216 times. `src/main/webapp/app/foundation` is used by 1286 files, so the loop couples them. The candidate fix is to move `app/admin/metrics/metrics.model` into `src/main/webapp/app/foundation`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/foundation",
@@ -69784,7 +69784,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/jenkins",
           "symbol": "JenkinsAuthorizationInterceptor",
-          "text": "Moving `JenkinsAuthorizationInterceptor` removes the link.",
+          "text": "The candidate fix is to move `JenkinsAuthorizationInterceptor` into `src/main/java/de/tum/cit/aet/artemis/core`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/core"
         },
         "model": null,
@@ -69853,7 +69853,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/jenkins` (src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java:24), while `src/main/java/de/tum/cit/aet/artemis/jenkins` uses `src/main/java/de/tum/cit/aet/artemis/core` 21 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `JenkinsAuthorizationInterceptor` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/jenkins` (src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java:24), while `src/main/java/de/tum/cit/aet/artemis/jenkins` uses `src/main/java/de/tum/cit/aet/artemis/core` 21 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `JenkinsAuthorizationInterceptor` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -70020,7 +70020,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/jenkins",
           "symbol": "getDocumentBuilderFactory",
-          "text": "Moving `getDocumentBuilderFactory` removes the link.",
+          "text": "The candidate fix is to move `getDocumentBuilderFactory` into `src/main/java/de/tum/cit/aet/artemis/programming`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/programming"
         },
         "model": null,
@@ -70089,7 +70089,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/programming` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/jenkins` (src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseExportService.java:4), while `src/main/java/de/tum/cit/aet/artemis/jenkins` uses `src/main/java/de/tum/cit/aet/artemis/programming` 59 times. `src/main/java/de/tum/cit/aet/artemis/programming` is used by 315 files, so the loop couples them. Moving `getDocumentBuilderFactory` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/programming` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/jenkins` (src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseExportService.java:4), while `src/main/java/de/tum/cit/aet/artemis/jenkins` uses `src/main/java/de/tum/cit/aet/artemis/programming` 59 times. `src/main/java/de/tum/cit/aet/artemis/programming` is used by 315 files, so the loop couples them. The candidate fix is to move `getDocumentBuilderFactory` into `src/main/java/de/tum/cit/aet/artemis/programming`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
@@ -71837,7 +71837,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/text",
           "symbol": "UpdateTextExerciseDTO",
-          "text": "Moving `UpdateTextExerciseDTO` removes the link.",
+          "text": "The candidate fix is to move `UpdateTextExerciseDTO` into `src/main/java/de/tum/cit/aet/artemis/core`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/core"
         },
         "model": null,
@@ -71942,7 +71942,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/text` (src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java:18), while `src/main/java/de/tum/cit/aet/artemis/text` uses `src/main/java/de/tum/cit/aet/artemis/core` 122 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. Moving `UpdateTextExerciseDTO` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/core` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/text` (src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java:18), while `src/main/java/de/tum/cit/aet/artemis/text` uses `src/main/java/de/tum/cit/aet/artemis/core` 122 times. `src/main/java/de/tum/cit/aet/artemis/core` is used by 1597 files, so the loop couples them. The candidate fix is to move `UpdateTextExerciseDTO` into `src/main/java/de/tum/cit/aet/artemis/core`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
@@ -72109,7 +72109,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/iris",
           "symbol": "IrisChatSessionApi",
-          "text": "Moving `IrisChatSessionApi` removes the link.",
+          "text": "The candidate fix is to move `IrisChatSessionApi` into `src/main/java/de/tum/cit/aet/artemis/exercise`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/exercise"
         },
         "model": null,
@@ -72172,7 +72172,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/exercise` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/iris` (src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseDeletionService.java:46), while `src/main/java/de/tum/cit/aet/artemis/iris` uses `src/main/java/de/tum/cit/aet/artemis/exercise` 21 times. `src/main/java/de/tum/cit/aet/artemis/exercise` is used by 473 files, so the loop couples them. Moving `IrisChatSessionApi` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/exercise` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/iris` (src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseDeletionService.java:46), while `src/main/java/de/tum/cit/aet/artemis/iris` uses `src/main/java/de/tum/cit/aet/artemis/exercise` 21 times. `src/main/java/de/tum/cit/aet/artemis/exercise` is used by 473 files, so the loop couples them. The candidate fix is to move `IrisChatSessionApi` into `src/main/java/de/tum/cit/aet/artemis/exercise`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
@@ -73458,7 +73458,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/admin",
           "symbol": "DataExportQuizExerciseCreationService",
-          "text": "Moving `DataExportQuizExerciseCreationService` removes the link.",
+          "text": "The candidate fix is to move `DataExportQuizExerciseCreationService` into `src/main/java/de/tum/cit/aet/artemis/quiz`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/quiz"
         },
         "model": null,
@@ -73533,7 +73533,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/quiz` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/admin` (src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseWithSubmissionsExportService.java:21), while `src/main/java/de/tum/cit/aet/artemis/admin` uses `src/main/java/de/tum/cit/aet/artemis/quiz` 17 times. `src/main/java/de/tum/cit/aet/artemis/quiz` is used by 68 files, so the loop couples them. Moving `DataExportQuizExerciseCreationService` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/quiz` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/admin` (src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseWithSubmissionsExportService.java:21), while `src/main/java/de/tum/cit/aet/artemis/admin` uses `src/main/java/de/tum/cit/aet/artemis/quiz` 17 times. `src/main/java/de/tum/cit/aet/artemis/quiz` is used by 68 files, so the loop couples them. The candidate fix is to move `DataExportQuizExerciseCreationService` into `src/main/java/de/tum/cit/aet/artemis/quiz`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/quiz",
@@ -73700,7 +73700,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/text",
           "symbol": "app/text/overview/service/string-count.service",
-          "text": "Moving `app/text/overview/service/string-count.service` removes the link.",
+          "text": "The candidate fix is to move `app/text/overview/service/string-count.service` into `src/main/webapp/app/shared-ui`.",
           "to": "M:src/main/webapp/app/shared-ui"
         },
         "model": null,
@@ -73781,7 +73781,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/webapp/app/shared-ui` has 1 link(s) into `src/main/webapp/app/text` (src/main/webapp/app/shared-ui/textarea/textarea-counter.component.ts:2), while `src/main/webapp/app/text` uses `src/main/webapp/app/shared-ui` 19 times. `src/main/webapp/app/shared-ui` is used by 347 files, so the loop couples them. Moving `app/text/overview/service/string-count.service` removes the link.",
+      "summary": "`src/main/webapp/app/shared-ui` has 1 link(s) into `src/main/webapp/app/text` (src/main/webapp/app/shared-ui/textarea/textarea-counter.component.ts:2), while `src/main/webapp/app/text` uses `src/main/webapp/app/shared-ui` 19 times. `src/main/webapp/app/shared-ui` is used by 347 files, so the loop couples them. The candidate fix is to move `app/text/overview/service/string-count.service` into `src/main/webapp/app/shared-ui`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/shared-ui",
@@ -75530,7 +75530,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/quiz",
           "symbol": "QuizQuestionProgress",
-          "text": "Moving `QuizQuestionProgress` removes the link.",
+          "text": "The candidate fix is to move `QuizQuestionProgress` into `src/main/java/de/tum/cit/aet/artemis/account`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/account"
         },
         "model": null,
@@ -75605,7 +75605,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/quiz` (src/main/java/de/tum/cit/aet/artemis/account/repository/cleanup/LearningDataCleanupRepository.java:17), while `src/main/java/de/tum/cit/aet/artemis/quiz` uses `src/main/java/de/tum/cit/aet/artemis/account` 26 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. Moving `QuizQuestionProgress` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/account` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/quiz` (src/main/java/de/tum/cit/aet/artemis/account/repository/cleanup/LearningDataCleanupRepository.java:17), while `src/main/java/de/tum/cit/aet/artemis/quiz` uses `src/main/java/de/tum/cit/aet/artemis/account` 26 times. `src/main/java/de/tum/cit/aet/artemis/account` is used by 542 files, so the loop couples them. The candidate fix is to move `QuizQuestionProgress` into `src/main/java/de/tum/cit/aet/artemis/account`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
@@ -77607,7 +77607,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/exercise",
           "symbol": "app/exercise/feedback/standalone-feedback/standalone-feedback.component",
-          "text": "Moving `app/exercise/feedback/standalone-feedback/standalone-feedback.component` removes the link.",
+          "text": "The candidate fix is to move `app/exercise/feedback/standalone-feedback/standalone-feedback.component` into `src/main/webapp/app/(root)`.",
           "to": "M:src/main/webapp/app/(root)"
         },
         "model": null,
@@ -77664,7 +77664,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/(root)` has 1 link(s) into `src/main/webapp/app/exercise` (src/main/webapp/app/app.routes.ts:256), while `src/main/webapp/app/exercise` uses `src/main/webapp/app/(root)` 11 times. `src/main/webapp/app/(root)` is used by 151 files, so the loop couples them. Moving `app/exercise/feedback/standalone-feedback/standalone-feedback.component` removes the link.",
+      "summary": "`src/main/webapp/app/(root)` has 1 link(s) into `src/main/webapp/app/exercise` (src/main/webapp/app/app.routes.ts:256), while `src/main/webapp/app/exercise` uses `src/main/webapp/app/(root)` 11 times. `src/main/webapp/app/(root)` is used by 151 files, so the loop couples them. The candidate fix is to move `app/exercise/feedback/standalone-feedback/standalone-feedback.component` into `src/main/webapp/app/(root)`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/(root)",
@@ -81035,7 +81035,7 @@
           "action": "move_symbol",
           "from": "M:src/main/webapp/app/hyperion",
           "symbol": "app/hyperion/activity-tray/hyperion-activity-tray.component",
-          "text": "Moving `app/hyperion/activity-tray/hyperion-activity-tray.component` removes the link.",
+          "text": "The candidate fix is to move `app/hyperion/activity-tray/hyperion-activity-tray.component` into `src/main/webapp/app/core`.",
           "to": "M:src/main/webapp/app/core"
         },
         "model": null,
@@ -81098,7 +81098,7 @@
         "simulated": true,
         "target_link_removed": false
       },
-      "summary": "`src/main/webapp/app/core` has 1 link(s) into `src/main/webapp/app/hyperion` (src/main/webapp/app/core/navbar/navbar.component.ts:64), while `src/main/webapp/app/hyperion` uses `src/main/webapp/app/core` 14 times. `src/main/webapp/app/core` is used by 322 files, so the loop couples them. Moving `app/hyperion/activity-tray/hyperion-activity-tray.component` removes the link.",
+      "summary": "`src/main/webapp/app/core` has 1 link(s) into `src/main/webapp/app/hyperion` (src/main/webapp/app/core/navbar/navbar.component.ts:64), while `src/main/webapp/app/hyperion` uses `src/main/webapp/app/core` 14 times. `src/main/webapp/app/core` is used by 322 files, so the loop couples them. The candidate fix is to move `app/hyperion/activity-tray/hyperion-activity-tray.component` into `src/main/webapp/app/core`.",
       "targets": [
         {
           "node_id": "M:src/main/webapp/app/core",
@@ -81490,7 +81490,7 @@
           "action": "move_symbol",
           "from": "M:src/main/java/de/tum/cit/aet/artemis/lecture",
           "symbol": "TumLivePlaylistDTO",
-          "text": "Moving `TumLivePlaylistDTO` removes the link.",
+          "text": "The candidate fix is to move `TumLivePlaylistDTO` into `src/main/java/de/tum/cit/aet/artemis/videosource`.",
           "to": "M:src/main/java/de/tum/cit/aet/artemis/videosource"
         },
         "model": null,
@@ -81553,7 +81553,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`src/main/java/de/tum/cit/aet/artemis/videosource` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/lecture` (src/main/java/de/tum/cit/aet/artemis/videosource/service/TumLiveService.java:21), while `src/main/java/de/tum/cit/aet/artemis/lecture` uses `src/main/java/de/tum/cit/aet/artemis/videosource` 18 times. `src/main/java/de/tum/cit/aet/artemis/videosource` is used by 14 files, so the loop couples them. Moving `TumLivePlaylistDTO` removes the link.",
+      "summary": "`src/main/java/de/tum/cit/aet/artemis/videosource` has 1 link(s) into `src/main/java/de/tum/cit/aet/artemis/lecture` (src/main/java/de/tum/cit/aet/artemis/videosource/service/TumLiveService.java:21), while `src/main/java/de/tum/cit/aet/artemis/lecture` uses `src/main/java/de/tum/cit/aet/artemis/videosource` 18 times. `src/main/java/de/tum/cit/aet/artemis/videosource` is used by 14 files, so the loop couples them. The candidate fix is to move `TumLivePlaylistDTO` into `src/main/java/de/tum/cit/aet/artemis/videosource`.",
       "targets": [
         {
           "node_id": "M:src/main/java/de/tum/cit/aet/artemis/videosource",
