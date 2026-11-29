@@ -8,7 +8,8 @@ AI has no influence on order, and the result is complete with no AI call.
 Reads:   candidate_findings, decision_checks, yardsticks, module_order (Stage 5); nodes,
          edges (Stage 3); commits, file_changes (Stage 1); parse_coverage (Stage 2);
          decisions.yaml; judgements/, usage.json and simulation_batch.json when present.
-Writes:  findings.json in the run folder, and web/ holding index.json, findings.json,
+Writes:  findings.json and ARCHITECTURE_RULES.md (the reviewed rules in plain sentences)
+         in the run folder, and web/ holding index.json, findings.json,
          decisions.json, map.json, layouts.json, before_after.json, report.json and
          code/<blob_sha>.json.
 Settings: settings/report.yaml.
@@ -29,11 +30,12 @@ from codexray.core.errors import CodeXrayError
 from codexray.core.runs import RunPaths
 from codexray.decisions import registry
 from codexray.model.rollup import load_tree
-from codexray.report import assemble, bundle
+from codexray.report import assemble, bundle, exports
 from codexray.repository import CLONES_DIR
 
 LANE = "report"
 SPEC = "§11"
+EXPORT_RULES = "ARCHITECTURE_RULES.md"  # next to decisions.yaml (spec.md §11.5)
 
 
 def _load_manifest(run: RunPaths) -> contracts.Manifest:
@@ -147,6 +149,7 @@ def run(run: RunPaths, settings: dict[str, Any]) -> None:
             raise CodeXrayError(f"{name} is not a valid {type(record).__name__}: {exc}") from exc
 
     runs.write_json(run.findings, contracts.to_plain(findings_file))
+    runs.write_text_atomic(run.root / EXPORT_RULES, exports.architecture_rules_md(decisions, repo))
     bundle.write(run, records)
 
     top = [place for place in ranked if place.in_top]
