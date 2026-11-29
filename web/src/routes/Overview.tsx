@@ -9,6 +9,7 @@ import { repoPath } from "../cx/address";
 import { STATUS, STATUS_ORDER, statusCounts } from "../cx/meta";
 import type { JourneyBundle } from "../data/journeys";
 import type { RepoBundle, Status } from "../cx/types";
+import { AtAGlance } from "./overview/AtAGlance";
 import { BeforeAfter } from "./overview/BeforeAfter";
 import { FixFirst } from "./overview/FixFirst";
 import { MainModules } from "./overview/Structure";
@@ -31,7 +32,10 @@ export function Overview() {
 
   return (
     <div className="flex flex-col gap-14">
-      <FixFirst repo={repo} compareDate={compareDate} />
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start">
+        <FixFirst repo={repo} compareDate={compareDate} />
+        <AtAGlance repo={repo} compareDate={compareDate} />
+      </div>
       <HowItFits repo={repo} journeys={journeys} />
       <BeforeAfter repo={repo} compareDate={compareDate} />
       <DecisionList repo={repo} />

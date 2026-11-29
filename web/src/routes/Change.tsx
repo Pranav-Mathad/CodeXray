@@ -34,10 +34,16 @@ export function Change() {
   useTitle(`Before and after · ${repo.name}`);
   return (
     <div className="flex flex-col gap-14">
-      <Header repo={repo} />
       <section className="flex flex-col gap-5" aria-labelledby="impact">
-        <SectionHead title="The impact at a glance" id="impact" />
-        <Impact repo={repo} compareDate={repo.beforeDate} />
+        <div className="flex flex-col gap-1">
+          <h2 id="impact" className="text-3xl font-semibold tracking-tight text-balance">
+            Before and after {monthYear(repo.sponsorDate ?? repo.beforeDate)}
+          </h2>
+          <p className="text-lg leading-snug text-pretty text-muted-foreground">
+            Did the structure get better or worse once the team started using AI coding tools?
+          </p>
+        </div>
+        <Impact repo={repo} compareDate={repo.beforeDate} side={<KeyDates repo={repo} />} />
       </section>
       <Drift repo={repo} />
       <StructuralEvents repo={repo} />
@@ -50,68 +56,50 @@ export function Change() {
   );
 }
 
-function Header({ repo }: { repo: RepoBundle }) {
+/** The dates the comparison rests on, and the share of AI-marked commits where it is stored. */
+function KeyDates({ repo }: { repo: RepoBundle }) {
   const series = repo.aiShareSeries;
   const compared = repo.sponsorDate ?? repo.beforeDate;
   return (
-    <div
-      className={cn(
-        "grid gap-8 lg:items-end",
-        series ? "lg:grid-cols-[1fr_380px]" : "lg:grid-cols-1",
-      )}
-    >
-      <div className="flex max-w-3xl flex-col gap-3">
-        <h2 className="text-3xl font-semibold tracking-tight text-balance">
-          Before and after {monthYear(compared)}
-        </h2>
-        <p className="text-lg leading-snug text-pretty">
-          Did the structure get better or worse once the team started using AI coding tools?
-        </p>
-        <p className="leading-relaxed text-muted-foreground">
-          This page shows what changed between the two dates. It does not blame any change on AI:
-          only commits with an explicit AI marker are counted as AI, so that share is a lower bound,
-          and everything else is no AI signal.
-        </p>
-        <dl className="flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground">
-          <div className="flex flex-wrap gap-x-2">
-            <dt>Comparison date:</dt>
-            <dd className="font-mono text-foreground tabular">{compared}</dd>
+    <Panel className="flex flex-col gap-3 p-5">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <div>
+          <dt className="text-muted-foreground">Compared from</dt>
+          <dd className="font-mono font-semibold tabular">{compared}</dd>
+        </div>
+        {repo.adoptionDate && (
+          <div>
+            <dt className="text-muted-foreground">AI tools adopted</dt>
+            <dd className="font-mono font-semibold tabular">{repo.adoptionDate}</dd>
           </div>
-          {repo.adoptionDate && (
-            <div className="flex flex-wrap gap-x-2">
-              <dt>Detected adoption date:</dt>
-              <dd className="font-mono text-foreground tabular">{repo.adoptionDate}</dd>
-            </div>
-          )}
-          {repo.adoptionEvidence && (
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <dt>Adoption evidence:</dt>
-              <dd className="text-foreground">{repo.adoptionEvidence}</dd>
-            </div>
-          )}
-        </dl>
-      </div>
-      {series && (
-        <Panel className="flex flex-col gap-2 p-4">
+        )}
+      </dl>
+      {repo.adoptionEvidence && (
+        <p className="text-xs leading-relaxed text-muted-foreground">{repo.adoptionEvidence}</p>
+      )}
+      {series && series.length > 0 && (
+        <div className="flex flex-col gap-1.5 border-t pt-3">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-xs font-medium">Share of commits with an explicit AI marker</p>
-            {series.length > 0 && (
-              <p className="font-mono text-lg font-semibold tabular">
-                {pct(series.at(-1)!.value, 0)}
-              </p>
-            )}
+            <p className="text-xs font-medium">Commits with an explicit AI marker</p>
+            <p className="font-mono text-lg font-semibold tabular">
+              {pct(series.at(-1)!.value, 0)}
+            </p>
           </div>
           <SeriesChart
             series={series}
             sponsorDate={repo.sponsorDate}
             adoptionDate={repo.adoptionDate}
-            height={56}
+            height={48}
             domain={[0, Math.max(...series.map((p) => p.value), 0.1)]}
             label="Share of commits with an explicit AI marker"
           />
-        </Panel>
+        </div>
       )}
-    </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        Only commits with an explicit AI marker count as AI, so that share is a lower bound.
+        Everything else is no AI signal.
+      </p>
+    </Panel>
   );
 }
 
