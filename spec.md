@@ -480,7 +480,7 @@ For `move_symbol`, and for fixes that remove a specific link, the tool applies t
  "links_removed": 1, "links_added": 0, "new_exceptions": []}
 ```
 
-The report shows "fix checked by simulation" with these numbers. Other fix types are shown as "not simulated". A fix whose simulation creates new exceptions is shown with that warning.
+The report shows "fix checked by simulation" with these numbers. A simulated fix that does not remove the link it targets is shown as "simulated: the link remains", not as "fix checked by simulation". Other fix types are shown as "not simulated". A fix whose simulation creates new exceptions is shown with that warning.
 
 `split_by_responsibility` is shown as "not simulated".
 

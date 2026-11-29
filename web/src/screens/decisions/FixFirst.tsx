@@ -176,8 +176,14 @@ export function FixFirst({
   );
 }
 
+/** True when the fix was simulated but the link it targets is still on the map. */
+export function linkRemains(simulation: Simulation | null | undefined): boolean {
+  return Boolean(simulation?.simulated) && simulation?.target_link_removed === false;
+}
+
 function simulationShort(simulation: Simulation | null): string {
   if (!simulation?.simulated) return "Not simulated";
+  if (linkRemains(simulation)) return "Simulated: the link remains";
   if (simulation.new_exceptions.length > 0) return "Simulated, adds exceptions";
   return "Checked by simulation";
 }
@@ -386,9 +392,11 @@ function SimulationText({ simulation }: { simulation: Simulation | null }) {
       ? `loops ${num(simulation.loops_before)} to ${num(simulation.loops_after)}`
       : "loops not counted";
   const added = simulation.new_exceptions.length;
+  const remains = linkRemains(simulation);
   return (
     <>
-      Fix checked by simulation: {loops}, {num(simulation.links_removed)} link
+      {remains ? "Simulated: the link remains. " : "Fix checked by simulation: "}
+      {remains ? loops[0].toUpperCase() + loops.slice(1) : loops}, {num(simulation.links_removed)} link
       {simulation.links_removed === 1 ? "" : "s"} removed, {num(simulation.links_added)} added.{" "}
       {added === 0
         ? "No new exceptions."
