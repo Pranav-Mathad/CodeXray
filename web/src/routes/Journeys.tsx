@@ -16,15 +16,13 @@ export function Journeys() {
   useTitle(`Journeys · ${repo.name}`);
   if (!journeys) return <NotFound inRepo />;
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex max-w-3xl flex-col gap-2">
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h2 className="text-2xl font-semibold tracking-tight text-balance">
           Follow one request through the code
         </h2>
-        <p className="text-pretty text-muted-foreground">
-          Each journey starts with something a person does in the browser and follows it through the
-          modules that handle it. The height of the line is the layer: a dip goes down into core
-          code, a rise brings the result back up. Press Play or pick any stop.
+        <p className="text-sm text-muted-foreground">
+          A dip goes down into core code, a rise brings the result back. Press Play or pick a stop.
         </p>
       </div>
       <JourneyPlayer repo={repo} bundle={journeys} start={start} />

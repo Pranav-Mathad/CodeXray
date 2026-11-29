@@ -1,6 +1,7 @@
 // The impact at a glance: each stored measure at the comparison date against now, drawn as two
 // dots on one line, with whether that is better or worse and how fast it moved before and after.
 // Every value is a stored series point; this file only compares two of them.
+import type { ReactNode } from "react";
 import { ComputedMark } from "../../components/cx/badges";
 import { cn } from "../../components/cx/cn";
 import { allFindings } from "../../components/cx/finding-fix";
@@ -110,6 +111,13 @@ function rowsOf(repo: RepoBundle, compareDate: string): Row[] {
   });
 }
 
+/** How many stored measures got worse, better or stayed about the same since the date. */
+export function impactCounts(repo: RepoBundle, compareDate: string) {
+  const rows = rowsOf(repo, compareDate);
+  const n = (v: Verdict) => rows.filter((r) => r.verdict === v).length;
+  return { total: rows.length, worse: n("worse"), better: n("better"), same: n("same") };
+}
+
 const VERDICT_TEXT: Record<Verdict, string> = {
   worse: "Worse",
   better: "Better",
@@ -185,11 +193,28 @@ function momentum(row: Row): string | null {
   return "same pace as before";
 }
 
-function MeasureRow({ row, compact }: { row: Row; compact: boolean }) {
+/** Row columns: measure, then, the two dots, now, verdict. Dense rows sit in a narrower column. */
+const COLS = "md:grid-cols-[minmax(0,1.1fr)_5rem_minmax(8rem,1fr)_5rem_10.5rem]";
+const COLS_DENSE = "md:grid-cols-[minmax(0,1.5fr)_3.75rem_minmax(5rem,1fr)_4.25rem_9.5rem]";
+
+function MeasureRow({
+  row,
+  compact,
+  dense = false,
+}: {
+  row: Row;
+  compact: boolean;
+  dense?: boolean;
+}) {
   const { m, before, now, verdict } = row;
-  const pace = compact ? null : paceText(row);
+  const pace = compact || dense ? null : paceText(row);
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 px-5 py-4 md:grid-cols-[minmax(0,1.1fr)_5rem_minmax(8rem,1fr)_5rem_10.5rem]">
+    <li
+      className={cn(
+        "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-2 px-5",
+        dense ? cn("gap-x-4 py-3", COLS_DENSE) : cn("gap-x-6 py-4", COLS),
+      )}
+    >
       <div className="min-w-0">
         <p className="font-medium">{m.label}</p>
         <p className="text-sm text-muted-foreground">
@@ -233,7 +258,7 @@ const TREND_PARTS: { key: Finding["trend"]["status"]; label: string; color: stri
 ];
 
 /** Every ranked problem, split by how it moved over the snapshots. */
-function ProblemTrend({ repo }: { repo: RepoBundle }) {
+function ProblemTrend({ repo, top = true }: { repo: RepoBundle; top?: boolean }) {
   const all = allFindings(repo);
   if (all.length === 0) return null;
   const counts = TREND_PARTS.map((p) => ({
@@ -241,7 +266,7 @@ function ProblemTrend({ repo }: { repo: RepoBundle }) {
     n: all.filter((f) => f.trend.status === p.key).length,
   }));
   return (
-    <div className="flex flex-col gap-3 border-t px-5 py-4">
+    <div className={cn("flex flex-col gap-3 px-5 py-4", top && "border-t")}>
       <p className="font-medium">The {fmt(all.length)} problems found, by how they moved</p>
       <div
         className="flex h-3 overflow-hidden rounded-full bg-muted"
@@ -303,10 +328,13 @@ export function Impact({
   repo,
   compareDate,
   compact = false,
+  side,
 }: {
   repo: RepoBundle;
   compareDate: string;
   compact?: boolean;
+  /** When given, the measures sit on the left and this, with the problem split, on the right. */
+  side?: ReactNode;
 }) {
   const rows = rowsOf(repo, compareDate);
   if (rows.length === 0) return null;
@@ -318,52 +346,80 @@ export function Impact({
     sizeBefore && sizeNow && sizeBefore.value > 0
       ? (sizeNow.value - sizeBefore.value) / sizeBefore.value
       : null;
+  const table = (
+    <div className="min-w-0 overflow-hidden rounded-lg border bg-card">
+      <div
+        className={cn(
+          "hidden border-b px-5 py-2.5 font-mono text-[11px] text-muted-foreground md:grid",
+          side ? cn("gap-x-4", COLS_DENSE) : cn("gap-x-6", COLS),
+        )}
+      >
+        <span>measure</span>
+        <span className="text-right">{compareDate}</span>
+        <span className="flex items-center gap-3">
+          <svg width="14" height="14" aria-hidden>
+            <circle
+              cx="7"
+              cy="7"
+              r="5"
+              fill="var(--card)"
+              stroke="var(--muted-foreground)"
+              strokeWidth="2"
+            />
+          </svg>
+          then
+          <svg width="14" height="14" aria-hidden>
+            <circle cx="7" cy="7" r="6" fill="var(--foreground)" />
+          </svg>
+          now
+        </span>
+        <span>{nowDate}</span>
+        <span>since then</span>
+      </div>
+      <ul className="divide-y">
+        {rows.map((r) => (
+          <MeasureRow key={r.m.series} row={r} compact={compact} dense={!!side} />
+        ))}
+      </ul>
+      {!compact && !side && <ProblemTrend repo={repo} />}
+    </div>
+  );
+  const note = (
+    <p className={cn("max-w-3xl text-sm text-pretty text-muted-foreground")}>
+      {grew !== null && grew > 0.05 && (
+        <>
+          The code itself grew: links between modules went from {fmt(sizeBefore!.value)} to{" "}
+          {fmt(sizeNow!.value)} ({sign(grew)}
+          {Math.round(Math.abs(grew) * 100)}%). Backward links and rule breaks per 1,000 lines are
+          rates, so they already allow for that.{" "}
+        </>
+      )}
+      These are stored measurements at two dates. They show what changed, not that AI caused it.{" "}
+      <ComputedMark className="align-middle" />
+    </p>
+  );
+  if (side) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Headline rows={rows} />
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:items-start">
+          {table}
+          <div className="flex min-w-0 flex-col gap-4">
+            <div className="overflow-hidden rounded-lg border bg-card">
+              <ProblemTrend repo={repo} top={false} />
+            </div>
+            {side}
+            {note}
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-4">
       <Headline rows={rows} />
-      <div className="overflow-hidden rounded-lg border bg-card">
-        <div className="hidden grid-cols-[minmax(0,1.1fr)_5rem_minmax(8rem,1fr)_5rem_10.5rem] gap-x-6 border-b px-5 py-2.5 font-mono text-[11px] text-muted-foreground md:grid">
-          <span>measure</span>
-          <span className="text-right">{compareDate}</span>
-          <span className="flex items-center gap-3">
-            <svg width="14" height="14" aria-hidden>
-              <circle
-                cx="7"
-                cy="7"
-                r="5"
-                fill="var(--card)"
-                stroke="var(--muted-foreground)"
-                strokeWidth="2"
-              />
-            </svg>
-            then
-            <svg width="14" height="14" aria-hidden>
-              <circle cx="7" cy="7" r="6" fill="var(--foreground)" />
-            </svg>
-            now
-          </span>
-          <span>{nowDate}</span>
-          <span>since then</span>
-        </div>
-        <ul className="divide-y">
-          {rows.map((r) => (
-            <MeasureRow key={r.m.series} row={r} compact={compact} />
-          ))}
-        </ul>
-        {!compact && <ProblemTrend repo={repo} />}
-      </div>
-      <p className={cn("max-w-3xl text-sm text-pretty text-muted-foreground")}>
-        {grew !== null && grew > 0.05 && (
-          <>
-            The code itself grew: links between modules went from {fmt(sizeBefore!.value)} to{" "}
-            {fmt(sizeNow!.value)} ({sign(grew)}
-            {Math.round(Math.abs(grew) * 100)}%). Backward links and rule breaks per 1,000 lines are
-            rates, so they already allow for that.{" "}
-          </>
-        )}
-        These are stored measurements at two dates. They show what changed, not that AI caused it.{" "}
-        <ComputedMark className="align-middle" />
-      </p>
+      {table}
+      {note}
     </div>
   );
 }

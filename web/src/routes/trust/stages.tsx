@@ -6,7 +6,7 @@ import { Chip, Panel, SectionHead } from "../../components/cx/primitives";
 import { fmt } from "../../cx/meta";
 import type { RepoBundle } from "../../cx/types";
 
-interface Stage {
+export interface Stage {
   n: number;
   name: string;
   does: string;
@@ -21,7 +21,7 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 const when = (ok: boolean, value: number, noun: string): [number, string][] =>
   ok ? [[value, noun]] : [];
 
-const COMPUTED: Stage[] = [
+export const COMPUTED: Stage[] = [
   {
     n: 1,
     name: "Repository",
@@ -77,7 +77,7 @@ const COMPUTED: Stage[] = [
   },
 ];
 
-const ON_TOP: Stage[] = [
+export const ON_TOP: Stage[] = [
   {
     n: 6,
     name: "LLM Judge",

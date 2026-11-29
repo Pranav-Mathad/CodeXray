@@ -8,7 +8,8 @@ import { commitLink, fmt, pct } from "../cx/meta";
 import type { RepoBundle, StabilityRow } from "../cx/types";
 import { ShowMoreButton, useShowMore } from "./decisions/show-more";
 import { useRepo } from "./RepoLayout";
-import { AiUse, usd } from "./trust/ai-use";
+import { AiUse } from "./trust/ai-use";
+import { Pipeline } from "./trust/pipeline";
 import { Ranking } from "./trust/ranking";
 import { Stages } from "./trust/stages";
 
@@ -42,54 +43,24 @@ const TESTS: Record<string, { label: string; shows: string }> = {
 export function Trust() {
   const repo = useRepo();
   useTitle(`Approach · ${repo.name}`);
-  const files = repo.coverage.reduce((s, c) => s + c.files, 0);
-  const cost = repo.usage.reduce((s, u) => s + u.cost, 0);
-  const rerun = repo.stability.find((r) => r.test === "identical_rerun");
-  // Only the tiles whose value the bundle holds.
-  const tiles: [string, string][] = [
-    ...(repo.coverage.length > 0 ? [["files read", fmt(files)] as [string, string]] : []),
-    ...(rerun
-      ? [
-          ["top 10 unchanged on an identical re-run", `${Math.round(rerun.top10 * 10)} of 10`] as [
-            string,
-            string,
-          ],
-        ]
-      : []),
-    ...(repo.usage.length > 0 ? [["AI cost", usd(cost)] as [string, string]] : []),
-  ];
-
   return (
     <div className="flex flex-col gap-14">
-      <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div className="flex max-w-3xl flex-col gap-3">
-          <h2 className="text-3xl font-semibold tracking-tight text-balance">Approach</h2>
-          <p className="leading-relaxed text-muted-foreground">
-            How this report was made, where an AI model is used, and how much of it stays the same
-            when the run is repeated.
+      <section className="flex flex-col gap-6" aria-labelledby="approach">
+        <div className="flex max-w-3xl flex-col gap-2">
+          <h2 id="approach" className="text-3xl font-semibold tracking-tight text-balance">
+            Approach
+          </h2>
+          <p className="text-lg leading-snug text-pretty">
+            The facts come from the code and its history. The AI sits on top of the facts, not
+            instead of them.
           </p>
         </div>
-        {tiles.length > 0 && (
-          <dl
-            className={cn(
-              "grid gap-px overflow-hidden rounded-lg border bg-border font-mono",
-              tiles.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2",
-            )}
-          >
-            {tiles.map(([k, v]) => (
-              <div key={k} className="flex min-w-[9.5rem] flex-col gap-1 bg-card px-5 py-4">
-                <dt className="text-[11px] text-muted-foreground">{k}</dt>
-                <dd className="text-xl font-semibold tabular">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </div>
-
-      <Stages repo={repo} />
-      <AiUse rows={repo.usage} />
+        <Pipeline repo={repo} />
+      </section>
       <Ranking repo={repo} />
       <Stability rows={repo.stability} />
+      <AiUse rows={repo.usage} />
+      <Stages repo={repo} />
       <Coverage repo={repo} />
       <Limits repo={repo} />
       <RunIdentity repo={repo} />

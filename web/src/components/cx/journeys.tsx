@@ -11,10 +11,11 @@ import type { Journey, JourneyBundle, JourneyStop } from "../../data/journeys";
 import { FOCUS, cn } from "./cn";
 import { allFindings } from "./finding-fix";
 
-const W = 1000;
-const X0 = 190;
-const X1 = 950;
-const LANE_H = 72;
+// The player sits in the left two thirds of the page, so it draws on a narrower, taller canvas
+// than the wide preview on the report page.
+const WIDE = { W: 1000, X0: 190, X1: 950 };
+const NARROW = { W: 820, X0: 170, X1: 780 };
+const LANE_H = 86;
 
 /** How long the packet takes along one edge, and how long a stop stays open while playing. */
 const TRAVEL_MS = 1000;
@@ -41,6 +42,38 @@ function shortName(name: string): string {
 }
 
 type Pt = { x: number; y: number };
+
+/** A thin outline in the card colour so a label stays readable where a line crosses it. */
+const HALO = {
+  paintOrder: "stroke",
+  stroke: "var(--card)",
+  strokeWidth: 4,
+  strokeLinejoin: "round",
+} as const;
+
+/**
+ * Whether each stop's labels go above its node. Lane numbers grow downward. Labels go above on
+ * the way down and at peaks, below on the way up and in valleys, so neighbours never stack;
+ * two stops in the same lane take opposite sides.
+ */
+function labelsAbove(stops: JourneyStop[]): boolean[] {
+  const out: boolean[] = [];
+  stops.forEach((s, i) => {
+    const prev = i > 0 ? stops[i - 1].lane : null;
+    const next = i < stops.length - 1 ? stops[i + 1].lane : null;
+    const L = s.lane;
+    let above: boolean;
+    if (prev !== null && prev === L) above = !out[i - 1];
+    else if (prev === null) above = next === null || next >= L;
+    else if (next === null) above = prev > L;
+    else if (prev < L && next < L) above = false;
+    else if (prev > L && next > L) above = true;
+    else if (next === L) above = prev > L;
+    else above = next > L;
+    out.push(above);
+  });
+  return out;
+}
 
 function edgePath(a: Pt, b: Pt): string {
   const mx = (a.x + b.x) / 2;
@@ -86,13 +119,15 @@ function Wave({
   const stops = journey.stops;
   const n = stops.length;
   // The still preview packs the lanes closer so the drawing stays short on the report page.
+  const { W, X0, X1 } = compact ? WIDE : NARROW;
   const laneH = compact ? 50 : LANE_H;
-  const laneY = (i: number) => (compact ? 54 : 46) + i * laneH;
+  const laneY = (i: number) => (compact ? 54 : 56) + i * laneH;
   const pts = stops.map((s, i) => ({
     x: X0 + (i * (X1 - X0)) / Math.max(1, n - 1),
     y: laneY(s.lane),
   }));
-  const H = laneY(lanes.length - 1) + (compact ? 46 : 54);
+  const H = laneY(lanes.length - 1) + (compact ? 46 : 60);
+  const sides = labelsAbove(stops);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const packet = useRef<SVGGElement | null>(null);
 
@@ -127,7 +162,7 @@ function Wave({
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className={cn("block h-auto w-full", compact ? "min-w-[640px]" : "min-w-[760px]")}
+      className={cn("block h-auto w-full", compact ? "min-w-[640px]" : "min-w-[620px]")}
       role="group"
       aria-label={`${journey.name}, ${n} stops`}
     >
@@ -172,7 +207,7 @@ function Wave({
       })}
       {stops.map((s, i) => {
         const p = pts[i];
-        const up = i % 2 === 0;
+        const up = sides[i];
         const on = i === idx && travelling === null;
         const future = i > idx;
         const flag = !!s.findingRank;
@@ -214,6 +249,7 @@ function Wave({
               y={up ? p.y - 20 : p.y + 30}
               textAnchor="middle"
               className="fill-foreground font-mono text-[13px] font-semibold"
+              style={HALO}
             >
               {s.module}
             </text>
@@ -222,6 +258,7 @@ function Wave({
               y={up ? p.y - 36 : p.y + 46}
               textAnchor="middle"
               className="fill-muted-foreground text-[12.5px]"
+              style={HALO}
             >
               {s.label}
             </text>
@@ -330,14 +367,14 @@ function StopDetail({
     ? allFindings(repo).find((f) => f.rank === s.findingRank)
     : undefined;
   return (
-    <div className="grid gap-0 md:grid-cols-[1fr_1.1fr]" aria-live="polite">
-      <div className="flex min-w-0 flex-col gap-4 border-b p-5 md:border-r md:border-b-0">
+    <div className="flex min-w-0 flex-col" aria-live="polite">
+      <div className="flex min-w-0 flex-col gap-3 border-b p-5">
         <p className="font-mono text-xs text-muted-foreground">
           Stop {idx + 1} of {journey.stops.length}
           <span className="mx-2 text-border">/</span>
           {lanes[s.lane]}
         </p>
-        <p className="text-lg leading-snug text-pretty">{s.caption}</p>
+        <p className="text-base leading-snug text-pretty md:text-[1.0625rem]">{s.caption}</p>
         <div className="flex flex-col gap-1 rounded-md border bg-background px-3 py-2.5">
           <code className="font-mono text-xs [overflow-wrap:anywhere]">{s.file}</code>
           <span className="font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]">
@@ -377,7 +414,7 @@ function StopDetail({
           </Link>
         )}
       </div>
-      <div className="min-w-0 p-5">
+      <div className="min-w-0 p-5 pt-4">
         <Payload stop={s} prev={prev} />
       </div>
     </div>
@@ -543,29 +580,33 @@ export function JourneyPlayer({
           </button>
         </div>
       </div>
-      <div className="flex flex-col gap-0.5 border-b px-4 py-3">
-        <p className="font-semibold tracking-tight">{journey.name}</p>
-        <p className="text-sm text-muted-foreground">
-          {journey.stops.length} stops through {modules} modules
-          {findingSteps > 0 &&
-            `, ${findingSteps} ${findingSteps === 1 ? "step is a ranked finding" : "steps are ranked findings"}`}
-          .
-        </p>
+      <div className="grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="min-w-0 border-b lg:border-r lg:border-b-0">
+          <div className="flex flex-col gap-0.5 border-b px-4 py-3">
+            <p className="font-semibold tracking-tight">{journey.name}</p>
+            <p className="text-sm text-muted-foreground">
+              {journey.stops.length} stops through {modules} modules
+              {findingSteps > 0 &&
+                `, ${findingSteps} ${findingSteps === 1 ? "step is a ranked finding" : "steps are ranked findings"}`}
+              .
+            </p>
+          </div>
+          <div className="overflow-x-auto border-b">
+            <Wave
+              lanes={bundle.lanes}
+              journey={journey}
+              idx={idx}
+              travelling={travelling}
+              onPick={go}
+              against={against}
+            />
+          </div>
+          <div className="px-4 py-2.5">
+            <Legend />
+          </div>
+        </div>
+        <StopDetail repo={repo} lanes={bundle.lanes} journey={journey} idx={idx} />
       </div>
-      <div className="overflow-x-auto border-b">
-        <Wave
-          lanes={bundle.lanes}
-          journey={journey}
-          idx={idx}
-          travelling={travelling}
-          onPick={go}
-          against={against}
-        />
-      </div>
-      <div className="border-b px-4 py-2.5">
-        <Legend />
-      </div>
-      <StopDetail repo={repo} lanes={bundle.lanes} journey={journey} idx={idx} />
     </div>
   );
 }
