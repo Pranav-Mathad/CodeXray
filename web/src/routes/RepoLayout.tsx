@@ -103,18 +103,6 @@ export function RepoLayout() {
 }
 
 function RepoBody({ repo, journeys }: { repo: RepoBundle; journeys: JourneyBundle | null }) {
-  const modules = repo.modules.filter((m) => m.presentAtEnd).length;
-  // Two names and a count keep the line short; the full list is the line's tooltip.
-  const langs =
-    repo.languages.length > 2
-      ? `${repo.languages.slice(0, 2).join(" + ")} +${repo.languages.length - 2}`
-      : repo.languages.join(" + ");
-  const facts = [
-    repo.host ? repo.host.replace(/^[a-z]+:\/\//i, "").replace(/\/+$/, "") : "private repository",
-    langs || null,
-    `${fmt(repo.prodLoc)} production lines`,
-    `${fmt(modules)} ${modules === 1 ? "module" : "modules"}`,
-  ].filter(Boolean);
   const context: RepoContext = { repo, journeys };
   return (
     <>
@@ -122,20 +110,12 @@ function RepoBody({ repo, journeys }: { repo: RepoBundle; journeys: JourneyBundl
         <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-4 pt-6 md:px-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="flex min-w-0 flex-col gap-1.5">
-              <h1 className="text-2xl font-semibold tracking-tight break-words md:text-3xl">
-                {repo.name}
-              </h1>
-              <p
-                className="flex flex-wrap gap-x-1.5 font-mono text-xs text-muted-foreground"
-                title={repo.languages.join(", ")}
+              <h1
+                className="text-2xl font-semibold tracking-tight break-words md:text-3xl"
+                title={repo.name}
               >
-                {facts.map((f, i) => (
-                  <span key={i} className="whitespace-nowrap">
-                    {i > 0 && "· "}
-                    {f}
-                  </span>
-                ))}
-              </p>
+                {repo.name.slice(repo.name.lastIndexOf("/") + 1)}
+              </h1>
             </div>
             <dl className="flex shrink-0 flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] text-muted-foreground">
               <div className="flex gap-1.5">
