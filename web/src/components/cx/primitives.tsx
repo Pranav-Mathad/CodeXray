@@ -1,30 +1,44 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useId } from "react";
 import { STATUS } from "../../cx/meta";
 import type { Status } from "../../cx/types";
 import { cn } from "./cn";
 
+/**
+ * The CodeXray mark: an X whose rising stroke is cut where the falling one crosses it. Drawn in
+ * the current text colour so it follows the theme.
+ */
 export function Logo({ className }: { className?: string }) {
-  // 3×3 dependency grid: upper cells with the grain, one lower cell against it.
-  const cells = [0, 1, 1, 0, 0, 1, 2, 0, 0];
+  const id = useId();
   return (
-    <span
-      aria-hidden
-      className={cn(
-        "grid size-5 grid-cols-3 gap-px rounded-[3px] bg-foreground p-[3px]",
-        className,
-      )}
-    >
-      {cells.map((c, i) => (
-        <span
-          key={i}
-          className={cn(
-            "rounded-[1px]",
-            c === 1 && "bg-primary-foreground",
-            c === 2 && "bg-accent",
-            c === 0 && "bg-primary-foreground/15",
-          )}
-        />
-      ))}
+    <svg viewBox="0 0 32 32" aria-hidden className={cn("size-[22px] shrink-0", className)}>
+      <defs>
+        <mask id={id} maskUnits="userSpaceOnUse">
+          <rect width="32" height="32" fill="white" />
+          <path d="M5 5 27 27" stroke="black" strokeWidth="9.2" />
+        </mask>
+      </defs>
+      <g fill="none" stroke="currentColor" strokeWidth="4.6" strokeLinecap="butt">
+        <g mask={`url(#${id})`}>
+          <path d="M26.2 4.6 14.4 16.4" />
+          <path d="M17.6 15.6 5.8 27.4" />
+        </g>
+        <path d="M5.4 5.4 26.6 26.6" />
+      </g>
+    </svg>
+  );
+}
+
+/** The mark and the name together, as on the brand image. */
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center gap-3", className)}>
+      <Logo />
+      <span
+        className="text-[17px] leading-none tracking-[-0.02em]"
+        style={{ fontFamily: '"Supreme", var(--font-sans)', fontWeight: 650 }}
+      >
+        CodeXray
+      </span>
     </span>
   );
 }

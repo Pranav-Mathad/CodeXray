@@ -2,11 +2,11 @@ import { ArrowRight, ChevronRight, EyeOff } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 import { FOCUS, cn } from "../components/cx/cn";
 import { FindingCompactRow, FindingListRow } from "../components/cx/finding-list-row";
-import { Eyebrow, SectionHead } from "../components/cx/primitives";
+import { SectionHead } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
 import { repoPath } from "../cx/address";
-import { BATCH_LOOPS_NOTE, fmt } from "../cx/meta";
-import type { Batch, Finding } from "../cx/types";
+import { fmt } from "../cx/meta";
+import type { Finding } from "../cx/types";
 import { useRepo } from "./RepoLayout";
 
 /** Findings below the top 10 shown before "Show all". */
@@ -46,28 +46,15 @@ export function Findings() {
   const restAll = hideLegit ? repo.supporting.filter((f) => !isLegitimate(f)) : repo.supporting;
   const rest = showAll ? restAll : restAll.slice(0, SUPPORTING_SHOWN);
   const legitCount = [...repo.findings, ...repo.supporting].filter(isLegitimate).length;
-  const rankedCount = repo.findings.length + repo.supporting.length;
 
   return (
-    <div className="flex flex-col gap-12">
-      <div className="flex max-w-3xl flex-col gap-2">
+    <div className="flex flex-col gap-10">
+      <section className="flex flex-col gap-4" aria-labelledby="top-ten">
         <h2 className="text-3xl font-semibold tracking-tight">Findings</h2>
-        <p className="leading-relaxed text-muted-foreground">
-          {rankedCount === 1 ? "1 finding is ranked" : `${fmt(rankedCount)} findings are ranked`},
-          in an order computed from stored numbers with no AI model.
-        </p>
-      </div>
-
-      <BatchStrip batch={repo.batch} />
-
-      <section className="flex flex-col gap-3" aria-labelledby="top-ten">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-col gap-1">
-            <Eyebrow>Top {repo.findings.length} · in stored rank order</Eyebrow>
-            <h2 id="top-ten" className="text-xl font-semibold tracking-tight">
-              What to fix first
-            </h2>
-          </div>
+          <h3 id="top-ten" className="text-xl font-semibold tracking-tight">
+            What to fix first
+          </h3>
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
             <button
               type="button"
@@ -187,45 +174,6 @@ export function Findings() {
             </div>
           )}
         </section>
-      )}
-    </div>
-  );
-}
-
-function BatchStrip({ batch }: { batch: Batch | null }) {
-  return (
-    <div className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-lg bg-ink px-5 py-3 text-ink-foreground">
-      <p className="font-mono text-[11px] tracking-[0.14em] uppercase opacity-60">
-        Simulated fix batch
-      </p>
-      {batch ? (
-        <>
-          <dl className="flex flex-wrap gap-x-6 gap-y-1 font-mono">
-            {(
-              [
-                ["loops", `${fmt(batch.loopsBefore)} → ${fmt(batch.loopsAfter)}`, BATCH_LOOPS_NOTE],
-                ["links cut", fmt(batch.linksRemoved), undefined],
-                ["links added", fmt(batch.linksAdded), undefined],
-                ["applied", fmt(batch.fixesApplied), undefined],
-                ["skipped", fmt(batch.fixesSkipped), undefined],
-                ...(batch.newExceptions.length > 0
-                  ? ([["new exceptions", fmt(batch.newExceptions.length), undefined]] as const)
-                  : []),
-              ] as const
-            ).map(([k, v, hint]) => (
-              <div key={k} className="flex items-baseline gap-2 whitespace-nowrap" title={hint}>
-                <dt className="text-[11px] opacity-60">{k}</dt>
-                <dd className="text-base font-semibold tabular">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="text-xs leading-relaxed opacity-70 lg:ml-auto lg:max-w-xs">
-            Every cheap-loop fix that simulated cleanly, applied together on a copy of the map, not
-            to the code.
-          </p>
-        </>
-      ) : (
-        <p className="text-sm font-semibold">Not simulated in this run.</p>
       )}
     </div>
   );
