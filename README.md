@@ -22,8 +22,9 @@ source files. Every finding cites the commit, file and lines behind it.
 | Web app: Decisions, Structure grid, Close-up, Code, Before and after, Size, Report | Works on the three bundles in `web/public/bundles/` |
 | Stage 6, `judge`: AI text for the shown findings | Not built on this branch; prints "not built yet" |
 | `decisions propose`: rules proposed from written decision documents | Not built on this branch; prints "not built yet" |
-| `check <base>..<head>`: decisions a change breaks | Not built on this branch; prints "not built yet" |
-| Stability table (spec.md §11.3) and the emerging-hotspots list | Not filled yet; the Report screen shows "Not measured in this run." |
+| `check <base>..<head>`: decisions a change breaks | Works; lists each broken decision with file and line, and exits 1 when there is one |
+| Stability table (spec.md §11.3) | `make robustness REPO=<id>` after `report` measures it (13 to 21 minutes per repository on 4 cores) and rebuilds the report |
+| Emerging-hotspots list | Not filled yet |
 
 Because `judge` is not built, the finding text is the fixed sentences built from the
 facts, and no AI call was made for the results in this repository.
