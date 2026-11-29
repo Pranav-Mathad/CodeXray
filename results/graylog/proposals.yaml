@@ -1,0 +1,49 @@
+- id: graylog/allow-datanode-packages
+  statement: The data-node module is allowed to import the org.graylog.datanode packages.
+  shape: null
+  args: {}
+  source:
+    kind: enforced
+    path: data-node/pom.xml
+    lines:
+    - 802
+    - 811
+  scope: {}
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: false
+- id: graylog/datanode-packages-private
+  statement: Data Node packages (org.graylog.datanode) must not be used outside the data-node module.
+  shape: forbid
+  args:
+    from: '!M:data-node'
+    to: path:*/org/graylog/datanode/*
+  source:
+    kind: enforced
+    path: pom.xml
+    lines:
+    - 1243
+    - 1252
+  scope:
+    modules_covered: 102
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: false
+- id: graylog/no-permissions-mixin-import
+  statement: Web interface code must not import `util/PermissionsMixin`; use the `usePermissions` hook
+    from `hooks/usePermissions` instead.
+  shape: forbid
+  args:
+    from: path:graylog2-web-interface/*
+    to: path:graylog2-web-interface/src/util/PermissionsMixin*
+  source:
+    kind: enforced
+    path: graylog2-web-interface/packages/eslint-config-graylog/index.js
+    lines:
+    - 225
+    - 228
+  scope:
+    modules_covered: 27
+  exceptions_allowed: []
+  proposed_by: ai
+  reviewed: false

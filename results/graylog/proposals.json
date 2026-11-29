@@ -1,0 +1,174 @@
+{
+  "counts": {
+    "architecture test": {
+      "files": 1,
+      "files_about_structure": 0,
+      "files_with_a_checkable_rule": 0,
+      "sources": {
+        "failed": 0,
+        "no_answer": 0,
+        "not_checkable": 0,
+        "not_structure": 1,
+        "rule": 0
+      }
+    },
+    "import ban": {
+      "files": 3,
+      "files_about_structure": 3,
+      "files_with_a_checkable_rule": 2,
+      "sources": {
+        "failed": 0,
+        "no_answer": 0,
+        "not_checkable": 1,
+        "not_structure": 0,
+        "rule": 2
+      }
+    },
+    "rules file for agents": {
+      "files": 2,
+      "files_about_structure": 0,
+      "files_with_a_checkable_rule": 0,
+      "sources": {
+        "failed": 0,
+        "no_answer": 0,
+        "not_checkable": 0,
+        "not_structure": 2,
+        "rule": 0
+      }
+    }
+  },
+  "schema": "codexray.proposals/1",
+  "skipped": [
+    {
+      "label": "rules file for agents",
+      "path": "CLAUDE.md",
+      "reason": "fewer than 5 non-blank lines"
+    },
+    {
+      "label": "rules file for agents",
+      "path": "graylog2-web-interface/CLAUDE.md",
+      "reason": "fewer than 5 non-blank lines"
+    }
+  ],
+  "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
+  "sources": [
+    {
+      "calls": 1,
+      "kind": "written",
+      "label": "rules file for agents",
+      "lines": [
+        1,
+        114
+      ],
+      "path": "AGENTS.md",
+      "problems": [],
+      "reason": "The source covers build, testing, code style, import formatting and forbidden JDK APIs, not dependencies between project modules.",
+      "source": "AGENTS.md#1-114",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "graylog/allow-datanode-packages",
+      "kind": "enforced",
+      "label": "import ban",
+      "lines": [
+        802,
+        811
+      ],
+      "path": "data-node/pom.xml",
+      "problems": [],
+      "reason": "This excerpt only lists allowed imports for the data-node module and bans nothing, so there is no constraint to check without the ban it is an exception to.",
+      "source": "data-node/pom.xml#802-811",
+      "statement": "The data-node module is allowed to import the org.graylog.datanode packages.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        40
+      ],
+      "path": "data-node/src/test/java/org/graylog/datanode/configuration/OpensearchArchitectureTest.java",
+      "problems": [],
+      "reason": "This is a unit test of one enum's code-mapping behaviour, not a rule about which code may use which other code.",
+      "source": "data-node/src/test/java/org/graylog/datanode/configuration/OpensearchArchitectureTest.java#1-40",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "written",
+      "label": "rules file for agents",
+      "lines": [
+        1,
+        94
+      ],
+      "path": "graylog2-web-interface/AGENTS.md",
+      "problems": [],
+      "reason": "The file lists tooling commands, a project structure overview and finishing checks, but states no rule about dependencies between code.",
+      "source": "graylog2-web-interface/AGENTS.md#1-94",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "graylog/no-permissions-mixin-import",
+      "dry_run": {
+        "conformance": 0.999798,
+        "examples": [
+          {
+            "from": "graylog2-web-interface/src/components/users/StartpageFormGroup.tsx",
+            "line": 36,
+            "to": "graylog2-web-interface/src/util/PermissionsMixin.ts"
+          },
+          {
+            "from": "graylog2-web-interface/src/hooks/useHasEntityOwnership.ts",
+            "line": 19,
+            "to": "graylog2-web-interface/src/util/PermissionsMixin.ts"
+          },
+          {
+            "from": "graylog2-web-interface/src/hooks/usePermissions.ts",
+            "line": 22,
+            "to": "graylog2-web-interface/src/util/PermissionsMixin.ts"
+          }
+        ],
+        "exceptions": 3,
+        "modules_covered": 27,
+        "opportunities": 14878
+      },
+      "kind": "enforced",
+      "label": "import ban",
+      "lines": [
+        173,
+        231
+      ],
+      "path": "graylog2-web-interface/packages/eslint-config-graylog/index.js",
+      "problems": [],
+      "source": "graylog2-web-interface/packages/eslint-config-graylog/index.js#173-231",
+      "statement": "Web interface code must not import `util/PermissionsMixin`; use the `usePermissions` hook from `hooks/usePermissions` instead.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "graylog/datanode-packages-private",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 102,
+        "opportunities": 37447
+      },
+      "kind": "enforced",
+      "label": "import ban",
+      "lines": [
+        1243,
+        1252
+      ],
+      "path": "pom.xml",
+      "problems": [],
+      "source": "pom.xml#1243-1252",
+      "statement": "Data Node packages (org.graylog.datanode) must not be used outside the data-node module.",
+      "status": "rule"
+    }
+  ]
+}

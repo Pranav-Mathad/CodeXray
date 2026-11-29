@@ -1,0 +1,1866 @@
+{
+  "counts": {
+    "architecture test": {
+      "files": 33,
+      "files_about_structure": 21,
+      "files_with_a_checkable_rule": 7,
+      "sources": {
+        "failed": 0,
+        "no_answer": 0,
+        "not_checkable": 22,
+        "not_structure": 23,
+        "rule": 7
+      }
+    },
+    "import ban": {
+      "files": 1,
+      "files_about_structure": 1,
+      "files_with_a_checkable_rule": 1,
+      "sources": {
+        "failed": 0,
+        "no_answer": 0,
+        "not_checkable": 2,
+        "not_structure": 0,
+        "rule": 3
+      }
+    },
+    "rules file for agents": {
+      "files": 1,
+      "files_about_structure": 1,
+      "files_with_a_checkable_rule": 1,
+      "sources": {
+        "failed": 0,
+        "no_answer": 0,
+        "not_checkable": 0,
+        "not_structure": 0,
+        "rule": 1
+      }
+    }
+  },
+  "schema": "codexray.proposals/1",
+  "skipped": [
+    {
+      "label": "rules file for agents",
+      "path": "CLAUDE.md",
+      "reason": "fewer than 5 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/account/architecture/AccountEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/admin/architecture/AdminCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/admin/architecture/AdminEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/admin/architecture/AdminRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/admin/architecture/AdminResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/admin/architecture/AdminServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/admin/architecture/AdminTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerAccessArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/assessment/architecture/AssessmentCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/assessment/architecture/AssessmentEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/assessment/architecture/AssessmentRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/assessment/architecture/AssessmentResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/assessment/architecture/AssessmentServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/athena/architecture/AthenaApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/athena/architecture/AthenaCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/athena/architecture/AthenaEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/athena/architecture/AthenaRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/athena/architecture/AthenaResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/athena/architecture/AthenaServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/buildagent/architecture/BuildAgentEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/buildagent/architecture/BuildAgentRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/buildagent/architecture/BuildAgentResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/buildagent/architecture/BuildAgentServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/calendar/architecture/CalendarEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/core/architecture/CoreCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/core/architecture/CoreEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/core/architecture/CoreRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/core/architecture/CoreResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/core/architecture/CoreServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/course/architecture/CourseCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/course/architecture/CourseEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/course/architecture/CourseRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/course/architecture/CourseResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/course/architecture/CourseServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/course/architecture/CourseTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/deimos/architecture/DeimosEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/deimos/architecture/DeimosResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exam/architecture/ExamApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exam/architecture/ExamCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exam/architecture/ExamEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exam/architecture/ExamRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exam/architecture/ExamResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exam/architecture/ExamServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exercise/architecture/ExerciseCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exercise/architecture/ExerciseEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exercise/architecture/ExerciseRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exercise/architecture/ExerciseResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/exercise/architecture/ExerciseServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/fileupload/architecture/FileUploadApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/fileupload/architecture/FileUploadCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/fileupload/architecture/FileUploadEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/fileupload/architecture/FileUploadRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/fileupload/architecture/FileUploadResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/fileupload/architecture/FileUploadServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/fileupload/architecture/FileUploadTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/globalsearch/architecture/GlobalSearchEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/architecture/HyperionApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/architecture/HyperionCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/architecture/HyperionEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/architecture/HyperionRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/architecture/HyperionResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/architecture/HyperionServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/architecture/WorkerToolchainArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/jenkins/architecture/JenkinsCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/jenkins/architecture/JenkinsEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/jenkins/architecture/JenkinsRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/jenkins/architecture/JenkinsResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/jenkins/architecture/JenkinsServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/jenkins/architecture/JenkinsTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lecture/architecture/LectureApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lecture/architecture/LectureCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lecture/architecture/LectureEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lecture/architecture/LectureRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lecture/architecture/LectureResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lecture/architecture/LectureServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localci/architecture/LocalCICodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localci/architecture/LocalCIEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localci/architecture/LocalCIRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localci/architecture/LocalCIResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localci/architecture/LocalCIServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localci/architecture/LocalCITestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localvc/architecture/LocalVCCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localvc/architecture/LocalVCEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localvc/architecture/LocalVCRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localvc/architecture/LocalVCResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localvc/architecture/LocalVCServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/localvc/architecture/LocalVCTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/modeling/architecture/ModelingApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/modeling/architecture/ModelingCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/modeling/architecture/ModelingEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/modeling/architecture/ModelingRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/modeling/architecture/ModelingResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/modeling/architecture/ModelingServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/programming/architecture/ProgrammingCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/programming/architecture/ProgrammingEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/programming/architecture/ProgrammingRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/programming/architecture/ProgrammingResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/programming/architecture/ProgrammingServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AbstractModuleTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/FeedbackArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/text/architecture/TextApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/text/architecture/TextCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/text/architecture/TextEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/text/architecture/TextRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/text/architecture/TextResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/text/architecture/TextServbiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/tutorialgroup/architecture/TutorialGroupApiArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/tutorialgroup/architecture/TutorialGroupCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/tutorialgroup/architecture/TutorialGroupEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/tutorialgroup/architecture/TutorialGroupRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/tutorialgroup/architecture/TutorialGroupResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/tutorialgroup/architecture/TutorialGroupServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/tutorialgroup/architecture/TutorialGroupTestArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/videosource/architecture/VideoSourceCodeStyleArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/videosource/architecture/VideoSourceEntityUsageArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/videosource/architecture/VideoSourceRepositoryArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/videosource/architecture/VideoSourceResourceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    },
+    {
+      "label": "architecture test",
+      "path": "src/test/java/de/tum/cit/aet/artemis/videosource/architecture/VideoSourceServiceArchitectureTest.java",
+      "reason": "fewer than 30 non-blank lines"
+    }
+  ],
+  "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+  "sources": [
+    {
+      "calls": 1,
+      "decision_id": "artemis/tum-aet-ui-no-app-imports",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 1,
+        "opportunities": 334
+      },
+      "kind": "written",
+      "label": "rules file for agents",
+      "lines": [
+        1,
+        153
+      ],
+      "path": "AGENTS.md",
+      "problems": [],
+      "source": "AGENTS.md#1-153",
+      "statement": "Reusable TUM AET UI components in packages/tum-aet-ui have no imports from the Artemis application.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/use-esm-library-variants",
+      "kind": "enforced",
+      "label": "import ban",
+      "lines": [
+        312,
+        329
+      ],
+      "path": "eslint.config.mjs",
+      "problems": [],
+      "reason": "The visible bans target external npm packages (dayjs, lodash, NgZone, cloneDeep), which are not modules in the project map, and the tum-aet-ui patterns are defined elsewhere, so their contents are not stated in this source.",
+      "source": "eslint.config.mjs#312-329",
+      "statement": "Code must import dayjs from 'dayjs/esm' and lodash from 'lodash-es' instead of the plain packages, and must follow the tum-aet-ui consumer import patterns defined elsewhere.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/foundation-not-depend-on-shared-ui",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 13,
+        "opportunities": 93
+      },
+      "kind": "enforced",
+      "label": "import ban",
+      "lines": [
+        524,
+        550
+      ],
+      "path": "eslint.config.mjs",
+      "problems": [],
+      "source": "eslint.config.mjs#524-550",
+      "statement": "app/foundation/ must not depend on app/shared-ui/, because foundation is the base infrastructure layer with no DOM or UI.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/shared-ui-not-depend-on-editor",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 14,
+        "opportunities": 305
+      },
+      "kind": "enforced",
+      "label": "import ban",
+      "lines": [
+        557,
+        576
+      ],
+      "path": "eslint.config.mjs",
+      "problems": [],
+      "source": "eslint.config.mjs#557-576",
+      "statement": "app/shared-ui/ must not depend on app/editor/, since shared-ui holds generic UI primitives and the editor stack sits above it.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/tum-aet-ui-independent-of-artemis",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 1,
+        "opportunities": 334
+      },
+      "kind": "enforced",
+      "label": "import ban",
+      "lines": [
+        633,
+        662
+      ],
+      "path": "eslint.config.mjs",
+      "problems": [],
+      "source": "eslint.config.mjs#633-662",
+      "statement": "TUM AET UI must not depend on Artemis application code (app, test) or its application UI frameworks; host-specific code belongs in app/shared-ui/tum-aet-ui-integration.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-root-dayjs-lodash-imports",
+      "kind": "enforced",
+      "label": "import ban",
+      "lines": [
+        863,
+        874
+      ],
+      "path": "eslint.config.mjs",
+      "problems": [],
+      "reason": "The banned targets are third-party npm entry points ('dayjs', 'lodash') that are not files in the project map. The other patterns come from variables defined elsewhere, so no exact selector can be written for them.",
+      "source": "eslint.config.mjs#863-874",
+      "statement": "Code imports 'dayjs/esm' and 'lodash-es' instead of 'dayjs' and 'lodash', and follows further restricted import patterns defined elsewhere in the config.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/aiworker-not-depend-on-workloads",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 4,
+        "opportunities": 137
+      },
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        63
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerArchitectureTest.java",
+      "problems": [],
+      "source": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerArchitectureTest.java#1-63",
+      "statement": "Classes in the aiworker package must not depend on classes in the hyperion, programming, exercise, iris, athena, localci or localvc packages.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/aiworker-contracts-independent",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 1,
+        "opportunities": 16
+      },
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        54
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerContractArchitectureTest.java",
+      "problems": [],
+      "source": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerContractArchitectureTest.java#1-54",
+      "statement": "Classes in the aiworker domain and dto packages do not depend on hyperion, aiworker service or config, core, Spring, Docker, Hazelcast, Redisson or JPA packages.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/competency-beans-not-require-llm",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        93
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasFeatureGatingArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule separates classes by their @Conditional annotations and Spring bean configuration, and it allows Optional or @Nullable injection, so none of the four path- or module-based shapes can express it.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasFeatureGatingArchitectureTest.java#1-93",
+      "statement": "Beans gated behind artemis.atlas.enabled must not require, as a non-optional constructor parameter, a bean gated behind artemis.atlas.atlasllm.enabled.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/check-conversation-course-on-write",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        197
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationServiceArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule requires a specific check call to accompany repository write calls within the same method, which depends on method-level call semantics rather than which code may use which code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationServiceArchitectureTest.java#1-197",
+      "statement": "Methods in ConversationMessagingService and AnswerMessageService that write posts or answer posts through a repository must also call PostingService.ensureConversationBelongsToCourseElseThrow.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        198,
+        209
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationServiceArchitectureTest.java",
+      "problems": [],
+      "reason": "This fragment is a helper that classifies repository methods by annotations and naming, and it says nothing about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationServiceArchitectureTest.java#198-209",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-direct-temp-file-creation",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        91
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/core/architecture/TempFileArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule bans calls to specific JDK methods (java.nio.file.Files.createTempDirectory/createTempFile), which are not project files in the map, so no selector can express the forbidden target.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/core/architecture/TempFileArchitectureTest.java#1-91",
+      "statement": "All code except TempFileUtilService must use TempFileUtilService instead of calling Files.createTempDirectory or Files.createTempFile directly.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 73,
+        "opportunities": 38337
+      },
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        187
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/core/authorization/AuthorizationArchitectureTest.java",
+      "problems": [],
+      "source": "src/test/java/de/tum/cit/aet/artemis/core/authorization/AuthorizationArchitectureTest.java#1-187",
+      "statement": "No production class other than PasskeyAuthenticationService itself may depend on PasskeyAuthenticationService; administrator elevation is decided by ElevatedAccessService.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        188,
+        237
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/core/authorization/AuthorizationArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule requires authorization annotations on REST endpoint methods, which is about annotations rather than which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/core/authorization/AuthorizationArchitectureTest.java#188-237",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/protocol-not-depend-on-runtime",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 2,
+        "opportunities": 50
+      },
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        46
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/runtime/architecture/RuntimeArchitectureTest.java",
+      "problems": [],
+      "source": "src/test/java/de/tum/cit/aet/artemis/hyperion/runtime/architecture/RuntimeArchitectureTest.java#1-46",
+      "statement": "Classes in the hyperion protocol package must not depend on classes in the hyperion runtime package (nor on Spring or Micrometer).",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/notification-services-no-user-entity",
+      "dry_run": {
+        "conformance": 1.0,
+        "examples": [],
+        "exceptions": 0,
+        "modules_covered": 14,
+        "opportunities": 101
+      },
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        79
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationMailServiceArchitectureTest.java",
+      "problems": [],
+      "source": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationMailServiceArchitectureTest.java#1-79",
+      "statement": "Services in notification.service.notifications, including the push_notifications subpackage, must not depend on the JPA User entity; SingleUserNotificationService is the documented exception.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        35
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/programming/architecture/ProgrammingTestArchitectureTest.java",
+      "problems": [],
+      "reason": "This source only configures the module package and the set of abstract integration test base classes for a test-architecture check, which is about test class inheritance rather than which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/programming/architecture/ProgrammingTestArchitectureTest.java#1-35",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        175
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizOpenApiSpecificationArchitectureTest.java",
+      "problems": [],
+      "reason": "The test checks that a committed OpenAPI file stays in sync with the quiz controllers, not which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizOpenApiSpecificationArchitectureTest.java#1-175",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        176,
+        362
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizOpenApiSpecificationArchitectureTest.java",
+      "problems": [],
+      "reason": "The test checks that the committed OpenAPI specification is in sync with the quiz endpoint DTOs, which is about documentation consistency, not about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizOpenApiSpecificationArchitectureTest.java#176-362",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        363,
+        460
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizOpenApiSpecificationArchitectureTest.java",
+      "problems": [],
+      "reason": "This part only holds helpers that generate and normalise OpenAPI schemas for comparison with the specification; it states no rule about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/quiz/architecture/QuizOpenApiSpecificationArchitectureTest.java#363-460",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        192
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AbstractArchitectureTest.java",
+      "problems": [],
+      "reason": "This part of the source holds only test infrastructure (class loading, exclusion helpers, annotation predicates) and states no rule about which code may use which code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AbstractArchitectureTest.java#1-192",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        193,
+        222
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AbstractArchitectureTest.java",
+      "problems": [],
+      "reason": "These lines only define reflection helper methods for the architecture tests and state no rule about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AbstractArchitectureTest.java#193-222",
+      "status": "not_structure"
+    },
+    {
+      "calls": 2,
+      "decision_id": "artemis/token-endpoints-use-only-dtos",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        122
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AllowedScopesArchitectureTest.java",
+      "problems": [],
+      "reason": "The rules depend on annotations on individual endpoint methods and on their request and return types, which cannot be expressed as module or folder dependency selectors.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AllowedScopesArchitectureTest.java#1-122",
+      "statement": "Endpoints annotated with @AllowedScopes must also carry an @EnforceAtLeast annotation and must neither take nor return domain objects in their bodies.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        128
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java",
+      "problems": [],
+      "reason": "These lines hold only the package declaration and imports, and state no rule about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java#1-128",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-google-library-imports",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        129,
+        325
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java",
+      "problems": [],
+      "reason": "The rules in this part ban dependencies on third-party packages (com.google, shaded/repackaged copies, org.junit) or specific method calls, and external libraries are not part of the project's map, so no selector can match them.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java#129-325",
+      "statement": "No class may depend on classes in the com.google packages (Guava, Gson); use Spring, Java Collections, Apache Commons Lang3 or Jackson alternatives instead.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-programmatic-transaction-management",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        326,
+        521
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java",
+      "problems": [],
+      "reason": "The structural rules here ban dependencies on external Spring framework packages, which are not on the project's map; the remaining rules are about annotations and locale-less method calls, which none of the four shapes can express.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java#326-521",
+      "statement": "Production classes do not depend on org.springframework.transaction classes outside its annotation package, and no class depends on the TransactionSynchronization support classes.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        522,
+        709
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java",
+      "problems": [],
+      "reason": "These rules govern JPA annotation usage and cache return types, not which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java#522-709",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-jackson2-in-production",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        710,
+        908
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java",
+      "problems": [],
+      "reason": "The forbidden targets are third-party library packages (Jackson 2), not files in the project's map, so no selector can match them; the other rules in this part likewise ban external libraries (Gson, Guava, javax.activation, JGit commit) or concern annotations and naming.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java#710-908",
+      "statement": "Production code must not depend on Jackson 2 packages (com.fasterxml.jackson databind, core, dataformat, datatype, module, jr, jaxrs); only com.fasterxml.jackson.annotation may still be used.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-rest-controllers-imported",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        909,
+        1100
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java",
+      "problems": [],
+      "reason": "The forbidden targets are identified by the @RestController annotation rather than by folder, module or path, so none of the four shapes can express this rule over the map.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java#909-1100",
+      "statement": "No class may import a class annotated with @RestController, except the listed resource tests.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-objectprovider-in-bean-constructors",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1101,
+        1275
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule selects classes by Spring annotations and concerns constructor parameter types from an external library, which no module, folder or path selector over the map can express.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java#1101-1275",
+      "statement": "Constructors of Spring beans (controllers, repositories, services, components, but not configurations) must not take ObjectProvider parameters to work around circular dependencies.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/scheduling-classes-only-optional",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1276,
+        1382
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule depends on Spring @Profile annotations and on whether injected dependencies are wrapped in Optional, which cannot be expressed as module or path selectors over the map.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java#1276-1382",
+      "statement": "Classes that are not part of the scheduling profile may use classes annotated with the scheduling profile only through Optional-wrapped constructor injection.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/async-shared-executor-no-mail",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        119
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AsyncMailArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule depends on @Async annotations, their executor names and transitive method-call paths, which none of the four module-level shapes can express.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AsyncMailArchitectureTest.java#1-119",
+      "statement": "Methods annotated @Async on the shared task executor must not transitively reach MailSendingService; mail sending must run on the mailTaskExecutor.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-direct-hazelcast-redis-usage",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        138
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/DistributedDataProviderArchitectureTest.java",
+      "problems": [],
+      "reason": "The forbidden targets are third-party library packages (com.hazelcast, org.redisson, Spring Data Redis), which are not files in the project's map, so no selector can match them.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/DistributedDataProviderArchitectureTest.java#1-138",
+      "statement": "Production classes other than the listed provider infrastructure classes must not depend on Hazelcast, Redisson or Spring Data Redis packages; all cross-node state goes through DistributedDataProvider.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        84
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/EnforceRoleInResourceArchitectureTest.java",
+      "problems": [],
+      "reason": "The test checks method signatures against annotation attributes, not which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/EnforceRoleInResourceArchitectureTest.java#1-84",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        154
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/EntityOwnershipArchitectureTest.java",
+      "problems": [],
+      "reason": "The test checks entity annotations and the nullability of persistence mappings, not which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/EntityOwnershipArchitectureTest.java#1-154",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-jackson-tree-model",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        54
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/JacksonTreeModelArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule bans dependencies on, and method calls into, an external library (Jackson's tree model) whose classes are not files in the project map, so no selector can match the forbidden side.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/JacksonTreeModelArchitectureTest.java#1-54",
+      "statement": "Production code does not use the Jackson tree model (JsonNode, ObjectNode, ArrayNode, TreeNode and the databind.node package) and does not call tree-building methods such as readTree or valueToTree.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        168
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/JpqlConstructorReferenceArchitectureTest.java",
+      "problems": [],
+      "reason": "The test checks that class names inside JPQL query strings resolve to existing classes with matching constructors, which is a correctness check, not a rule about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/JpqlConstructorReferenceArchitectureTest.java#1-168",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        130
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/JsonColumnCompatibilityArchitectureTest.java",
+      "problems": [],
+      "reason": "The test requires an annotation on types stored in json columns, which concerns serialization compatibility rather than which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/JsonColumnCompatibilityArchitectureTest.java#1-130",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/only-llm-core-builds-llm-clients",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        58
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/LlmClientArchitectureTest.java",
+      "problems": [],
+      "reason": "The forbidden targets are third-party SDK classes that are not in the project map, plus a nested Endpoint type and specific LlmProperties methods, none of which a file-level selector can match exactly.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/LlmClientArchitectureTest.java#1-58",
+      "statement": "Only the LLM core packages core.service.llm and core.config.llm may depend on LLM provider client and model classes, or read the LLM endpoints that hold URLs and keys.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/scheduled-methods-use-system-principal",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        56
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SecurityContextArchitectureTest.java",
+      "problems": [],
+      "reason": "The rule targets methods selected by the @Scheduled annotation and a specific method call, which cannot be expressed with module, folder or path selectors over the map.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SecurityContextArchitectureTest.java#1-56",
+      "statement": "Methods annotated with @Scheduled must not call SecurityUtils.setAuthorizationObject() and must install the system principal via runAsSystem or setSystemAuthorizationObject.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        139
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SecurityInventoryArchitectureTest.java",
+      "problems": [],
+      "reason": "The test checks endpoint annotations and request body parameter types against reviewed inventories, which is about security surface and annotations rather than which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SecurityInventoryArchitectureTest.java#1-139",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        199
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SpringContextConfigurationArchitectureTest.java",
+      "problems": [],
+      "reason": "The source restricts where annotations may appear on test classes, which is a testing practice about Spring context caching, not about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SpringContextConfigurationArchitectureTest.java#1-199",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        200,
+        331
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SpringContextConfigurationArchitectureTest.java",
+      "problems": [],
+      "reason": "These rules govern annotations on test classes and the resetting of mocked beans, which is testing practice and not which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SpringContextConfigurationArchitectureTest.java#200-331",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        194
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/UnusedMethodArchitectureTest.java",
+      "problems": [],
+      "reason": "The source is an advisory dead-code report on methods called only by tests, not a rule about which code may depend on which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/UnusedMethodArchitectureTest.java#1-194",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        195,
+        241
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/UnusedMethodArchitectureTest.java",
+      "problems": [],
+      "reason": "This part of the test is a helper for detecting unused methods, which is about dead code rather than about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/UnusedMethodArchitectureTest.java#195-241",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/only-messaging-service-uses-broker",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        124
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/WebsocketTopicArchitectureTest.java",
+      "problems": [],
+      "reason": "The clearest dependency rule targets the external Spring class SimpMessageSendingOperations, which is not in the project map; the other rules depend on annotations, naming, field modifiers or runtime registry checks.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/WebsocketTopicArchitectureTest.java#1-124",
+      "statement": "No class other than WebsocketMessagingService depends on Spring's SimpMessageSendingOperations, so messages only go to declared websocket topics.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "dry_run": {
+        "conformance": 0.43965,
+        "examples": [
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/ArtemisApp.java",
+            "line": 35,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/PrintStartupBeansEvent.java"
+          },
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/ArtemisApp.java",
+            "line": 36,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/config/AllowedDockerRegistries.java"
+          },
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/ArtemisApp.java",
+            "line": 37,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/config/ArtemisCompatibleVersionsConfiguration.java"
+          },
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/ArtemisApp.java",
+            "line": 38,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/config/ArtemisConfigHelper.java"
+          },
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/ArtemisApp.java",
+            "line": 3,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/config/ArtemisConstants.java"
+          }
+        ],
+        "exceptions": 6402,
+        "modules_covered": 35,
+        "opportunities": 11425
+      },
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        128
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleAccessArchitectureTest.java",
+      "problems": [],
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleAccessArchitectureTest.java#1-128",
+      "statement": "Classes outside a module may depend on that module's classes only through its api, domain and dto packages, unless explicitly ignored.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/rest-controllers-no-entity-types",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        163
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java",
+      "problems": [],
+      "reason": "These rules turn on the @Entity and @RestController annotations and on method return, parameter and field types, which none of the four shapes can express; banning dto from domain would also catch the enums DTOs are allowed to use.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java#1-163",
+      "statement": "REST controllers must not return or accept @Entity types, and DTO classes must not contain fields that reference @Entity types.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/dtos-must-not-contain-entities",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        164,
+        359
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java",
+      "problems": [],
+      "reason": "These rules depend on the @Entity and @RestController annotations, the DTO class-name suffix and specific parameter or field types, so none of the four folder-level shapes can express them exactly; domain folders also hold permitted types such as enums.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java#164-359",
+      "statement": "DTO classes in a module must not have fields referencing @Entity types, and REST controllers must not accept @Entity types in @RequestBody or @RequestPart parameters.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/dtos-no-entity-payloads",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        360,
+        429
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java",
+      "problems": [],
+      "reason": "The check works on the @Entity annotation and on generic type signatures in payloads, not on folder or module dependencies, so none of the four shapes can express it.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java#360-429",
+      "statement": "DTOs and wire payloads must not embed @Entity types, apart from Class<> type tokens, so that lazily loaded entities are never serialized.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/repositories-not-access-services",
+      "dry_run": {
+        "conformance": 0.992232,
+        "examples": [
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/account/repository/ldap/LdapUserRepository.java",
+            "line": 9,
+            "to": "src/main/java/de/tum/cit/aet/artemis/account/service/ldap/LdapUserDto.java"
+          },
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java",
+            "line": 26,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/DistributedDataProvider.java"
+          },
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java",
+            "line": 27,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/map/DistributedMap.java"
+          },
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedHttpSessionPublicKeyCredentialCreationOptionsRepository.java",
+            "line": 21,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/DistributedDataProvider.java"
+          },
+          {
+            "from": "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedHttpSessionPublicKeyCredentialCreationOptionsRepository.java",
+            "line": 22,
+            "to": "src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/map/DistributedMap.java"
+          }
+        ],
+        "exceptions": 11,
+        "modules_covered": 27,
+        "opportunities": 1416
+      },
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        195
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleRepositoryArchitectureTest.java",
+      "problems": [],
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleRepositoryArchitectureTest.java#1-195",
+      "statement": "Repository classes of a module must not access service classes.",
+      "status": "rule"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/tests-use-test-repositories",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        196,
+        328
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleRepositoryArchitectureTest.java",
+      "problems": [],
+      "reason": "The only usage rule here, that tests use test repositories, depends on @Repository annotations and on which repositories have subclasses, so none of the four shapes over production files can express it; the other checks concern annotations, naming and dead code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleRepositoryArchitectureTest.java#196-328",
+      "statement": "Test classes should use test repositories rather than production repositories that have test subclasses.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/rest-controllers-in-web-package",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        193
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleResourceArchitectureTest.java",
+      "problems": [],
+      "reason": "These rules are about where classes annotated as REST controllers must live, how they are named, what they return and how their paths are formed, which depends on annotations, naming and runtime paths rather than on which code uses which code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleResourceArchitectureTest.java#1-193",
+      "statement": "REST controllers must be named with the suffix 'Resource', reside in the 'web' package, return ResponseEntity and follow REST path conventions.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        194,
+        389
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleResourceArchitectureTest.java",
+      "problems": [],
+      "reason": "These rules concern REST annotation usage, naming and endpoint conventions, not which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleResourceArchitectureTest.java#194-389",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        390,
+        483
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleResourceArchitectureTest.java",
+      "problems": [],
+      "reason": "These rules concern annotations, method naming and return types of REST endpoints, not which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleResourceArchitectureTest.java#390-483",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "decision_id": "artemis/no-hk2-service-annotations",
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        89
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleServiceArchitectureTest.java",
+      "problems": [],
+      "reason": "The only dependency rule bans a third-party library package (org.jvnet.hk2.annotations) that has no files in the project map, and the other rules concern annotations, naming, modifiers, package placement of annotated classes and @Async call behaviour, none of which the four shapes can express.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleServiceArchitectureTest.java#1-89",
+      "statement": "No class of a module may depend on classes in the org.jvnet.hk2.annotations package; Spring's Service annotation must be used instead.",
+      "status": "not_checkable"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        90
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleTestArchitectureTest.java",
+      "problems": [],
+      "reason": "The rules concern test class inheritance, naming and @Autowired annotations in tests. They are about testing practice, not about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleTestArchitectureTest.java#1-90",
+      "status": "not_structure"
+    },
+    {
+      "calls": 1,
+      "kind": "enforced",
+      "label": "architecture test",
+      "lines": [
+        1,
+        52
+      ],
+      "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/ModuleArchitectureTest.java",
+      "problems": [],
+      "reason": "The source only defines reusable ArchUnit helper methods for selecting a module's classes and methods and states no rule about which code may use which other code.",
+      "source": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/ModuleArchitectureTest.java#1-52",
+      "status": "not_structure"
+    }
+  ]
+}
