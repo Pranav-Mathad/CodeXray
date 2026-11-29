@@ -105,6 +105,28 @@ The other two take the same commands with their own URL and id:
   folder for a person to review.
 - `uv run codexray --help` lists every command. Every step is safe to re-run.
 
+## Import any public repository
+
+```sh
+uv run codexray import https://github.com/<owner>/<name>   # every step, then the bundle
+uv run codexray serve                                      # the app at http://127.0.0.1:8787
+```
+
+- `import` runs ingest, parse, model, analyze, judge and report, then does what
+  `make bundle` does. `--id` sets the short id; an id that already belongs to another
+  repository is refused.
+- `judge` runs only when `LLM_API_KEY` is set; without it the report keeps the fixed
+  sentences built from the facts, and the log says so.
+- No decisions are proposed for an imported repository, because a person reviews proposed
+  rules first (spec.md §8.1). Its report checks the computed decisions and the pressure
+  points. Rules reviewed later go in `rules/<id>.yaml` and the next import uses them.
+- `serve` serves the built app (`cd web && npm run build`) and the bundles as they are on
+  disk, and adds a box on the first page to start an import from a link and follow its
+  steps. It listens on 127.0.0.1 only and runs one import at a time. With `make web`
+  running instead, the development server sends the box's requests to `serve`.
+- The app itself still loads static files only and never calls a model. On a static host
+  there is no `serve`, and the import box is not shown.
+
 ## Where the results are
 
 - [`results/<id>/`](results/): `findings.json`, `manifest.json`, `decisions.yaml`,

@@ -9,7 +9,28 @@ import { type RepoTab, repoPath } from "../../cx/address";
 import { STATUS, fmt, statusCounts } from "../../cx/meta";
 import type { RepoBundle } from "../../cx/types";
 import { impactCounts } from "../change/impact";
-import { monthYear } from "./BeforeAfter";
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** "2025-03-01" as "March 2025"; the date itself when it has no readable month. */
+function monthYear(date: string): string {
+  const m = /^(\d{4})-(\d{2})/.exec(date);
+  const name = m ? MONTHS[Number(m[2]) - 1] : undefined;
+  return m && name ? `${name} ${m[1]}` : date;
+}
 
 function Item({
   to,
@@ -67,7 +88,7 @@ export function AtAGlance({ repo, compareDate }: { repo: RepoBundle; compareDate
           to={path("findings")}
           label="Findings"
           value={`${fmt(total)} ranked`}
-          detail="The five that matter most are on the left."
+          detail="The parts of the code behind the first ten are on the left."
         />
         {repo.decisions.length > 0 && (
           <Item

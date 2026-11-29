@@ -8,6 +8,7 @@ import { repoPath } from "../cx/address";
 import { STATUS, STATUS_ORDER, pct } from "../cx/meta";
 import type { FixFirst, RepoCard, RepoSummary } from "../cx/types";
 import { loadRepoCard, loadRepoFixFirst, loadRepoSummaries } from "../data/repo";
+import { ImportBox } from "./landing/ImportBox";
 
 /** The pipeline's seven stages, split into the computed ones and those that carry AI text. */
 const COMPUTED = [
@@ -90,6 +91,8 @@ export function Landing() {
               </ul>
             )}
           </section>
+
+          <ImportBox />
 
           <section className="flex flex-col gap-4 pt-4" aria-labelledby="how">
             <h2 id="how" className="border-b pb-2 text-lg font-semibold tracking-tight">

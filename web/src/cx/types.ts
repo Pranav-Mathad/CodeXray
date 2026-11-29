@@ -172,6 +172,8 @@ export interface Judgement {
   voteList: Verdict[];
   /** Number of citations; all of them passed the checks, so `citationsChecked` equals it. */
   citations: number;
+  /** The first citation as a file and its lines, or null when it names no file. */
+  firstCite: { path: string; startLine: number; endLine: number } | null;
   citationsChecked: number;
   model: string | null;
 }
@@ -212,7 +214,8 @@ export interface Finding {
   title: string;
   /** The fixed sentence built from facts (spec.md §8.7). Always present. */
   summary: string;
-  targets: { nodeId: string; role: string }[];
+  /** Each target with the module it belongs to, or null when it is in none. */
+  targets: { nodeId: string; role: string; module: string | null }[];
   /** Module ids the targets belong to, in grid order. */
   modules: string[];
   facts: Fact[];

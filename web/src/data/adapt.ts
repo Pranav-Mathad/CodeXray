@@ -162,9 +162,11 @@ function simulationKind(
   return "checked";
 }
 
-function judgementOf(j: C.Judgement | null): Judgement | null {
+function judgementOf(j: C.Judgement | null, evidence: readonly C.Evidence[]): Judgement | null {
   if (!j || j.status !== "ai") return null;
   const agree = j.votes.filter((v) => v === j.verdict).length;
+  const cite = j.citations[0];
+  const cited = cite ? evidence.find((e) => e.id === cite.evidence_id) : undefined;
   return {
     verdict: j.verdict,
     confidence: j.confidence,
@@ -179,6 +181,10 @@ function judgementOf(j: C.Judgement | null): Judgement | null {
     // An "ai" judgement is stored only after every citation passed spec.md §8.4.
     citations: j.citations.length,
     citationsChecked: j.citations.length,
+    firstCite:
+      cite && cited?.path
+        ? { path: cited.path, startLine: cite.start_line, endLine: cite.end_line }
+        : null,
     model: j.model,
   };
 }
@@ -395,7 +401,11 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
       decisionId: f.decision_id,
       title: settlePlurals(f.title),
       summary: settlePlurals(f.summary),
-      targets: f.targets.map((t) => ({ nodeId: t.node_id, role: t.role })),
+      targets: f.targets.map((t) => ({
+        nodeId: t.node_id,
+        role: t.role,
+        module: moduleOf(t.node_id),
+      })),
       modules: [...targetModules].sort(byGrid),
       facts: f.facts.map((x) => ({ key: x.key, value: x.value, unit: x.unit, source: x.source })),
       evidence: f.evidence.map(evidenceOf),
@@ -420,7 +430,7 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
       linkQuality: f.link_quality
         ? { how: f.link_quality.how, agreement: f.link_quality.measured_agreement }
         : null,
-      judgement: judgementOf(j),
+      judgement: judgementOf(j, f.evidence),
       computedFix: j && j.status === "template" ? { text: j.fix.text, action: j.fix.action } : null,
       // The stored fix action decides the label whatever the AI switch says: the
       // simulation was made for it.

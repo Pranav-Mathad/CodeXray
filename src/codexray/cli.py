@@ -128,6 +128,46 @@ def report(
     _guard(lambda: stage.run(runs.current_run(runs_dir, repo), settings.load(settings_dir)))
 
 
+@app.command("import")
+def import_(
+    link: Annotated[str, typer.Argument(help="Link to a public repository, e.g. its page.")],
+    repo_id: Annotated[
+        str | None, typer.Option("--id", help="Short id; defaults to the repository name.")
+    ] = None,
+    runs_dir: RunsDir = runs.DEFAULT_RUNS_DIR,
+    settings_dir: SettingsDir = None,
+) -> None:
+    """Run every stage on a public repository and add its report to the web app."""
+    from codexray import importer
+
+    _guard(
+        lambda: importer.run(link, settings.load(settings_dir), repo_id=repo_id, runs_dir=runs_dir)
+    )
+
+
+@app.command()
+def serve(
+    port: Annotated[int, typer.Option("--port", help="Port on 127.0.0.1.")] = 8787,
+    web_dir: Annotated[Path, typer.Option("--web", help="The built web app.")] = Path("web/dist"),
+    runs_dir: RunsDir = runs.DEFAULT_RUNS_DIR,
+    settings_dir: SettingsDir = None,
+) -> None:
+    """Serve the web app on this machine, with a box on its first page to import a repository."""
+    from codexray.importer import server
+    from codexray.report.bundle import WEB_BUNDLES
+
+    _guard(
+        lambda: server.serve(
+            settings.load(settings_dir),
+            port=port,
+            runs_dir=runs_dir,
+            settings_dir=settings_dir,
+            web_dir=web_dir,
+            bundles_dir=WEB_BUNDLES,
+        )
+    )
+
+
 @app.command()
 def check(
     change: Annotated[str, typer.Argument(metavar="BASE..HEAD", help="The change to check.")],
@@ -168,3 +208,7 @@ def settings_show(settings_dir: SettingsDir = None) -> None:
 def version() -> None:
     """Print the version."""
     typer.echo(__version__)
+
+
+if __name__ == "__main__":
+    app()
