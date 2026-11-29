@@ -58,7 +58,7 @@ def run(run: RunPaths, settings: dict[str, Any], rules_dir: Path = RULES_DIR) ->
                 f"expected one repository in {run.db}, found {len(repos)}; run `codexray ingest`"
             )
         repo = repos[0]
-        snapshots = snapshot_list(con, repo)
+        snapshots = one_per_commit(snapshot_list(con, repo))
         maps = [load_snapshot(con, repo, sha, when, role, analyze) for when, sha, role in snapshots]
         if not any(m.files for m in maps):
             raise CodeXrayError("the map is empty; run `codexray model` first")
@@ -120,6 +120,27 @@ def run(run: RunPaths, settings: dict[str, Any], rules_dir: Path = RULES_DIR) ->
         f"{len(maps)} snapshots, {len(check_table)} checks, {found} candidate findings, "
         f"{len(rows['hotspots'])} hotspots"
     )
+
+
+def one_per_commit(snapshots: list[tuple[Any, str, str]]) -> list[tuple[Any, str, str]]:
+    """One snapshot date per commit, oldest first.
+
+    In a quiet stretch two snapshot dates can fall on the same commit. They hold the same
+    code, and every table here is keyed by commit, so the commit is checked once: under the
+    date with a role (the end, then the sponsor date) before a plain quarter, else the latest.
+    """
+    from codexray.repository.snapshots import ROLE_QUARTER, ROLE_SPONSOR
+
+    weight = {ROLE_QUARTER: 2, ROLE_SPONSOR: 1}
+
+    def preference(snap: tuple[Any, str, str]) -> tuple[int, int]:
+        return weight.get(snap[2], 0), -snap[0].toordinal()
+
+    best: dict[str, tuple[Any, str, str]] = {}
+    for snap in snapshots:
+        held = best.get(snap[1])
+        best[snap[1]] = snap if held is None else min(held, snap, key=preference)
+    return sorted(best.values())
 
 
 def _replace(con: Any, table: str, repo: str, rows: list[dict[str, Any]]) -> None:
