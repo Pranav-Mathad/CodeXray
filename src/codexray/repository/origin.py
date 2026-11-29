@@ -321,6 +321,22 @@ class PrSummary:
             "cache": PR_CACHE_DIR,
         }
 
+    @classmethod
+    def from_coverage(cls, coverage: Mapping[str, Any]) -> PrSummary:
+        """The summary a manifest's `coverage["prs"]` was written from, with its limits."""
+        summary = cls(
+            scope=str(coverage["scope"]),
+            status=str(coverage["status"]),
+            candidates=int(coverage["candidates"]),
+            max_fetched=int(coverage["max_fetched"]),
+            asked=int(coverage["asked"]),
+            stored=int(coverage["stored"]),
+            unknown_to_host=int(coverage["unknown_to_host"]),
+            not_fetched=int(coverage["not_fetched"]),
+        )
+        summary.limits = _pr_limits(summary)
+        return summary
+
 
 def url_host(repo_url: str) -> str | None:
     """The host of a repository URL (`scheme://host/...` or `user@host:path`), lower case;
@@ -395,6 +411,8 @@ def write_prs(
             asked,
             cache_dir,
             token=token,
+            api_url=str(config["api_url"]),
+            api_headers={str(k): str(v) for k, v in (config.get("api_headers") or {}).items()},
             footer_patterns=_footer_patterns(settings, config["footer_marker_groups"]),
             fetch=None if token else _offline,
         )

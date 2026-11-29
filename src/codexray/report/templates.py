@@ -134,17 +134,32 @@ def _cheap_loop(r: _Reader) -> str:
 
 
 def _broken_rule(r: _Reader) -> str:
-    return (
-        f"`{r.name('source')}` uses `{r.name('target')}` in {r.fact('violating_links')} "
-        f'place(s) ({r.at()}), which the decision "{r.statement()}" does not allow. '
-        f"The decision comes from {r.rule_source()}."
-    )
+    src, dst = r.name("source"), r.name("target")
+    if r.node("source") == r.node("target"):  # links inside one module
+        broken = (
+            f"Inside `{src}`, {r.fact('violating_links')} link(s) ({r.at()}) go against a "
+            f'decision: "{r.statement()}"'
+        )
+    else:
+        broken = (
+            f"`{src}` uses `{dst}` in {r.fact('violating_links')} place(s) ({r.at()}), which "
+            f'the decision "{r.statement()}" does not allow.'
+        )
+    return f"{broken} The decision comes from {r.rule_source()}."
 
 
 def _foundation_on_features(r: _Reader) -> str:
+    # The gate counts the other modules of the module's own area; a finding written before
+    # those facts existed carries the counts over all modules.
+    if "user_modules_in_area" in r.facts and "other_modules_in_area" in r.facts:
+        used_by = (
+            f"{r.fact('user_modules_in_area')} of the {r.fact('other_modules_in_area')} other "
+            "modules in its area"
+        )
+    else:
+        used_by = f"{r.fact('user_modules')} of {r.fact('modules_total')} modules"
     return (
-        f"`{r.name('source')}` is used by {r.fact('user_modules')} of "
-        f"{r.fact('modules_total')} modules and has instability {r.fact('instability')}, "
+        f"`{r.name('source')}` is used by {used_by} and has instability {r.fact('instability')}, "
         f"yet it uses the feature module `{r.name('target')}` through "
         f"{r.fact('feature_links')} link(s) ({r.at()})."
     )

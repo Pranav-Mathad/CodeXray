@@ -75,12 +75,17 @@ def is_noise(files_changed: int, lines_changed: int, limits: Mapping[str, int]) 
 
 
 def restructuring_label(subject: str, noise: bool, patterns: Sequence[str]) -> str | None:
-    """The first pattern found in the subject of a noise commit, else None."""
+    """For a noise commit, the text in its subject that the first matching pattern found,
+    lower-cased (the pattern `\\bmove` in "Move the client" gives "move"); else None.
+
+    The label is shown to readers, so it is the matched word and never the pattern itself.
+    """
     if not noise:
         return None
     for pattern in patterns:
-        if re.search(pattern, subject, re.IGNORECASE):
-            return pattern
+        match = _regex(pattern).search(subject)
+        if match and match.group(0):
+            return match.group(0).lower()
     return None
 
 

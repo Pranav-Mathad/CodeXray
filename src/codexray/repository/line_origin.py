@@ -42,10 +42,14 @@ class OriginRange:
 def blame_file(
     repo_dir: Path, sha: str, path: str, ignore_revs_file: Path | None = None
 ) -> list[OriginRange]:
-    """Merged ranges of one file at `sha`. A binary or empty file gives []."""
+    """Merged ranges of one file at `sha`. A binary or empty file gives [].
+
+    `ignore_revs_file` may be relative to the working directory: git runs inside the clone,
+    so it is passed to git as an absolute path (used for this call only, never written).
+    """
     command = ["git", "-C", str(repo_dir), "-c", "core.quotepath=off", "blame", "--porcelain"]
     if ignore_revs_file is not None:
-        command += ["--ignore-revs-file", str(ignore_revs_file)]
+        command += ["--ignore-revs-file", str(Path(ignore_revs_file).resolve())]
     command += [sha, "--", path]
     done = subprocess.run(command, capture_output=True, check=False)
     if done.returncode != 0:
@@ -99,8 +103,18 @@ def blame_files(
 
 def _tracked_files(repo_dir: Path, sha: str) -> list[str]:
     done = subprocess.run(
-        ["git", "-C", str(repo_dir), "-c", "core.quotepath=off", "ls-tree", "-r", "-z",
-         "--name-only", sha],
+        [
+            "git",
+            "-C",
+            str(repo_dir),
+            "-c",
+            "core.quotepath=off",
+            "ls-tree",
+            "-r",
+            "-z",
+            "--name-only",
+            sha,
+        ],
         capture_output=True,
         check=False,
     )
