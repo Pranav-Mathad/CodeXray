@@ -24,6 +24,10 @@ export interface MapState {
   view: MapView;
   /** The selected cell as [source module id, target module id], or null. */
   cell: [string, string] | null;
+  /** Slug of the finding whose cells are emphasised (`finding=`), or null. */
+  finding: string | null;
+  /** Slug of the finding whose simulated fix is shown on the grid (`fix=`), or null. */
+  fix: string | null;
 }
 
 const paramsOf = (search: string | URLSearchParams): URLSearchParams =>
@@ -55,11 +59,26 @@ export function readMapCell(
   return null;
 }
 
+/** `finding=<slug>`: the finding whose cells the Map emphasises; empty reads as null. */
+export function readMapFinding(search: string | URLSearchParams): string | null {
+  return paramsOf(search).get("finding") || null;
+}
+
+/** `fix=<slug>`: the finding whose simulated fix the Map draws; empty reads as null. */
+export function readMapFix(search: string | URLSearchParams): string | null {
+  return paramsOf(search).get("fix") || null;
+}
+
 export function readMapState(
   search: string | URLSearchParams,
   moduleIds: readonly string[],
 ): MapState {
-  return { view: readMapView(search), cell: readMapCell(search, moduleIds) };
+  return {
+    view: readMapView(search),
+    cell: readMapCell(search, moduleIds),
+    finding: readMapFinding(search),
+    fix: readMapFix(search),
+  };
 }
 
 // Encodes a query value but keeps ",", ":" and "/" readable; all three are allowed there.
@@ -68,12 +87,15 @@ const queryValue = (v: string) =>
 
 /**
  * The search string for a Map state, for example "?view=before&cell=M:a,M:b". The default
- * view and an empty cell are left out; with nothing to say it returns "".
+ * view, an empty cell and an empty finding or fix are left out; with nothing to say it
+ * returns "". The parameters always come in the order view, cell, finding, fix.
  */
 export function mapSearch(state: Partial<MapState>): string {
   const parts: string[] = [];
   if (state.view && state.view !== DEFAULT_MAP_VIEW) parts.push(`view=${queryValue(state.view)}`);
   if (state.cell) parts.push(`cell=${queryValue(`${state.cell[0]},${state.cell[1]}`)}`);
+  if (state.finding) parts.push(`finding=${queryValue(state.finding)}`);
+  if (state.fix) parts.push(`fix=${queryValue(state.fix)}`);
   return parts.length ? `?${parts.join("&")}` : "";
 }
 

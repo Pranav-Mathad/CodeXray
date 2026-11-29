@@ -121,6 +121,20 @@ export interface WrittenDecision {
   lines: [number, number] | null;
   /** Why it is not in the checked list, as a computed sentence. */
   reason: string;
+  /** Who wrote the statement: job A ("ai"), the pipeline ("computed") or a person ("hand"). */
+  proposedBy: "ai" | "computed" | "hand";
+}
+
+/** One file on the map at the end snapshot, for the size map. */
+export interface FileSize {
+  path: string;
+  /** Module id the file belongs to. */
+  module: string;
+  kind: "production" | "test" | "generated";
+  loc: number;
+  /** Share of the file's lines that arrived after the sponsor date, 0 to 1; null without stats. */
+  postMarchShare: number | null;
+  changes12m: number | null;
 }
 
 /** Proof for one fact (spec.md §4.4). Code is loaded on demand by `blobSha`. */
@@ -221,6 +235,11 @@ export interface Finding {
   cells: [string, string][];
   /** Ids of other findings that share a target node, by rank. */
   related: string[];
+  /**
+   * Close-up positions stored when the bundle was built (`layouts.json`, spec.md §10.4),
+   * one per module node, in stored order. Null when the bundle holds none for this finding.
+   */
+  layout: { nodeId: string; x: number; y: number }[] | null;
 }
 
 /** Links behind one grid cell at the end snapshot: the true count and a capped sample. */
@@ -401,6 +420,8 @@ export interface RepoBundle {
   healthy: { decisionId: string; evidence: string }[];
   /** Snapshot dates, oldest first. */
   snapshots: string[];
+  /** Every file on the map at the end snapshot, by path; null when the map lists no file. */
+  fileSizes: FileSize[] | null;
 }
 
 /** What the landing page and the repository switcher need, from two small files. */

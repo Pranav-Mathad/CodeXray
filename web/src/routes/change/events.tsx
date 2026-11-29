@@ -1,0 +1,177 @@
+// Structural events between the two compared dates (spec.md §12.3), grouped by kind. Each
+// carries its label, the basis for it and the evidence records behind it.
+import { AiBadge, ComputedMark } from "../../components/cx/badges";
+import { cn } from "../../components/cx/cn";
+import { Chip, SectionHead } from "../../components/cx/primitives";
+import { fmt } from "../../cx/meta";
+import type { RepoBundle, StructuralEvent } from "../../cx/types";
+import { ShowMoreButton, useShowMore } from "../decisions/show-more";
+import { EvidenceList } from "./evidence";
+
+export const LABEL: Record<StructuralEvent["label"], string> = {
+  planned: "planned",
+  no_stated_intent: "no stated intent",
+};
+
+export const BASIS: Record<NonNullable<StructuralEvent["basis"]>, string> = {
+  same_code_old_layout: "same code, old layout",
+  restructuring_commit: "restructuring commit",
+  decision_document: "decision document",
+  pr_goal: "pull request goal",
+};
+
+const GROUPS: { kind: StructuralEvent["kind"]; title: string; noun: string }[] = [
+  { kind: "restructuring", title: "Restructurings", noun: "restructurings" },
+  { kind: "module_added", title: "Modules added", noun: "modules added" },
+  { kind: "module_removed", title: "Modules removed", noun: "modules removed" },
+  { kind: "link_added", title: "Links added between modules", noun: "links added" },
+  { kind: "link_removed", title: "Links removed between modules", noun: "links removed" },
+];
+
+const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Events of the other kinds shown before "Show all". */
+const FIRST = 3;
+
+export function LabelChip({ label }: { label: StructuralEvent["label"] }) {
+  return <Chip tone={label === "planned" ? "grain" : "default"}>{LABEL[label]}</Chip>;
+}
+
+function Dot({ label }: { label: StructuralEvent["label"] }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "inline-block size-2.5 shrink-0 rounded-full",
+        label === "planned" ? "bg-primary" : "border-2 border-muted-foreground bg-background",
+      )}
+    />
+  );
+}
+
+export function labelCounts(events: StructuralEvent[]) {
+  const planned = events.filter((e) => e.label === "planned").length;
+  return { planned, none: events.length - planned };
+}
+
+function EventItem({ repo, e }: { repo: RepoBundle; e: StructuralEvent }) {
+  return (
+    <li className="relative flex flex-col gap-2">
+      <span className="absolute top-1 -left-[29px] flex ring-4 ring-background" aria-hidden>
+        <Dot label={e.label} />
+      </span>
+      <div className="flex flex-wrap items-center gap-2">
+        {e.fromDate && e.date && (
+          <span className="font-mono text-xs text-muted-foreground tabular">
+            {e.fromDate} → {e.date}
+          </span>
+        )}
+        <LabelChip label={e.label} />
+        <span className="font-mono text-xs text-muted-foreground">
+          {e.basis ? `basis: ${BASIS[e.basis]}` : "no basis found"}
+        </span>
+        {e.source === "ai" ? <AiBadge /> : <ComputedMark />}
+      </div>
+      <p className="max-w-4xl text-sm leading-relaxed text-pretty [overflow-wrap:anywhere]">
+        {e.title}
+      </p>
+      <EvidenceList repo={repo} evidence={e.evidence} />
+    </li>
+  );
+}
+
+function Group({
+  repo,
+  title,
+  noun,
+  kind,
+  events,
+}: {
+  repo: RepoBundle;
+  title: string;
+  noun: string;
+  kind: StructuralEvent["kind"];
+  events: StructuralEvent[];
+}) {
+  const first = kind === "restructuring" ? events.length : FIRST;
+  const { shown, all, toggle } = useShowMore(events, first);
+  const c = labelCounts(events);
+  const id = `events-${kind}`;
+  return (
+    <section className="flex flex-col gap-4" aria-labelledby={`${id}-title`}>
+      <h3 id={`${id}-title`} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-semibold">{title}</span>
+        <span className="font-mono text-xs text-muted-foreground tabular">
+          {fmt(events.length)} · {fmt(c.planned)} planned · {fmt(c.none)} no stated intent
+        </span>
+      </h3>
+      <ol id={id} className="relative ml-1 flex flex-col gap-6 border-l pl-6">
+        {shown.map((e) => (
+          <EventItem key={e.id} repo={repo} e={e} />
+        ))}
+      </ol>
+      <ShowMoreButton
+        total={events.length}
+        first={first}
+        all={all}
+        onToggle={toggle}
+        noun={noun}
+        controls={id}
+        className="ml-7"
+      />
+    </section>
+  );
+}
+
+export function StructuralEvents({ repo }: { repo: RepoBundle }) {
+  const c = labelCounts(repo.events);
+  // Restructurings by interval, the rest in stored order.
+  const byKind = (kind: StructuralEvent["kind"]) => {
+    const list = repo.events.filter((e) => e.kind === kind);
+    return kind === "restructuring"
+      ? [...list].sort((a, b) => byText(a.fromDate ?? "", b.fromDate ?? "") || byText(a.id, b.id))
+      : list;
+  };
+  return (
+    <section className="flex flex-col gap-6" aria-labelledby="events">
+      <SectionHead
+        eyebrow="Structural events"
+        title="What changed in the structure, labelled by whether intent was written down"
+        id="events"
+        aside={
+          <span className="font-mono text-xs tabular">
+            {fmt(repo.events.length)} {repo.events.length === 1 ? "event" : "events"} ·{" "}
+            {fmt(c.planned)} planned · {fmt(c.none)} no stated intent
+          </span>
+        }
+      />
+      <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+        <li className="flex items-center gap-1.5">
+          <Dot label="planned" /> planned: a basis was found
+        </li>
+        <li className="flex items-center gap-1.5">
+          <Dot label="no_stated_intent" /> no stated intent: no basis was found, which does not make
+          it unintended
+        </li>
+        <li className="flex items-center gap-1.5">
+          <ComputedMark /> built from stored facts
+        </li>
+        <li className="flex items-center gap-1.5">
+          <AiBadge /> written by an AI model, citations checked
+        </li>
+      </ul>
+      {repo.events.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          No structural event was found between the two dates in this run.
+        </p>
+      ) : (
+        GROUPS.map((g) => {
+          const events = byKind(g.kind);
+          return events.length === 0 ? null : (
+            <Group key={g.kind} repo={repo} {...g} events={events} />
+          );
+        })
+      )}
+    </section>
+  );
+}

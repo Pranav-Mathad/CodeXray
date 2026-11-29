@@ -132,6 +132,12 @@ export function hostLink(
   return `${base}/blob/${repo.endSha}/${file}${anchor}`;
 }
 
+/** "<host>/commit/<sha>", or null for a private repository. */
+export function commitLink(repo: Pick<RepoBundle, "host">, sha: string): string | null {
+  if (!repo.host) return null;
+  return `${repo.host.replace(/\/+$/, "")}/commit/${encodeURIComponent(sha)}`;
+}
+
 /**
  * "vscode://file/<localRoot>/<path>:<line>" for the reader's own clone, or null until the
  * reader has given the clone folder (see `cx/clone.ts`). The bundle holds no absolute path.

@@ -11,6 +11,7 @@ import type {
   Decision,
   DecisionPoint,
   Evidence,
+  FileSize,
   Finding,
   Judgement,
   ModuleInfo,
@@ -353,6 +354,7 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
   const allFindings = bundle.findings.findings;
   const slugs = findingSlugs(allFindings.map((f) => f.id));
   const position = new Map(allFindings.map((f, i) => [f.id, i]));
+  const layouts = new Map(bundle.layouts.layouts.map((l) => [l.finding_id, l.positions]));
   const byTarget = new Map<string, string[]>();
   for (const f of allFindings) {
     for (const t of f.targets) {
@@ -420,6 +422,8 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
       caveats: [...f.caveats],
       cells,
       related: [...related].sort((a, b) => position.get(a)! - position.get(b)!),
+      layout:
+        layouts.get(f.id)?.map((p) => ({ nodeId: p.node_id, x: p.x, y: p.y })) ?? null,
     };
   };
   const adapted = allFindings.map(findingOf);
@@ -458,6 +462,7 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
           d.shape === null
             ? "Not one of the four checkable shapes, so it is not checked and produces no finding."
             : "In a checkable shape, but there is no check of it at the end snapshot.",
+        proposedBy: d.proposed_by,
       });
       continue;
     }
@@ -550,6 +555,22 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
   });
 
   const productionFiles = map.nodes.filter((n) => n.level === "file" && n.kind === "production");
+
+  // File sizes for the size map: the stored node and its stats, sorted by path.
+  const fileSizes: FileSize[] = map.nodes
+    .filter((n) => n.level === "file")
+    .map((n) => {
+      const stat = stats.get(n.id);
+      return {
+        path: n.path,
+        module: moduleOf(n.id) ?? n.parent_id ?? "",
+        kind: n.kind,
+        loc: n.loc,
+        postMarchShare: stat?.share_after_2025_03 ?? null,
+        changes12m: stat?.changes_12m ?? null,
+      };
+    })
+    .sort((a, b) => byText(a.path, b.path));
   const short = index.repo.slice(index.repo.lastIndexOf("/") + 1);
 
   return {
@@ -628,5 +649,6 @@ export function adaptBundle(bundle: Bundle): RepoBundle {
     })),
     healthy,
     snapshots: index.snapshots.map((s) => s.date).sort(byText),
+    fileSizes: fileSizes.length > 0 ? fileSizes : null,
   };
 }
