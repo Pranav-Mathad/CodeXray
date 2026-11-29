@@ -3,6 +3,7 @@
 import { Badge } from "../../components/Badge";
 import type { BatchSimulation, Finding } from "../../contracts/generated";
 import type { View } from "../../data/view";
+import { linkRemains } from "../decisions/FixFirst";
 
 interface Props {
   finding: Finding | undefined;
@@ -43,7 +44,11 @@ export function FixPanel({ finding, batch, fix, setFix }: Props) {
           <div className="fix-panel__text">
             <p className="fix-panel__title">
               <Badge origin="computed" />
-              {oneOn ? "Fix checked by simulation" : `The fix for finding ${finding.priority.rank}`}
+              {oneOn
+                ? linkRemains(simulation)
+                  ? "Fix simulated: the link remains"
+                  : "Fix checked by simulation"
+                : `The fix for finding ${finding.priority.rank}`}
             </p>
             {!canTry && (
               <p className="muted small">
