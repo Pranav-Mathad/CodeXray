@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bd7da09f29ad12f0ab7ed4d7362dad502097ff8f",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Twig/TwigContextHelper.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Twig;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('framework')]\nfinal class TwigContextHelper\n{\n    /**\n     * @param array<string, mixed> $twigContext\n     */\n    public static function getContext(array $twigContext): ?Context\n    {\n        $context = $twigContext['context'] ?? null;\n        if ($context instanceof Context) {\n            return $context;\n        }\n\n        return self::getSalesChannelContext($twigContext)?->getContext();\n    }\n\n    /**\n     * @param array<string, mixed> $twigContext\n     */\n    public static function getSalesChannelContext(array $twigContext): ?SalesChannelContext\n    {\n        $context = $twigContext['context'] ?? null;\n        if ($context instanceof SalesChannelContext) {\n            return $context;\n        }\n\n        $salesChannelContext = $twigContext['salesChannelContext'] ?? null;\n        if ($salesChannelContext instanceof SalesChannelContext) {\n            return $salesChannelContext;\n        }\n\n        return null;\n    }\n}\n"
+}

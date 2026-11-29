@@ -8,7 +8,7 @@
     {
       "node_id": "M:packages/tum-aet-ui",
       "source": "computed",
-      "text": "263 files and 25887 lines. Uses 0 other modules and is used by 0."
+      "text": "217 files and 21791 lines. Uses 0 other modules and is used by 0."
     },
     {
       "node_id": "M:src/main/java/(other)",
@@ -66606,16 +66606,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/introduction.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 14,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/introduction.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/accordion/index.ts",
       "kind": "production",
       "level": "file",
@@ -66642,16 +66632,6 @@
       "loc": 192,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/accordion/tumaet-ui-accordion.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/accordion/tumaet-ui-accordion.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 90,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/accordion/tumaet-ui-accordion.component.stories.ts",
       "start_line": null
     },
     {
@@ -66686,16 +66666,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/autocomplete/tumaet-ui-autocomplete.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 92,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/autocomplete/tumaet-ui-autocomplete.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/autocomplete/tumaet-ui-autocomplete.component.ts",
       "kind": "production",
       "level": "file",
@@ -66726,16 +66696,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/avatar/tumaet-ui-avatar.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 19,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/avatar/tumaet-ui-avatar.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/avatar/tumaet-ui-avatar.component.ts",
       "kind": "production",
       "level": "file",
@@ -66752,16 +66712,6 @@
       "loc": 1,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/button-group/index.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/button-group/tumaet-ui-button-group.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 90,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/button-group/tumaet-ui-button-group.component.stories.ts",
       "start_line": null
     },
     {
@@ -66796,16 +66746,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/button/tumaet-ui-button.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 126,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/button/tumaet-ui-button.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/button/tumaet-ui-button.component.ts",
       "kind": "production",
       "level": "file",
@@ -66822,16 +66762,6 @@
       "loc": 47,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/button/tumaet-ui-button.directive.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/button/tumaet-ui-button.directive.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 98,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/button/tumaet-ui-button.directive.stories.ts",
       "start_line": null
     },
     {
@@ -66876,16 +66806,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/card/tumaet-ui-card.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 37,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/card/tumaet-ui-card.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/card/tumaet-ui-card.component.ts",
       "kind": "production",
       "level": "file",
@@ -66912,16 +66832,6 @@
       "loc": 261,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/chart/tumaet-ui-bar-chart.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-bar-chart.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 86,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/chart/tumaet-ui-bar-chart.component.stories.ts",
       "start_line": null
     },
     {
@@ -67136,16 +67046,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-doughnut-chart.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 50,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/chart/tumaet-ui-doughnut-chart.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-doughnut-chart.component.ts",
       "kind": "production",
       "level": "file",
@@ -67162,16 +67062,6 @@
       "loc": 225,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/chart/tumaet-ui-line-chart.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-line-chart.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 63,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/chart/tumaet-ui-line-chart.component.stories.ts",
       "start_line": null
     },
     {
@@ -67206,16 +67096,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/checkbox/tumaet-ui-checkbox.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 126,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/checkbox/tumaet-ui-checkbox.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/checkbox/tumaet-ui-checkbox.component.ts",
       "kind": "production",
       "level": "file",
@@ -67246,16 +67126,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/chip/tumaet-ui-chip.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 48,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/chip/tumaet-ui-chip.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/chip/tumaet-ui-chip.component.ts",
       "kind": "production",
       "level": "file",
@@ -67282,16 +67152,6 @@
       "loc": 148,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/confirm-dialog/tumaet-ui-confirm-dialog.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/confirm-dialog/tumaet-ui-confirm-dialog.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 66,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/confirm-dialog/tumaet-ui-confirm-dialog.component.stories.ts",
       "start_line": null
     },
     {
@@ -67356,16 +67216,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 150,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.ts",
       "kind": "production",
       "level": "file",
@@ -67416,16 +67266,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 156,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.component.ts",
       "kind": "production",
       "level": "file",
@@ -67442,16 +67282,6 @@
       "loc": 145,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.service.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.service.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 64,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.service.stories.ts",
       "start_line": null
     },
     {
@@ -67506,16 +67336,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/empty-state/tumaet-ui-empty-state.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 133,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/empty-state/tumaet-ui-empty-state.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/empty-state/tumaet-ui-empty-state.component.ts",
       "kind": "production",
       "level": "file",
@@ -67562,16 +67382,6 @@
       "loc": 149,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/form-field/tumaet-ui-form-field.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/form-field/tumaet-ui-form-field.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 66,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/form-field/tumaet-ui-form-field.component.stories.ts",
       "start_line": null
     },
     {
@@ -67656,16 +67466,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/icon-field/tumaet-ui-icon-field.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 55,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/icon-field/tumaet-ui-icon-field.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/icon-field/tumaet-ui-icon-field.component.ts",
       "kind": "production",
       "level": "file",
@@ -67706,16 +67506,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/input-group/tumaet-ui-input-group.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 52,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/input-group/tumaet-ui-input-group.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/input-group/tumaet-ui-input-group.component.ts",
       "kind": "production",
       "level": "file",
@@ -67746,16 +67536,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/input-number/tumaet-ui-input-number.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 81,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/input-number/tumaet-ui-input-number.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/input-number/tumaet-ui-input-number.component.ts",
       "kind": "production",
       "level": "file",
@@ -67772,16 +67552,6 @@
       "loc": 2,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/input/index.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/input/tumaet-ui-input.directive.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 103,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/input/tumaet-ui-input.directive.stories.ts",
       "start_line": null
     },
     {
@@ -67896,16 +67666,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/list/tumaet-ui-list.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 67,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/list/tumaet-ui-list.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/list/tumaet-ui-list.component.ts",
       "kind": "production",
       "level": "file",
@@ -67976,16 +67736,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 136,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu.component.ts",
       "kind": "production",
       "level": "file",
@@ -68016,16 +67766,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/message/tumaet-ui-message.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 79,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/message/tumaet-ui-message.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/message/tumaet-ui-message.component.ts",
       "kind": "production",
       "level": "file",
@@ -68052,16 +67792,6 @@
       "loc": 359,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/multi-select/tumaet-ui-multi-select.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/multi-select/tumaet-ui-multi-select.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 85,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/multi-select/tumaet-ui-multi-select.component.stories.ts",
       "start_line": null
     },
     {
@@ -68126,16 +67856,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/paginator/tumaet-ui-paginator.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 73,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/paginator/tumaet-ui-paginator.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/paginator/tumaet-ui-paginator.component.ts",
       "kind": "production",
       "level": "file",
@@ -68162,16 +67882,6 @@
       "loc": 140,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/panel/tumaet-ui-panel.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/panel/tumaet-ui-panel.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 57,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/panel/tumaet-ui-panel.component.stories.ts",
       "start_line": null
     },
     {
@@ -68226,16 +67936,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/popover/tumaet-ui-popover.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 167,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/popover/tumaet-ui-popover.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/popover/tumaet-ui-popover.component.ts",
       "kind": "production",
       "level": "file",
@@ -68262,16 +67962,6 @@
       "loc": 106,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/progress-bar/tumaet-ui-progress-bar.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/progress-bar/tumaet-ui-progress-bar.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 62,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/progress-bar/tumaet-ui-progress-bar.component.stories.ts",
       "start_line": null
     },
     {
@@ -68306,16 +67996,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/progress-spinner/tumaet-ui-progress-spinner.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 17,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/progress-spinner/tumaet-ui-progress-spinner.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/progress-spinner/tumaet-ui-progress-spinner.component.ts",
       "kind": "production",
       "level": "file",
@@ -68342,16 +68022,6 @@
       "loc": 181,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/radio-button/tumaet-ui-radio-button.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/radio-button/tumaet-ui-radio-button.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 189,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/radio-button/tumaet-ui-radio-button.component.stories.ts",
       "start_line": null
     },
     {
@@ -68386,16 +68056,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/search-field/tumaet-ui-search-field.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 48,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/search-field/tumaet-ui-search-field.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/search-field/tumaet-ui-search-field.component.ts",
       "kind": "production",
       "level": "file",
@@ -68422,16 +68082,6 @@
       "loc": 170,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/select-button/tumaet-ui-select-button.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/select-button/tumaet-ui-select-button.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 140,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/select-button/tumaet-ui-select-button.component.stories.ts",
       "start_line": null
     },
     {
@@ -68466,16 +68116,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/select/tumaet-ui-select.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 158,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/select/tumaet-ui-select.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/select/tumaet-ui-select.component.ts",
       "kind": "production",
       "level": "file",
@@ -68506,16 +68146,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/skeleton/tumaet-ui-skeleton.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 45,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/skeleton/tumaet-ui-skeleton.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/skeleton/tumaet-ui-skeleton.component.ts",
       "kind": "production",
       "level": "file",
@@ -68542,16 +68172,6 @@
       "loc": 380,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/splitter/tumaet-ui-splitter.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/splitter/tumaet-ui-splitter.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 34,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/splitter/tumaet-ui-splitter.component.stories.ts",
       "start_line": null
     },
     {
@@ -68606,16 +68226,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table-virtual-scroll.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 102,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table-virtual-scroll.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table-virtual-scroll.component.ts",
       "kind": "production",
       "level": "file",
@@ -68632,16 +68242,6 @@
       "loc": 48,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table.directive.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table.directive.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 83,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table.directive.stories.ts",
       "start_line": null
     },
     {
@@ -68676,16 +68276,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/table-layout/tumaet-ui-table-layout.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 212,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/table-layout/tumaet-ui-table-layout.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/table-layout/tumaet-ui-table-layout.component.ts",
       "kind": "production",
       "level": "file",
@@ -68712,16 +68302,6 @@
       "loc": 235,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/table/tumaet-ui-table.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/table/tumaet-ui-table.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 115,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/table/tumaet-ui-table.component.stories.ts",
       "start_line": null
     },
     {
@@ -68806,16 +68386,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tabs.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 147,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tabs.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tabs.component.ts",
       "kind": "production",
       "level": "file",
@@ -68856,16 +68426,6 @@
     },
     {
       "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/tag/tumaet-ui-tag.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 61,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/tag/tumaet-ui-tag.component.stories.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:packages/tum-aet-ui/src/lib/tag/tumaet-ui-tag.component.ts",
       "kind": "production",
       "level": "file",
@@ -68892,16 +68452,6 @@
       "loc": 182,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/toggle-switch/tumaet-ui-toggle-switch.component.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/toggle-switch/tumaet-ui-toggle-switch.component.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 68,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/toggle-switch/tumaet-ui-toggle-switch.component.stories.ts",
       "start_line": null
     },
     {
@@ -68942,16 +68492,6 @@
       "loc": 393,
       "parent_id": "M:packages/tum-aet-ui",
       "path": "packages/tum-aet-ui/src/lib/tooltip/tumaet-ui-tooltip.directive.spec.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:packages/tum-aet-ui/src/lib/tooltip/tumaet-ui-tooltip.directive.stories.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 86,
-      "parent_id": "M:packages/tum-aet-ui",
-      "path": "packages/tum-aet-ui/src/lib/tooltip/tumaet-ui-tooltip.directive.stories.ts",
       "start_line": null
     },
     {
@@ -181069,7 +180609,7 @@
       "id": "M:packages/tum-aet-ui",
       "kind": "production",
       "level": "module",
-      "loc": 25887,
+      "loc": 21791,
       "parent_id": "R:artemis",
       "path": "packages/tum-aet-ui",
       "start_line": null
@@ -181789,7 +181329,7 @@
       "id": "R:artemis",
       "kind": "production",
       "level": "repo",
-      "loc": 1867392,
+      "loc": 1863296,
       "parent_id": null,
       "path": "",
       "start_line": null
@@ -182622,7 +182162,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 13,
+      "links_in": 0,
       "links_out": 0,
       "loc": 4,
       "node_id": "F:packages/tum-aet-ui/.storybook/story-decorators.ts",
@@ -182769,16 +182309,6 @@
       "share_after_2025_03": 1.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 14,
-      "node_id": "F:packages/tum-aet-ui/src/introduction.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
@@ -182792,7 +182322,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 67,
       "node_id": "F:packages/tum-aet-ui/src/lib/accordion/tumaet-ui-accordion-panel.component.ts",
@@ -182812,17 +182342,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 90,
-      "node_id": "F:packages/tum-aet-ui/src/lib/accordion/tumaet-ui-accordion.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 0,
       "loc": 79,
       "node_id": "F:packages/tum-aet-ui/src/lib/accordion/tumaet-ui-accordion.component.ts",
@@ -182849,20 +182369,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 92,
-      "node_id": "F:packages/tum-aet-ui/src/lib/autocomplete/tumaet-ui-autocomplete.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 8,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 4,
       "loc": 432,
       "node_id": "F:packages/tum-aet-ui/src/lib/autocomplete/tumaet-ui-autocomplete.component.ts",
@@ -182889,20 +182399,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 19,
-      "node_id": "F:packages/tum-aet-ui/src/lib/avatar/tumaet-ui-avatar.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 41,
       "node_id": "F:packages/tum-aet-ui/src/lib/avatar/tumaet-ui-avatar.component.ts",
@@ -182919,20 +182419,10 @@
       "share_after_2025_03": 1.0
     },
     {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 90,
-      "node_id": "F:packages/tum-aet-ui/src/lib/button-group/tumaet-ui-button-group.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 12,
       "node_id": "F:packages/tum-aet-ui/src/lib/button-group/tumaet-ui-button-group.component.ts",
@@ -182962,17 +182452,7 @@
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 126,
-      "node_id": "F:packages/tum-aet-ui/src/lib/button/tumaet-ui-button.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 6,
+      "links_in": 3,
       "links_out": 1,
       "loc": 47,
       "node_id": "F:packages/tum-aet-ui/src/lib/button/tumaet-ui-button.component.ts",
@@ -182989,20 +182469,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 98,
-      "node_id": "F:packages/tum-aet-ui/src/lib/button/tumaet-ui-button.directive.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 11,
+      "links_in": 1,
       "links_out": 1,
       "loc": 24,
       "node_id": "F:packages/tum-aet-ui/src/lib/button/tumaet-ui-button.directive.ts",
@@ -183012,7 +182482,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 7,
+      "links_in": 5,
       "links_out": 0,
       "loc": 55,
       "node_id": "F:packages/tum-aet-ui/src/lib/button/tumaet-ui-button.variants.ts",
@@ -183039,20 +182509,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 37,
-      "node_id": "F:packages/tum-aet-ui/src/lib/card/tumaet-ui-card.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 15,
       "node_id": "F:packages/tum-aet-ui/src/lib/card/tumaet-ui-card.component.ts",
@@ -183079,20 +182539,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 86,
-      "node_id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-bar-chart.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 10,
       "loc": 321,
       "node_id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-bar-chart.component.ts",
@@ -183299,20 +182749,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 50,
-      "node_id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-doughnut-chart.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 2,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 8,
       "loc": 136,
       "node_id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-doughnut-chart.component.ts",
@@ -183329,20 +182769,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 63,
-      "node_id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-line-chart.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 5,
       "exceptions": 2,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 11,
       "loc": 332,
       "node_id": "F:packages/tum-aet-ui/src/lib/chart/tumaet-ui-line-chart.component.ts",
@@ -183369,20 +182799,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 126,
-      "node_id": "F:packages/tum-aet-ui/src/lib/checkbox/tumaet-ui-checkbox.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 6,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 93,
       "node_id": "F:packages/tum-aet-ui/src/lib/checkbox/tumaet-ui-checkbox.component.ts",
@@ -183409,20 +182829,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 48,
-      "node_id": "F:packages/tum-aet-ui/src/lib/chip/tumaet-ui-chip.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 1,
       "loc": 53,
       "node_id": "F:packages/tum-aet-ui/src/lib/chip/tumaet-ui-chip.component.ts",
@@ -183452,17 +182862,7 @@
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 66,
-      "node_id": "F:packages/tum-aet-ui/src/lib/confirm-dialog/tumaet-ui-confirm-dialog.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 3,
       "loc": 48,
       "node_id": "F:packages/tum-aet-ui/src/lib/confirm-dialog/tumaet-ui-confirm-dialog.component.ts",
@@ -183472,7 +182872,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 1,
       "loc": 49,
       "node_id": "F:packages/tum-aet-ui/src/lib/confirm-dialog/tumaet-ui-confirmation.service.ts",
@@ -183519,20 +182919,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 7,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 150,
-      "node_id": "F:packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 12,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 7,
       "loc": 464,
       "node_id": "F:packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.ts",
@@ -183579,20 +182969,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 156,
-      "node_id": "F:packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 6,
       "exceptions": 0,
       "files": 1,
-      "links_in": 5,
+      "links_in": 4,
       "links_out": 1,
       "loc": 197,
       "node_id": "F:packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.component.ts",
@@ -183609,20 +182989,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 64,
-      "node_id": "F:packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.service.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 3,
       "loc": 91,
       "node_id": "F:packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.service.ts",
@@ -183632,7 +183002,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 4,
+      "links_in": 3,
       "links_out": 1,
       "loc": 99,
       "node_id": "F:packages/tum-aet-ui/src/lib/dialog/tumaet-ui-dialog.types.ts",
@@ -183669,20 +183039,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 133,
-      "node_id": "F:packages/tum-aet-ui/src/lib/empty-state/tumaet-ui-empty-state.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 1,
       "loc": 34,
       "node_id": "F:packages/tum-aet-ui/src/lib/empty-state/tumaet-ui-empty-state.component.ts",
@@ -183692,7 +183052,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 0,
       "loc": 1,
       "node_id": "F:packages/tum-aet-ui/src/lib/empty-state/tumaet-ui-empty-state.variants.ts",
@@ -183729,20 +183089,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 4,
-      "loc": 66,
-      "node_id": "F:packages/tum-aet-ui/src/lib/form-field/tumaet-ui-form-field.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 110,
       "node_id": "F:packages/tum-aet-ui/src/lib/form-field/tumaet-ui-form-field.component.ts",
@@ -183819,20 +183169,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 55,
-      "node_id": "F:packages/tum-aet-ui/src/lib/icon-field/tumaet-ui-icon-field.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 22,
       "node_id": "F:packages/tum-aet-ui/src/lib/icon-field/tumaet-ui-icon-field.component.ts",
@@ -183852,7 +183192,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 1,
       "links_out": 0,
       "loc": 14,
       "node_id": "F:packages/tum-aet-ui/src/lib/input-group/tumaet-ui-input-group-addon.component.ts",
@@ -183869,20 +183209,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 4,
-      "loc": 52,
-      "node_id": "F:packages/tum-aet-ui/src/lib/input-group/tumaet-ui-input-group.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 1,
       "links_out": 0,
       "loc": 12,
       "node_id": "F:packages/tum-aet-ui/src/lib/input-group/tumaet-ui-input-group.component.ts",
@@ -183909,20 +183239,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 4,
-      "loc": 81,
-      "node_id": "F:packages/tum-aet-ui/src/lib/input-number/tumaet-ui-input-number.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 7,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 389,
       "node_id": "F:packages/tum-aet-ui/src/lib/input-number/tumaet-ui-input-number.component.ts",
@@ -183939,20 +183259,10 @@
       "share_after_2025_03": 1.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 103,
-      "node_id": "F:packages/tum-aet-ui/src/lib/input/tumaet-ui-input.directive.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 8,
+      "links_in": 3,
       "links_out": 2,
       "loc": 68,
       "node_id": "F:packages/tum-aet-ui/src/lib/input/tumaet-ui-input.directive.ts",
@@ -183962,7 +183272,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 5,
+      "links_in": 4,
       "links_out": 0,
       "loc": 28,
       "node_id": "F:packages/tum-aet-ui/src/lib/input/tumaet-ui-input.variants.ts",
@@ -184032,7 +183342,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 0,
       "loc": 40,
       "node_id": "F:packages/tum-aet-ui/src/lib/list/tumaet-ui-list-item-action.directive.ts",
@@ -184042,7 +183352,7 @@
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 35,
       "node_id": "F:packages/tum-aet-ui/src/lib/list/tumaet-ui-list-item.directive.ts",
@@ -184059,20 +183369,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 4,
-      "loc": 67,
-      "node_id": "F:packages/tum-aet-ui/src/lib/list/tumaet-ui-list.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 38,
       "node_id": "F:packages/tum-aet-ui/src/lib/list/tumaet-ui-list.component.ts",
@@ -184092,7 +183392,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 48,
       "node_id": "F:packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu-group.component.ts",
@@ -184102,7 +183402,7 @@
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 0,
       "loc": 63,
       "node_id": "F:packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu-item.directive.ts",
@@ -184112,7 +183412,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 25,
       "node_id": "F:packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu-separator.component.ts",
@@ -184122,7 +183422,7 @@
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 0,
       "loc": 165,
       "node_id": "F:packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu-trigger.directive.ts",
@@ -184139,20 +183439,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 6,
-      "loc": 136,
-      "node_id": "F:packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 5,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 2,
       "loc": 88,
       "node_id": "F:packages/tum-aet-ui/src/lib/menu/tumaet-ui-menu.component.ts",
@@ -184179,20 +183469,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 79,
-      "node_id": "F:packages/tum-aet-ui/src/lib/message/tumaet-ui-message.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 52,
       "node_id": "F:packages/tum-aet-ui/src/lib/message/tumaet-ui-message.component.ts",
@@ -184219,20 +183499,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 85,
-      "node_id": "F:packages/tum-aet-ui/src/lib/multi-select/tumaet-ui-multi-select.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 4,
       "loc": 326,
       "node_id": "F:packages/tum-aet-ui/src/lib/multi-select/tumaet-ui-multi-select.component.ts",
@@ -184262,7 +183532,7 @@
       "changes_12m": 7,
       "exceptions": 0,
       "files": 1,
-      "links_in": 9,
+      "links_in": 8,
       "links_out": 0,
       "loc": 98,
       "node_id": "F:packages/tum-aet-ui/src/lib/overlay/tumaet-ui-overlay.service.ts",
@@ -184289,20 +183559,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 73,
-      "node_id": "F:packages/tum-aet-ui/src/lib/paginator/tumaet-ui-paginator.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 5,
       "exceptions": 0,
       "files": 1,
-      "links_in": 4,
+      "links_in": 2,
       "links_out": 1,
       "loc": 110,
       "node_id": "F:packages/tum-aet-ui/src/lib/paginator/tumaet-ui-paginator.component.ts",
@@ -184329,20 +183589,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 57,
-      "node_id": "F:packages/tum-aet-ui/src/lib/panel/tumaet-ui-panel.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 59,
       "node_id": "F:packages/tum-aet-ui/src/lib/panel/tumaet-ui-panel.component.ts",
@@ -184372,7 +183622,7 @@
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 105,
       "node_id": "F:packages/tum-aet-ui/src/lib/popover/tumaet-ui-popover-trigger.directive.ts",
@@ -184389,20 +183639,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 5,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 4,
-      "loc": 167,
-      "node_id": "F:packages/tum-aet-ui/src/lib/popover/tumaet-ui-popover.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 7,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 1,
       "loc": 364,
       "node_id": "F:packages/tum-aet-ui/src/lib/popover/tumaet-ui-popover.component.ts",
@@ -184429,20 +183669,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 62,
-      "node_id": "F:packages/tum-aet-ui/src/lib/progress-bar/tumaet-ui-progress-bar.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 40,
       "node_id": "F:packages/tum-aet-ui/src/lib/progress-bar/tumaet-ui-progress-bar.component.ts",
@@ -184469,20 +183699,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 17,
-      "node_id": "F:packages/tum-aet-ui/src/lib/progress-spinner/tumaet-ui-progress-spinner.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 0,
       "loc": 17,
       "node_id": "F:packages/tum-aet-ui/src/lib/progress-spinner/tumaet-ui-progress-spinner.component.ts",
@@ -184512,17 +183732,7 @@
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 189,
-      "node_id": "F:packages/tum-aet-ui/src/lib/radio-button/tumaet-ui-radio-button.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 87,
       "node_id": "F:packages/tum-aet-ui/src/lib/radio-button/tumaet-ui-radio-button.component.ts",
@@ -184549,20 +183759,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 48,
-      "node_id": "F:packages/tum-aet-ui/src/lib/search-field/tumaet-ui-search-field.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 3,
       "loc": 47,
       "node_id": "F:packages/tum-aet-ui/src/lib/search-field/tumaet-ui-search-field.component.ts",
@@ -184589,20 +183789,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 140,
-      "node_id": "F:packages/tum-aet-ui/src/lib/select-button/tumaet-ui-select-button.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 125,
       "node_id": "F:packages/tum-aet-ui/src/lib/select-button/tumaet-ui-select-button.component.ts",
@@ -184629,20 +183819,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 158,
-      "node_id": "F:packages/tum-aet-ui/src/lib/select/tumaet-ui-select.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 10,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 1,
       "links_out": 4,
       "loc": 460,
       "node_id": "F:packages/tum-aet-ui/src/lib/select/tumaet-ui-select.component.ts",
@@ -184669,20 +183849,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 45,
-      "node_id": "F:packages/tum-aet-ui/src/lib/skeleton/tumaet-ui-skeleton.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 36,
       "node_id": "F:packages/tum-aet-ui/src/lib/skeleton/tumaet-ui-skeleton.component.ts",
@@ -184709,20 +183879,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 34,
-      "node_id": "F:packages/tum-aet-ui/src/lib/splitter/tumaet-ui-splitter.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 233,
       "node_id": "F:packages/tum-aet-ui/src/lib/splitter/tumaet-ui-splitter.component.ts",
@@ -184752,7 +183912,7 @@
       "changes_12m": 6,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 1,
       "links_out": 1,
       "loc": 71,
       "node_id": "F:packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table-sortable-column.component.ts",
@@ -184769,20 +183929,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 102,
-      "node_id": "F:packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table-virtual-scroll.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 60,
       "node_id": "F:packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table-virtual-scroll.component.ts",
@@ -184799,20 +183949,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 83,
-      "node_id": "F:packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table.directive.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 5,
+      "links_in": 3,
       "links_out": 0,
       "loc": 73,
       "node_id": "F:packages/tum-aet-ui/src/lib/table-directive/tumaet-ui-table.directive.ts",
@@ -184839,20 +183979,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 6,
-      "loc": 212,
-      "node_id": "F:packages/tum-aet-ui/src/lib/table-layout/tumaet-ui-table-layout.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 3,
       "loc": 118,
       "node_id": "F:packages/tum-aet-ui/src/lib/table-layout/tumaet-ui-table-layout.component.ts",
@@ -184879,20 +184009,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 115,
-      "node_id": "F:packages/tum-aet-ui/src/lib/table/tumaet-ui-table.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 12,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 5,
       "loc": 237,
       "node_id": "F:packages/tum-aet-ui/src/lib/table/tumaet-ui-table.component.ts",
@@ -184902,7 +184022,7 @@
       "changes_12m": 5,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 0,
       "loc": 46,
       "node_id": "F:packages/tum-aet-ui/src/lib/table/tumaet-ui-table.types.ts",
@@ -184922,7 +184042,7 @@
       "changes_12m": 7,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 2,
       "loc": 103,
       "node_id": "F:packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tab-list.component.ts",
@@ -184932,7 +184052,7 @@
       "changes_12m": 7,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 62,
       "node_id": "F:packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tab-panel.component.ts",
@@ -184942,7 +184062,7 @@
       "changes_12m": 4,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 13,
       "node_id": "F:packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tab-panels.component.ts",
@@ -184952,7 +184072,7 @@
       "changes_12m": 6,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 1,
       "loc": 69,
       "node_id": "F:packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tab.component.ts",
@@ -184969,20 +184089,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 5,
-      "loc": 147,
-      "node_id": "F:packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tabs.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 1,
       "loc": 39,
       "node_id": "F:packages/tum-aet-ui/src/lib/tabs/tumaet-ui-tabs.component.ts",
@@ -185019,20 +184129,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 61,
-      "node_id": "F:packages/tum-aet-ui/src/lib/tag/tumaet-ui-tag.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 3,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 42,
       "node_id": "F:packages/tum-aet-ui/src/lib/tag/tumaet-ui-tag.component.ts",
@@ -185059,20 +184159,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 68,
-      "node_id": "F:packages/tum-aet-ui/src/lib/toggle-switch/tumaet-ui-toggle-switch.component.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 6,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 1,
       "links_out": 0,
       "loc": 91,
       "node_id": "F:packages/tum-aet-ui/src/lib/toggle-switch/tumaet-ui-toggle-switch.component.ts",
@@ -185109,20 +184199,10 @@
       "share_after_2025_03": 0.0
     },
     {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 86,
-      "node_id": "F:packages/tum-aet-ui/src/lib/tooltip/tumaet-ui-tooltip.directive.stories.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 9,
       "exceptions": 0,
       "files": 1,
-      "links_in": 4,
+      "links_in": 3,
       "links_out": 3,
       "loc": 287,
       "node_id": "F:packages/tum-aet-ui/src/lib/tooltip/tumaet-ui-tooltip.directive.ts",
@@ -195420,7 +194500,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 2,
@@ -195490,7 +194570,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 4,
@@ -195580,7 +194660,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 3,
@@ -195690,7 +194770,7 @@
     },
     {
       "changes_12m": 14,
-      "exceptions": 0,
+      "exceptions": 17,
       "files": 1,
       "links_in": 3,
       "links_out": 27,
@@ -195710,7 +194790,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 3,
@@ -195790,7 +194870,7 @@
     },
     {
       "changes_12m": 5,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 7,
@@ -195900,7 +194980,7 @@
     },
     {
       "changes_12m": 16,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 16,
@@ -196030,7 +195110,7 @@
     },
     {
       "changes_12m": 11,
-      "exceptions": 2,
+      "exceptions": 5,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -196060,7 +195140,7 @@
     },
     {
       "changes_12m": 16,
-      "exceptions": 2,
+      "exceptions": 18,
       "files": 1,
       "links_in": 0,
       "links_out": 20,
@@ -196110,7 +195190,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 5,
       "links_out": 3,
@@ -196200,7 +195280,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 6,
+      "exceptions": 13,
       "files": 1,
       "links_in": 0,
       "links_out": 9,
@@ -196210,7 +195290,7 @@
     },
     {
       "changes_12m": 27,
-      "exceptions": 2,
+      "exceptions": 9,
       "files": 1,
       "links_in": 1,
       "links_out": 18,
@@ -196260,7 +195340,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 9,
       "files": 1,
       "links_in": 2,
       "links_out": 9,
@@ -196350,7 +195430,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 2,
       "links_out": 2,
@@ -196360,7 +195440,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 0,
       "links_out": 2,
@@ -196400,7 +195480,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 3,
@@ -196670,7 +195750,7 @@
     },
     {
       "changes_12m": 4,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 7,
@@ -196680,7 +195760,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -196830,7 +195910,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 3,
@@ -197000,7 +196080,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 3,
       "links_out": 3,
@@ -197010,7 +196090,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 10,
       "links_out": 4,
@@ -197100,7 +196180,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 1,
@@ -197270,7 +196350,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 5,
       "links_out": 1,
@@ -197300,7 +196380,7 @@
     },
     {
       "changes_12m": 14,
-      "exceptions": 0,
+      "exceptions": 5,
       "files": 1,
       "links_in": 8,
       "links_out": 11,
@@ -197310,7 +196390,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 6,
       "links_out": 1,
@@ -197330,7 +196410,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 15,
       "links_out": 1,
@@ -197340,7 +196420,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 10,
       "links_out": 4,
@@ -197350,7 +196430,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 1,
@@ -197410,7 +196490,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 2,
@@ -197630,7 +196710,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 3,
       "links_out": 2,
@@ -197700,7 +196780,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 6,
       "links_out": 3,
@@ -197860,7 +196940,7 @@
     },
     {
       "changes_12m": 8,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 14,
@@ -198180,7 +197260,7 @@
     },
     {
       "changes_12m": 5,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 9,
       "links_out": 6,
@@ -198260,7 +197340,7 @@
     },
     {
       "changes_12m": 8,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 84,
       "links_out": 8,
@@ -198470,7 +197550,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 5,
@@ -198900,7 +197980,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 3,
       "links_out": 17,
@@ -198960,7 +198040,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 12,
       "links_out": 1,
@@ -198980,7 +198060,7 @@
     },
     {
       "changes_12m": 12,
-      "exceptions": 0,
+      "exceptions": 13,
       "files": 1,
       "links_in": 169,
       "links_out": 21,
@@ -198990,7 +198070,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 7,
@@ -199000,7 +198080,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 5,
@@ -199010,7 +198090,7 @@
     },
     {
       "changes_12m": 5,
-      "exceptions": 0,
+      "exceptions": 4,
       "files": 1,
       "links_in": 4,
       "links_out": 6,
@@ -199060,7 +198140,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 4,
       "files": 1,
       "links_in": 4,
       "links_out": 5,
@@ -199090,7 +198170,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 11,
       "files": 1,
       "links_in": 5,
       "links_out": 13,
@@ -199200,7 +198280,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 27,
@@ -199220,7 +198300,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 2,
+      "exceptions": 9,
       "files": 1,
       "links_in": 21,
       "links_out": 10,
@@ -199240,7 +198320,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 5,
       "files": 1,
       "links_in": 1,
       "links_out": 36,
@@ -199250,7 +198330,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 0,
       "links_out": 4,
@@ -199890,7 +198970,7 @@
     },
     {
       "changes_12m": 21,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 17,
       "links_out": 8,
@@ -200050,7 +199130,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 2,
       "links_out": 8,
@@ -200100,7 +199180,7 @@
     },
     {
       "changes_12m": 7,
-      "exceptions": 2,
+      "exceptions": 15,
       "files": 1,
       "links_in": 1,
       "links_out": 17,
@@ -200240,7 +199320,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 18,
       "links_out": 1,
@@ -200430,7 +199510,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 21,
       "links_out": 1,
@@ -200520,7 +199600,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 0,
       "links_out": 12,
@@ -200550,7 +199630,7 @@
     },
     {
       "changes_12m": 4,
-      "exceptions": 0,
+      "exceptions": 7,
       "files": 1,
       "links_in": 0,
       "links_out": 13,
@@ -200560,7 +199640,7 @@
     },
     {
       "changes_12m": 31,
-      "exceptions": 3,
+      "exceptions": 28,
       "files": 1,
       "links_in": 0,
       "links_out": 53,
@@ -200570,7 +199650,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 0,
       "links_out": 7,
@@ -200580,7 +199660,7 @@
     },
     {
       "changes_12m": 5,
-      "exceptions": 0,
+      "exceptions": 9,
       "files": 1,
       "links_in": 0,
       "links_out": 19,
@@ -200590,7 +199670,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 7,
@@ -200620,7 +199700,7 @@
     },
     {
       "changes_12m": 24,
-      "exceptions": 2,
+      "exceptions": 11,
       "files": 1,
       "links_in": 1,
       "links_out": 38,
@@ -200650,7 +199730,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 7,
@@ -200660,7 +199740,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 7,
@@ -200670,7 +199750,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 6,
@@ -200680,7 +199760,7 @@
     },
     {
       "changes_12m": 12,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 0,
       "links_out": 20,
@@ -249350,7 +248430,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 5,
       "links_out": 2,
@@ -249630,7 +248710,7 @@
     },
     {
       "changes_12m": 5,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 703,
       "links_out": 2,
@@ -249670,7 +248750,7 @@
     },
     {
       "changes_12m": 6,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 117,
       "links_out": 2,
@@ -249770,7 +248850,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 1,
@@ -249780,7 +248860,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 0,
       "links_out": 1,
@@ -249800,7 +248880,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 1,
@@ -249820,7 +248900,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 2,
+      "exceptions": 4,
       "files": 1,
       "links_in": 3,
       "links_out": 3,
@@ -250080,7 +249160,7 @@
     },
     {
       "changes_12m": 6,
-      "exceptions": 1,
+      "exceptions": 3,
       "files": 1,
       "links_in": 12,
       "links_out": 4,
@@ -250100,7 +249180,7 @@
     },
     {
       "changes_12m": 15,
-      "exceptions": 0,
+      "exceptions": 4,
       "files": 1,
       "links_in": 303,
       "links_out": 6,
@@ -250120,7 +249200,7 @@
     },
     {
       "changes_12m": 4,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 13,
       "links_out": 2,
@@ -250180,7 +249260,7 @@
     },
     {
       "changes_12m": 8,
-      "exceptions": 2,
+      "exceptions": 4,
       "files": 1,
       "links_in": 14,
       "links_out": 3,
@@ -250330,7 +249410,7 @@
     },
     {
       "changes_12m": 12,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 50,
       "links_out": 2,
@@ -250340,7 +249420,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 4,
       "links_out": 3,
@@ -250350,7 +249430,7 @@
     },
     {
       "changes_12m": 8,
-      "exceptions": 2,
+      "exceptions": 6,
       "files": 1,
       "links_in": 23,
       "links_out": 5,
@@ -250450,7 +249530,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 1,
@@ -250730,7 +249810,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 9,
       "links_out": 3,
@@ -250770,7 +249850,7 @@
     },
     {
       "changes_12m": 4,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 5,
       "links_out": 3,
@@ -250790,7 +249870,7 @@
     },
     {
       "changes_12m": 7,
-      "exceptions": 1,
+      "exceptions": 3,
       "files": 1,
       "links_in": 37,
       "links_out": 2,
@@ -250990,7 +250070,7 @@
     },
     {
       "changes_12m": 8,
-      "exceptions": 1,
+      "exceptions": 5,
       "files": 1,
       "links_in": 81,
       "links_out": 5,
@@ -297229,12 +296309,12 @@
       "share_after_2025_03": 0.9406
     },
     {
-      "changes_12m": 750,
+      "changes_12m": 639,
       "exceptions": 6,
-      "files": 263,
+      "files": 217,
       "links_in": 0,
       "links_out": 0,
-      "loc": 25887,
+      "loc": 21791,
       "node_id": "M:packages/tum-aet-ui",
       "share_after_2025_03": 1.0
     },
@@ -297360,7 +296440,7 @@
     },
     {
       "changes_12m": 1171,
-      "exceptions": 25,
+      "exceptions": 261,
       "files": 530,
       "links_in": 4989,
       "links_out": 250,
@@ -297750,7 +296830,7 @@
     },
     {
       "changes_12m": 561,
-      "exceptions": 14,
+      "exceptions": 49,
       "files": 175,
       "links_in": 3356,
       "links_out": 35,

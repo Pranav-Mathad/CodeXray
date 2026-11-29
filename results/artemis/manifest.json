@@ -65,21 +65,21 @@
       "blamed_commits_on_mainline": 6267,
       "blamed_commits_unmapped": 0,
       "era_boundary": "2025-03-01T00:00:00Z",
-      "files_blamed": 8954,
+      "files_blamed": 8908,
       "files_line_count_mismatch": [],
       "files_without_lines": 8,
       "ignore_revs_commits": 16,
-      "lines": 1029656,
+      "lines": 1025560,
       "lines_by_ai_label": {
-        "ai_attributed": 93072,
-        "no_ai_signal": 936584
+        "ai_attributed": 93004,
+        "no_ai_signal": 932556
       },
       "lines_by_era": {
-        "after_2025_03": 759333,
+        "after_2025_03": 755237,
         "before_2025_03": 270323
       },
       "lines_left_out": 0,
-      "ranges": 242787,
+      "ranges": 242640,
       "snapshot": "end"
     },
     "model": {
@@ -88,22 +88,22 @@
           "src/main/java",
           "src/main/webapp"
         ],
-        "edges": 70727,
+        "edges": 70625,
         "file_ids_shared_by_two_paths": 0,
         "files_by_kind": {
           "generated": 438,
-          "production": 6893,
+          "production": 6847,
           "test": 4211
         },
-        "link_lines": 72401,
+        "link_lines": 72299,
         "links_crossing_by_level": {
           "area": 17713,
-          "file": 72401,
-          "folder": 58626,
+          "file": 72299,
+          "folder": 58590,
           "module": 42149,
           "repo": 0
         },
-        "links_off_the_map": 275,
+        "links_off_the_map": 377,
         "modules": [
           "(other)",
           "packages/tum-aet-ui",
@@ -181,10 +181,10 @@
         ],
         "nodes_by_level": {
           "area": 2,
-          "class": 13493,
-          "file": 11542,
+          "class": 13420,
+          "file": 11496,
           "folder": 1726,
-          "function": 69332,
+          "function": 69327,
           "module": 73,
           "repo": 1
         },
@@ -193,8 +193,8 @@
       "override_digest": null,
       "roll_up_check": "passed at every level on 14 snapshots",
       "rows": {
-        "edges": 569167,
-        "nodes": 684073
+        "edges": 568983,
+        "nodes": 683848
       },
       "rule_at_end": "folders",
       "snapshots": [
@@ -647,7 +647,7 @@
       "ai_events": 98,
       "commits": 12552,
       "file_changes": 225693,
-      "line_origin": 242787,
+      "line_origin": 242640,
       "monthly_metrics": 126,
       "path_map": 41590,
       "prs": 37,
@@ -798,12 +798,12 @@
     "Parse: At END, 48 of 632 python imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
     "Parse: At END, 2481 of 46060 typescript imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
     "Model: Modules are found from paths alone, separately for every snapshot (modules are folders, found inside each build unit at END); a module that moves to another folder gets a new name and id.",
-    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 275 links at END have an end outside it and are left out.",
+    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 377 links at END have an end outside it and are left out.",
     "Model: Test files that are not inside a module's folder are in a stray group; tests are tagged and are meant to be left out of structure measurements.",
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links."
   ],
-  "params_hash": "78516ac3e5d47bdf91baa165442d2ef0795652b11909084928d0d8407f4ace94",
+  "params_hash": "a98a4e0ab379c686cec2d138c01977e6451f591cf7980ba5e2f493160d476b52",
   "repo": "ls1intum/Artemis",
   "repo_id": "artemis",
   "repo_url": "https://github.com/ls1intum/Artemis.git",
@@ -824,6 +824,7 @@
         "recent_months": 3
       },
       "evidence": {
+        "max_commits_per_record": 100,
         "max_lines_per_finding": 50
       },
       "gates": {
@@ -872,7 +873,8 @@
       "status": {
         "broken_below_conformance": 0.9,
         "holding_at_least_conformance": 0.98,
-        "slipping_drop_points": 1.0
+        "slipping_drop_points": 1.0,
+        "slipping_rise_margin_per_kloc": 0.01
       }
     },
     "grammars": {
@@ -969,6 +971,11 @@
       }
     },
     "labels": {
+      "identity": {
+        "noreply_patterns": [
+          "^\\d+\\+([^@]+@users\\.noreply\\.github\\.com)$"
+        ]
+      },
       "path_classes": [
         {
           "class": "asset",
@@ -1518,6 +1525,10 @@
           "glob": "**/src/main/**"
         },
         {
+          "class": "docs",
+          "glob": "**/docs/**"
+        },
+        {
           "class": "test",
           "glob": "**/test/**"
         },
@@ -1568,6 +1579,10 @@
         {
           "class": "test",
           "glob": "**/*Test.php"
+        },
+        {
+          "class": "docs",
+          "glob": "**/*.stories.*"
         }
       ],
       "strong_markers": {
@@ -1982,6 +1997,7 @@
           "cheap_loop",
           "foundation_on_features"
         ],
+        "max_hotspots": 25,
         "max_refs_per_cell": 10,
         "offending_role_prefix": "offending",
         "yardstick_units": {
@@ -2060,10 +2076,11 @@
       },
       "titles": {
         "broken_rule": "{source} uses {target} in {violating_links} place(s), against a decision",
+        "broken_rule_inside": "Inside {source}, {violating_links} link(s) go against a decision",
         "cheap_loop": "{source} uses {target} through {weak_links} link(s); {target} uses {source} {strong_links} times",
         "fallback": "{type} in {first}",
         "foundation_on_features": "{source} is widely used and itself uses {target} through {feature_links} link(s)",
-        "hidden_partners": "{a} and {b} changed together in {shared_commits} commits and have no link between them",
+        "hidden_partners": "{first} and {second} changed together in {shared_commits} commits and have no link between them",
         "large_complex_changed": "{file} changed {changes_12m} times in 12 months and has {branch_count} branches",
         "overloaded_class": "{class} has {lines} lines, depends on {dependencies} project files and is used by {direct_users} files",
         "shaky_foundation": "{file} is used by {direct_users} files and changed {changes_12m} times in 12 months"
@@ -2159,6 +2176,11 @@
         "workers": 8
       },
       "prs": {
+        "api_headers": {
+          "Accept": "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        "api_url": "https://api.github.com",
         "footer_marker_groups": [
           "coauthors",
           "trailers"
@@ -2191,7 +2213,7 @@
   },
   "tool_versions": {
     "codexray": "0.1.0",
-    "codexray.repository source": "e080acb2288684aca94331fdab45fb72851b5deefa167407cb1211f8061faeff",
+    "codexray.repository source": "2a7f113f764e2ac743a85162a5cbe102414bdd8d61c741d4571afcd8cb2ef3ef",
     "cpython": "3.12",
     "duckdb": "2.0.1",
     "git": "2.51.1",

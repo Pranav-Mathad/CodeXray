@@ -47,7 +47,183 @@
       "link_agreement": null
     }
   ],
-  "hotspots": [],
+  "hotspots": [
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/assessment/web/ResultResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/web/ResultResource.java",
+      "prior": 0.333333,
+      "recent": 13,
+      "z": 10.97
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseExportImportResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseExportImportResource.java",
+      "prior": 1.333333,
+      "recent": 17,
+      "z": 10.26
+    },
+    {
+      "node_id": "F:eslint.config.mjs",
+      "path": "eslint.config.mjs",
+      "prior": 10.0,
+      "recent": 43,
+      "z": 9.95
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+      "prior": 2.333333,
+      "recent": 20,
+      "z": 9.68
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingSubmissionResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingSubmissionResource.java",
+      "prior": 2.0,
+      "recent": 17,
+      "z": 8.66
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseExportService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseExportService.java",
+      "prior": 1.666667,
+      "recent": 15,
+      "z": 8.16
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/course/web/CourseUpdateResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/course/web/CourseUpdateResource.java",
+      "prior": 2.666667,
+      "recent": 18,
+      "z": 8.01
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseUpdateResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseUpdateResource.java",
+      "prior": 3.333333,
+      "recent": 20,
+      "z": 8.01
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/communication/web/LinkPreviewResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/communication/web/LinkPreviewResource.java",
+      "prior": 0.0,
+      "recent": 8,
+      "z": 8.0
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/exam/repository/StudentExamRepository.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/exam/repository/StudentExamRepository.java",
+      "prior": 3.0,
+      "recent": 19,
+      "z": 8.0
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/exercise/web/ParticipationRetrievalResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/web/ParticipationRetrievalResource.java",
+      "prior": 0.666667,
+      "recent": 11,
+      "z": 8.0
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseValidationService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseValidationService.java",
+      "prior": 2.0,
+      "recent": 15,
+      "z": 7.51
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/service/sharing/ExerciseSharingService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/sharing/ExerciseSharingService.java",
+      "prior": 0.333333,
+      "recent": 9,
+      "z": 7.51
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
+      "prior": 3.0,
+      "recent": 18,
+      "z": 7.5
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
+      "prior": 2.333333,
+      "recent": 16,
+      "z": 7.49
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/lti/service/Lti13Service.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/lti/service/Lti13Service.java",
+      "prior": 1.0,
+      "recent": 11,
+      "z": 7.07
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/plagiarism/service/ContinuousPlagiarismControlService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/plagiarism/service/ContinuousPlagiarismControlService.java",
+      "prior": 0.0,
+      "recent": 7,
+      "z": 7.0
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/localvc/service/GitRepositoryExportService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitRepositoryExportService.java",
+      "prior": 0.333333,
+      "recent": 8,
+      "z": 6.64
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/exercise/web/TeamResource.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/web/TeamResource.java",
+      "prior": 0.666667,
+      "recent": 9,
+      "z": 6.45
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/assessment/service/ResultService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/service/ResultService.java",
+      "prior": 2.666667,
+      "recent": 15,
+      "z": 6.44
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseImportService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseImportService.java",
+      "prior": 1.0,
+      "recent": 10,
+      "z": 6.36
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/exercise/service/SubmissionService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/service/SubmissionService.java",
+      "prior": 2.0,
+      "recent": 13,
+      "z": 6.35
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+      "prior": 2.0,
+      "recent": 13,
+      "z": 6.35
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseImportBasicService.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseImportBasicService.java",
+      "prior": 2.0,
+      "recent": 13,
+      "z": 6.35
+    },
+    {
+      "node_id": "F:src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java",
+      "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java",
+      "prior": 5.666667,
+      "recent": 22,
+      "z": 6.33
+    }
+  ],
   "limits": [
     "END_SHA is d8fc4519563de28366e80edd77d2020a2c7a5157, taken from the pin in repos.yaml; every table holds history up to that commit only.",
     "One first-parent commit is one landed change; time windows use the committer date in UTC, measured from END's date.",
@@ -77,7 +253,7 @@
     "Parse: At END, 48 of 632 python imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
     "Parse: At END, 2481 of 46060 typescript imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
     "Model: Modules are found from paths alone, separately for every snapshot (modules are folders, found inside each build unit at END); a module that moves to another folder gets a new name and id.",
-    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 275 links at END have an end outside it and are left out.",
+    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 377 links at END have an end outside it and are left out.",
     "Model: Test files that are not inside a module's folder are in a stray group; tests are tagged and are meant to be left out of structure measurements.",
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links.",
@@ -88,7 +264,8 @@
     "Report: the before-and-after labels do not use the stated goal of the pull request behind a change (spec.md §12.3, the fourth basis), which this run does not read; a change labelled no stated intent may still have a stated goal in its pull request.",
     "Report: between 2025-03-01 and 2026-11-27, 603 module pairs gained their first links (277 expected and found, 326 found but not expected) and 187 lost all their links (144 renamed by a change of layout, 21 expected but missing, 22 code no longer there). The before-and-after view lists 25 of the first and 25 of the second, those with the most link lines; every pair is in the grid. A first link is expected and found when at least 50% of its link lines join files that already existed at 2025-03-01 and were already linked, or in one module, under the 2025-03-01 layout; a link line with an end file that did not exist at 2025-03-01 counts against, since nothing recorded says it was expected. A lost link counts as renamed by a change of layout only through link lines between such files.",
     "Report: a layout change counts as a reorganisation when the newer snapshot, measured again with the older snapshot's modules, loses at least 50% of its change in exceptions per 1,000 lines or in links between modules; for this re-measurement a file that is new since the older snapshot takes the module most common among the older files in its folder, so new code is counted as part of the modules around it.",
-    "Report: a decision document counts only when it was added after 2025-03-01 and names the module's full folder path, or the commit's pull-request number or id; 0 changes matched one of 0 such documents."
+    "Report: a decision document counts only when it was added after 2025-03-01 and names the module's full folder path, or the commit's pull-request number or id; 0 changes matched one of 0 such documents.",
+    "Report: 146 files are emerging hotspots at END; the 25 with the highest z are listed."
   ],
   "schema": "codexray.report/1",
   "stability": [],
@@ -132,17 +309,17 @@
     {
       "name": "decisions_slipping",
       "unit": "decisions",
-      "value": 7.0
+      "value": 5.0
     },
     {
       "name": "decisions_spreading",
       "unit": "decisions",
-      "value": 6.0
+      "value": 8.0
     },
     {
       "name": "exceptions_per_kloc",
       "unit": "per 1,000 lines",
-      "value": 0.288097
+      "value": 0.289491
     },
     {
       "name": "two_way_module_pairs",

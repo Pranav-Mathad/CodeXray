@@ -23,7 +23,8 @@ source files. Every finding cites the commit, file and lines behind it.
 | Stage 6, `judge`: AI text for the shown findings | Not built on this branch; prints "not built yet" |
 | `decisions propose`: rules proposed from written decision documents | Not built on this branch; prints "not built yet" |
 | `check <base>..<head>`: decisions a change breaks | Not built on this branch; prints "not built yet" |
-| Stability table (spec.md §11.3) and the emerging-hotspots list | Not filled yet; the Report screen shows "Not measured in this run." |
+| Emerging-hotspots list (spec.md §12.2) | Filled on all three repositories; the Report screen lists up to 25 files, highest z first |
+| Stability table (spec.md §11.3) | Not filled yet; the Report screen shows "Not measured in this run." |
 
 Because `judge` is not built, the finding text is the fixed sentences built from the
 facts, and no AI call was made for the results in this repository.
@@ -75,7 +76,8 @@ The other two take the same commands with their own URL and id:
 - Pull-request descriptions are fetched from GitHub only with a token in the
   `GITHUB_TOKEN` environment variable (named in `src/codexray/settings/repository.yaml`).
   Without it the run is complete, the `prs` table is empty, and `manifest.json` differs in
-  its `coverage.prs` part.
+  its `coverage.prs` part. A later `ingest` with the token set fetches the missing pull
+  requests into the same run.
 - `uv run codexray --help` lists every command. Every step is safe to re-run.
 
 ## Where the results are
@@ -88,9 +90,9 @@ The other two take the same commands with their own URL and id:
 
 | Repository | Pinned commit | Whole run | Findings at END | Decisions | Bundle on disk |
 |---|---|---|---|---|---|
-| ls1intum/Artemis | `d8fc451` | 4.7 min | 219 | 16 | 42 MB |
-| shopware/shopware | `ec8b714` | 9.2 min | 179 | 1 | 32 MB |
-| Graylog2/graylog2-server | `4912933` | 4.7 min | 189 | 1 | 31 MB |
+| ls1intum/Artemis | `d8fc451` | 4.7 min | 257 | 16 | 43 MB |
+| shopware/shopware | `ec8b714` | 9.2 min | 199 | 1 | 33 MB |
+| Graylog2/graylog2-server | `4912933` | 4.7 min | 220 | 1 | 31 MB |
 
 Each repository has 10 findings in the list to fix first.
 

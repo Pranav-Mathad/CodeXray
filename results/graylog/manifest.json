@@ -60,27 +60,27 @@
       "file": "ignore-revs.txt"
     },
     "line_origin": {
-      "blamed_commits": 10254,
+      "blamed_commits": 10244,
       "blamed_commits_mapped_to_landed_change": 2724,
-      "blamed_commits_on_mainline": 7530,
+      "blamed_commits_on_mainline": 7520,
       "blamed_commits_unmapped": 0,
       "era_boundary": "2025-03-01T00:00:00Z",
-      "files_blamed": 10108,
+      "files_blamed": 10080,
       "files_line_count_mismatch": [],
       "files_without_lines": 1,
       "ignore_revs_commits": 7,
-      "lines": 871569,
+      "lines": 869402,
       "lines_by_ai_label": {
-        "ai_attributed": 58463,
-        "bot_automation": 12832,
-        "no_ai_signal": 800274
+        "ai_attributed": 58105,
+        "bot_automation": 12810,
+        "no_ai_signal": 798487
       },
       "lines_by_era": {
-        "after_2025_03": 241304,
-        "before_2025_03": 630265
+        "after_2025_03": 239316,
+        "before_2025_03": 630086
       },
       "lines_left_out": 0,
-      "ranges": 185292,
+      "ranges": 185065,
       "snapshot": "end"
     },
     "model": {
@@ -91,22 +91,22 @@
           "graylog2-server/src/main/java/org/graylog2",
           "graylog2-web-interface"
         ],
-        "edges": 50938,
+        "edges": 50893,
         "file_ids_shared_by_two_paths": 0,
         "files_by_kind": {
           "generated": 0,
-          "production": 8191,
+          "production": 8167,
           "test": 2650
         },
-        "link_lines": 52832,
+        "link_lines": 52786,
         "links_crossing_by_level": {
-          "area": 13832,
-          "file": 52832,
-          "folder": 42331,
-          "module": 26785,
+          "area": 13803,
+          "file": 52786,
+          "folder": 42300,
+          "module": 26754,
           "repo": 0
         },
-        "links_off_the_map": 102,
+        "links_off_the_map": 148,
         "modules": [
           "(root)",
           "data-node",
@@ -187,8 +187,6 @@
           "graylog2-server/src/main/java/org/graylog2/versioncheck",
           "graylog2-server/src/main/java/org/graylog2/web",
           "graylog2-web-interface/(other)",
-          "graylog2-web-interface/docs",
-          "graylog2-web-interface/docs/graylog-luma",
           "graylog2-web-interface/packages/eslint-config-graylog",
           "graylog2-web-interface/packages/eslint-plugin-graylog",
           "graylog2-web-interface/packages/graylog-web-plugin",
@@ -219,11 +217,11 @@
         ],
         "nodes_by_level": {
           "area": 4,
-          "class": 12703,
-          "file": 10841,
-          "folder": 1520,
-          "function": 36127,
-          "module": 108,
+          "class": 12680,
+          "file": 10817,
+          "folder": 1512,
+          "function": 36126,
+          "module": 106,
           "repo": 1
         },
         "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320"
@@ -231,120 +229,120 @@
       "override_digest": null,
       "roll_up_check": "passed at every level on 14 snapshots",
       "rows": {
-        "edges": 572753,
-        "nodes": 707803
+        "edges": 572592,
+        "nodes": 707579
       },
       "rule_at_end": "folders",
       "snapshots": [
         {
           "areas": 4,
           "date": "2024-01-01",
-          "links_between_modules": 17046,
-          "modules": 96,
+          "links_between_modules": 17041,
+          "modules": 95,
           "rule": "folders",
           "snapshot_sha": "80a9e8e69f0635e489b076c7dac62a7ef45c409f"
         },
         {
           "areas": 4,
           "date": "2024-04-01",
-          "links_between_modules": 18261,
-          "modules": 98,
+          "links_between_modules": 18256,
+          "modules": 97,
           "rule": "folders",
           "snapshot_sha": "0e231ae7e7927b5452817d3eaa36bb103dc15a79"
         },
         {
           "areas": 4,
           "date": "2024-07-01",
-          "links_between_modules": 18719,
-          "modules": 98,
+          "links_between_modules": 18713,
+          "modules": 97,
           "rule": "folders",
           "snapshot_sha": "58548177c34d56e2ccca755f613ded620a7fd319"
         },
         {
           "areas": 4,
           "date": "2024-10-01",
-          "links_between_modules": 19320,
-          "modules": 98,
+          "links_between_modules": 19314,
+          "modules": 97,
           "rule": "folders",
           "snapshot_sha": "13b0f8366404421dc4bd9ea1e5e4a9acd1f722b4"
         },
         {
           "areas": 4,
           "date": "2025-01-01",
-          "links_between_modules": 19652,
-          "modules": 98,
+          "links_between_modules": 19646,
+          "modules": 97,
           "rule": "folders",
           "snapshot_sha": "6864f1d6c55e150f856aeb50f977b1e2ec8fb8b4"
         },
         {
           "areas": 4,
           "date": "2025-03-01",
-          "links_between_modules": 19906,
-          "modules": 99,
+          "links_between_modules": 19900,
+          "modules": 98,
           "rule": "folders",
           "snapshot_sha": "db4b77c5823296e35f7764e4d6c3c0435b42857b"
         },
         {
           "areas": 4,
           "date": "2025-04-01",
-          "links_between_modules": 20254,
-          "modules": 99,
+          "links_between_modules": 20248,
+          "modules": 98,
           "rule": "folders",
           "snapshot_sha": "eeb1381bbe1a5dddeafb80e6c73f08709ef926f1"
         },
         {
           "areas": 4,
           "date": "2025-07-01",
-          "links_between_modules": 20939,
-          "modules": 101,
+          "links_between_modules": 20933,
+          "modules": 100,
           "rule": "folders",
           "snapshot_sha": "49a678e358679ffb39aae1c0ad19787886ef7f6c"
         },
         {
           "areas": 4,
           "date": "2025-10-01",
-          "links_between_modules": 21363,
-          "modules": 101,
+          "links_between_modules": 21357,
+          "modules": 100,
           "rule": "folders",
           "snapshot_sha": "e55164247dbe6a82975d54d59672f7895b0cca45"
         },
         {
           "areas": 4,
           "date": "2026-01-01",
-          "links_between_modules": 22789,
-          "modules": 104,
+          "links_between_modules": 22783,
+          "modules": 103,
           "rule": "folders",
           "snapshot_sha": "9e56ea19fe17f8d3ae766464ce8a402415d024d7"
         },
         {
           "areas": 4,
           "date": "2026-04-01",
-          "links_between_modules": 23989,
-          "modules": 106,
+          "links_between_modules": 23983,
+          "modules": 105,
           "rule": "folders",
           "snapshot_sha": "3fb1491843bd6a1acc9b3b117442ac99a2b4274c"
         },
         {
           "areas": 4,
           "date": "2026-07-01",
-          "links_between_modules": 25158,
-          "modules": 107,
+          "links_between_modules": 25139,
+          "modules": 105,
           "rule": "folders",
           "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389"
         },
         {
           "areas": 4,
           "date": "2026-10-01",
-          "links_between_modules": 26184,
-          "modules": 107,
+          "links_between_modules": 26163,
+          "modules": 105,
           "rule": "folders",
           "snapshot_sha": "8527f7c7b6937514457404f73e0671c66f5509f6"
         },
         {
           "areas": 4,
           "date": "2026-11-27",
-          "links_between_modules": 26785,
-          "modules": 108,
+          "links_between_modules": 26754,
+          "modules": 106,
           "rule": "folders",
           "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320"
         }
@@ -610,7 +608,7 @@
       "ai_events": 409,
       "commits": 17804,
       "file_changes": 125364,
-      "line_origin": 185292,
+      "line_origin": 185065,
       "monthly_metrics": 199,
       "path_map": 23095,
       "prs": 21,
@@ -743,7 +741,7 @@
     "The detected adoption date describes when markers appear; with three repositories and no comparison group, the before-and-after view describes and does not show cause.",
     "A file whose extension has no grammar gets history-only facts (no language).",
     "Line origin is the last change to touch each line of a production file at END (git blame, skipping the 7 planned-restructuring commits in the ignore-revs file). That is not always the change that first wrote the line.",
-    "A line last touched by a side-branch commit is credited to the first-parent commit that brought it into the mainline: 2724 of the 10254 blamed commits were credited this way.",
+    "A line last touched by a side-branch commit is credited to the first-parent commit that brought it into the mainline: 2724 of the 10244 blamed commits were credited this way.",
     "A line's era is before or after the sponsor date (2025-03-01, 00:00 UTC), by the committer date of its landed change; its AI label is that change's label, and a change without an explicit marker is no AI signal.",
     "Pull requests are fetched only for the landed changes in structural_events that carry a pull-request number (21), at most 200: one pull request costs three or more host requests, so fetching every pull request does not fit the host's rate limit. 21 were asked for and 21 stored.",
     "Parse: Linking accuracy is agreement with separate language-specific linkers written for comparison (spec.md §6.4), not with a compiler: the links are not compiler-checked.",
@@ -760,12 +758,12 @@
     "Parse: At END, 1 of 16 python imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
     "Parse: At END, 973 of 26812 typescript imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
     "Model: Modules are found from paths alone, separately for every snapshot (modules are folders, found inside each build unit at END); a module that moves to another folder gets a new name and id.",
-    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 102 links at END have an end outside it and are left out.",
+    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 148 links at END have an end outside it and are left out.",
     "Model: Test files that are not inside a module's folder are in a stray group; tests are tagged and are meant to be left out of structure measurements.",
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links."
   ],
-  "params_hash": "b98590fc6ea5d6494ba76af6d4426bc3f391877719374c6bb6f839bbeb3d194d",
+  "params_hash": "b44745610a816b56ef0cd89568b739596503995d81e8e8f886d8897fb1b8c527",
   "repo": "Graylog2/graylog2-server",
   "repo_id": "graylog",
   "repo_url": "https://github.com/Graylog2/graylog2-server.git",
@@ -786,6 +784,7 @@
         "recent_months": 3
       },
       "evidence": {
+        "max_commits_per_record": 100,
         "max_lines_per_finding": 50
       },
       "gates": {
@@ -834,7 +833,8 @@
       "status": {
         "broken_below_conformance": 0.9,
         "holding_at_least_conformance": 0.98,
-        "slipping_drop_points": 1.0
+        "slipping_drop_points": 1.0,
+        "slipping_rise_margin_per_kloc": 0.01
       }
     },
     "grammars": {
@@ -931,6 +931,11 @@
       }
     },
     "labels": {
+      "identity": {
+        "noreply_patterns": [
+          "^\\d+\\+([^@]+@users\\.noreply\\.github\\.com)$"
+        ]
+      },
       "path_classes": [
         {
           "class": "asset",
@@ -1480,6 +1485,10 @@
           "glob": "**/src/main/**"
         },
         {
+          "class": "docs",
+          "glob": "**/docs/**"
+        },
+        {
           "class": "test",
           "glob": "**/test/**"
         },
@@ -1530,6 +1539,10 @@
         {
           "class": "test",
           "glob": "**/*Test.php"
+        },
+        {
+          "class": "docs",
+          "glob": "**/*.stories.*"
         }
       ],
       "strong_markers": {
@@ -1944,6 +1957,7 @@
           "cheap_loop",
           "foundation_on_features"
         ],
+        "max_hotspots": 25,
         "max_refs_per_cell": 10,
         "offending_role_prefix": "offending",
         "yardstick_units": {
@@ -2022,10 +2036,11 @@
       },
       "titles": {
         "broken_rule": "{source} uses {target} in {violating_links} place(s), against a decision",
+        "broken_rule_inside": "Inside {source}, {violating_links} link(s) go against a decision",
         "cheap_loop": "{source} uses {target} through {weak_links} link(s); {target} uses {source} {strong_links} times",
         "fallback": "{type} in {first}",
         "foundation_on_features": "{source} is widely used and itself uses {target} through {feature_links} link(s)",
-        "hidden_partners": "{a} and {b} changed together in {shared_commits} commits and have no link between them",
+        "hidden_partners": "{first} and {second} changed together in {shared_commits} commits and have no link between them",
         "large_complex_changed": "{file} changed {changes_12m} times in 12 months and has {branch_count} branches",
         "overloaded_class": "{class} has {lines} lines, depends on {dependencies} project files and is used by {direct_users} files",
         "shaky_foundation": "{file} is used by {direct_users} files and changed {changes_12m} times in 12 months"
@@ -2121,6 +2136,11 @@
         "workers": 8
       },
       "prs": {
+        "api_headers": {
+          "Accept": "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        "api_url": "https://api.github.com",
         "footer_marker_groups": [
           "coauthors",
           "trailers"
@@ -2153,7 +2173,7 @@
   },
   "tool_versions": {
     "codexray": "0.1.0",
-    "codexray.repository source": "e080acb2288684aca94331fdab45fb72851b5deefa167407cb1211f8061faeff",
+    "codexray.repository source": "2a7f113f764e2ac743a85162a5cbe102414bdd8d61c741d4571afcd8cb2ef3ef",
     "cpython": "3.12",
     "duckdb": "2.0.1",
     "git": "2.51.1",

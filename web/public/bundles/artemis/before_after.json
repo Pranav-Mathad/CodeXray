@@ -5996,7 +5996,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files, 176 renamed; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files, 176 renamed; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         },
@@ -6010,7 +6010,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files, 292 renamed; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files, 292 renamed; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -6392,7 +6392,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2026-08-04 that changed 519 files, 42 renamed; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2026-08-04 that changed 519 files, 42 renamed; flagged as planned restructuring (move)",
           "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
           "start_line": null
         },
@@ -6429,7 +6429,7 @@
       "kind": "restructuring",
       "label": "planned",
       "source": "computed",
-      "title": "From 2026-07-01 to 2026-10-01 the modules went from 66 to 68 (3 new, 1 gone). Exceptions per 1,000 lines: 0.141 at 2026-07-01; at 2026-10-01 0.222 under the new layout (+58.2%) and 0.231 under the 2026-07-01 layout (+64.4%). Links between modules: 14,103 at 2026-07-01; at 2026-10-01 16,685 under the new layout (+18.3%) and 16,681 under the 2026-07-01 layout (+18.3%). Under the old layout, none of the change in exceptions per 1,000 lines and 0% of the change in links between modules disappear, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
+      "title": "From 2026-07-01 to 2026-10-01 the modules went from 66 to 68 (3 new, 1 gone). Exceptions per 1,000 lines: 0.141 at 2026-07-01; at 2026-10-01 0.223 under the new layout (+58.9%) and 0.232 under the 2026-07-01 layout (+65.2%). Links between modules: 14,103 at 2026-07-01; at 2026-10-01 16,685 under the new layout (+18.3%) and 16,681 under the 2026-07-01 layout (+18.3%). Under the old layout, none of the change in exceptions per 1,000 lines and 0% of the change in links between modules disappear, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
     },
     {
       "basis": "restructuring_commit",
@@ -6486,7 +6486,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2026-11-21 that changed 626 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2026-11-21 that changed 626 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         },
@@ -6523,7 +6523,7 @@
       "kind": "restructuring",
       "label": "planned",
       "source": "computed",
-      "title": "From 2026-10-01 to 2026-11-27 the modules went from 68 to 73 (5 new, 0 gone). Exceptions per 1,000 lines: 0.222 at 2026-10-01; at 2026-11-27 0.288 under the new layout (+29.6%) and 0.287 under the 2026-10-01 layout (+29.1%). Links between modules: 16,685 at 2026-10-01; at 2026-11-27 18,923 under the new layout (+13.4%) and 18,858 under the 2026-10-01 layout (+13.0%). Under the old layout, 2% of the change in exceptions per 1,000 lines and 3% of the change in links between modules disappear, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
+      "title": "From 2026-10-01 to 2026-11-27 the modules went from 68 to 73 (5 new, 0 gone). Exceptions per 1,000 lines: 0.223 at 2026-10-01; at 2026-11-27 0.289 under the new layout (+29.6%) and 0.288 under the 2026-10-01 layout (+29.1%). Links between modules: 16,685 at 2026-10-01; at 2026-11-27 18,923 under the new layout (+13.4%) and 18,858 under the 2026-10-01 layout (+13.0%). Under the old layout, 2% of the change in exceptions per 1,000 lines and 3% of the change in links between modules disappear, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
     },
     {
       "basis": "same_code_old_layout",
@@ -6562,7 +6562,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files, 176 renamed; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files, 176 renamed; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -6586,7 +6586,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files, 292 renamed; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files, 292 renamed; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -6850,7 +6850,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2026-08-04 that changed 519 files, 42 renamed; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2026-08-04 that changed 519 files, 42 renamed; flagged as planned restructuring (move)",
           "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
           "start_line": null
         }
@@ -6946,7 +6946,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2026-11-21 that changed 626 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2026-11-21 that changed 626 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -7046,7 +7046,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -7098,7 +7098,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -7150,7 +7150,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -7202,7 +7202,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -7254,7 +7254,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -7420,7 +7420,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -7472,7 +7472,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -8458,7 +8458,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2026-08-04 that changed 519 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2026-08-04 that changed 519 files; flagged as planned restructuring (move)",
           "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
           "start_line": null
         }
@@ -8467,7 +8467,7 @@
       "kind": "module_added",
       "label": "planned",
       "source": "computed",
-      "title": "packages/tum-aet-ui appears between 2026-07-01 and 2026-10-01 with 180 files; none of them existed at 2026-07-01."
+      "title": "packages/tum-aet-ui appears between 2026-07-01 and 2026-10-01 with 141 files; none of them existed at 2026-07-01."
     },
     {
       "basis": null,
@@ -8790,7 +8790,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -8842,7 +8842,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -8894,7 +8894,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -9022,7 +9022,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -9074,7 +9074,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -9126,7 +9126,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -9292,7 +9292,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -9382,7 +9382,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -9434,7 +9434,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -9486,7 +9486,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
           "start_line": null
         }
@@ -9652,7 +9652,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -9772,7 +9772,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -9938,7 +9938,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -10104,7 +10104,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -10164,7 +10164,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -10270,7 +10270,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -10330,7 +10330,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -10450,7 +10450,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -10648,7 +10648,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -10948,7 +10948,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11036,7 +11036,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11124,7 +11124,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11212,7 +11212,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11300,7 +11300,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11388,7 +11388,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11476,7 +11476,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11564,7 +11564,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11652,7 +11652,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11740,7 +11740,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -11916,7 +11916,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12004,7 +12004,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12092,7 +12092,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12180,7 +12180,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12268,7 +12268,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12356,7 +12356,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12444,7 +12444,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12532,7 +12532,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12620,7 +12620,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12708,7 +12708,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -12796,7 +12796,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-27 that changed 1,802 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -13046,7 +13046,7 @@
           "kind": "commits",
           "path": null,
           "repo": "ls1intum/Artemis",
-          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (\\bmove)",
+          "role": "commit of 2025-03-23 that changed 559 files; flagged as planned restructuring (move)",
           "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
           "start_line": null
         }
@@ -13428,7 +13428,7 @@
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 6.0
+          "value": 7.0
         },
         {
           "snapshot_date": "2025-10-01",
@@ -13436,11 +13436,11 @@
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 5.0
+          "value": 7.0
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 4.0
+          "value": 5.0
         },
         {
           "snapshot_date": "2026-07-01",
@@ -13481,7 +13481,7 @@
         },
         {
           "snapshot_date": "2025-03-01",
-          "value": 2.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2025-04-01",
@@ -13489,11 +13489,11 @@
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 2.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 1.0
+          "value": 2.0
         },
         {
           "snapshot_date": "2026-01-01",
@@ -13542,39 +13542,39 @@
         },
         {
           "snapshot_date": "2025-03-01",
-          "value": 1.0
+          "value": 0.0
         },
         {
           "snapshot_date": "2025-04-01",
-          "value": 1.0
+          "value": 0.0
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 4.0
+          "value": 1.0
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 4.0
+          "value": 1.0
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 5.0
+          "value": 0.0
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 3.0
+          "value": 0.0
         },
         {
           "snapshot_date": "2026-07-01",
-          "value": 4.0
+          "value": 0.0
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 7.0
+          "value": 5.0
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 7.0
+          "value": 5.0
         }
       ]
     },
@@ -13607,35 +13607,35 @@
         },
         {
           "snapshot_date": "2025-04-01",
-          "value": 4.0
-        },
-        {
-          "snapshot_date": "2025-07-01",
-          "value": 4.0
-        },
-        {
-          "snapshot_date": "2025-10-01",
-          "value": 7.0
-        },
-        {
-          "snapshot_date": "2026-01-01",
           "value": 5.0
         },
         {
-          "snapshot_date": "2026-04-01",
+          "snapshot_date": "2025-07-01",
+          "value": 5.0
+        },
+        {
+          "snapshot_date": "2025-10-01",
+          "value": 9.0
+        },
+        {
+          "snapshot_date": "2026-01-01",
           "value": 8.0
         },
         {
-          "snapshot_date": "2026-07-01",
+          "snapshot_date": "2026-04-01",
           "value": 10.0
         },
         {
+          "snapshot_date": "2026-07-01",
+          "value": 14.0
+        },
+        {
           "snapshot_date": "2026-10-01",
-          "value": 8.0
+          "value": 10.0
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 6.0
+          "value": 8.0
         }
       ]
     },
@@ -13692,11 +13692,11 @@
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 0.222324
+          "value": 0.223367
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 0.288097
+          "value": 0.289491
         }
       ]
     },

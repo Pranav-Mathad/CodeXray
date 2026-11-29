@@ -29,7 +29,134 @@
       "link_agreement": null
     }
   ],
-  "hotspots": [],
+  "hotspots": [
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/src/core/feature.ts",
+      "path": "src/Administration/Resources/app/administration/src/core/feature.ts",
+      "prior": 0.0,
+      "recent": 9,
+      "z": 9.0
+    },
+    {
+      "node_id": "F:src/Core/Framework/Webhook/WebhookDefinition.php",
+      "path": "src/Core/Framework/Webhook/WebhookDefinition.php",
+      "prior": 0.0,
+      "recent": 9,
+      "z": 9.0
+    },
+    {
+      "node_id": "F:src/Core/Framework/Webhook/WebhookEntity.php",
+      "path": "src/Core/Framework/Webhook/WebhookEntity.php",
+      "prior": 0.0,
+      "recent": 6,
+      "z": 6.0
+    },
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/src/module/sw-order/component/sw-order-document-card/index.js",
+      "path": "src/Administration/Resources/app/administration/src/module/sw-order/component/sw-order-document-card/index.js",
+      "prior": 2.0,
+      "recent": 11,
+      "z": 5.2
+    },
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/build/vite-plugins/utils/index.ts",
+      "path": "src/Administration/Resources/app/administration/build/vite-plugins/utils/index.ts",
+      "prior": 0.333333,
+      "recent": 6,
+      "z": 4.91
+    },
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/eslint-rules/deprecation-rules/index.js",
+      "path": "src/Administration/Resources/app/administration/eslint-rules/deprecation-rules/index.js",
+      "prior": 0.333333,
+      "recent": 6,
+      "z": 4.91
+    },
+    {
+      "node_id": "F:src/Core/Checkout/Cart/Order/OrderConverter.php",
+      "path": "src/Core/Checkout/Cart/Order/OrderConverter.php",
+      "prior": 0.333333,
+      "recent": 6,
+      "z": 4.91
+    },
+    {
+      "node_id": "F:src/Core/DevOps/StaticAnalyze/PHPStan/Configuration.php",
+      "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Configuration.php",
+      "prior": 0.333333,
+      "recent": 6,
+      "z": 4.91
+    },
+    {
+      "node_id": "F:src/Core/Framework/Webhook/Service/WebhookLoader.php",
+      "path": "src/Core/Framework/Webhook/Service/WebhookLoader.php",
+      "prior": 0.666667,
+      "recent": 7,
+      "z": 4.91
+    },
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/src/module/sw-order/page/sw-order-detail/index.js",
+      "path": "src/Administration/Resources/app/administration/src/module/sw-order/page/sw-order-detail/index.js",
+      "prior": 2.0,
+      "recent": 10,
+      "z": 4.62
+    },
+    {
+      "node_id": "F:src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Deprecation/DeprecatedMethodsThrowDeprecationRule.php",
+      "path": "src/Core/DevOps/StaticAnalyze/PHPStan/Rules/Deprecation/DeprecatedMethodsThrowDeprecationRule.php",
+      "prior": 1.666667,
+      "recent": 9,
+      "z": 4.49
+    },
+    {
+      "node_id": "F:src/Core/Framework/Feature.php",
+      "path": "src/Core/Framework/Feature.php",
+      "prior": 1.333333,
+      "recent": 8,
+      "z": 4.36
+    },
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/src/core/data/repository.data.ts",
+      "path": "src/Administration/Resources/app/administration/src/core/data/repository.data.ts",
+      "prior": 0.666667,
+      "recent": 6,
+      "z": 4.13
+    },
+    {
+      "node_id": "F:src/Storefront/Resources/app/storefront/src/plugin/google-analytics/events/add-to-cart.event.js",
+      "path": "src/Storefront/Resources/app/storefront/src/plugin/google-analytics/events/add-to-cart.event.js",
+      "prior": 0.666667,
+      "recent": 6,
+      "z": 4.13
+    },
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/src/core/shopware.ts",
+      "path": "src/Administration/Resources/app/administration/src/core/shopware.ts",
+      "prior": 1.333333,
+      "recent": 7,
+      "z": 3.71
+    },
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/build/plugins.vite.ts",
+      "path": "src/Administration/Resources/app/administration/build/plugins.vite.ts",
+      "prior": 1.333333,
+      "recent": 6,
+      "z": 3.06
+    },
+    {
+      "node_id": "F:src/Administration/Resources/app/administration/src/app/component/form/select/entity/sw-entity-single-select/index.js",
+      "path": "src/Administration/Resources/app/administration/src/app/component/form/select/entity/sw-entity-single-select/index.js",
+      "prior": 1.333333,
+      "recent": 6,
+      "z": 3.06
+    },
+    {
+      "node_id": "F:src/Core/Framework/Webhook/WebhookException.php",
+      "path": "src/Core/Framework/Webhook/WebhookException.php",
+      "prior": 1.333333,
+      "recent": 6,
+      "z": 3.06
+    }
+  ],
   "limits": [
     "END_SHA is ec8b7141762457f03741e59f85cb1eeb852b062d, taken from the pin in repos.yaml; every table holds history up to that commit only.",
     "One first-parent commit is one landed change; time windows use the committer date in UTC, measured from END's date.",
@@ -66,6 +193,7 @@
     "Report: the share of lines that arrived after 2025-03-01 is measured from line origin at END, for production files only: test and generated files have no recorded origin and show 0, and a module counts only its files on the map. A finding's shares count the distinct lines its evidence cites that have a recorded origin.",
     "Report: line origin is the last change to touch a line, which is not always the change that first wrote it. The AI-marked share counts strong explicit markers only, so it is a lower bound; lines with only a weak marker are kept apart and named in the finding's note.",
     "Report: exceptions per file count the evidence lines kept.",
+    "Report: 2 of 362 grid cells show fewer example lines than they have links, below the 10 kept per cell: a file with the same content as a file already shown is shown under that one path, so its lines are not listed again.",
     "Report: the before-and-after labels do not use the stated goal of the pull request behind a change (spec.md §12.3, the fourth basis), which this run does not read; a change labelled no stated intent may still have a stated goal in its pull request.",
     "Report: between 2025-03-01 and 2026-11-27, 103 module pairs gained their first links (5 expected and found, 98 found but not expected) and 14 lost all their links (3 renamed by a change of layout, 8 expected but missing, 3 code no longer there). The before-and-after view lists 25 of the first and 14 of the second, those with the most link lines; every pair is in the grid. A first link is expected and found when at least 50% of its link lines join files that already existed at 2025-03-01 and were already linked, or in one module, under the 2025-03-01 layout; a link line with an end file that did not exist at 2025-03-01 counts against, since nothing recorded says it was expected. A lost link counts as renamed by a change of layout only through link lines between such files.",
     "Report: a layout change counts as a reorganisation when the newer snapshot, measured again with the older snapshot's modules, loses at least 50% of its change in exceptions per 1,000 lines or in links between modules; for this re-measurement a file that is new since the older snapshot takes the module most common among the older files in its folder, so new code is counted as part of the modules around it.",

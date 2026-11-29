@@ -4186,6 +4186,1716 @@
       ]
     },
     {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/(other)|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/(other)",
+          "x": 1741,
+          "y": 113
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 3019,
+          "y": 219
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 177
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1858,
+          "y": 185
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 1302,
+          "y": 145
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 764,
+          "y": 228
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 3580,
+          "y": 313
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 2445,
+          "y": 288
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/(root)|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/(root)",
+          "x": 1840,
+          "y": 113
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 3019,
+          "y": 219
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 177
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1858,
+          "y": 185
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 1302,
+          "y": 145
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 764,
+          "y": 228
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 3580,
+          "y": 313
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 2445,
+          "y": 288
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/account|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2490,
+          "y": 140
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 401
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1374,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/communication",
+          "x": 3602,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3033,
+          "y": 259
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 1939,
+          "y": 285
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 4190,
+          "y": 262
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 786,
+          "y": 365
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/admin|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2490,
+          "y": 140
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 401
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1374,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/communication",
+          "x": 3602,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3033,
+          "y": 259
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 1939,
+          "y": 285
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 4190,
+          "y": 262
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 786,
+          "y": 365
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/assessment|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2445,
+          "y": 172
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1311,
+          "y": 161
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3535,
+          "y": 182
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 2997,
+          "y": 312
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exam",
+          "x": 755,
+          "y": 181
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1885,
+          "y": 307
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4095,
+          "y": 178
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/athena|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2463,
+          "y": 133
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 768,
+          "y": 276
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1329,
+          "y": 257
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/athena",
+          "x": 226,
+          "y": 433
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3553,
+          "y": 165
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3015,
+          "y": 354
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1903,
+          "y": 291
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4113,
+          "y": 356
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/atlas|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2463,
+          "y": 172
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1329,
+          "y": 161
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/atlas",
+          "x": 3539,
+          "y": 182
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3006,
+          "y": 312
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 764,
+          "y": 181
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1903,
+          "y": 307
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4104,
+          "y": 178
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/buildagent|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2499,
+          "y": 132
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 76
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1365,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/buildagent",
+          "x": 782,
+          "y": 153
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3589,
+          "y": 168
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3051,
+          "y": 293
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1939,
+          "y": 256
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4149,
+          "y": 299
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/core",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2490,
+          "y": 140
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 401
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1374,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/communication",
+          "x": 3602,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3033,
+          "y": 259
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 1939,
+          "y": 285
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 4190,
+          "y": 262
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 786,
+          "y": 365
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/course",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2490,
+          "y": 140
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 401
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1374,
+          "y": 191
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/communication",
+          "x": 3602,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3033,
+          "y": 259
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 1939,
+          "y": 285
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 4190,
+          "y": 262
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 786,
+          "y": 365
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/deimos",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 1916,
+          "y": 153
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 352
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 782,
+          "y": 195
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3006,
+          "y": 214
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 2468,
+          "y": 255
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/deimos",
+          "x": 800,
+          "y": 45
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1356,
+          "y": 241
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 3586,
+          "y": 378
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/exam",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2445,
+          "y": 172
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1311,
+          "y": 161
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3535,
+          "y": 182
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 2997,
+          "y": 312
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exam",
+          "x": 755,
+          "y": 181
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1885,
+          "y": 307
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4095,
+          "y": 178
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/exercise",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2519,
+          "y": 166
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1358,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3609,
+          "y": 209
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3071,
+          "y": 322
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exam",
+          "x": 802,
+          "y": 255
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 235,
+          "y": 392
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 1945,
+          "y": 257
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/quiz",
+          "x": 4138,
+          "y": 324
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/fileupload",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2499,
+          "y": 119
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 247
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1365,
+          "y": 116
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3589,
+          "y": 217
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3051,
+          "y": 265
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1939,
+          "y": 253
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/fileupload",
+          "x": 782,
+          "y": 247
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4149,
+          "y": 366
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/globalsearch",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2490,
+          "y": 119
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 353
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 3670,
+          "y": 172
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/communication",
+          "x": 3073,
+          "y": 210
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 1948,
+          "y": 236
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 4244,
+          "y": 213
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/globalsearch",
+          "x": 791,
+          "y": 266
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 1387,
+          "y": 339
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/iris",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2445,
+          "y": 147
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 750,
+          "y": 131
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1311,
+          "y": 301
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3535,
+          "y": 83
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 2997,
+          "y": 266
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1885,
+          "y": 311
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/iris",
+          "x": 217,
+          "y": 311
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4115,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/jenkins",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2508,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 226
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1347,
+          "y": 108
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3598,
+          "y": 280
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3060,
+          "y": 248
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 773,
+          "y": 228
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/jenkins",
+          "x": 4140,
+          "y": 311
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 1934,
+          "y": 279
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/lecture",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2508,
+          "y": 152
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 65
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1374,
+          "y": 183
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3618,
+          "y": 310
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3060,
+          "y": 296
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1948,
+          "y": 341
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/lecture",
+          "x": 4160,
+          "y": 390
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 786,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/localci",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2472,
+          "y": 141
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 67
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1338,
+          "y": 172
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3562,
+          "y": 219
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3024,
+          "y": 260
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1912,
+          "y": 252
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/localci",
+          "x": 768,
+          "y": 338
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4142,
+          "y": 405
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/localvc",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 1916,
+          "y": 162
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 76
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1347,
+          "y": 124
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3006,
+          "y": 171
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 2468,
+          "y": 311
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 773,
+          "y": 144
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/localvc",
+          "x": 1351,
+          "y": 275
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 3566,
+          "y": 242
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/lti",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2446,
+          "y": 130
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 396
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1357,
+          "y": 164
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3536,
+          "y": 184
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 2998,
+          "y": 232
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 773,
+          "y": 349
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/lti",
+          "x": 1908,
+          "y": 258
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4096,
+          "y": 244
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/modeling",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2481,
+          "y": 119
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 208
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1347,
+          "y": 150
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3571,
+          "y": 217
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3033,
+          "y": 265
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1921,
+          "y": 253
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/modeling",
+          "x": 773,
+          "y": 208
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4131,
+          "y": 366
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/notification",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2517,
+          "y": 157
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 76
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1347,
+          "y": 146
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3607,
+          "y": 167
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3069,
+          "y": 297
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 773,
+          "y": 166
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/notification",
+          "x": 1939,
+          "y": 292
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4167,
+          "y": 303
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/programming",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2499,
+          "y": 166
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1365,
+          "y": 135
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3589,
+          "y": 221
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 3051,
+          "y": 326
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1939,
+          "y": 290
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/hyperion",
+          "x": 235,
+          "y": 259
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/localci",
+          "x": 795,
+          "y": 296
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4169,
+          "y": 384
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/quiz",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2508,
+          "y": 130
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 346
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1347,
+          "y": 125
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3580,
+          "y": 244
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exam",
+          "x": 3051,
+          "y": 292
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 773,
+          "y": 244
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 1934,
+          "y": 254
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/quiz",
+          "x": 4109,
+          "y": 383
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/text",
+      "positions": [
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/account",
+          "x": 2445,
+          "y": 119
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/admin",
+          "x": 221,
+          "y": 208
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/assessment",
+          "x": 1311,
+          "y": 150
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/core",
+          "x": 3535,
+          "y": 217
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/course",
+          "x": 2997,
+          "y": 265
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "x": 1885,
+          "y": 253
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "x": 4095,
+          "y": 366
+        },
+        {
+          "node_id": "M:src/main/java/de/tum/cit/aet/artemis/text",
+          "x": 755,
+          "y": 208
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/(root)",
+          "x": 1743,
+          "y": 88
+        },
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 530,
+          "y": 80
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 65
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 919,
+          "y": 236
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 2540,
+          "y": 133
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 2146,
+          "y": 283
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 1331,
+          "y": 201
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 2948,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/account|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/account",
+          "x": 1730,
+          "y": 119
+        },
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 530,
+          "y": 198
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 341
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 2540,
+          "y": 210
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 910,
+          "y": 164
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 2137,
+          "y": 255
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 1313,
+          "y": 243
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 2957,
+          "y": 367
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/admin|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 1025,
+          "y": 56
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 211
+        },
+        {
+          "node_id": "M:src/main/webapp/app/communication",
+          "x": 1005,
+          "y": 170
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 1430,
+          "y": 216
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 2227,
+          "y": 211
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 1833,
+          "y": 136
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 2640,
+          "y": 317
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 557,
+          "y": 283
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/assessment|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 530,
+          "y": 91
+        },
+        {
+          "node_id": "M:src/main/webapp/app/assessment",
+          "x": 1761,
+          "y": 125
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 287
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 919,
+          "y": 168
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 2576,
+          "y": 122
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 2182,
+          "y": 216
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 1331,
+          "y": 85
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 2984,
+          "y": 218
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/communication|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 1025,
+          "y": 56
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 211
+        },
+        {
+          "node_id": "M:src/main/webapp/app/communication",
+          "x": 1005,
+          "y": 170
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 1430,
+          "y": 216
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 2227,
+          "y": 211
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 1833,
+          "y": 136
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 2640,
+          "y": 317
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 557,
+          "y": 283
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/core|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 530,
+          "y": 92
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 363
+        },
+        {
+          "node_id": "M:src/main/webapp/app/core",
+          "x": 1734,
+          "y": 78
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 919,
+          "y": 228
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 2522,
+          "y": 123
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 2128,
+          "y": 281
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 1331,
+          "y": 126
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 2930,
+          "y": 294
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/course|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 1025,
+          "y": 56
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 211
+        },
+        {
+          "node_id": "M:src/main/webapp/app/communication",
+          "x": 1005,
+          "y": 170
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 1430,
+          "y": 216
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 2227,
+          "y": 211
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 1833,
+          "y": 136
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 2640,
+          "y": 317
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 557,
+          "y": 283
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/exam|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 530,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 1734,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 910,
+          "y": 90
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 2567,
+          "y": 207
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 2146,
+          "y": 240
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 1318,
+          "y": 278
+        },
+        {
+          "node_id": "M:src/main/webapp/app/quiz",
+          "x": 2961,
+          "y": 201
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/exercise|M:src/main/webapp/app/foundation",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/assessment",
+          "x": 552,
+          "y": 130
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 320
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 1815,
+          "y": 97
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 2630,
+          "y": 161
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 973,
+          "y": 284
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 2227,
+          "y": 199
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 1399,
+          "y": 192
+        },
+        {
+          "node_id": "M:src/main/webapp/app/quiz",
+          "x": 3006,
+          "y": 202
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/foundation|M:src/main/webapp/app/programming",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 530,
+          "y": 133
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 144
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 1770,
+          "y": 248
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 2567,
+          "y": 157
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 2173,
+          "y": 113
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 1358,
+          "y": 124
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 2975,
+          "y": 87
+        },
+        {
+          "node_id": "M:src/main/webapp/app/shared-ui",
+          "x": 933,
+          "y": 262
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/foundation|M:src/main/webapp/app/quiz",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 530,
+          "y": 62
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 36
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 1734,
+          "y": 138
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 910,
+          "y": 90
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 2567,
+          "y": 207
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 2146,
+          "y": 240
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 1318,
+          "y": 278
+        },
+        {
+          "node_id": "M:src/main/webapp/app/quiz",
+          "x": 2961,
+          "y": 201
+        }
+      ]
+    },
+    {
+      "finding_id": "artemis/foundation_on_features/M:src/main/webapp/app/foundation|M:src/main/webapp/app/tutorialgroup",
+      "positions": [
+        {
+          "node_id": "M:src/main/webapp/app/admin",
+          "x": 530,
+          "y": 251
+        },
+        {
+          "node_id": "M:src/main/webapp/app/atlas",
+          "x": 145,
+          "y": 254
+        },
+        {
+          "node_id": "M:src/main/webapp/app/course",
+          "x": 1734,
+          "y": 257
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exam",
+          "x": 910,
+          "y": 251
+        },
+        {
+          "node_id": "M:src/main/webapp/app/exercise",
+          "x": 2587,
+          "y": 350
+        },
+        {
+          "node_id": "M:src/main/webapp/app/foundation",
+          "x": 2146,
+          "y": 124
+        },
+        {
+          "node_id": "M:src/main/webapp/app/programming",
+          "x": 1318,
+          "y": 155
+        },
+        {
+          "node_id": "M:src/main/webapp/app/tutorialgroup",
+          "x": 2610,
+          "y": 246
+        }
+      ]
+    },
+    {
       "finding_id": "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/admin/dto/UsageSemesterDTO.java|F:src/main/webapp/app/core/usage-statistics/usage-statistics.model.ts",
       "positions": [
         {

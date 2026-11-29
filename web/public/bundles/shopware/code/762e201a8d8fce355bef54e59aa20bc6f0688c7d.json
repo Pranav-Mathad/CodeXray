@@ -1,0 +1,7 @@
+{
+  "blob_sha": "762e201a8d8fce355bef54e59aa20bc6f0688c7d",
+  "language": "php",
+  "path": "src/Core/Framework/Api/OAuth/JWTConfigurationFactory.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Api\\OAuth;\n\nuse Lcobucci\\JWT\\Configuration;\nuse Lcobucci\\JWT\\Signer\\Hmac\\Sha256 as Hmac256;\nuse Lcobucci\\JWT\\Signer\\Key\\InMemory;\nuse Lcobucci\\JWT\\Validation\\Constraint\\LooseValidAt;\nuse Lcobucci\\JWT\\Validation\\Constraint\\SignedWith;\nuse Shopware\\Core\\DevOps\\Environment\\EnvironmentHelper;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\Clock\\NativeClock;\n\n/**\n * @internal\n */\n#[Package('framework')]\nclass JWTConfigurationFactory\n{\n    public static function createJWTConfiguration(): Configuration\n    {\n        /** @var non-empty-string $secret */\n        $secret = (string) EnvironmentHelper::getVariable('APP_SECRET');\n        $key = InMemory::plainText($secret);\n\n        $configuration = Configuration::forSymmetricSigner(\n            new Hmac256(),\n            $key\n        );\n\n        $clock = new NativeClock(new \\DateTimeZone(\\date_default_timezone_get()));\n\n        return $configuration->withValidationConstraints(\n            new SignedWith(new Hmac256(), $key),\n            new LooseValidAt($clock, null),\n        );\n    }\n}\n"
+}

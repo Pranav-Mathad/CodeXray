@@ -5418,36 +5418,6 @@
       "src": "M:graylog2-server/src/main/java/org/graylog2/web"
     },
     {
-      "after": 2,
-      "before": 2,
-      "dst": "M:graylog2-web-interface/src/contexts",
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "after": 1,
-      "before": 1,
-      "dst": "M:graylog2-web-interface/src/logic",
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "after": 2,
-      "before": 1,
-      "dst": "M:graylog2-web-interface/src/theme",
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "after": 10,
-      "before": 0,
-      "dst": "M:graylog2-web-interface/src/components",
-      "src": "M:graylog2-web-interface/docs/graylog-luma"
-    },
-    {
-      "after": 14,
-      "before": 0,
-      "dst": "M:graylog2-web-interface/src/theme",
-      "src": "M:graylog2-web-interface/docs/graylog-luma"
-    },
-    {
       "after": 1,
       "before": 1,
       "dst": "M:graylog2-web-interface/src/util",
@@ -6276,8 +6246,8 @@
       "src": "M:graylog2-web-interface/src/stores"
     },
     {
-      "after": 3,
-      "before": 2,
+      "after": 2,
+      "before": 1,
       "dst": "M:graylog2-web-interface/src/components",
       "src": "M:graylog2-web-interface/src/theme"
     },
@@ -6303,12 +6273,6 @@
       "after": 0,
       "before": 3,
       "dst": "M:graylog2-web-interface/src/stores",
-      "src": "M:graylog2-web-interface/src/theme"
-    },
-    {
-      "after": 1,
-      "before": 1,
-      "dst": "M:graylog2-web-interface/src/util",
       "src": "M:graylog2-web-interface/src/theme"
     },
     {
@@ -6476,7 +6440,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2025-04-01, 99 modules",
+          "role": "snapshot at 2025-04-01, 98 modules",
           "snapshot_sha": "49a678e358679ffb39aae1c0ad19787886ef7f6c",
           "start_line": null
         },
@@ -6490,7 +6454,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2025-07-01, 101 modules",
+          "role": "snapshot at 2025-07-01, 100 modules",
           "snapshot_sha": "49a678e358679ffb39aae1c0ad19787886ef7f6c",
           "start_line": null
         }
@@ -6499,7 +6463,7 @@
       "kind": "restructuring",
       "label": "no_stated_intent",
       "source": "computed",
-      "title": "From 2025-04-01 to 2025-07-01 the modules went from 99 to 101 (2 new, 0 gone). Exceptions per 1,000 lines: 0.003 at 2025-04-01; at 2025-07-01 0.003 under the new layout (-1.6%) and 0.003 under the 2025-04-01 layout (-1.6%). Links between modules: 13,441 at 2025-04-01; at 2025-07-01 13,908 under the new layout (+3.5%) and 13,854 under the 2025-04-01 layout (+3.1%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
+      "title": "From 2025-04-01 to 2025-07-01 the modules went from 98 to 100 (2 new, 0 gone). Exceptions per 1,000 lines: 0.003 at 2025-04-01; at 2025-07-01 0.003 under the new layout (-1.6%) and 0.003 under the 2025-04-01 layout (-1.6%). Links between modules: 13,435 at 2025-04-01; at 2025-07-01 13,902 under the new layout (+3.5%) and 13,848 under the 2025-04-01 layout (+3.1%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
     },
     {
       "basis": "restructuring_commit",
@@ -6514,7 +6478,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2025-10-01, 101 modules",
+          "role": "snapshot at 2025-10-01, 100 modules",
           "snapshot_sha": "9e56ea19fe17f8d3ae766464ce8a402415d024d7",
           "start_line": null
         },
@@ -6528,7 +6492,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-01-01, 104 modules",
+          "role": "snapshot at 2026-01-01, 103 modules",
           "snapshot_sha": "9e56ea19fe17f8d3ae766464ce8a402415d024d7",
           "start_line": null
         },
@@ -6551,7 +6515,7 @@
       "kind": "restructuring",
       "label": "planned",
       "source": "computed",
-      "title": "From 2025-10-01 to 2026-01-01 the modules went from 101 to 104 (3 new, 0 gone). Exceptions per 1,000 lines: 0.005 at 2025-10-01; at 2026-01-01 0.005 under the new layout (-4.8%) and 0.005 under the 2025-10-01 layout (-4.8%). Links between modules: 14,184 at 2025-10-01; at 2026-01-01 15,053 under the new layout (+6.1%) and 15,034 under the 2025-10-01 layout (+6.0%). Under the old layout, 2% of the change in links between modules disappears, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
+      "title": "From 2025-10-01 to 2026-01-01 the modules went from 100 to 103 (3 new, 0 gone). Exceptions per 1,000 lines: 0.005 at 2025-10-01; at 2026-01-01 0.005 under the new layout (-4.8%) and 0.005 under the 2025-10-01 layout (-4.8%). Links between modules: 14,178 at 2025-10-01; at 2026-01-01 15,047 under the new layout (+6.1%) and 15,028 under the 2025-10-01 layout (+6.0%). Under the old layout, 2% of the change in links between modules disappears, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
     },
     {
       "basis": null,
@@ -6566,7 +6530,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-01-01, 104 modules",
+          "role": "snapshot at 2026-01-01, 103 modules",
           "snapshot_sha": "3fb1491843bd6a1acc9b3b117442ac99a2b4274c",
           "start_line": null
         },
@@ -6580,7 +6544,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-04-01, 106 modules",
+          "role": "snapshot at 2026-04-01, 105 modules",
           "snapshot_sha": "3fb1491843bd6a1acc9b3b117442ac99a2b4274c",
           "start_line": null
         }
@@ -6589,7 +6553,7 @@
       "kind": "restructuring",
       "label": "no_stated_intent",
       "source": "computed",
-      "title": "From 2026-01-01 to 2026-04-01 the modules went from 104 to 106 (2 new, 0 gone). Exceptions per 1,000 lines: 0.005 at 2026-01-01; at 2026-04-01 0.004 under the new layout (-3.2%) and 0.004 under the 2026-01-01 layout (-3.2%). Links between modules: 15,053 at 2026-01-01; at 2026-04-01 15,630 under the new layout (+3.8%) and 15,571 under the 2026-01-01 layout (+3.4%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
+      "title": "From 2026-01-01 to 2026-04-01 the modules went from 103 to 105 (2 new, 0 gone). Exceptions per 1,000 lines: 0.005 at 2026-01-01; at 2026-04-01 0.004 under the new layout (-3.2%) and 0.004 under the 2026-01-01 layout (-3.2%). Links between modules: 15,047 at 2026-01-01; at 2026-04-01 15,624 under the new layout (+3.8%) and 15,565 under the 2026-01-01 layout (+3.4%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
     },
     {
       "basis": null,
@@ -6604,7 +6568,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-04-01, 106 modules",
+          "role": "snapshot at 2026-04-01, 105 modules",
           "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389",
           "start_line": null
         },
@@ -6618,7 +6582,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-07-01, 107 modules",
+          "role": "snapshot at 2026-07-01, 105 modules",
           "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389",
           "start_line": null
         }
@@ -6627,7 +6591,7 @@
       "kind": "restructuring",
       "label": "no_stated_intent",
       "source": "computed",
-      "title": "From 2026-04-01 to 2026-07-01 the modules went from 106 to 107 (3 new, 2 gone). Exceptions per 1,000 lines: 0.004 at 2026-04-01; at 2026-07-01 0.004 under the new layout (-3.8%) and 0.004 under the 2026-04-01 layout (-3.8%). Links between modules: 15,630 at 2026-04-01; at 2026-07-01 16,091 under the new layout (+2.9%) and 16,086 under the 2026-04-01 layout (+2.9%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
+      "title": "From 2026-04-01 to 2026-07-01 the modules went from 105 to 105 (2 new, 2 gone). Exceptions per 1,000 lines: 0.004 at 2026-04-01; at 2026-07-01 0.004 under the new layout (-3.6%) and 0.004 under the 2026-04-01 layout (-3.6%). Links between modules: 15,624 at 2026-04-01; at 2026-07-01 16,072 under the new layout (+2.9%) and 16,067 under the 2026-04-01 layout (+2.8%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
     },
     {
       "basis": null,
@@ -6642,7 +6606,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-10-01, 107 modules",
+          "role": "snapshot at 2026-10-01, 105 modules",
           "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
           "start_line": null
         },
@@ -6656,7 +6620,7 @@
           "kind": "commits",
           "path": null,
           "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-11-27, 108 modules",
+          "role": "snapshot at 2026-11-27, 106 modules",
           "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
           "start_line": null
         }
@@ -6665,7 +6629,7 @@
       "kind": "restructuring",
       "label": "no_stated_intent",
       "source": "computed",
-      "title": "From 2026-10-01 to 2026-11-27 the modules went from 107 to 108 (1 new, 0 gone). Exceptions per 1,000 lines: 0.004 at 2026-10-01; at 2026-11-27 0.007 under the new layout (+63.0%) and 0.007 under the 2026-10-01 layout (+63.0%). Links between modules: 16,367 at 2026-10-01; at 2026-11-27 16,468 under the new layout (+0.6%) and 16,468 under the 2026-10-01 layout (+0.6%). Under the old layout, none of the change in exceptions per 1,000 lines disappears, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
+      "title": "From 2026-10-01 to 2026-11-27 the modules went from 105 to 106 (1 new, 0 gone). Exceptions per 1,000 lines: 0.004 at 2026-10-01; at 2026-11-27 0.007 under the new layout (+63.1%) and 0.007 under the 2026-10-01 layout (+63.1%). Links between modules: 16,346 at 2026-10-01; at 2026-11-27 16,437 under the new layout (+0.6%) and 16,437 under the 2026-10-01 layout (+0.6%). Under the old layout, none of the change in exceptions per 1,000 lines disappears, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
     },
     {
       "basis": "restructuring_commit",
@@ -6994,44 +6958,6 @@
       "label": "planned",
       "source": "computed",
       "title": "(root) appears between 2026-04-01 and 2026-07-01 with 65 files; 62 of them already existed at 2026-04-01, 62 in (other)."
-    },
-    {
-      "basis": null,
-      "evidence": [
-        {
-          "blob_sha": null,
-          "commits": [
-            "3fb1491843bd6a1acc9b3b117442ac99a2b4274c"
-          ],
-          "end_line": null,
-          "id": "E1",
-          "kind": "commits",
-          "path": null,
-          "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-04-01, where docs/graylog-luma is not there",
-          "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389",
-          "start_line": null
-        },
-        {
-          "blob_sha": null,
-          "commits": [
-            "e9034656f7c0646ea348977878a44a6dfdc7a389"
-          ],
-          "end_line": null,
-          "id": "E2",
-          "kind": "commits",
-          "path": null,
-          "repo": "Graylog2/graylog2-server",
-          "role": "snapshot at 2026-07-01, where docs/graylog-luma is there",
-          "snapshot_sha": "e9034656f7c0646ea348977878a44a6dfdc7a389",
-          "start_line": null
-        }
-      ],
-      "id": "module_added/M:graylog2-web-interface/docs/graylog-luma",
-      "kind": "module_added",
-      "label": "no_stated_intent",
-      "source": "computed",
-      "title": "docs/graylog-luma appears between 2026-04-01 and 2026-07-01 with 16 files; none of them existed at 2026-04-01."
     },
     {
       "basis": null,
@@ -8201,52 +8127,6 @@
       "basis": null,
       "evidence": [
         {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 23,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "link line at 2026-11-27: import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 23
-        },
-        {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 24,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "link line at 2026-11-27: import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 24
-        },
-        {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 25,
-          "id": "E3",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "link line at 2026-11-27: import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        }
-      ],
-      "id": "link_added/M:graylog2-web-interface/docs/graylog-luma->M:graylog2-web-interface/src/theme",
-      "kind": "link_added",
-      "label": "no_stated_intent",
-      "source": "computed",
-      "title": "docs/graylog-luma uses src/theme at 2026-11-27 through 14 link lines, and did not at 2025-03-01. Found but not expected: 0 of 14 link lines join files that already existed at 2025-03-01 and were already linked, or in one module, under that layout."
-    },
-    {
-      "basis": null,
-      "evidence": [
-        {
           "blob_sha": "d58326ace9e43352d2d57f736cbaba68ad904773",
           "commits": [],
           "end_line": 21,
@@ -8334,6 +8214,52 @@
       "label": "no_stated_intent",
       "source": "computed",
       "title": "graylog/mcp uses graylog2/indexer at 2026-11-27 through 13 link lines, and did not at 2025-03-01. Found but not expected: 0 of 13 link lines join files that already existed at 2025-03-01 and were already linked, or in one module, under that layout."
+    },
+    {
+      "basis": null,
+      "evidence": [
+        {
+          "blob_sha": "ef80313484ab21e9f56c3389c88a4947369bf2df",
+          "commits": [],
+          "end_line": 20,
+          "id": "E1",
+          "kind": "lines",
+          "path": "graylog2-web-interface/src/api/entity-share.ts",
+          "repo": "Graylog2/graylog2-server",
+          "role": "link line at 2026-11-27: import",
+          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
+          "start_line": 20
+        },
+        {
+          "blob_sha": "ef80313484ab21e9f56c3389c88a4947369bf2df",
+          "commits": [],
+          "end_line": 22,
+          "id": "E2",
+          "kind": "lines",
+          "path": "graylog2-web-interface/src/api/entity-share.ts",
+          "repo": "Graylog2/graylog2-server",
+          "role": "link line at 2026-11-27: import",
+          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
+          "start_line": 22
+        },
+        {
+          "blob_sha": "ef80313484ab21e9f56c3389c88a4947369bf2df",
+          "commits": [],
+          "end_line": 23,
+          "id": "E3",
+          "kind": "lines",
+          "path": "graylog2-web-interface/src/api/entity-share.ts",
+          "repo": "Graylog2/graylog2-server",
+          "role": "link line at 2026-11-27: import",
+          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
+          "start_line": 23
+        }
+      ],
+      "id": "link_added/M:graylog2-web-interface/src/api->M:graylog2-web-interface/src/logic",
+      "kind": "link_added",
+      "label": "no_stated_intent",
+      "source": "computed",
+      "title": "src/api uses src/logic at 2026-11-27 through 13 link lines, and did not at 2025-03-01. Found but not expected: 0 of 13 link lines join files that already existed at 2025-03-01 and were already linked, or in one module, under that layout."
     },
     {
       "basis": null,
@@ -9610,8 +9536,6 @@
     "M:graylog-storage-opensearch3",
     "M:graylog2-server/src/main/java/org/graylog/storage",
     "M:graylog2-server/src/main/java/org/graylog2/presence",
-    "M:graylog2-web-interface/docs",
-    "M:graylog2-web-interface/docs/graylog-luma",
     "M:graylog2-web-interface/packages/jest-preset-graylog",
     "M:graylog2-web-interface/src/(root)",
     "M:graylog2-web-interface/src/@types",
@@ -9686,9 +9610,9 @@
     "M:graylog2-web-interface/src/logic",
     "M:graylog2-web-interface/src/brand-customization",
     "M:graylog2-server/src/main/java/org/graylog2/utilities",
-    "M:graylog2-web-interface/src/theme",
-    "M:graylog2-web-interface/src/util",
     "M:graylog2-server/src/main/java/org/graylog2/search",
+    "M:graylog2-web-interface/src/util",
+    "M:graylog2-web-interface/src/theme",
     "M:graylog2-server/src/main/java/org/graylog2/audit",
     "M:graylog2-server/src/main/java/org/graylog/grn",
     "M:graylog2-server/src/main/java/org/graylog2/jersey",
@@ -9721,59 +9645,59 @@
       "series": [
         {
           "snapshot_date": "2024-01-01",
-          "value": 1894.0
+          "value": 1893.0
         },
         {
           "snapshot_date": "2024-04-01",
-          "value": 2037.0
+          "value": 2036.0
         },
         {
           "snapshot_date": "2024-07-01",
-          "value": 2120.0
+          "value": 2119.0
         },
         {
           "snapshot_date": "2024-10-01",
-          "value": 2161.0
+          "value": 2160.0
         },
         {
           "snapshot_date": "2025-01-01",
-          "value": 2267.0
+          "value": 2266.0
         },
         {
           "snapshot_date": "2025-03-01",
-          "value": 2293.0
+          "value": 2292.0
         },
         {
           "snapshot_date": "2025-04-01",
-          "value": 2301.0
+          "value": 2300.0
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 2384.0
+          "value": 2382.0
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 2429.0
+          "value": 2427.0
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 2630.0
+          "value": 2628.0
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 2780.0
+          "value": 2778.0
         },
         {
           "snapshot_date": "2026-07-01",
-          "value": 2865.0
+          "value": 2863.0
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 2926.0
+          "value": 2924.0
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 3000.0
+          "value": 2998.0
         }
       ]
     },
@@ -9782,59 +9706,59 @@
       "series": [
         {
           "snapshot_date": "2024-01-01",
-          "value": 0.165675
+          "value": 0.16566
         },
         {
           "snapshot_date": "2024-04-01",
-          "value": 0.16709
+          "value": 0.167077
         },
         {
           "snapshot_date": "2024-07-01",
-          "value": 0.169641
+          "value": 0.169642
         },
         {
           "snapshot_date": "2024-10-01",
-          "value": 0.16761
+          "value": 0.167611
         },
         {
           "snapshot_date": "2025-01-01",
-          "value": 0.172842
+          "value": 0.172845
         },
         {
           "snapshot_date": "2025-03-01",
-          "value": 0.173752
+          "value": 0.173755
         },
         {
           "snapshot_date": "2025-04-01",
-          "value": 0.171193
+          "value": 0.171195
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 0.171412
+          "value": 0.171342
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 0.171249
+          "value": 0.171181
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 0.174716
+          "value": 0.174653
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 0.177863
+          "value": 0.177803
         },
         {
           "snapshot_date": "2026-07-01",
-          "value": 0.17805
+          "value": 0.178136
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 0.178774
+          "value": 0.178882
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 0.182171
+          "value": 0.182393
         }
       ]
     },
@@ -9843,59 +9767,59 @@
       "series": [
         {
           "snapshot_date": "2024-01-01",
-          "value": 11432.0
+          "value": 11427.0
         },
         {
           "snapshot_date": "2024-04-01",
-          "value": 12191.0
+          "value": 12186.0
         },
         {
           "snapshot_date": "2024-07-01",
-          "value": 12497.0
+          "value": 12491.0
         },
         {
           "snapshot_date": "2024-10-01",
-          "value": 12893.0
+          "value": 12887.0
         },
         {
           "snapshot_date": "2025-01-01",
-          "value": 13116.0
+          "value": 13110.0
         },
         {
           "snapshot_date": "2025-03-01",
-          "value": 13197.0
+          "value": 13191.0
         },
         {
           "snapshot_date": "2025-04-01",
-          "value": 13441.0
+          "value": 13435.0
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 13908.0
+          "value": 13902.0
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 14184.0
+          "value": 14178.0
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 15053.0
+          "value": 15047.0
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 15630.0
+          "value": 15624.0
         },
         {
           "snapshot_date": "2026-07-01",
-          "value": 16091.0
+          "value": 16072.0
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 16367.0
+          "value": 16346.0
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 16468.0
+          "value": 16437.0
         }
       ]
     },
@@ -10209,19 +10133,19 @@
       "series": [
         {
           "snapshot_date": "2024-01-01",
-          "value": 0.013136
+          "value": 0.013141
         },
         {
           "snapshot_date": "2024-04-01",
-          "value": 0.007164
+          "value": 0.007166
         },
         {
           "snapshot_date": "2024-07-01",
-          "value": 0.00877
+          "value": 0.008773
         },
         {
           "snapshot_date": "2024-10-01",
-          "value": 0.008569
+          "value": 0.008572
         },
         {
           "snapshot_date": "2025-01-01",
@@ -10233,35 +10157,35 @@
         },
         {
           "snapshot_date": "2025-04-01",
-          "value": 0.003278
+          "value": 0.00328
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 0.003226
+          "value": 0.003227
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 0.004757
+          "value": 0.004759
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 0.00453
+          "value": 0.004531
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 0.004383
+          "value": 0.004384
         },
         {
           "snapshot_date": "2026-07-01",
-          "value": 0.004216
+          "value": 0.004226
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 0.004099
+          "value": 0.004109
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 0.006682
+          "value": 0.006701
         }
       ]
     },
@@ -10270,7 +10194,7 @@
       "series": [
         {
           "snapshot_date": "2024-01-01",
-          "value": 150.0
+          "value": 149.0
         },
         {
           "snapshot_date": "2024-04-01",
@@ -10298,31 +10222,31 @@
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 171.0
+          "value": 170.0
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 171.0
+          "value": 170.0
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 177.0
+          "value": 176.0
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 184.0
+          "value": 183.0
         },
         {
           "snapshot_date": "2026-07-01",
-          "value": 192.0
+          "value": 191.0
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 194.0
+          "value": 193.0
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 195.0
+          "value": 194.0
         }
       ]
     }

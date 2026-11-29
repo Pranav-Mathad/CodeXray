@@ -1,0 +1,7 @@
+{
+  "blob_sha": "52f207a3b71795bea5e658009d436bbfa33128c4",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/UserNameDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.dto;\n\nimport java.io.Serializable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n/**\n * A minimal DTO exposing only the identifying name information of a {@link User}.\n * This avoids sending the full user entity (with sensitive fields and lazy associations) to the client.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record UserNameDTO(Long id, String login, String name) implements Serializable {\n\n    /**\n     * Converts a User into a UserNameDTO.\n     *\n     * @param user to convert\n     * @return the converted DTO, or null if the user is null\n     */\n    public static UserNameDTO of(User user) {\n        if (user == null) {\n            return null;\n        }\n        return new UserNameDTO(user.getId(), user.getLogin(), user.getName());\n    }\n}\n"
+}

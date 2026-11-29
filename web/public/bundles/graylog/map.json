@@ -396,16 +396,6 @@
       "text": "72 files and 5512 lines. Uses 0 other modules and is used by 0."
     },
     {
-      "node_id": "M:graylog2-web-interface/docs",
-      "source": "computed",
-      "text": "2 files and 82 lines. Uses 3 other modules and is used by 0."
-    },
-    {
-      "node_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "source": "computed",
-      "text": "21 files and 1926 lines. Uses 2 other modules and is used by 0."
-    },
-    {
       "node_id": "M:graylog2-web-interface/packages/eslint-config-graylog",
       "source": "computed",
       "text": "1 files and 325 lines. Uses 0 other modules and is used by 0."
@@ -463,12 +453,12 @@
     {
       "node_id": "M:graylog2-web-interface/src/components",
       "source": "computed",
-      "text": "2362 files and 233721 lines. Uses 17 other modules and is used by 26."
+      "text": "2362 files and 233721 lines. Uses 17 other modules and is used by 25."
     },
     {
       "node_id": "M:graylog2-web-interface/src/contexts",
       "source": "computed",
-      "text": "44 files and 3308 lines. Uses 12 other modules and is used by 10."
+      "text": "44 files and 3308 lines. Uses 12 other modules and is used by 9."
     },
     {
       "node_id": "M:graylog2-web-interface/src/domainActions",
@@ -493,7 +483,7 @@
     {
       "node_id": "M:graylog2-web-interface/src/logic",
       "source": "computed",
-      "text": "96 files and 9401 lines. Uses 11 other modules and is used by 21."
+      "text": "96 files and 9401 lines. Uses 11 other modules and is used by 20."
     },
     {
       "node_id": "M:graylog2-web-interface/src/pages",
@@ -518,7 +508,7 @@
     {
       "node_id": "M:graylog2-web-interface/src/theme",
       "source": "computed",
-      "text": "54 files and 3841 lines. Uses 5 other modules and is used by 12."
+      "text": "53 files and 3748 lines. Uses 4 other modules and is used by 10."
     },
     {
       "node_id": "M:graylog2-web-interface/src/threatintel",
@@ -533,7 +523,7 @@
     {
       "node_id": "M:graylog2-web-interface/src/util",
       "source": "computed",
-      "text": "65 files and 4400 lines. Uses 6 other modules and is used by 18."
+      "text": "65 files and 4400 lines. Uses 6 other modules and is used by 17."
     },
     {
       "node_id": "M:graylog2-web-interface/src/views",
@@ -60339,356 +60329,6 @@
       "src": "M:graylog2-server/src/main/java/org/graylog2/web"
     },
     {
-      "count": 2,
-      "dst": "M:graylog2-web-interface/src/contexts",
-      "how": "relative",
-      "id": "M:graylog2-web-interface/docs->M:graylog2-web-interface/src/contexts",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 23,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 23
-        },
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 25,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "count": 1,
-      "dst": "M:graylog2-web-interface/src/logic",
-      "how": "relative",
-      "id": "M:graylog2-web-interface/docs->M:graylog2-web-interface/src/logic",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 24,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 24
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "count": 2,
-      "dst": "M:graylog2-web-interface/src/theme",
-      "how": "relative",
-      "id": "M:graylog2-web-interface/docs->M:graylog2-web-interface/src/theme",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 22,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 22
-        },
-        {
-          "blob_sha": "519010522ee3b3fb8b023955f69b0a5ea1a1e8f3",
-          "commits": [],
-          "end_line": 26,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 26
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs"
-    },
-    {
-      "count": 10,
-      "dst": "M:graylog2-web-interface/src/components",
-      "how": "import-path",
-      "id": "M:graylog2-web-interface/docs/graylog-luma->M:graylog2-web-interface/src/components",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "733fd53c8cb85a9961e8d34f05c2161464dd3e78",
-          "commits": [],
-          "end_line": 22,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 22
-        },
-        {
-          "blob_sha": "733fd53c8cb85a9961e8d34f05c2161464dd3e78",
-          "commits": [],
-          "end_line": 21,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 21
-        },
-        {
-          "blob_sha": "4cc19baa09219020b4b49477503b5c79c5680e71",
-          "commits": [],
-          "end_line": 20,
-          "id": "E3",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Button/Button.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 20
-        },
-        {
-          "blob_sha": "23a1f761f0d230a9e397d9711021d422b5b33069",
-          "commits": [],
-          "end_line": 21,
-          "id": "E4",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 21
-        },
-        {
-          "blob_sha": "23a1f761f0d230a9e397d9711021d422b5b33069",
-          "commits": [],
-          "end_line": 22,
-          "id": "E5",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 22
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 21,
-          "id": "E6",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 21
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 22,
-          "id": "E7",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 22
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 24,
-          "id": "E8",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 24
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 23,
-          "id": "E9",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 23
-        },
-        {
-          "blob_sha": "38fbb7c8426fabb8a9480ed2cd622140e21bf0d9",
-          "commits": [],
-          "end_line": 25,
-          "id": "E10",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs/graylog-luma"
-    },
-    {
-      "count": 14,
-      "dst": "M:graylog2-web-interface/src/theme",
-      "how": "import-path",
-      "id": "M:graylog2-web-interface/docs/graylog-luma->M:graylog2-web-interface/src/theme",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 25,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        },
-        {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 24,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 24
-        },
-        {
-          "blob_sha": "feb7b31792e6efc6525037fd9028ca39395327f9",
-          "commits": [],
-          "end_line": 23,
-          "id": "E3",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 23
-        },
-        {
-          "blob_sha": "0323197b85d02af5ea0b9b4ea29b4ad4b42ac2a1",
-          "commits": [],
-          "end_line": 19,
-          "id": "E4",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 19
-        },
-        {
-          "blob_sha": "0323197b85d02af5ea0b9b4ea29b4ad4b42ac2a1",
-          "commits": [],
-          "end_line": 20,
-          "id": "E5",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 20
-        },
-        {
-          "blob_sha": "19fd9ffdafdb976d9b615c50f7862d63aa16a817",
-          "commits": [],
-          "end_line": 27,
-          "id": "E6",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 27
-        },
-        {
-          "blob_sha": "19fd9ffdafdb976d9b615c50f7862d63aa16a817",
-          "commits": [],
-          "end_line": 26,
-          "id": "E7",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 26
-        },
-        {
-          "blob_sha": "19fd9ffdafdb976d9b615c50f7862d63aa16a817",
-          "commits": [],
-          "end_line": 25,
-          "id": "E8",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 25
-        },
-        {
-          "blob_sha": "19fd9ffdafdb976d9b615c50f7862d63aa16a817",
-          "commits": [],
-          "end_line": 19,
-          "id": "E9",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 19
-        },
-        {
-          "blob_sha": "e3eff337fec289155a485942132928076fe50a78",
-          "commits": [],
-          "end_line": 20,
-          "id": "E10",
-          "kind": "lines",
-          "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Tokens.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 20
-        }
-      ],
-      "src": "M:graylog2-web-interface/docs/graylog-luma"
-    },
-    {
       "count": 1,
       "dst": "M:graylog2-web-interface/src/util",
       "how": "import-path",
@@ -70351,7 +69991,7 @@
       "src": "M:graylog2-web-interface/src/stores"
     },
     {
-      "count": 3,
+      "count": 2,
       "dst": "M:graylog2-web-interface/src/components",
       "how": "import-path",
       "id": "M:graylog2-web-interface/src/theme->M:graylog2-web-interface/src/components",
@@ -70370,22 +70010,10 @@
           "start_line": 19
         },
         {
-          "blob_sha": "4b5f59c380958d10638e78d9e27c361483e1a492",
-          "commits": [],
-          "end_line": 20,
-          "id": "E2",
-          "kind": "lines",
-          "path": "graylog2-web-interface/src/theme/docs/Colors.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 20
-        },
-        {
           "blob_sha": "6490bf02d2be66ce40d355df5d26f01fd8131346",
           "commits": [],
           "end_line": 18,
-          "id": "E3",
+          "id": "E2",
           "kind": "lines",
           "path": "graylog2-web-interface/src/theme/utils/sizeForMantine.ts",
           "repo": "Graylog2/graylog2-server",
@@ -70482,28 +70110,6 @@
           "role": "import",
           "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
           "start_line": 20
-        }
-      ],
-      "src": "M:graylog2-web-interface/src/theme"
-    },
-    {
-      "count": 1,
-      "dst": "M:graylog2-web-interface/src/util",
-      "how": "import-path",
-      "id": "M:graylog2-web-interface/src/theme->M:graylog2-web-interface/src/util",
-      "kind": "uses",
-      "refs": [
-        {
-          "blob_sha": "4b5f59c380958d10638e78d9e27c361483e1a492",
-          "commits": [],
-          "end_line": 21,
-          "id": "E1",
-          "kind": "lines",
-          "path": "graylog2-web-interface/src/theme/docs/Colors.tsx",
-          "repo": "Graylog2/graylog2-server",
-          "role": "import",
-          "snapshot_sha": "4912933127e13ba7e84d74daef36f5c182af1320",
-          "start_line": 21
         }
       ],
       "src": "M:graylog2-web-interface/src/theme"
@@ -72483,8 +72089,6 @@
     "M:graylog-storage-opensearch3",
     "M:graylog2-server/src/main/java/org/graylog/storage",
     "M:graylog2-server/src/main/java/org/graylog2/presence",
-    "M:graylog2-web-interface/docs",
-    "M:graylog2-web-interface/docs/graylog-luma",
     "M:graylog2-web-interface/packages/jest-preset-graylog",
     "M:graylog2-web-interface/src/(root)",
     "M:graylog2-web-interface/src/@types",
@@ -72560,8 +72164,8 @@
     "M:graylog2-server/src/main/java/org/graylog2/utilities",
     "M:graylog2-web-interface/src/actions",
     "M:graylog2-web-interface/src/logic",
-    "M:graylog2-web-interface/src/theme",
     "M:graylog2-web-interface/src/util",
+    "M:graylog2-web-interface/src/theme",
     "M:graylog2-server/src/main/java/org/graylog2/search",
     "M:graylog2-server/src/main/java/org/graylog2/audit",
     "M:graylog2-server/src/main/java/org/graylog/grn",
@@ -137338,236 +136942,6 @@
     },
     {
       "end_line": null,
-      "id": "F:graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 81,
-      "parent_id": "M:graylog2-web-interface/docs",
-      "path": "graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/fetch-mock.js",
-      "kind": "production",
-      "level": "file",
-      "loc": 1,
-      "parent_id": "M:graylog2-web-interface/docs",
-      "path": "graylog2-web-interface/docs/fetch-mock.js",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 67,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/main.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 63,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/main.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/preview.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 50,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/preview.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/server-api-mock.js",
-      "kind": "production",
-      "level": "file",
-      "loc": 25,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/server-api-mock.js",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 61,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/stubs.d.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 25,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/stubs.d.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 53,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/eslint.config.mjs",
-      "kind": "production",
-      "level": "file",
-      "loc": 14,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/eslint.config.mjs",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 165,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Form/Button/Button.stories.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 75,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Form/Button/Button.stories.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Colors.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 48,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Colors.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Spacings.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 116,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Spacings.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Tokens.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 160,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Tokens.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Typography.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 275,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/Typography.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/colorPalette.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 57,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/colorPalette.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/lumaTokens.ts",
-      "kind": "production",
-      "level": "file",
-      "loc": 45,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/lumaTokens.ts",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/shared.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 182,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Foundation/shared.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 116,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 220,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/Mermaid.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 78,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/stories/Patterns/Mermaid.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "F:graylog2-web-interface/docs/graylog-luma/webpack.config.js",
-      "kind": "production",
-      "level": "file",
-      "loc": 31,
-      "parent_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "path": "graylog2-web-interface/docs/graylog-luma/webpack.config.js",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:graylog2-web-interface/eslint.config.mjs",
       "kind": "production",
       "level": "file",
@@ -167988,16 +167362,6 @@
     },
     {
       "end_line": null,
-      "id": "F:graylog2-web-interface/src/theme/docs/Colors.tsx",
-      "kind": "production",
-      "level": "file",
-      "loc": 93,
-      "parent_id": "M:graylog2-web-interface/src/theme",
-      "path": "graylog2-web-interface/src/theme/docs/Colors.tsx",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "F:graylog2-web-interface/src/theme/hooks/useBrowserColorSchemePreference.ts",
       "kind": "production",
       "level": "file",
@@ -181788,26 +181152,6 @@
     },
     {
       "end_line": null,
-      "id": "M:graylog2-web-interface/docs",
-      "kind": "production",
-      "level": "module",
-      "loc": 82,
-      "parent_id": "R:graylog",
-      "path": "graylog2-web-interface/docs",
-      "start_line": null
-    },
-    {
-      "end_line": null,
-      "id": "M:graylog2-web-interface/docs/graylog-luma",
-      "kind": "production",
-      "level": "module",
-      "loc": 1926,
-      "parent_id": "R:graylog",
-      "path": "graylog2-web-interface/docs/graylog-luma",
-      "start_line": null
-    },
-    {
-      "end_line": null,
       "id": "M:graylog2-web-interface/packages/eslint-config-graylog",
       "kind": "production",
       "level": "module",
@@ -182031,7 +181375,7 @@
       "id": "M:graylog2-web-interface/src/theme",
       "kind": "production",
       "level": "module",
-      "loc": 3841,
+      "loc": 3748,
       "parent_id": "R:graylog",
       "path": "graylog2-web-interface/src/theme",
       "start_line": null
@@ -182081,7 +181425,7 @@
       "id": "R:graylog",
       "kind": "production",
       "level": "repo",
-      "loc": 1123604,
+      "loc": 1121503,
       "parent_id": null,
       "path": "",
       "start_line": null
@@ -213952,7 +213296,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 99,
       "links_out": 14,
@@ -213972,7 +213316,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 2,
@@ -213992,7 +213336,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 2,
       "links_out": 2,
@@ -214182,7 +213526,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -214282,7 +213626,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 6,
       "links_out": 5,
@@ -214312,7 +213656,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 4,
       "files": 1,
       "links_in": 0,
       "links_out": 5,
@@ -214332,7 +213676,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -214362,7 +213706,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -214372,7 +213716,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 4,
       "files": 1,
       "links_in": 12,
       "links_out": 6,
@@ -214382,7 +213726,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 6,
       "links_out": 2,
@@ -214442,7 +213786,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 4,
@@ -214462,7 +213806,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 4,
       "links_out": 10,
@@ -214512,7 +213856,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 1,
+      "exceptions": 4,
       "files": 1,
       "links_in": 1,
       "links_out": 3,
@@ -214572,7 +213916,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 6,
       "files": 1,
       "links_in": 1,
       "links_out": 13,
@@ -214612,7 +213956,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 4,
       "links_out": 6,
@@ -221902,7 +221246,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 52,
+      "exceptions": 50,
       "files": 1,
       "links_in": 66,
       "links_out": 67,
@@ -222992,7 +222336,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 2,
+      "exceptions": 1,
       "files": 1,
       "links_in": 4,
       "links_out": 4,
@@ -223002,7 +222346,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 11,
+      "exceptions": 7,
       "files": 1,
       "links_in": 1,
       "links_out": 17,
@@ -246841,236 +246185,6 @@
       "share_after_2025_03": 0.1658
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 5,
-      "loc": 81,
-      "node_id": "F:graylog2-web-interface/docs/StyleGuideWrapper.tsx",
-      "share_after_2025_03": 0.0123
-    },
-    {
-      "changes_12m": 0,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 1,
-      "node_id": "F:graylog2-web-interface/docs/fetch-mock.js",
-      "share_after_2025_03": 0.0
-    },
-    {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 1,
-      "links_out": 4,
-      "loc": 67,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/DocsContainer.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 63,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/main.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 50,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/preview.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 25,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/server-api-mock.js",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 2,
-      "links_out": 2,
-      "loc": 61,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/storybook-theme.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 25,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/stubs.d.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 1,
-      "links_out": 4,
-      "loc": 53,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/.storybook/withGraylogTheme.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 14,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/eslint.config.mjs",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 165,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Form/Badge/Badge.stories.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 75,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Form/Button/Button.stories.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 3,
-      "loc": 48,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Colors.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 116,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Spacings.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 1,
-      "links_out": 6,
-      "loc": 160,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Tokens.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 4,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 1,
-      "loc": 275,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/Typography.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 4,
-      "links_out": 1,
-      "loc": 57,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/colorPalette.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 2,
-      "links_out": 2,
-      "loc": 45,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/lumaTokens.ts",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 3,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 4,
-      "links_out": 2,
-      "loc": 182,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Foundation/shared.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 2,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 116,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/CreatingAnEntity.stories.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 5,
-      "loc": 220,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/Forms.stories.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 78,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/stories/Patterns/Mermaid.tsx",
-      "share_after_2025_03": 1.0
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 0,
-      "loc": 31,
-      "node_id": "F:graylog2-web-interface/docs/graylog-luma/webpack.config.js",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
@@ -248364,7 +247478,7 @@
       "changes_12m": 8,
       "exceptions": 0,
       "files": 1,
-      "links_in": 11,
+      "links_in": 10,
       "links_out": 6,
       "loc": 217,
       "node_id": "F:graylog2-web-interface/src/components/bootstrap/Badge.tsx",
@@ -248824,7 +247938,7 @@
       "changes_12m": 5,
       "exceptions": 0,
       "files": 1,
-      "links_in": 901,
+      "links_in": 897,
       "links_out": 41,
       "loc": 58,
       "node_id": "F:graylog2-web-interface/src/components/bootstrap/index.ts",
@@ -251174,7 +250288,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 2,
       "loc": 68,
       "node_id": "F:graylog2-web-interface/src/components/common/Collapsible.tsx",
@@ -252584,7 +251698,7 @@
       "changes_12m": 0,
       "exceptions": 0,
       "files": 1,
-      "links_in": 6,
+      "links_in": 5,
       "links_out": 5,
       "loc": 116,
       "node_id": "F:graylog2-web-interface/src/components/common/FormSubmit.tsx",
@@ -252614,7 +251728,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 10,
+      "links_in": 9,
       "links_out": 1,
       "loc": 114,
       "node_id": "F:graylog2-web-interface/src/components/common/FormikInput.tsx",
@@ -254094,7 +253208,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 29,
       "node_id": "F:graylog2-web-interface/src/components/common/RequiredMarker.tsx",
@@ -254764,7 +253878,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 10,
+      "links_in": 9,
       "links_out": 1,
       "loc": 49,
       "node_id": "F:graylog2-web-interface/src/components/common/Tooltip.tsx",
@@ -255054,7 +254168,7 @@
       "changes_12m": 25,
       "exceptions": 0,
       "files": 1,
-      "links_in": 867,
+      "links_in": 866,
       "links_out": 155,
       "loc": 174,
       "node_id": "F:graylog2-web-interface/src/components/common/index.tsx",
@@ -271354,7 +270468,7 @@
       "changes_12m": 0,
       "exceptions": 0,
       "files": 1,
-      "links_in": 4,
+      "links_in": 3,
       "links_out": 2,
       "loc": 24,
       "node_id": "F:graylog2-web-interface/src/contexts/CurrentUserContext.tsx",
@@ -271714,7 +270828,7 @@
       "changes_12m": 0,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 5,
       "loc": 79,
       "node_id": "F:graylog2-web-interface/src/contexts/UserDateTimeProvider.tsx",
@@ -274002,7 +273116,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 16,
       "links_out": 4,
@@ -274102,7 +273216,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 3,
       "links_out": 3,
@@ -274252,7 +273366,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 2,
       "links_out": 1,
@@ -274272,7 +273386,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 7,
       "links_out": 1,
@@ -274482,7 +273596,7 @@
     },
     {
       "changes_12m": 10,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 78,
       "links_out": 8,
@@ -274492,7 +273606,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 28,
       "links_out": 1,
@@ -274632,7 +273746,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 2,
@@ -274642,7 +273756,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 3,
       "links_out": 3,
@@ -274662,7 +273776,7 @@
     },
     {
       "changes_12m": 5,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 4,
@@ -274682,7 +273796,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 10,
@@ -274702,7 +273816,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 2,
       "links_out": 7,
@@ -274712,7 +273826,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -274852,7 +273966,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 16,
       "links_out": 5,
@@ -274862,9 +273976,9 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
-      "links_in": 38,
+      "links_in": 37,
       "links_out": 3,
       "loc": 623,
       "node_id": "F:graylog2-web-interface/src/logic/users/User.ts",
@@ -274882,7 +273996,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 4,
       "links_out": 1,
@@ -274892,7 +274006,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 1,
@@ -277002,7 +276116,7 @@
     },
     {
       "changes_12m": 6,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 28,
       "links_out": 1,
@@ -277012,7 +276126,7 @@
     },
     {
       "changes_12m": 7,
-      "exceptions": 0,
+      "exceptions": 14,
       "files": 1,
       "links_in": 2,
       "links_out": 17,
@@ -277022,7 +276136,7 @@
     },
     {
       "changes_12m": 4,
-      "exceptions": 0,
+      "exceptions": 10,
       "files": 1,
       "links_in": 1,
       "links_out": 15,
@@ -277042,7 +276156,7 @@
     },
     {
       "changes_12m": 10,
-      "exceptions": 0,
+      "exceptions": 6,
       "files": 1,
       "links_in": 1,
       "links_out": 11,
@@ -277062,7 +276176,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 2,
       "links_out": 1,
@@ -277082,7 +276196,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 4,
       "links_out": 3,
@@ -277102,7 +276216,7 @@
     },
     {
       "changes_12m": 8,
-      "exceptions": 2,
+      "exceptions": 4,
       "files": 1,
       "links_in": 268,
       "links_out": 3,
@@ -277132,7 +276246,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 4,
       "links_out": 3,
@@ -277152,7 +276266,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 3,
       "links_out": 5,
@@ -277172,7 +276286,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 2,
       "files": 1,
       "links_in": 12,
       "links_out": 3,
@@ -277252,7 +276366,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 1,
       "links_out": 1,
@@ -277454,7 +276568,7 @@
       "changes_12m": 1,
       "exceptions": 1,
       "files": 1,
-      "links_in": 4,
+      "links_in": 2,
       "links_out": 1,
       "loc": 628,
       "node_id": "F:graylog2-web-interface/src/theme/GlobalThemeStyles.ts",
@@ -277464,7 +276578,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 5,
+      "links_in": 2,
       "links_out": 3,
       "loc": 44,
       "node_id": "F:graylog2-web-interface/src/theme/GraylogThemeProvider.tsx",
@@ -277489,16 +276603,6 @@
       "loc": 64,
       "node_id": "F:graylog2-web-interface/src/theme/constants.ts",
       "share_after_2025_03": 0.25
-    },
-    {
-      "changes_12m": 1,
-      "exceptions": 1,
-      "files": 1,
-      "links_in": 0,
-      "links_out": 2,
-      "loc": 93,
-      "node_id": "F:graylog2-web-interface/src/theme/docs/Colors.tsx",
-      "share_after_2025_03": 0.086
     },
     {
       "changes_12m": 1,
@@ -277544,7 +276648,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 16,
+      "links_in": 15,
       "links_out": 1,
       "loc": 195,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/THEME_BASE.ts",
@@ -277554,7 +276658,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 2,
+      "links_in": 1,
       "links_out": 0,
       "loc": 19,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/fonts.ts",
@@ -277564,7 +276668,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 33,
+      "links_in": 30,
       "links_out": 2,
       "loc": 21,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/index.ts",
@@ -277584,7 +276688,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 9,
+      "links_in": 7,
       "links_out": 5,
       "loc": 52,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/mantine/Sawmill.ts",
@@ -277684,7 +276788,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 5,
+      "links_in": 3,
       "links_out": 7,
       "loc": 62,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/styled-components/Sawmill.ts",
@@ -277884,7 +276988,7 @@
       "changes_12m": 1,
       "exceptions": 0,
       "files": 1,
-      "links_in": 8,
+      "links_in": 7,
       "links_out": 6,
       "loc": 35,
       "node_id": "F:graylog2-web-interface/src/theme/sawmill/utils/index.ts",
@@ -277924,7 +277028,7 @@
       "changes_12m": 2,
       "exceptions": 0,
       "files": 1,
-      "links_in": 3,
+      "links_in": 2,
       "links_out": 1,
       "loc": 20,
       "node_id": "F:graylog2-web-interface/src/theme/theme-styles.ts",
@@ -278222,7 +277326,7 @@
     },
     {
       "changes_12m": 4,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 65,
       "links_out": 1,
@@ -278232,7 +277336,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 16,
       "links_out": 1,
@@ -278352,7 +277456,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 5,
       "links_out": 1,
@@ -278362,7 +277466,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 3,
       "files": 1,
       "links_in": 4,
       "links_out": 8,
@@ -278462,7 +277566,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 3,
       "links_out": 1,
@@ -278512,7 +277616,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 3,
       "links_out": 1,
@@ -278552,7 +277656,7 @@
     },
     {
       "changes_12m": 0,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 138,
       "links_out": 2,
@@ -278714,7 +277818,7 @@
       "changes_12m": 0,
       "exceptions": 0,
       "files": 1,
-      "links_in": 9,
+      "links_in": 8,
       "links_out": 0,
       "loc": 37,
       "node_id": "F:graylog2-web-interface/src/util/copyToClipboard.ts",
@@ -278852,7 +277956,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 0,
+      "exceptions": 1,
       "files": 1,
       "links_in": 0,
       "links_out": 1,
@@ -290892,7 +289996,7 @@
     },
     {
       "changes_12m": 43,
-      "exceptions": 3,
+      "exceptions": 36,
       "files": 81,
       "links_in": 872,
       "links_out": 67,
@@ -291122,7 +290226,7 @@
     },
     {
       "changes_12m": 52,
-      "exceptions": 206,
+      "exceptions": 199,
       "files": 169,
       "links_in": 2890,
       "links_out": 188,
@@ -291291,26 +290395,6 @@
       "share_after_2025_03": 0.1749
     },
     {
-      "changes_12m": 1,
-      "exceptions": 0,
-      "files": 2,
-      "links_in": 0,
-      "links_out": 5,
-      "loc": 82,
-      "node_id": "M:graylog2-web-interface/docs",
-      "share_after_2025_03": 0.0122
-    },
-    {
-      "changes_12m": 42,
-      "exceptions": 0,
-      "files": 21,
-      "links_in": 0,
-      "links_out": 24,
-      "loc": 1926,
-      "node_id": "M:graylog2-web-interface/docs/graylog-luma",
-      "share_after_2025_03": 1.0
-    },
-    {
       "changes_12m": 12,
       "exceptions": 0,
       "files": 1,
@@ -291424,7 +290508,7 @@
       "changes_12m": 4106,
       "exceptions": 10,
       "files": 2362,
-      "links_in": 1186,
+      "links_in": 1175,
       "links_out": 2834,
       "loc": 233721,
       "node_id": "M:graylog2-web-interface/src/components",
@@ -291434,7 +290518,7 @@
       "changes_12m": 39,
       "exceptions": 0,
       "files": 44,
-      "links_in": 81,
+      "links_in": 79,
       "links_out": 62,
       "loc": 3308,
       "node_id": "M:graylog2-web-interface/src/contexts",
@@ -291482,9 +290566,9 @@
     },
     {
       "changes_12m": 117,
-      "exceptions": 3,
+      "exceptions": 26,
       "files": 96,
-      "links_in": 1115,
+      "links_in": 1114,
       "links_out": 42,
       "loc": 9401,
       "node_id": "M:graylog2-web-interface/src/logic",
@@ -291512,7 +290596,7 @@
     },
     {
       "changes_12m": 60,
-      "exceptions": 3,
+      "exceptions": 47,
       "files": 29,
       "links_in": 536,
       "links_out": 59,
@@ -291531,14 +290615,14 @@
       "share_after_2025_03": 0.1921
     },
     {
-      "changes_12m": 63,
-      "exceptions": 3,
-      "files": 54,
-      "links_in": 106,
-      "links_out": 9,
-      "loc": 3841,
+      "changes_12m": 62,
+      "exceptions": 2,
+      "files": 53,
+      "links_in": 90,
+      "links_out": 7,
+      "loc": 3748,
       "node_id": "M:graylog2-web-interface/src/theme",
-      "share_after_2025_03": 0.7053
+      "share_after_2025_03": 0.7207
     },
     {
       "changes_12m": 14,
@@ -291562,9 +290646,9 @@
     },
     {
       "changes_12m": 65,
-      "exceptions": 2,
+      "exceptions": 12,
       "files": 65,
-      "links_in": 854,
+      "links_in": 853,
       "links_out": 19,
       "loc": 4400,
       "node_id": "M:graylog2-web-interface/src/util",

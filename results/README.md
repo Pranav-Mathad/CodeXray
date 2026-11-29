@@ -37,7 +37,8 @@ uv run codexray report  --repo artemis
 
 These runs fetched pull-request descriptions with a token in `GITHUB_TOKEN` (the variable
 named in `src/codexray/settings/repository.yaml`). Without it the run is still complete,
-the `prs` table is empty, and `manifest.json` differs in its `coverage.prs` part.
+the `prs` table is empty, and `manifest.json` differs in its `coverage.prs` part. A later
+`ingest` with the token set fetches the missing pull requests into the same run.
 
 ## What is not here yet, and why
 

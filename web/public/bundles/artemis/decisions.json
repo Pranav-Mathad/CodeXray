@@ -103,7 +103,7 @@
       "conformance": 0.995349,
       "decision_id": "artemis/habit-api-uses-domain",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001176,
+      "exceptions_per_kloc": 0.001182,
       "modules_covered": 22,
       "opportunities": 215,
       "snapshot_date": "2026-11-27",
@@ -202,7 +202,7 @@
       "conformance": 0.972222,
       "decision_id": "artemis/habit-api-uses-dto",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001472,
+      "exceptions_per_kloc": 0.001479,
       "modules_covered": 15,
       "opportunities": 36,
       "snapshot_date": "2026-10-01",
@@ -213,7 +213,7 @@
       "conformance": 0.985075,
       "decision_id": "artemis/habit-api-uses-dto",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001176,
+      "exceptions_per_kloc": 0.001182,
       "modules_covered": 20,
       "opportunities": 67,
       "snapshot_date": "2026-11-27",
@@ -312,7 +312,7 @@
       "conformance": 0.983051,
       "decision_id": "artemis/habit-api-uses-repository",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001472,
+      "exceptions_per_kloc": 0.001479,
       "modules_covered": 13,
       "opportunities": 59,
       "snapshot_date": "2026-10-01",
@@ -323,7 +323,7 @@
       "conformance": 0.987013,
       "decision_id": "artemis/habit-api-uses-repository",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001176,
+      "exceptions_per_kloc": 0.001182,
       "modules_covered": 14,
       "opportunities": 77,
       "snapshot_date": "2026-11-27",
@@ -361,7 +361,7 @@
       "opportunities": 214,
       "snapshot_date": "2025-03-01",
       "snapshot_sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
-      "status": "slipping"
+      "status": "mostly_holding"
     },
     {
       "conformance": 0.952862,
@@ -372,7 +372,7 @@
       "opportunities": 297,
       "snapshot_date": "2025-04-01",
       "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.951299,
@@ -383,7 +383,7 @@
       "opportunities": 308,
       "snapshot_date": "2025-07-01",
       "snapshot_sha": "27f327a06f09f28b956f9161d1fa51ca7d96cb11",
-      "status": "slipping"
+      "status": "mostly_holding"
     },
     {
       "conformance": 0.950725,
@@ -394,7 +394,7 @@
       "opportunities": 345,
       "snapshot_date": "2025-10-01",
       "snapshot_sha": "0c3135e48d3c502685331b9a792cdd7ec6af310c",
-      "status": "slipping"
+      "status": "mostly_holding"
     },
     {
       "conformance": 0.965074,
@@ -405,7 +405,7 @@
       "opportunities": 544,
       "snapshot_date": "2026-01-01",
       "snapshot_sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.96875,
@@ -416,7 +416,7 @@
       "opportunities": 704,
       "snapshot_date": "2026-04-01",
       "snapshot_sha": "e3000cdd6fdfd2bd1e819c9636c55d26ce38c5bb",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.975062,
@@ -427,13 +427,13 @@
       "opportunities": 802,
       "snapshot_date": "2026-07-01",
       "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.966988,
       "decision_id": "artemis/habit-dto-uses-domain",
       "exceptions": 48,
-      "exceptions_per_kloc": 0.070673,
+      "exceptions_per_kloc": 0.071004,
       "modules_covered": 27,
       "opportunities": 1454,
       "snapshot_date": "2026-10-01",
@@ -444,7 +444,7 @@
       "conformance": 0.965888,
       "decision_id": "artemis/habit-dto-uses-domain",
       "exceptions": 54,
-      "exceptions_per_kloc": 0.063499,
+      "exceptions_per_kloc": 0.063806,
       "modules_covered": 28,
       "opportunities": 1583,
       "snapshot_date": "2026-11-27",
@@ -554,7 +554,7 @@
       "conformance": 0.968889,
       "decision_id": "artemis/habit-repository-uses-config",
       "exceptions": 7,
-      "exceptions_per_kloc": 0.010306,
+      "exceptions_per_kloc": 0.010355,
       "modules_covered": 22,
       "opportunities": 225,
       "snapshot_date": "2026-10-01",
@@ -565,7 +565,7 @@
       "conformance": 0.967273,
       "decision_id": "artemis/habit-repository-uses-config",
       "exceptions": 9,
-      "exceptions_per_kloc": 0.010583,
+      "exceptions_per_kloc": 0.010634,
       "modules_covered": 25,
       "opportunities": 275,
       "snapshot_date": "2026-11-27",
@@ -675,7 +675,7 @@
       "conformance": 0.995455,
       "decision_id": "artemis/habit-repository-uses-domain",
       "exceptions": 2,
-      "exceptions_per_kloc": 0.002945,
+      "exceptions_per_kloc": 0.002959,
       "modules_covered": 22,
       "opportunities": 440,
       "snapshot_date": "2026-10-01",
@@ -686,7 +686,7 @@
       "conformance": 0.996357,
       "decision_id": "artemis/habit-repository-uses-domain",
       "exceptions": 2,
-      "exceptions_per_kloc": 0.002352,
+      "exceptions_per_kloc": 0.002363,
       "modules_covered": 25,
       "opportunities": 549,
       "snapshot_date": "2026-11-27",
@@ -768,7 +768,7 @@
       "opportunities": 86,
       "snapshot_date": "2026-01-01",
       "snapshot_sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f",
-      "status": "slipping"
+      "status": "holding"
     },
     {
       "conformance": 0.989899,
@@ -779,7 +779,7 @@
       "opportunities": 99,
       "snapshot_date": "2026-04-01",
       "snapshot_sha": "e3000cdd6fdfd2bd1e819c9636c55d26ce38c5bb",
-      "status": "slipping"
+      "status": "holding"
     },
     {
       "conformance": 0.990385,
@@ -790,29 +790,29 @@
       "opportunities": 104,
       "snapshot_date": "2026-07-01",
       "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.992806,
       "decision_id": "artemis/habit-repository-uses-dto",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001472,
+      "exceptions_per_kloc": 0.001479,
       "modules_covered": 19,
       "opportunities": 139,
       "snapshot_date": "2026-10-01",
       "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.994949,
       "decision_id": "artemis/habit-repository-uses-dto",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001176,
+      "exceptions_per_kloc": 0.001182,
       "modules_covered": 22,
       "opportunities": 198,
       "snapshot_date": "2026-11-27",
       "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.987996,
@@ -917,7 +917,7 @@
       "conformance": 0.991501,
       "decision_id": "artemis/habit-service-uses-domain",
       "exceptions": 21,
-      "exceptions_per_kloc": 0.030919,
+      "exceptions_per_kloc": 0.031064,
       "modules_covered": 30,
       "opportunities": 2471,
       "snapshot_date": "2026-10-01",
@@ -928,7 +928,7 @@
       "conformance": 0.993677,
       "decision_id": "artemis/habit-service-uses-domain",
       "exceptions": 19,
-      "exceptions_per_kloc": 0.022342,
+      "exceptions_per_kloc": 0.02245,
       "modules_covered": 32,
       "opportunities": 3005,
       "snapshot_date": "2026-11-27",
@@ -1010,7 +1010,7 @@
       "opportunities": 534,
       "snapshot_date": "2026-01-01",
       "snapshot_sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.98797,
@@ -1032,13 +1032,13 @@
       "opportunities": 790,
       "snapshot_date": "2026-07-01",
       "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.972441,
       "decision_id": "artemis/habit-service-uses-dto",
       "exceptions": 28,
-      "exceptions_per_kloc": 0.041226,
+      "exceptions_per_kloc": 0.041419,
       "modules_covered": 30,
       "opportunities": 1016,
       "snapshot_date": "2026-10-01",
@@ -1049,7 +1049,7 @@
       "conformance": 0.979403,
       "decision_id": "artemis/habit-service-uses-dto",
       "exceptions": 29,
-      "exceptions_per_kloc": 0.034101,
+      "exceptions_per_kloc": 0.034266,
       "modules_covered": 31,
       "opportunities": 1408,
       "snapshot_date": "2026-11-27",
@@ -1109,7 +1109,7 @@
       "opportunities": 806,
       "snapshot_date": "2025-07-01",
       "snapshot_sha": "27f327a06f09f28b956f9161d1fa51ca7d96cb11",
-      "status": "slipping"
+      "status": "holding"
     },
     {
       "conformance": 0.995163,
@@ -1120,7 +1120,7 @@
       "opportunities": 827,
       "snapshot_date": "2025-10-01",
       "snapshot_sha": "0c3135e48d3c502685331b9a792cdd7ec6af310c",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.995614,
@@ -1131,7 +1131,7 @@
       "opportunities": 912,
       "snapshot_date": "2026-01-01",
       "snapshot_sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f",
-      "status": "slipping"
+      "status": "holding"
     },
     {
       "conformance": 0.995754,
@@ -1159,23 +1159,23 @@
       "conformance": 0.9938,
       "decision_id": "artemis/habit-service-uses-repository",
       "exceptions": 7,
-      "exceptions_per_kloc": 0.010306,
+      "exceptions_per_kloc": 0.010355,
       "modules_covered": 28,
       "opportunities": 1129,
       "snapshot_date": "2026-10-01",
       "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.991994,
       "decision_id": "artemis/habit-service-uses-repository",
       "exceptions": 11,
-      "exceptions_per_kloc": 0.012935,
+      "exceptions_per_kloc": 0.012998,
       "modules_covered": 29,
       "opportunities": 1374,
       "snapshot_date": "2026-11-27",
       "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 1.0,
@@ -1511,7 +1511,7 @@
       "conformance": 0.997368,
       "decision_id": "artemis/habit-web-uses-domain",
       "exceptions": 2,
-      "exceptions_per_kloc": 0.002945,
+      "exceptions_per_kloc": 0.002959,
       "modules_covered": 27,
       "opportunities": 760,
       "snapshot_date": "2026-10-01",
@@ -1522,7 +1522,7 @@
       "conformance": 0.997449,
       "decision_id": "artemis/habit-web-uses-domain",
       "exceptions": 2,
-      "exceptions_per_kloc": 0.002352,
+      "exceptions_per_kloc": 0.002363,
       "modules_covered": 27,
       "opportunities": 784,
       "snapshot_date": "2026-11-27",
@@ -1632,7 +1632,7 @@
       "conformance": 0.998571,
       "decision_id": "artemis/habit-web-uses-dto",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001472,
+      "exceptions_per_kloc": 0.001479,
       "modules_covered": 28,
       "opportunities": 700,
       "snapshot_date": "2026-10-01",
@@ -1643,7 +1643,7 @@
       "conformance": 0.998745,
       "decision_id": "artemis/habit-web-uses-dto",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001176,
+      "exceptions_per_kloc": 0.001182,
       "modules_covered": 30,
       "opportunities": 797,
       "snapshot_date": "2026-11-27",
@@ -1753,7 +1753,7 @@
       "conformance": 0.998092,
       "decision_id": "artemis/habit-web-uses-repository",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001472,
+      "exceptions_per_kloc": 0.001479,
       "modules_covered": 26,
       "opportunities": 524,
       "snapshot_date": "2026-10-01",
@@ -1764,7 +1764,7 @@
       "conformance": 0.998233,
       "decision_id": "artemis/habit-web-uses-repository",
       "exceptions": 1,
-      "exceptions_per_kloc": 0.001176,
+      "exceptions_per_kloc": 0.001182,
       "modules_covered": 26,
       "opportunities": 566,
       "snapshot_date": "2026-11-27",
@@ -1857,7 +1857,7 @@
       "opportunities": 21519,
       "snapshot_date": "2025-07-01",
       "snapshot_sha": "27f327a06f09f28b956f9161d1fa51ca7d96cb11",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.999909,
@@ -1868,7 +1868,7 @@
       "opportunities": 22011,
       "snapshot_date": "2025-10-01",
       "snapshot_sha": "0c3135e48d3c502685331b9a792cdd7ec6af310c",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.999873,
@@ -1879,7 +1879,7 @@
       "opportunities": 23548,
       "snapshot_date": "2026-01-01",
       "snapshot_sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.999882,
@@ -1890,7 +1890,7 @@
       "opportunities": 25351,
       "snapshot_date": "2026-04-01",
       "snapshot_sha": "e3000cdd6fdfd2bd1e819c9636c55d26ce38c5bb",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
       "conformance": 0.99985,
@@ -1901,26 +1901,26 @@
       "opportunities": 26640,
       "snapshot_date": "2026-07-01",
       "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
-      "status": "slipping"
+      "status": "spreading"
     },
     {
-      "conformance": 0.999025,
+      "conformance": 0.999022,
       "decision_id": "artemis/production-not-tests",
       "exceptions": 31,
-      "exceptions_per_kloc": 0.045643,
+      "exceptions_per_kloc": 0.045857,
       "modules_covered": 68,
-      "opportunities": 31784,
+      "opportunities": 31702,
       "snapshot_date": "2026-10-01",
       "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
       "status": "slipping"
     },
     {
-      "conformance": 0.997053,
+      "conformance": 0.997045,
       "decision_id": "artemis/production-not-tests",
       "exceptions": 113,
-      "exceptions_per_kloc": 0.132877,
+      "exceptions_per_kloc": 0.13352,
       "modules_covered": 73,
-      "opportunities": 38344,
+      "opportunities": 38242,
       "snapshot_date": "2026-11-27",
       "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
       "status": "slipping"

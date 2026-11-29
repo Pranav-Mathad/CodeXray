@@ -817,7 +817,7 @@
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links."
   ],
-  "params_hash": "3efcc3126ee6ae4dabcfccdaf34b32aae6ffdbc60a30378667a18bc15552c2dc",
+  "params_hash": "cf0e71d29dd3bbf6f372eba50ef2792b76aed53ae6878d4062e4efb57db0be8f",
   "repo": "shopware/shopware",
   "repo_id": "shopware",
   "repo_url": "https://github.com/shopware/shopware.git",
@@ -838,6 +838,7 @@
         "recent_months": 3
       },
       "evidence": {
+        "max_commits_per_record": 100,
         "max_lines_per_finding": 50
       },
       "gates": {
@@ -886,7 +887,8 @@
       "status": {
         "broken_below_conformance": 0.9,
         "holding_at_least_conformance": 0.98,
-        "slipping_drop_points": 1.0
+        "slipping_drop_points": 1.0,
+        "slipping_rise_margin_per_kloc": 0.01
       }
     },
     "grammars": {
@@ -983,6 +985,11 @@
       }
     },
     "labels": {
+      "identity": {
+        "noreply_patterns": [
+          "^\\d+\\+([^@]+@users\\.noreply\\.github\\.com)$"
+        ]
+      },
       "path_classes": [
         {
           "class": "asset",
@@ -1532,6 +1539,10 @@
           "glob": "**/src/main/**"
         },
         {
+          "class": "docs",
+          "glob": "**/docs/**"
+        },
+        {
           "class": "test",
           "glob": "**/test/**"
         },
@@ -1582,6 +1593,10 @@
         {
           "class": "test",
           "glob": "**/*Test.php"
+        },
+        {
+          "class": "docs",
+          "glob": "**/*.stories.*"
         }
       ],
       "strong_markers": {
@@ -1996,6 +2011,7 @@
           "cheap_loop",
           "foundation_on_features"
         ],
+        "max_hotspots": 25,
         "max_refs_per_cell": 10,
         "offending_role_prefix": "offending",
         "yardstick_units": {
@@ -2074,10 +2090,11 @@
       },
       "titles": {
         "broken_rule": "{source} uses {target} in {violating_links} place(s), against a decision",
+        "broken_rule_inside": "Inside {source}, {violating_links} link(s) go against a decision",
         "cheap_loop": "{source} uses {target} through {weak_links} link(s); {target} uses {source} {strong_links} times",
         "fallback": "{type} in {first}",
         "foundation_on_features": "{source} is widely used and itself uses {target} through {feature_links} link(s)",
-        "hidden_partners": "{a} and {b} changed together in {shared_commits} commits and have no link between them",
+        "hidden_partners": "{first} and {second} changed together in {shared_commits} commits and have no link between them",
         "large_complex_changed": "{file} changed {changes_12m} times in 12 months and has {branch_count} branches",
         "overloaded_class": "{class} has {lines} lines, depends on {dependencies} project files and is used by {direct_users} files",
         "shaky_foundation": "{file} is used by {direct_users} files and changed {changes_12m} times in 12 months"
@@ -2173,6 +2190,11 @@
         "workers": 8
       },
       "prs": {
+        "api_headers": {
+          "Accept": "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        "api_url": "https://api.github.com",
         "footer_marker_groups": [
           "coauthors",
           "trailers"
@@ -2205,7 +2227,7 @@
   },
   "tool_versions": {
     "codexray": "0.1.0",
-    "codexray.repository source": "e080acb2288684aca94331fdab45fb72851b5deefa167407cb1211f8061faeff",
+    "codexray.repository source": "2a7f113f764e2ac743a85162a5cbe102414bdd8d61c741d4571afcd8cb2ef3ef",
     "cpython": "3.12",
     "duckdb": "2.0.1",
     "git": "2.51.1",

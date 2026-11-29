@@ -9,7 +9,7 @@
     "report": "report.json"
   },
   "host_url": "https://github.com/Graylog2/graylog2-server",
-  "params_hash": "b98590fc6ea5d6494ba76af6d4426bc3f391877719374c6bb6f839bbeb3d194d",
+  "params_hash": "b44745610a816b56ef0cd89568b739596503995d81e8e8f886d8897fb1b8c527",
   "repo": "Graylog2/graylog2-server",
   "repo_id": "graylog",
   "schema": "codexray.bundle/1",

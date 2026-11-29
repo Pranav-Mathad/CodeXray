@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cbc57ff7ad81bcbb1d7e119dccb9c0a4117c7c2a",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Twig/Extension/SeoUrlFunctionExtension.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Twig\\Extension;\n\nuse Shopware\\Core\\Content\\Seo\\SeoUrlPlaceholderHandlerInterface;\nuse Shopware\\Core\\Framework\\Deprecation\\BCChange\\BecomesInternal;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Bridge\\Twig\\Extension\\RoutingExtension;\nuse Twig\\Extension\\AbstractExtension;\nuse Twig\\TwigFunction;\n\n#[Package('framework')]\n#[BecomesInternal(version: 'v6.8.0')]\nclass SeoUrlFunctionExtension extends AbstractExtension\n{\n    /**\n     * @internal\n     */\n    public function __construct(\n        private readonly RoutingExtension $routingExtension,\n        private readonly SeoUrlPlaceholderHandlerInterface $seoUrlReplacer\n    ) {\n    }\n\n    public function getFunctions(): array\n    {\n        return [\n            new TwigFunction('seoUrl', $this->seoUrl(...), ['is_safe_callback' => $this->routingExtension->isUrlGenerationSafe(...)]),\n        ];\n    }\n\n    /**\n     * @param array<string, mixed> $parameters\n     */\n    public function seoUrl(string $name, array $parameters = []): string\n    {\n        return $this->seoUrlReplacer->generate($name, $parameters);\n    }\n}\n"
+}

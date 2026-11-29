@@ -38,7 +38,15 @@
       "link_agreement": null
     }
   ],
-  "hotspots": [],
+  "hotspots": [
+    {
+      "node_id": "F:graylog2-web-interface/src/@types/graylog-web-plugin/index.d.ts",
+      "path": "graylog2-web-interface/src/@types/graylog-web-plugin/index.d.ts",
+      "prior": 7.666667,
+      "recent": 21,
+      "z": 4.53
+    }
+  ],
   "limits": [
     "END_SHA is 4912933127e13ba7e84d74daef36f5c182af1320, taken from the pin in repos.yaml; every table holds history up to that commit only.",
     "One first-parent commit is one landed change; time windows use the committer date in UTC, measured from END's date.",
@@ -50,7 +58,7 @@
     "The detected adoption date describes when markers appear; with three repositories and no comparison group, the before-and-after view describes and does not show cause.",
     "A file whose extension has no grammar gets history-only facts (no language).",
     "Line origin is the last change to touch each line of a production file at END (git blame, skipping the 7 planned-restructuring commits in the ignore-revs file). That is not always the change that first wrote the line.",
-    "A line last touched by a side-branch commit is credited to the first-parent commit that brought it into the mainline: 2724 of the 10254 blamed commits were credited this way.",
+    "A line last touched by a side-branch commit is credited to the first-parent commit that brought it into the mainline: 2724 of the 10244 blamed commits were credited this way.",
     "A line's era is before or after the sponsor date (2025-03-01, 00:00 UTC), by the committer date of its landed change; its AI label is that change's label, and a change without an explicit marker is no AI signal.",
     "Pull requests are fetched only for the landed changes in structural_events that carry a pull-request number (21), at most 200: one pull request costs three or more host requests, so fetching every pull request does not fit the host's rate limit. 21 were asked for and 21 stored.",
     "Parse: Linking accuracy is agreement with separate language-specific linkers written for comparison (spec.md §6.4), not with a compiler: the links are not compiler-checked.",
@@ -67,7 +75,7 @@
     "Parse: At END, 1 of 16 python imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
     "Parse: At END, 973 of 26812 typescript imports are unexplained: not linked, not a declared dependency, not the language's own library (0 matched several files equally, 0 had no readable path).",
     "Model: Modules are found from paths alone, separately for every snapshot (modules are folders, found inside each build unit at END); a module that moves to another folder gets a new name and id.",
-    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 102 links at END have an end outside it and are left out.",
+    "Model: Only files read with a grammar and classed as production, test or generated code are on the map; 148 links at END have an end outside it and are left out.",
     "Model: Test files that are not inside a module's folder are in a stray group; tests are tagged and are meant to be left out of structure measurements.",
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links.",
@@ -76,7 +84,7 @@
     "Report: line origin is the last change to touch a line, which is not always the change that first wrote it. The AI-marked share counts strong explicit markers only, so it is a lower bound; lines with only a weak marker are kept apart and named in the finding's note.",
     "Report: exceptions per file count the evidence lines kept.",
     "Report: the before-and-after labels do not use the stated goal of the pull request behind a change (spec.md §12.3, the fourth basis), which this run does not read; a change labelled no stated intent may still have a stated goal in its pull request.",
-    "Report: between 2025-03-01 and 2026-11-27, 225 module pairs gained their first links (5 expected and found, 220 found but not expected) and 21 lost all their links (2 renamed by a change of layout, 19 expected but missing, 0 code no longer there). The before-and-after view lists 25 of the first and 21 of the second, those with the most link lines; every pair is in the grid. A first link is expected and found when at least 50% of its link lines join files that already existed at 2025-03-01 and were already linked, or in one module, under the 2025-03-01 layout; a link line with an end file that did not exist at 2025-03-01 counts against, since nothing recorded says it was expected. A lost link counts as renamed by a change of layout only through link lines between such files.",
+    "Report: between 2025-03-01 and 2026-11-27, 223 module pairs gained their first links (5 expected and found, 218 found but not expected) and 21 lost all their links (2 renamed by a change of layout, 19 expected but missing, 0 code no longer there). The before-and-after view lists 25 of the first and 21 of the second, those with the most link lines; every pair is in the grid. A first link is expected and found when at least 50% of its link lines join files that already existed at 2025-03-01 and were already linked, or in one module, under the 2025-03-01 layout; a link line with an end file that did not exist at 2025-03-01 counts against, since nothing recorded says it was expected. A lost link counts as renamed by a change of layout only through link lines between such files.",
     "Report: a layout change counts as a reorganisation when the newer snapshot, measured again with the older snapshot's modules, loses at least 50% of its change in exceptions per 1,000 lines or in links between modules; for this re-measurement a file that is new since the older snapshot takes the module most common among the older files in its folder, so new code is counted as part of the modules around it.",
     "Report: a decision document counts only when it was added after 2025-03-01 and names the module's full folder path, or the commit's pull-request number or id; 0 changes matched one of 0 such documents."
   ],
@@ -92,17 +100,17 @@
     {
       "name": "against_grain_links",
       "unit": "links",
-      "value": 3000.0
+      "value": 2998.0
     },
     {
       "name": "against_grain_share",
       "unit": "share",
-      "value": 0.182171
+      "value": 0.182393
     },
     {
       "name": "cross_module_links",
       "unit": "links",
-      "value": 16468.0
+      "value": 16437.0
     },
     {
       "name": "decisions_broken",
@@ -132,12 +140,12 @@
     {
       "name": "exceptions_per_kloc",
       "unit": "per 1,000 lines",
-      "value": 0.006682
+      "value": 0.006701
     },
     {
       "name": "two_way_module_pairs",
       "unit": "pairs",
-      "value": 195.0
+      "value": 194.0
     }
   ]
 }
