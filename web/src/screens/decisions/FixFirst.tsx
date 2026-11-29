@@ -285,7 +285,7 @@ function FindingDetail({
             </p>
           )
         ) : (
-          <p className="muted">No fix proposed.</p>
+          <p className="muted">No improvement proposed.</p>
         )}
         <p className="detail__sim">
           <Badge origin="computed" />
