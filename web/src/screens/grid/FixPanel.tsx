@@ -3,7 +3,7 @@
 import { Badge } from "../../components/Badge";
 import type { BatchSimulation, Finding } from "../../contracts/generated";
 import type { View } from "../../data/view";
-import { linkRemains } from "../decisions/FixFirst";
+import { NOTHING_CHANGED_TEXT, NOT_SIMULATED_TEXT, simulationKind } from "../decisions/FixFirst";
 
 interface Props {
   finding: Finding | undefined;
@@ -32,7 +32,8 @@ function Warning({ exceptions }: { exceptions: string[] }) {
 
 export function FixPanel({ finding, batch, fix, setFix }: Props) {
   const simulation = finding?.simulation;
-  const canTry = Boolean(simulation?.simulated);
+  const kind = simulationKind(finding);
+  const canTry = kind !== "not-simulated" && kind !== "nothing-changed";
   const oneOn = fix === "one" && canTry;
   const allOn = fix === "all" && batch !== null;
   if (!finding && !batch) return null;
@@ -45,14 +46,16 @@ export function FixPanel({ finding, batch, fix, setFix }: Props) {
             <p className="fix-panel__title">
               <Badge origin="computed" />
               {oneOn
-                ? linkRemains(simulation)
-                  ? "Fix simulated: the link remains"
-                  : "Fix checked by simulation"
+                ? kind === "effect-if-removed"
+                  ? "Effect if the link is removed"
+                  : kind === "link-remains"
+                    ? "Fix simulated: the link remains"
+                    : "Fix checked by simulation"
                 : `The fix for finding ${finding.priority.rank}`}
             </p>
             {!canTry && (
               <p className="muted small">
-                Not simulated. Only moves and single-link removals are tried on the map.
+                {kind === "nothing-changed" ? NOTHING_CHANGED_TEXT : NOT_SIMULATED_TEXT}
               </p>
             )}
             {oneOn && simulation && (

@@ -194,8 +194,13 @@ top 5 and of the top 10 are still in the top 5 and top 10 under the test.
   answers. It does not make a new call, so it does not show how the AI text would change
   on a run with the cache off.
 - A simulated fix that leaves its target link on the map is shown as "Simulated: the link
-  remains" (on the grid, "Fix simulated: the link remains"), not as checked: 32 of the 50
-  simulated fixes on Artemis, 10 of 19 on Shopware and 35 of 50 on Graylog.
+  remains" (on the grid, "Fix simulated: the link remains"), not as checked: 29 of the 50
+  simulated fixes on Artemis, 1 of 19 on Shopware and 22 of 50 on Graylog.
+- The simulation works on link counts between modules, and a move moves the whole
+  declaring file. Of the 119 simulated fixes, 14 are fixes that remove a link (Artemis 8,
+  Shopware 5, Graylog 1): the link is taken away by assumption, so they are shown as
+  "Effect if the link is removed", not as checked. Another 26 (Artemis 4, Shopware 9,
+  Graylog 13) changed nothing on the map and are shown as "Not simulated".
 - When the AI answer names no fix action (for example when it judges the link to be
   intended wiring), the finding shows "No improvement proposed." and the AI's fix text is
   not shown. In the list to fix first that is 2 of 10 findings on Artemis, 5 of 10 on
