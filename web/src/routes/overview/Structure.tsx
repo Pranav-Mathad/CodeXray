@@ -1,4 +1,4 @@
-import { AiBadge, ComputedMark, NotMeasured } from "../../components/cx/badges";
+import { AiBadge, ComputedMark } from "../../components/cx/badges";
 import { OverviewMap } from "../../components/cx/overview-map";
 import { SectionHead } from "../../components/cx/primitives";
 import { fmt } from "../../cx/meta";
@@ -20,32 +20,28 @@ function mainModules(repo: RepoBundle): ModuleInfo[] {
 }
 
 function Stat({ value, label }: { value: number | null; label: string }) {
+  if (value === null) return null;
   return (
     <span className="inline-flex items-baseline gap-1 whitespace-nowrap">
-      {value === null ? (
-        <NotMeasured className="text-[10px]" />
-      ) : (
-        <span className="text-foreground tabular">{fmt(value)}</span>
-      )}
+      <span className="text-foreground tabular">{fmt(value)}</span>
       <span>{label}</span>
     </span>
   );
 }
 
 function Caption({ shown, total }: { shown: number; total: number }) {
-  if (total === 0) return <>No production module with a link on the map is stored in this run.</>;
+  if (total === 0) return <>No production module with links is stored in this run.</>;
   if (shown === total)
     return (
       <>
         {total === 1
-          ? "The one production module that has links on the map."
-          : `All ${fmt(total)} production modules that have links on the map, largest first.`}
+          ? "The one production module with links."
+          : `The ${fmt(total)} production modules with links, largest first.`}
       </>
     );
   return (
     <>
-      The {fmt(shown)} largest of the {fmt(total)} production modules that have links on the map, by
-      lines.
+      The {fmt(shown)} largest of {fmt(total)} production modules with links.
     </>
   );
 }
@@ -57,15 +53,11 @@ export function Structure({ repo }: { repo: RepoBundle }) {
   const n = repo.modules.length;
   return (
     <section className="flex flex-col gap-6" aria-labelledby="structure">
-      <SectionHead
-        eyebrow="Structure"
-        title="The main modules and how they connect"
-        id="structure"
-      />
+      <SectionHead title="The main modules and how they connect" id="structure" />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-[minmax(0,1fr)_auto]">
         <div className="flex min-w-0 flex-col gap-3">
           <p className="flex flex-wrap items-center gap-2 text-xs leading-relaxed text-muted-foreground">
-            <Caption shown={shown.length} total={all.length} /> Numbers match the map&rsquo;s axes.{" "}
+            <Caption shown={shown.length} total={all.length} /> Numbers match the map.{" "}
             <ComputedMark />
           </p>
           {shown.length > 0 && (

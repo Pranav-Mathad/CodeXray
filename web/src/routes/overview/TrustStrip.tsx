@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ComputedMark, NotMeasured } from "../../components/cx/badges";
+import { ComputedMark } from "../../components/cx/badges";
 import { FOCUS, cn } from "../../components/cx/cn";
 import { repoPath } from "../../cx/address";
 import { fmt } from "../../cx/meta";
@@ -21,7 +21,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** A slim row of stored facts the report rests on, with a link to the Trust screen. */
+/** A slim row of stored facts the report rests on, with a link to the Approach tab. */
 export function TrustStrip({ repo }: { repo: RepoBundle }) {
   const rerun = repo.stability.find((s) => s.test === "identical_rerun") ?? null;
   const files = repo.coverage.reduce((s, c) => s + c.files, 0);
@@ -40,26 +40,18 @@ export function TrustStrip({ repo }: { repo: RepoBundle }) {
         What this report rests on <ComputedMark />
       </p>
       <dl className="grid flex-1 grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Fact label="Re-run">
-          {rerun === null ? (
-            <NotMeasured />
-          ) : (
-            <>
-              top 10: <span className="tabular">{Math.round(rerun.top10 * 10)} of 10</span>{" "}
-              <span className={muted}>unchanged on an identical re-run</span>
-            </>
-          )}
-        </Fact>
-        <Fact label="Files read">
-          {repo.coverage.length === 0 ? (
-            <NotMeasured />
-          ) : (
-            <>
-              <span className="tabular">{fmt(files)}</span>{" "}
-              <span className={muted}>· {fmt(unread)} with unread parts</span>
-            </>
-          )}
-        </Fact>
+        {rerun !== null && (
+          <Fact label="Re-run">
+            top 10: <span className="tabular">{Math.round(rerun.top10 * 10)} of 10</span>{" "}
+            <span className={muted}>unchanged on an identical re-run</span>
+          </Fact>
+        )}
+        {repo.coverage.length > 0 && (
+          <Fact label="Files read">
+            <span className="tabular">{fmt(files)}</span>{" "}
+            <span className={muted}>· {fmt(unread)} with unread parts</span>
+          </Fact>
+        )}
         <Fact label="AI use">
           {repo.usage.length === 0 ? (
             <span className={muted}>no AI call logged · ranking uses no AI model</span>
@@ -84,7 +76,7 @@ export function TrustStrip({ repo }: { repo: RepoBundle }) {
           FOCUS,
         )}
       >
-        Trust <ArrowRight className="size-3.5" aria-hidden />
+        Approach <ArrowRight className="size-3.5" aria-hidden />
       </Link>
     </section>
   );
