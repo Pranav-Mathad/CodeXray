@@ -71,7 +71,7 @@ def ranking_of(
     """Finding ids in final order, and the findings as canonical JSON."""
     from codexray.decisions import registry
     from codexray.model.rollup import load_tree
-    from codexray.report import assemble
+    from codexray.report import assemble, line_shares
 
     manifest = contracts.Manifest.model_validate(json.loads(run.manifest.read_text("utf-8")))
     decisions = {d.id: d for d in registry.load_decisions(run.decisions)}
@@ -81,8 +81,9 @@ def ranking_of(
         if end is None:
             raise CodeXrayError(f"{run.root} has no END snapshot")
         tree = load_tree(con, manifest.repo, end.sha)
+        origin = line_shares.load(con, manifest, end.sha, settings)
         findings, _ = assemble.assemble(
-            con, manifest, settings, decisions, tree, end, dict(judgements or {})
+            con, manifest, settings, decisions, tree, end, dict(judgements or {}), origin
         )
     finally:
         con.close()
