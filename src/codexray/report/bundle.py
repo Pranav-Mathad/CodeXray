@@ -28,6 +28,7 @@ from codexray.core import contracts as c
 from codexray.core import runs
 from codexray.core.errors import CodeXrayError
 from codexray.model.rollup import Tree
+from codexray.report import robustness
 from codexray.report.assemble import Snapshot, module_of
 from codexray.report.line_shares import LineOrigin, share
 from codexray.repository import git
@@ -304,7 +305,8 @@ def build_report(
     `before_after_limits` are the limits of the before-and-after view (`before_after`),
     `map_limits` those of the map (`build_map`). The hotspots are the END snapshot's
     `hotspots` rows, highest z first, then by path, at most `bundle.max_hotspots` of them.
-    The stability table is filled by a later stage; it is empty here.
+    The stability table comes from robustness.json when `make robustness` has measured it
+    (`report.robustness`); it is empty until then.
     """
     repo, report = manifest.repo, settings["report"]
     hotspot_rows = con.execute(
@@ -380,7 +382,7 @@ def build_report(
         batch_simulation=batch,
         coverage=coverage,
         limits=limits,
-        stability=[],
+        stability=robustness.stability_rows(run.robustness),
         usage=[
             c.UsageRow(
                 job=job,

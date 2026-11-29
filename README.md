@@ -20,14 +20,14 @@ source files. Every finding cites the commit, file and lines behind it.
 | Stage 5, `analyze`: decisions, finding types, before and after | Works on all three repositories |
 | Stage 7, `report`: ranking, `findings.json`, the web bundle | Works on all three repositories |
 | Web app: Decisions, Structure grid, Close-up, Code, Before and after, Size, Report | Works on the three bundles in `web/public/bundles/` |
-| Stage 6, `judge`: AI text for the shown findings | Not built on this branch; prints "not built yet" |
-| `decisions propose`: rules proposed from written decision documents | Not built on this branch; prints "not built yet" |
-| `check <base>..<head>`: decisions a change breaks | Not built on this branch; prints "not built yet" |
+| Stage 6, `judge`: AI text for the shown findings | Works with `LLM_API_KEY` set; answers are cached in the run folder, so a re-run makes no call |
+| `decisions propose`: rules proposed from written decision documents | Works with `LLM_API_KEY` set; writes `proposals.yaml` for review, and the reviewed rules are in `rules/` |
+| `check <base>..<head>`: decisions a change breaks | Works; lists each broken decision with file and line, and exits 1 when there is one |
+| Stability table (spec.md §11.3) | `make robustness REPO=<id>` after `report` measures it (13 to 21 minutes per repository on 4 cores) and rebuilds the report |
 | Emerging-hotspots list (spec.md §12.2) | Filled on all three repositories; the Report screen lists up to 25 files, highest z first |
-| Stability table (spec.md §11.3) | Not filled yet; the Report screen shows "Not measured in this run." |
 
-Because `judge` is not built, the finding text is the fixed sentences built from the
-facts, and no AI call was made for the results in this repository.
+The results in this repository were made without AI calls: the finding text is the fixed
+sentences built from the facts.
 
 ## Prerequisites
 
