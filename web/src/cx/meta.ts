@@ -12,26 +12,36 @@ import type {
 // Okabe-Ito categorical palette (colour-blind safe), spec §10.5
 export const STATUS: Record<Status, { label: string; color: string; order: number; hint: string }> =
   {
-    broken: { label: "Broken", color: "#D55E00", order: 0, hint: "Conformance below 90%" },
+    broken: {
+      label: "Broken",
+      color: "#D55E00",
+      order: 0,
+      hint: "Kept in less than 90% of the code it covers",
+    },
     slipping: {
-      label: "Slipping",
+      label: "Getting worse",
       color: "#E69F00",
       order: 1,
-      hint: "Fell by more than 1 point over the last two snapshots",
+      hint: "Kept less often than before: down more than 1 point over the last two snapshots",
     },
     spreading: {
-      label: "Spreading",
+      label: "Reaching more modules",
       color: "#CC79A7",
       order: 2,
-      hint: "The number of modules the rule covers is growing",
+      hint: "The rule now covers more modules than before, so there is more code that has to keep it",
     },
     mostly_holding: {
       label: "Mostly holding",
       color: "#56B4E9",
       order: 3,
-      hint: "90% to 98%, stable",
+      hint: "Kept in 90% to 98% of the code it covers, and stable",
     },
-    holding: { label: "Holding", color: "#009E73", order: 4, hint: "Conformance at least 98%" },
+    holding: {
+      label: "Holding",
+      color: "#009E73",
+      order: 4,
+      hint: "Kept in at least 98% of the code it covers",
+    },
   };
 
 export const STATUS_ORDER: Status[] = [
@@ -143,7 +153,43 @@ export const NO_FIX_TEXT = "No improvement proposed.";
 
 /** Said next to the simulated batch's loop counts, which are not the yardstick's pairs. */
 export const BATCH_LOOPS_NOTE =
-  "Loop counts here are the simulation's own, on its set of module links, so they differ from the two-way pairs yardstick.";
+  "Loop counts here are the simulation's own, on its set of module links, so they differ from the two-way dependencies count.";
+
+/**
+ * A readable label for each stored fact key. The value is shown after it with the fact's
+ * stored unit. A key missing here is shown with its underscores as spaces.
+ */
+export const FACT_LABEL: Record<string, string> = {
+  violating_links: "Links against the decision",
+  reverse_links: "Links in the opposite direction",
+  files: "Files holding those links",
+  weak_links: "Links in the weak direction",
+  strong_links: "Links in the strong direction",
+  symbol: "Declaration it imports",
+  feature_links: "Links into the feature module",
+  instability: "Instability (outgoing links ÷ all links)",
+  user_modules: "Modules that use it",
+  user_modules_in_area: "Modules in its area that use it",
+  other_modules_in_area: "Other modules in its area",
+  modules_total: "Modules with production code",
+  direct_users: "Used directly by",
+  dependencies: "Depends on",
+  changes_12m: "Changed in the last 12 months",
+  changes_a: "Changes to the first file",
+  changes_b: "Changes to the second file",
+  shared_commits: "Commits that change both",
+  shared_share: "Share of changes made together",
+  lines: "Length",
+  branches: "Branches",
+  score: "Score (changes × branches)",
+  top_functions: "Functions with the most branches",
+  longest_functions: "Longest functions",
+  reach: "Reach (files using it directly or at one remove)",
+  pressure: "Changes to the affected code in 12 months",
+};
+
+/** Fact keys whose value is a share between 0 and 1, shown as a percentage. */
+export const FACT_SHARE: ReadonlySet<string> = new Set(["shared_share"]);
 
 export const fmt = (n: number) => n.toLocaleString("en-US");
 export const pct = (n: number, d = 1) => `${(n * 100).toFixed(d)}%`;

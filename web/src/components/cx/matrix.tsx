@@ -89,7 +89,7 @@ export function cellName(
   const v = values[i]![j]!;
   const head = `${src.path}${only(src)} uses ${dst.path}${only(dst)}`;
   const body =
-    v === 0 ? `${head}, no links` : `${head} ${times(v)}, ${i > j ? "against" : "with"} the grain`;
+    v === 0 ? `${head}, no links` : `${head} ${times(v)}, ${i > j ? "backward" : "forward"}`;
   return change
     ? `${body}; ${fmt(change.before)} to ${fmt(change.after)} links ${changeSource}`.trim()
     : body;
@@ -327,7 +327,7 @@ export function Matrix({
             <div
               role="grid"
               tabIndex={0}
-              aria-label={`${label}. ${n} modules; rows use columns; cells below the diagonal go against the grain. Arrow keys move, Enter lists a cell's links, Escape clears.`}
+              aria-label={`${label}. ${n} modules; rows use columns; cells below the diagonal are backward links. Arrow keys move, Enter lists a cell's links, Escape clears.`}
               aria-rowcount={n}
               aria-colcount={n}
               aria-activedescendant={focused ? activeId : undefined}
@@ -801,7 +801,7 @@ function StatusText({
         <>
           {" · "}
           <span className={i > j ? "text-accent" : "text-primary"}>
-            {i > j ? "against the grain" : "with the grain"}
+            {i > j ? "backward link" : "forward link"}
           </span>
         </>
       )}
@@ -870,7 +870,7 @@ function Tip({
             {v > 0 && (
               <span className={i > j ? "text-accent" : "text-primary"}>
                 {" · "}
-                {i > j ? "against the grain" : "with the grain"}
+                {i > j ? "backward link" : "forward link"}
               </span>
             )}
           </>

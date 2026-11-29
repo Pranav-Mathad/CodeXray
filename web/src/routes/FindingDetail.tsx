@@ -4,7 +4,7 @@ import { EvidencePane } from "../components/cx/code-block";
 import { allFindings } from "../components/cx/finding-fix";
 import { ComputedMark } from "../components/cx/badges";
 import { FOCUS, cn } from "../components/cx/cn";
-import { Chip, Eyebrow, Prose } from "../components/cx/primitives";
+import { Chip, Prose } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
 import { findingPath, repoPath } from "../cx/address";
 import { TYPE, fmt } from "../cx/meta";
@@ -13,7 +13,7 @@ import { ShowMoreButton, useShowMore } from "./decisions/show-more";
 import { Reading } from "./finding/Reading";
 import { CloseupPanel, DecisionCard, FactsPanel, PriorityPanel, TrendPanel } from "./finding/Rail";
 import { NotFound } from "./NotFound";
-import { useRepo } from "./RepoLayout";
+import { useJourneys, useRepo } from "./RepoLayout";
 
 /** One finding of one repository, found by its slug among the top 10 and the rest. */
 export function FindingDetail() {
@@ -37,6 +37,11 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
   const byId = new Map(all.map((x) => [x.id, x]));
   const related = f.related.map((id) => byId.get(id)).filter((x): x is Finding => Boolean(x));
   const inTop = repo.findings.includes(f);
+  const journeys = useJourneys();
+  const seenIn = (journeys?.journeys ?? []).flatMap((journey) => {
+    const stop = journey.stops.findIndex((s) => s.findingRank === f.rank);
+    return stop >= 0 ? [{ journey, stop }] : [];
+  });
 
   return (
     <article className="flex flex-col gap-10">
@@ -75,49 +80,44 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
         </div>
       </nav>
 
-      <header className="cx-rise grid gap-6 lg:grid-cols-[auto_1fr] lg:gap-10">
-        <div
-          className="font-mono text-7xl leading-none font-semibold tracking-tighter text-foreground/15 tabular lg:text-8xl"
-          aria-hidden
-        >
-          {String(f.rank).padStart(2, "0")}
-        </div>
-        <div className="flex min-w-0 flex-col gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Eyebrow className="text-foreground">{TYPE[f.type].label}</Eyebrow>
-            <span className="text-muted-foreground" aria-hidden>
-              ·
-            </span>
-            <Eyebrow>{TYPE[f.type].group}</Eyebrow>
-            <Chip tone="ink">
-              rank {f.rank} of {all.length}
-            </Chip>
-            {!inTop && <Chip>below the top {repo.findings.length}</Chip>}
-          </div>
-          <h2 className="max-w-4xl text-3xl leading-tight font-semibold tracking-tight text-balance [overflow-wrap:anywhere] md:text-4xl">
-            {f.title}
-          </h2>
+      <header className="flex flex-col gap-3">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+          <span className="font-mono font-semibold text-foreground tabular">#{f.rank}</span>
+          <span>of {fmt(all.length)}</span>
+          <span aria-hidden>/</span>
+          <span className="text-foreground">{TYPE[f.type].label}</span>
+          {!inTop && <Chip>below the top {repo.findings.length}</Chip>}
+        </p>
+        <h2 className="max-w-4xl text-3xl leading-tight font-semibold tracking-tight text-balance [overflow-wrap:anywhere] md:text-4xl">
+          {f.title}
+        </h2>
+        {f.judgement && (
           <div className="flex max-w-3xl flex-col gap-1.5">
             <Prose text={f.summary} className="text-muted-foreground [overflow-wrap:anywhere]" />
             <ComputedMark className="self-start" />
           </div>
-          <section className="flex max-w-3xl flex-col gap-1.5" aria-labelledby="why-it-matters">
-            <p className="flex items-center gap-2">
-              <span
-                id="why-it-matters"
-                className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
-              >
-                Why it matters
+        )}
+        {seenIn.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            Seen in{" "}
+            {seenIn.map((x, i) => (
+              <span key={x.journey.id}>
+                {i > 0 && ", "}
+                <Link
+                  to={`${repoPath(repo.id, "journeys")}?j=${encodeURIComponent(x.journey.id)}&s=${x.stop + 1}`}
+                  className={cn("rounded-sm text-foreground underline underline-offset-2", FOCUS)}
+                >
+                  the journey "{x.journey.name}", stop {x.stop + 1}
+                </Link>
               </span>
-              <ComputedMark />
-            </p>
-            <p className="text-sm leading-relaxed text-pretty">{TYPE[f.type].why}</p>
-          </section>
-        </div>
+            ))}
+          </p>
+        )}
       </header>
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-8">
+          <FactsPanel f={f} />
           <Reading repo={repo} f={f} />
           <EvidencePane repo={repo} evidence={f.evidence} />
 
@@ -150,7 +150,6 @@ function FindingPage({ repo, f }: { repo: RepoBundle; f: Finding }) {
           <CloseupPanel repo={repo} f={f} />
           <PriorityPanel repo={repo} f={f} />
           <TrendPanel repo={repo} f={f} />
-          <FactsPanel f={f} />
           {decision && <DecisionCard repo={repo} decision={decision} />}
         </aside>
       </div>
@@ -185,10 +184,7 @@ function Related({ repo, related }: { repo: RepoBundle; related: Finding[] }) {
             >
               <span className="font-mono text-xs text-muted-foreground tabular">#{r.rank}</span>
               <span className="min-w-0 text-pretty [overflow-wrap:anywhere]">
-                <span className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
-                  {TYPE[r.type].label}
-                </span>{" "}
-                {r.title}
+                <span className="text-muted-foreground">{TYPE[r.type].label}.</span> {r.title}
               </span>
             </Link>
           </li>

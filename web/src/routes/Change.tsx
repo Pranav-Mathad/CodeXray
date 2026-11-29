@@ -1,31 +1,44 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import { AiBadge, ComputedMark, NotMeasured } from "../components/cx/badges";
+import { AiBadge, ComputedMark } from "../components/cx/badges";
 import { FOCUS, cn } from "../components/cx/cn";
-import { Eyebrow, Panel, SectionHead } from "../components/cx/primitives";
+import { Panel, SectionHead } from "../components/cx/primitives";
 import { SeriesChart } from "../components/cx/series-chart";
 import { useTitle } from "../components/cx/use-page";
 import { findingPath } from "../cx/address";
 import { fmt, hostLink, pct } from "../cx/meta";
 import type { RepoBundle, StructuralEvent } from "../cx/types";
 import { Drift } from "./change/drift";
+import { Impact } from "./change/impact";
 import { LabelChip, StructuralEvents, labelCounts } from "./change/events";
 import { ShowMoreButton, useShowMore } from "./decisions/show-more";
 import { useRepo } from "./RepoLayout";
 
 /** Hotspots and new links shown before "Show all". */
-const FIRST = 8;
+const FIRST = 5;
 
 const pathLinkCls = cn("rounded-sm hover:underline decoration-border underline-offset-2", FOCUS);
 
-/** The Change screen: before and after the comparison date (spec.md §12), descriptive only. */
+/** "March 2025" for "2025-03-01", read as a calendar date with no time zone. */
+function monthYear(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** The Before and after screen: what changed around the comparison date, descriptive only. */
 export function Change() {
   const repo = useRepo();
-  useTitle(`Change · ${repo.name}`);
+  useTitle(`Before and after · ${repo.name}`);
   return (
     <div className="flex flex-col gap-14">
       <Header repo={repo} />
-      <Note repo={repo} />
+      <section className="flex flex-col gap-5" aria-labelledby="impact">
+        <SectionHead title="The impact at a glance" id="impact" />
+        <Impact repo={repo} compareDate={repo.beforeDate} />
+      </section>
       <Drift repo={repo} />
       <StructuralEvents repo={repo} />
       <div className="grid gap-12 lg:grid-cols-2">
@@ -39,6 +52,7 @@ export function Change() {
 
 function Header({ repo }: { repo: RepoBundle }) {
   const series = repo.aiShareSeries;
+  const compared = repo.sponsorDate ?? repo.beforeDate;
   return (
     <div
       className={cn(
@@ -47,26 +61,28 @@ function Header({ repo }: { repo: RepoBundle }) {
       )}
     >
       <div className="flex max-w-3xl flex-col gap-3">
-        <Eyebrow>Change</Eyebrow>
         <h2 className="text-3xl font-semibold tracking-tight text-balance">
-          What changed in the structure before and after the comparison date, and whether it was
-          planned.
+          Before and after {monthYear(compared)}
         </h2>
-        <dl className="flex flex-col gap-1 leading-relaxed text-muted-foreground">
+        <p className="text-lg leading-snug text-pretty">
+          Did the structure get better or worse once the team started using AI coding tools?
+        </p>
+        <p className="leading-relaxed text-muted-foreground">
+          This page shows what changed between the two dates. It does not blame any change on AI:
+          only commits with an explicit AI marker are counted as AI, so that share is a lower bound,
+          and everything else is no AI signal.
+        </p>
+        <dl className="flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground">
           <div className="flex flex-wrap gap-x-2">
             <dt>Comparison date:</dt>
-            <dd className="font-mono text-foreground tabular">
-              {repo.sponsorDate ?? <NotMeasured />}
-            </dd>
+            <dd className="font-mono text-foreground tabular">{compared}</dd>
           </div>
-          <div className="flex flex-wrap gap-x-2">
-            <dt>Detected adoption date:</dt>
-            <dd className="font-mono text-foreground tabular">
-              {repo.adoptionDate ?? (
-                <span className="text-muted-foreground italic">not detected in this run</span>
-              )}
-            </dd>
-          </div>
+          {repo.adoptionDate && (
+            <div className="flex flex-wrap gap-x-2">
+              <dt>Detected adoption date:</dt>
+              <dd className="font-mono text-foreground tabular">{repo.adoptionDate}</dd>
+            </div>
+          )}
           {repo.adoptionEvidence && (
             <div className="flex flex-wrap items-baseline gap-x-2">
               <dt>Adoption evidence:</dt>
@@ -93,9 +109,6 @@ function Header({ repo }: { repo: RepoBundle }) {
             domain={[0, Math.max(...series.map((p) => p.value), 0.1)]}
             label="Share of commits with an explicit AI marker"
           />
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Markers are a lower bound: a commit without one has no AI signal, nothing more.
-          </p>
         </Panel>
       )}
     </div>
@@ -111,46 +124,16 @@ function missingAiData(repo: RepoBundle): string | null {
   return `This report holds ${gaps.join(" and ")}.`;
 }
 
-function Note({ repo }: { repo: RepoBundle }) {
-  const missing = missingAiData(repo);
-  return (
-    <aside
-      role="note"
-      aria-label="How to read this page"
-      className="-mt-6 flex max-w-4xl flex-col gap-1 rounded-lg border border-dashed px-4 py-3 text-sm"
-    >
-      <p className="font-medium">Descriptive, not causal.</p>
-      <p className="leading-relaxed text-muted-foreground">
-        This page describes what changed between dates. Three repositories with no comparison group
-        cannot show cause, so no change here is attributed to AI tools. Code without an explicit AI
-        marker is counted as no AI signal, and marked changes are a lower bound.
-        {missing && ` ${missing}`}
-      </p>
-    </aside>
-  );
-}
-
 function Hotspots({ repo }: { repo: RepoBundle }) {
   const { shown, all, toggle } = useShowMore(repo.hotspots, FIRST);
   const maxZ = Math.max(...repo.hotspots.map((h) => h.z), 1);
   return (
     <section className="flex min-w-0 flex-col gap-4" aria-labelledby="hotspots">
-      <SectionHead
-        eyebrow="Emerging hotspots"
-        title="Files changing faster than they used to"
-        id="hotspots"
-      />
-      <div className="flex flex-col gap-1 text-xs leading-relaxed text-muted-foreground">
-        <p>
-          Rule: z = (recent − prior) ÷ √(prior + 1) of at least 3, with at least 2 changes per month
-          recently; new files and restructuring commits are left out.
-        </p>
-        <p>
-          <span className="font-mono text-foreground">recent</span>: changes in the last 3 months.{" "}
-          <span className="font-mono text-foreground">prior</span>: expected changes in 3 months,
-          from the months before. The bar is z.
-        </p>
-      </div>
+      <SectionHead title="Emerging hotspots" id="hotspots" />
+      <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
+        Files that changed far more often in the last 3 months than their own history predicts. New
+        files and restructuring commits are left out. <ComputedMark className="align-middle" />
+      </p>
       {repo.hotspots.length === 0 ? (
         <p className="text-sm text-muted-foreground">No file met the rule in this run.</p>
       ) : (
@@ -174,10 +157,10 @@ function Hotspots({ repo }: { repo: RepoBundle }) {
                       )}
                     </span>
                     <span className="shrink-0 font-mono text-xs whitespace-nowrap tabular">
-                      <span className="text-muted-foreground">prior</span> {h.prior.toFixed(2)}{" "}
-                      <ArrowRight className="inline size-3" aria-hidden />{" "}
-                      <span className="text-muted-foreground">recent</span>{" "}
-                      <span className="font-semibold">{fmt(h.recent)}</span>
+                      <span className="font-semibold">{fmt(h.recent)}</span>{" "}
+                      <span className="text-muted-foreground">
+                        changes, {h.prior.toFixed(1)} expected
+                      </span>
                     </span>
                   </div>
                   {dir && (
@@ -192,14 +175,15 @@ function Hotspots({ repo }: { repo: RepoBundle }) {
                     <span className="max-w-[45%] truncate font-mono text-[10px] text-muted-foreground">
                       {h.moduleName ?? "no module"}
                     </span>
-                    <span className="h-1 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+                    <span
+                      className="h-1 flex-1 overflow-hidden rounded-full bg-muted"
+                      title={`How far above its usual pace: score ${h.z.toFixed(1)}`}
+                      aria-hidden
+                    >
                       <span
                         className="block h-full rounded-full bg-foreground/70"
                         style={{ width: `${(h.z / maxZ) * 100}%` }}
                       />
-                    </span>
-                    <span className="font-mono text-[10px] text-muted-foreground tabular">
-                      z {h.z.toFixed(1)}
                     </span>
                   </div>
                 </li>
@@ -240,16 +224,12 @@ function NewLinks({ repo }: { repo: RepoBundle }) {
   };
   return (
     <section className="flex min-w-0 flex-col gap-4" aria-labelledby="new-links">
-      <SectionHead
-        eyebrow="New cross-module links"
-        title={`Module links that were not there at ${repo.beforeDate}`}
-        id="new-links"
-      />
+      <SectionHead title={`New links between modules since ${repo.beforeDate}`} id="new-links" />
       <div className="flex flex-col gap-1 text-xs leading-relaxed text-muted-foreground">
         <p>
           {fmt(added.length)} new {added.length === 1 ? "link" : "links"} between modules:{" "}
-          {fmt(c.planned)} planned, {fmt(c.none)} with no stated intent. Each one's evidence is
-          listed under structural events.
+          {fmt(c.planned)} planned, {fmt(c.none)} unexplained. Each one's evidence is listed under
+          "Show every change" above.
         </p>
         {plan && (
           <p>
@@ -306,6 +286,7 @@ function NewLinks({ repo }: { repo: RepoBundle }) {
 
 function AiRisk({ repo }: { repo: RepoBundle }) {
   const sponsor = repo.sponsorDate ?? repo.beforeDate;
+  const missing = missingAiData(repo);
   return (
     <section
       className="flex flex-col gap-10"
@@ -314,8 +295,7 @@ function AiRisk({ repo }: { repo: RepoBundle }) {
       {repo.aiRisk && (
         <div className="flex flex-col gap-4">
           <SectionHead
-            eyebrow="AI-marked against no signal"
-            title="Exceptions per change, compared within size bands"
+            title="Rule breaks per change: AI-marked against no AI signal"
             id="ai-risk"
             aside="Markers are a lower bound: a change without one has no AI signal."
           />
@@ -349,16 +329,12 @@ function AiRisk({ repo }: { repo: RepoBundle }) {
       )}
 
       <div className="flex flex-col gap-4">
-        <SectionHead
-          eyebrow="Per finding"
-          title="When the lines behind each top finding last changed"
-          id="per-finding"
-          aside={<ComputedMark />}
-        />
+        <SectionHead title="AI-generated risk" id="per-finding" aside={<ComputedMark />} />
         <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
-          Each evidence line is credited to the last change that touched it, which is not always the
-          change that first wrote it. The marked share counts explicit AI markers only, so it is a
-          lower bound.
+          For each top finding: how much of the code behind it changed after {sponsor}, and how much
+          of that carries an explicit AI marker. Each line counts toward the last change that
+          touched it. Only explicit markers count as AI, so the AI share is a lower bound.
+          {missing && ` ${missing}`}
         </p>
         {repo.findings.length === 0 ? (
           <p className="text-sm text-muted-foreground">No finding was ranked in this run.</p>

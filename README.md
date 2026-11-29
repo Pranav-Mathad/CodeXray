@@ -20,7 +20,7 @@ writes prose on top of those facts, and the app marks every AI sentence as AI.
 | Stage 3, `model`: the map of modules per snapshot | Works on all three repositories |
 | Stage 5, `analyze`: decisions, finding types, before and after | Works on all three repositories |
 | Stage 7, `report`: ranking, `findings.json`, the web bundle | Works on all three repositories |
-| Web app: Overview, Decisions, Findings and finding detail, Map, Change, Trust, Size | Works on the three bundles and the two synthetic fixtures in `web/public/bundles/`; see [Web app](#web-app) |
+| Web app: the tabs Report, Findings (with finding detail), Map, Before and after, Approach, and the Decisions and Size screens | Works on the three bundles and the two synthetic fixtures in `web/public/bundles/`; see [Web app](#web-app) |
 | Stage 6, `judge`: AI text for the shown findings | Works with `LLM_API_KEY` set; answers are cached in the run folder, so a re-run makes no call |
 | `decisions propose`: rules proposed from written decision documents | Works with `LLM_API_KEY` set; writes `proposals.yaml` for review, and the reviewed rules are in `rules/` |
 | `check <base>..<head>`: decisions a change breaks | Works; lists each broken decision with file and line, and exits 1 when there is one |
@@ -204,15 +204,15 @@ to include it in `web/dist`.
 
 | Address (after `#`) | Screen |
 |---|---|
-| `/` | every repository, with its verdict and the finding to fix first |
-| `/r/<id>` | Overview: verdict, yardsticks, decisions, the simulated fix batch, the top findings |
-| `/r/<id>/decisions` | Decisions: each checked decision with its conformance over time, and the written ones that cannot be checked |
+| `/` | every repository, with the finding to fix first and its decisions by status; how the pipeline works |
+| `/r/<id>` | Report: verdict, yardsticks, decisions, the simulated fix batch, the top findings |
+| `/r/<id>/decisions` | Decisions, reached from Report: each checked decision with its conformance over time, and the written ones that cannot be checked |
 | `/r/<id>/findings` | Findings: the ranked list and how the ranking is worked out |
 | `/r/<id>/findings/<slug>` | one finding: the reading of the code, the cited lines, the simulation, the priority |
 | `/r/<id>/map` | Map: the module grid. `?view=before\|now\|after`, `?cell=<src>,<dst>`, `?finding=<slug>`, `?fix=<slug>` |
-| `/r/<id>/change` | Change: before and after the compared date, structural events, hotspots |
-| `/r/<id>/trust` | Trust: coverage, limits, stability of the ranking, AI calls and their cost |
-| `/r/<id>/size` | Size: lines by module and file, and where the new lines landed |
+| `/r/<id>/change` | Before and after: before and after the compared date, structural events, hotspots |
+| `/r/<id>/trust` | Approach: coverage, limits, stability of the ranking, AI calls and their cost |
+| `/r/<id>/size` | Size, reached from Map: lines by module and file, and where the new lines landed |
 
 Some values show "not measured in this run" because the bundle does not carry them yet:
 

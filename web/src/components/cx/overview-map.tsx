@@ -7,7 +7,6 @@ import { FOCUS, cn } from "./cn";
 import { GridNumbers, MapLegend, ViewToggle, viewLabel } from "./map-controls";
 import { gridMax, pictureFor, topFindingCells } from "./map-model";
 import { Matrix } from "./matrix";
-import { SectionHead } from "./primitives";
 
 /** The small grid on the Overview; a cell opens the Map with that cell selected. */
 export function OverviewMap({ repo }: { repo: RepoBundle }) {
@@ -18,21 +17,18 @@ export function OverviewMap({ repo }: { repo: RepoBundle }) {
   const flagged = useMemo(() => new Set(topFindingCells(repo).keys()), [repo]);
   return (
     <div className="flex flex-col gap-4">
-      <SectionHead
-        eyebrow="Map"
-        title="Which module uses which"
-        aside={
-          <Link
-            to={mapPath(repo.id, { view })}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-sm text-foreground hover:underline",
-              FOCUS,
-            )}
-          >
-            Open map <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
-        }
-      />
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="text-base font-semibold tracking-tight">Which module uses which</h3>
+        <Link
+          to={mapPath(repo.id, { view })}
+          className={cn(
+            "inline-flex items-center gap-1 rounded-sm text-sm text-foreground hover:underline",
+            FOCUS,
+          )}
+        >
+          Open map <ArrowRight className="size-3.5" aria-hidden />
+        </Link>
+      </div>
       <div className="flex flex-col gap-2">
         <ViewToggle repo={repo} view={view} onView={setView} small />
         <GridNumbers repo={repo} view={view} small />
@@ -67,7 +63,7 @@ export function OverviewMap({ repo }: { repo: RepoBundle }) {
       )}
       <div className="flex flex-col gap-2">
         <p className="font-mono text-[11px] text-muted-foreground">
-          Hover or focus a cell. Rows use columns. Click to open it on the Map.
+          Rows use columns. Click a cell to open it on the Map.
         </p>
         <MapLegend small changed={picture.changes.length > 0} />
       </div>

@@ -1,9 +1,9 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { AiBadge, ComputedMark, NotMeasured } from "../components/cx/badges";
+import { AiBadge, ComputedMark } from "../components/cx/badges";
 import { FOCUS, cn } from "../components/cx/cn";
-import { FindingRow } from "../components/cx/finding-row";
-import { Chip, Eyebrow, SectionHead, StatusDot, StatusPill } from "../components/cx/primitives";
+import { Eyebrow, StatusDot, StatusPill } from "../components/cx/primitives";
 import { Sparkline, markIndex } from "../components/cx/sparkline";
 import { useTitle } from "../components/cx/use-page";
 import { findingPath, repoPath } from "../cx/address";
@@ -14,130 +14,97 @@ import { useRepo } from "./RepoLayout";
 
 /** Written, not checkable statements shown before "Show all". */
 const WRITTEN_SHOWN = 10;
-/** Ranked findings shown below the decisions. */
-const FINDINGS_SHOWN = 5;
+/** Width of a decision's trend line, in CSS pixels. */
+const TREND_W = 160;
 
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-const linkCls = cn(
-  "inline-flex items-center gap-1 rounded-sm text-foreground hover:underline",
-  FOCUS,
-);
 const sourceLinkCls = cn(
   "rounded-sm text-foreground underline decoration-border underline-offset-2 hover:decoration-foreground",
   FOCUS,
 );
+const summaryBase = cn(
+  "inline-flex cursor-pointer list-none items-center gap-1 rounded-sm text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden",
+  FOCUS,
+);
 
-/** The Decisions screen (spec.md §10.2 screen 1): every rule, then what to fix first. */
+/** The decisions page (spec.md §10.2 screen 1): every checked decision as one compact row. */
 export function Decisions() {
   const repo = useRepo();
-  useTitle(`Decisions · ${repo.name}`);
+  useTitle(`Decisions checked · ${repo.name}`);
   const compareDate = repo.sponsorDate ?? repo.beforeDate;
   const list = [...repo.decisions].sort(
     (a, b) => STATUS[a.status].order - STATUS[b.status].order || byText(a.id, b.id),
   );
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-8">
       <div className="flex max-w-3xl flex-col gap-3">
-        <Eyebrow>
-          Decisions · {fmt(list.length)} checked
-          {repo.written.length > 0 && ` · ${fmt(repo.written.length)} not checkable`}
-        </Eyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight text-balance">
-          Each rule is one of four shapes, checked against every link in the code.
-        </h2>
+        <Link
+          to={repoPath(repo.id)}
+          className={cn(
+            "inline-flex items-center gap-1 self-start rounded-sm text-sm text-muted-foreground hover:text-foreground hover:underline",
+            FOCUS,
+          )}
+        >
+          <ArrowLeft className="size-3.5" aria-hidden /> Back to the report
+        </Link>
+        <Eyebrow>Decisions · {fmt(list.length)} checked</Eyebrow>
+        <h2 className="text-3xl font-semibold tracking-tight text-balance">Decisions checked</h2>
         <p className="leading-relaxed text-muted-foreground">
-          Rules come from what the project enforces in its build, what its docs say, and habits the
-          code measurably keeps. Conformance is the share of links where the rule could apply and is
-          kept.
+          Decisions come from what the project enforces in its build and tests, what its documents
+          say, and habits the code measurably keeps; conformance is the share of links where a
+          decision could apply and is kept.
         </p>
       </div>
-
-      <StatusLegend decisions={list} compareDate={compareDate} />
 
       {list.length === 0 ? (
         <p className="text-sm text-muted-foreground">No decision could be checked in this run.</p>
       ) : (
-        <ul className="flex flex-col gap-4">
-          {list.map((d) => (
-            <DecisionCard key={d.id} repo={repo} d={d} compareDate={compareDate} />
-          ))}
-        </ul>
-      )}
-
-      <section className="flex flex-col gap-2" aria-labelledby="fix-first">
-        <SectionHead
-          eyebrow="Exceptions, ranked by size, reach, change pressure, authority and ease"
-          title="What to fix first"
-          id="fix-first"
-          aside={
-            repo.findings.length > 0 && (
-              <Link to={repoPath(repo.id, "findings")} className={linkCls}>
-                All {fmt(repo.findings.length)} findings{" "}
-                <ArrowRight className="size-3.5" aria-hidden />
-              </Link>
-            )
-          }
-        />
-        {repo.findings.length === 0 ? (
-          <p className="py-4 text-sm text-muted-foreground">No finding was ranked in this run.</p>
-        ) : (
-          <ol className="-mx-4 divide-y">
-            {repo.findings.slice(0, FINDINGS_SHOWN).map((f) => (
-              <FindingRow key={f.id} repoId={repo.id} f={f} sponsorDate={compareDate} />
+        <section className="flex flex-col gap-2" aria-label="Checked decisions">
+          <StatusLegend decisions={list} compareDate={compareDate} />
+          <ul className="flex flex-col divide-y border-y">
+            {list.map((d) => (
+              <RuleRow key={d.id} repo={repo} d={d} compareDate={compareDate} />
             ))}
-          </ol>
-        )}
-      </section>
+          </ul>
+        </section>
+      )}
 
       <Written repo={repo} />
     </div>
   );
 }
 
+/** The statuses with their counts on one line; each status's test is in its tooltip. */
 function StatusLegend({ decisions, compareDate }: { decisions: Decision[]; compareDate: string }) {
   const counts = statusCounts(decisions);
   return (
-    <div className="flex flex-col gap-2 border-y py-3">
-      <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-        Legend
-      </p>
-      <ul className="grid gap-x-6 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {STATUS_ORDER.map((s) => (
-          <li key={s} className="flex items-start gap-2">
-            <StatusDot status={s} className="mt-1" />
-            <span className="flex flex-col gap-0.5">
-              <span className="font-medium">
-                {STATUS[s].label}{" "}
-                <span className="font-mono text-muted-foreground tabular">{counts[s]}</span>
-              </span>
-              <span className="leading-snug text-muted-foreground">{STATUS[s].hint}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="text-xs text-muted-foreground">
-        Statuses are checked in this order and the first match wins. Each trend line runs over the
-        stored snapshots; the dashed line marks{" "}
-        <span className="font-mono text-foreground">{compareDate}</span>.
-      </p>
-    </div>
+    <ul
+      aria-label="Status legend"
+      className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground"
+    >
+      {STATUS_ORDER.map((s) => (
+        <li key={s} className="flex items-center gap-1.5" title={STATUS[s].hint}>
+          <StatusDot status={s} />
+          <span className="text-foreground">{STATUS[s].label}</span>
+          <span className="font-mono tabular">{counts[s]}</span>
+        </li>
+      ))}
+      <li className="font-mono text-[11px]">dashed line on a trend: {compareDate}</li>
+    </ul>
   );
 }
 
-function Provenance({ d }: { d: Pick<Decision, "proposedBy" | "reviewed"> }) {
-  if (d.proposedBy === "ai") {
-    return (
-      <span className="inline-flex items-center gap-1.5">
-        <Chip tone={d.reviewed ? "grain" : "default"}>
-          {d.reviewed ? "AI-proposed · reviewed" : "AI-proposed · unreviewed"}
-        </Chip>
-        <AiBadge />
-      </span>
-    );
-  }
-  return <Chip>{d.proposedBy === "computed" ? "computed" : "written by hand"}</Chip>;
+/** Who wrote the decision's statement: the AI badge, the computed mark, or "by hand". */
+function Origin({ d }: { d: Pick<Decision, "proposedBy"> }) {
+  if (d.proposedBy === "ai") return <AiBadge className="ml-1.5 align-middle" />;
+  if (d.proposedBy === "computed") return <ComputedMark className="ml-1.5 align-middle" />;
+  return (
+    <span className="ml-1.5 align-middle font-mono text-[10px] text-muted-foreground">
+      by hand
+    </span>
+  );
 }
 
 /** The source as "path#Ls-e", linked to the host at the end commit when there is one. */
@@ -164,7 +131,36 @@ function SourceRef({
   );
 }
 
-function DecisionCard({
+function Trend({ d, compareDate }: { d: Decision; compareDate: string }) {
+  const values = d.series.map((s) => s.conformance);
+  const dates = d.series.map((s) => s.date);
+  if (values.length === 0) return null;
+  if (values.length === 1) {
+    return (
+      <p className="font-mono text-[11px] text-muted-foreground">one check, at {dates[0]}</p>
+    );
+  }
+  return (
+    <div className="flex w-full max-w-[160px] flex-col gap-0.5">
+      <Sparkline
+        values={values}
+        mark={markIndex(dates, compareDate)}
+        width={TREND_W}
+        height={32}
+        area
+        color={STATUS[d.status].color}
+        domain={[Math.min(0.8, ...values), 1]}
+        label={`Conformance of ${d.id} from ${dates[0]} to ${dates.at(-1)}`}
+      />
+      <div className="flex justify-between font-mono text-[10px] text-muted-foreground">
+        <span>{dates[0]!.slice(0, 7)}</span>
+        <span>{dates.at(-1)!.slice(0, 7)}</span>
+      </div>
+    </div>
+  );
+}
+
+function RuleRow({
   repo,
   d,
   compareDate,
@@ -174,161 +170,142 @@ function DecisionCard({
   compareDate: string;
 }) {
   const findings = repo.findings.filter((f) => f.decisionId === d.id);
-  const values = d.series.map((s) => s.conformance);
-  const dates = d.series.map((s) => s.date);
-  const mark = markIndex(dates, compareDate);
-  const width = 240;
-  // Where the sparkline draws the dashed mark, as a share of its width.
-  const markAt =
-    mark !== undefined && values.length > 1
-      ? (2 + (mark * (width - 4)) / (values.length - 1)) / width
-      : null;
   return (
-    <li className="grid gap-6 rounded-lg border bg-card p-5 lg:grid-cols-[1fr_17rem]">
-      <div className="flex min-w-0 flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusPill status={d.status} />
-          <Chip tone="ink">{SHAPE[d.shape]}</Chip>
-          <Chip>{SOURCE[d.source.kind]}</Chip>
-          <Provenance d={d} />
-        </div>
-        <h3 className="text-lg leading-snug font-medium text-pretty [overflow-wrap:anywhere]">
+    <li className="grid gap-x-6 gap-y-3 py-4 md:grid-cols-[7.5rem_minmax(0,1fr)_auto] md:items-start lg:grid-cols-[7.5rem_minmax(0,1fr)_12.5rem_10rem]">
+      <div className="md:pt-0.5">
+        <StatusPill status={d.status} />
+      </div>
+      <div className="flex min-w-0 flex-col gap-2">
+        <p className="text-sm leading-snug font-medium text-pretty [overflow-wrap:anywhere]">
           {d.statement}
-        </h3>
-        <p className="font-mono text-xs leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
-          {d.id} · source{" "}
-          <SourceRef repo={repo} kind={d.source.kind} path={d.source.path} lines={d.source.lines} />{" "}
-          · authority{" "}
-          {d.authority === null ? (
-            <NotMeasured />
-          ) : (
-            <span className="text-foreground tabular">{d.authority.toFixed(2)}</span>
-          )}
+          <Origin d={d} />
         </p>
-        {d.argList.length > 0 && (
-          <dl className="flex flex-col gap-0.5 font-mono text-[11px] leading-relaxed text-muted-foreground">
-            {d.argList.map(({ key, values: v }) => (
-              <div key={key} className="flex gap-2">
-                <dt className="shrink-0">{key} =</dt>
-                <dd className="min-w-0 text-foreground [overflow-wrap:anywhere]">{v.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <dl className="mt-1 grid grid-cols-2 gap-x-6 gap-y-3 font-mono text-xs sm:grid-cols-5">
-          {(
-            [
-              ["exceptions", fmt(d.exceptions)],
-              ["opportunities", fmt(d.opportunities)],
-              ["per 1,000 lines", d.perKloc.toFixed(2)],
-              ["modules covered", fmt(d.modulesCovered)],
-              ["allowed exceptions", fmt(d.allowed)],
-            ] as const
-          ).map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-0.5">
-              <dt className="text-muted-foreground">{k}</dt>
-              <dd className="text-sm font-semibold tabular">{v}</dd>
-            </div>
-          ))}
-        </dl>
         {findings.length > 0 && (
-          <ul className="mt-1 flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-1.5" aria-label="Findings for this decision">
             {findings.map((f) => (
-              <li key={f.id} className="min-w-0">
+              <li key={f.id} className="min-w-0 max-w-full">
                 <Link
                   to={findingPath(repo.id, f.slug)}
                   className={cn(
-                    "inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1 text-xs hover:bg-muted",
+                    "inline-flex max-w-full items-center gap-1.5 rounded-md border px-1.5 py-0.5 text-xs hover:bg-muted",
                     FOCUS,
                   )}
                 >
                   <span className="font-mono text-muted-foreground">#{f.rank}</span>
-                  <span className="max-w-[18rem] truncate">{f.title}</span>
+                  <span className="min-w-0 truncate md:max-w-[32rem]">{f.title}</span>
                 </Link>
               </li>
             ))}
           </ul>
         )}
+        <RuleDetails repo={repo} d={d} />
       </div>
-      <div className="flex flex-col justify-between gap-3 border-t pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="text-xs text-muted-foreground">Conformance</span>
-            <span
-              className="font-mono text-3xl font-semibold tabular"
-              style={{ color: d.conformance < 0.9 ? STATUS.broken.color : undefined }}
-            >
-              {pct(d.conformance)}
-            </span>
-          </div>
-          <p className="text-right font-mono text-[11px] text-muted-foreground tabular">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 md:contents">
+        <div className="flex flex-col gap-0.5 md:items-end md:text-right">
+          <span
+            className="font-mono text-lg leading-none font-semibold tabular"
+            style={{ color: d.conformance < 0.9 ? STATUS.broken.color : undefined }}
+          >
+            {pct(d.conformance)}
+          </span>
+          <span className="font-mono text-[11px] text-muted-foreground tabular lg:whitespace-nowrap">
             {fmt(d.exceptions)} of {fmt(d.opportunities)} links break it
-          </p>
+          </span>
         </div>
-        {values.length > 1 ? (
-          <div className="flex w-full max-w-[240px] flex-col gap-1 self-end">
-            <Sparkline
-              values={values}
-              mark={mark}
-              width={width}
-              height={56}
-              area
-              color={STATUS[d.status].color}
-              domain={[Math.min(0.8, ...values), 1]}
-              label={`Conformance of ${d.id} from ${dates[0]} to ${dates.at(-1)}`}
-            />
-            <div className="relative h-3.5 font-mono text-[10px] text-muted-foreground">
-              <span className="absolute left-0">{dates[0]!.slice(0, 7)}</span>
-              {markAt !== null && markAt > 0.3 && markAt < 0.7 && (
-                <span className="absolute -translate-x-1/2" style={{ left: `${markAt * 100}%` }}>
-                  {compareDate.slice(0, 7)}
-                </span>
-              )}
-              <span className="absolute right-0">{dates.at(-1)!.slice(0, 7)}</span>
-            </div>
-          </div>
-        ) : (
-          <p className="font-mono text-[11px] text-muted-foreground">
-            {values.length === 1 ? `one check only, at ${dates[0]}` : "no stored checks"}
-          </p>
-        )}
+        <div className="md:col-start-3 lg:col-start-auto">
+          <Trend d={d} compareDate={compareDate} />
+        </div>
       </div>
     </li>
   );
 }
 
-function Written({ repo }: { repo: RepoBundle }) {
-  const { shown, all, toggle } = useShowMore(repo.written, WRITTEN_SHOWN);
-  if (repo.written.length === 0) return null;
+/** The technical detail of one decision, closed until asked for. */
+function RuleDetails({ repo, d }: { repo: RepoBundle; d: Decision }) {
+  const rows: [string, ReactNode][] = [
+    ["shape", SHAPE[d.shape]],
+    ...d.argList.map(({ key, values }): [string, ReactNode] => [key, values.join(", ")]),
+    ["id", d.id],
+    [
+      "source",
+      <>
+        {SOURCE[d.source.kind]}
+        {d.source.path && (
+          <>
+            {" · "}
+            <SourceRef
+              repo={repo}
+              kind={d.source.kind}
+              path={d.source.path}
+              lines={d.source.lines}
+            />
+          </>
+        )}
+      </>,
+    ],
+  ];
+  if (d.proposedBy === "ai") {
+    rows.push(["proposed", d.reviewed ? "by an AI model, reviewed" : "by an AI model, not reviewed"]);
+  }
+  if (d.authority !== null) rows.push(["authority", d.authority.toFixed(2)]);
+  rows.push(
+    ["opportunities", fmt(d.opportunities)],
+    ["exceptions", fmt(d.exceptions)],
+    ["per 1,000 lines", d.perKloc.toFixed(2)],
+    ["modules covered", fmt(d.modulesCovered)],
+    ["allowed exceptions", fmt(d.allowed)],
+  );
   return (
-    <section className="flex flex-col gap-4" aria-labelledby="written">
-      <SectionHead
-        eyebrow="Not checkable"
-        title="Written down, but not something a dependency check can test"
-        id="written"
-        aside={`${fmt(repo.written.length)} ${repo.written.length === 1 ? "statement" : "statements"}`}
-      />
-      <ul id="written-list" className="grid gap-3 md:grid-cols-2">
-        {shown.map((w) => (
-          <WrittenCard key={w.id} repo={repo} w={w} />
+    <details className="group">
+      <summary className={cn(summaryBase, "text-xs")}>
+        <ChevronRight className="size-3 transition-transform group-open:rotate-90" aria-hidden />
+        Details
+      </summary>
+      <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 rounded-md border bg-card p-3 font-mono text-[11px]">
+        {rows.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-muted-foreground">{k}</dt>
+            <dd className="min-w-0 [overflow-wrap:anywhere]">{v}</dd>
+          </div>
         ))}
-      </ul>
-      <ShowMoreButton
-        total={repo.written.length}
-        first={WRITTEN_SHOWN}
-        all={all}
-        onToggle={toggle}
-        noun="statements"
-        controls="written-list"
-      />
-    </section>
+      </dl>
+    </details>
   );
 }
 
-function WrittenCard({ repo, w }: { repo: RepoBundle; w: WrittenDecision }) {
+function Written({ repo }: { repo: RepoBundle }) {
+  const { shown, all, toggle } = useShowMore(repo.written, WRITTEN_SHOWN);
+  const n = repo.written.length;
+  if (n === 0) return null;
   return (
-    <li className="flex min-w-0 flex-col gap-2 rounded-lg border border-dashed p-4">
-      <p className="text-sm font-medium text-pretty [overflow-wrap:anywhere]">
+    <details className="group flex flex-col gap-4 border-t pt-4">
+      <summary className={cn(summaryBase, "text-sm")}>
+        <ChevronRight className="size-3.5 transition-transform group-open:rotate-90" aria-hidden />
+        {fmt(n)} written {n === 1 ? "decision cannot" : "decisions cannot"} be checked by machine
+      </summary>
+      <div className="mt-3 flex flex-col gap-3">
+        <ul id="written-list" className="flex flex-col divide-y border-y">
+          {shown.map((w) => (
+            <WrittenRow key={w.id} repo={repo} w={w} />
+          ))}
+        </ul>
+        <ShowMoreButton
+          total={n}
+          first={WRITTEN_SHOWN}
+          all={all}
+          onToggle={toggle}
+          noun="decisions"
+          controls="written-list"
+        />
+      </div>
+    </details>
+  );
+}
+
+function WrittenRow({ repo, w }: { repo: RepoBundle; w: WrittenDecision }) {
+  return (
+    <li className="flex min-w-0 flex-col gap-1 py-3">
+      <p className="text-sm text-pretty [overflow-wrap:anywhere]">
         &ldquo;{w.statement}&rdquo;
         {w.proposedBy === "ai" && <AiBadge className="ml-1.5 align-middle" />}
       </p>

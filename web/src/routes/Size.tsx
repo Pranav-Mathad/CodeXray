@@ -1,10 +1,11 @@
-import { ArrowDown, ArrowUp, ArrowUpDown, X } from "lucide-react";
-import { useMemo } from "react";
-import { useSearchParams } from "react-router";
-import { ComputedMark, NotMeasured } from "../components/cx/badges";
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpDown, X } from "lucide-react";
+import { type ReactNode, useMemo } from "react";
+import { Link, useSearchParams } from "react-router";
+import { ComputedMark } from "../components/cx/badges";
 import { FOCUS, cn } from "../components/cx/cn";
 import { Eyebrow, Panel, SectionHead } from "../components/cx/primitives";
 import { useTitle } from "../components/cx/use-page";
+import { repoPath } from "../cx/address";
 import { fmt, pct } from "../cx/meta";
 import type { FileSize, RepoBundle } from "../cx/types";
 import { ShareLegend, Swatch } from "./size/scale";
@@ -21,15 +22,20 @@ import {
   sortRows,
 } from "./size/tree";
 import { SizeTreemap } from "./size/treemap";
+import { ShowMoreButton, useShowMore } from "./decisions/show-more";
 import { useRepo } from "./RepoLayout";
 
 /** Modules listed in "where the new lines landed". */
 const LANDED_SHOWN = 8;
 /** Largest files listed for the selected module. */
 const FILES_SHOWN = 10;
+/** Table rows shown before "Show all". */
+const ROWS_SHOWN = 15;
 
-const num = (v: number | null) => (v === null ? <NotMeasured /> : fmt(v));
-const share = (v: number | null) => (v === null ? <NotMeasured /> : pct(v, 0));
+/** A table cell with no stored value stays empty apart from a dash. */
+const EMPTY = <span className="text-muted-foreground/60">–</span>;
+const num = (v: number | null) => (v === null ? EMPTY : fmt(v));
+const share = (v: number | null) => (v === null ? EMPTY : pct(v, 0));
 
 /** The Size screen (spec.md §10.2 screen 6): code mass, where new code landed, and the table. */
 export function Size() {
@@ -57,48 +63,55 @@ export function Size() {
   return (
     <div className="flex flex-col gap-12">
       <div className="flex max-w-3xl flex-col gap-3">
+        <Link
+          to={repoPath(repo.id, "map")}
+          className={cn(
+            "inline-flex items-center gap-1 self-start rounded-sm text-sm text-muted-foreground hover:text-foreground hover:underline",
+            FOCUS,
+          )}
+        >
+          <ArrowLeft className="size-3.5" aria-hidden /> Back to the map
+        </Link>
         <Eyebrow>Size</Eyebrow>
         <h2 className="text-3xl font-semibold tracking-tight text-balance">
-          Where the code mass is, and where code from after {sponsor.slice(0, 7)} landed.
+          How big each module is
         </h2>
-        <p className="leading-relaxed text-muted-foreground">
-          {fmt(tree.children.length)} modules, {fmt(tree.value)} lines
-          {inScope !== null && <> in {fmt(inScope)} files</>} at {repo.snapshotDate},{" "}
-          {state.scope === "production" ? "production files only" : "every file kind"}. Each
-          rectangle is a file, grouped by module. Select a module in the map or the table.
-          {gone > 0 &&
-            ` ${fmt(gone)} ${gone === 1 ? "module exists" : "modules exist"} only at ${repo.beforeDate} and ${gone === 1 ? "is" : "are"} left out.`}
-        </p>
+        {tree.value > 0 && (
+          <p className="leading-relaxed text-muted-foreground">
+            Each rectangle is a file, grouped by module; its area is lines of code and its colour
+            the share of lines that arrived after {sponsor}. {fmt(present.length)} modules
+            and {fmt(tree.value)} lines
+            {inScope !== null && (
+              <>
+                {" "}
+                in {fmt(inScope)} {state.scope === "production" ? "production files" : "files"}
+              </>
+            )}{" "}
+            at {repo.snapshotDate}
+            {gone > 0 &&
+              `; the ${fmt(gone)} ${gone === 1 ? "module" : "modules"} that exist only at ${repo.beforeDate} ${gone === 1 ? "is" : "are"} left out`}
+            .
+          </p>
+        )}
       </div>
 
       {tree.value === 0 ? (
-        <Panel className="flex flex-col gap-1 p-5 text-sm">
-          <NotMeasured />
-          <p className="text-muted-foreground">The bundle holds no size numbers.</p>
+        <Panel className="p-5 text-sm text-muted-foreground">
+          This run stored no size numbers for this repository.
         </Panel>
       ) : (
         <>
-          <section className="flex flex-col gap-3" aria-labelledby="size-map">
-            <SectionHead
-              eyebrow="Size map"
-              title="Lines of code by module and file"
-              id="size-map"
-              aside={
-                repo.fileSizes === null ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    files: <NotMeasured />
-                  </span>
-                ) : (
-                  <ScopeSwitch scope={state.scope} onChange={(scope) => update({ scope })} />
-                )
-              }
-            />
-            <ShareLegend sponsor={sponsor} />
+          <section className="flex flex-col gap-3" aria-label="Size map">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
+              <ShareLegend sponsor={sponsor} />
+              {repo.fileSizes !== null && (
+                <ScopeSwitch scope={state.scope} onChange={(scope) => update({ scope })} />
+              )}
+            </div>
             <SizeTreemap tree={tree} selected={state.module} onModule={toggle} sponsor={sponsor} />
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Line origin is read for production files only, so test and generated files have no
-              value. A line counts from the last change that touched it, which is not always the
-              change that first wrote it.
+              Line origin is read for production files only, and a line counts from the last change
+              that touched it.
             </p>
           </section>
 
@@ -174,6 +187,19 @@ function Selected({
     .filter((f) => f.module === m.id)
     .sort((a, b) => b.loc - a.loc || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
     .slice(0, FILES_SHOWN);
+  const all: [string, number | null, (v: number) => string][] = [
+    ["lines", m.loc, fmt],
+    ["production lines", row.prodLoc, fmt],
+    ["files", m.files, fmt],
+    ["links in", m.linksIn, fmt],
+    ["links out", m.linksOut, fmt],
+    ["changes, 12 months", m.changes12m, fmt],
+    [`share after ${sponsor}`, m.postMarchShare, (v) => pct(v, 0)],
+    [`lines after ${sponsor}`, row.afterLines, (v) => fmt(Math.round(v))],
+  ];
+  const stats: [string, ReactNode][] = all.flatMap(([k, v, f]) =>
+    v === null ? [] : [[k, f(v)] as [string, ReactNode]],
+  );
   return (
     <section aria-labelledby="selected-module">
       <Panel className="flex flex-col gap-4 p-5">
@@ -200,21 +226,7 @@ function Selected({
           </button>
         </div>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3 font-mono text-xs sm:grid-cols-4 lg:grid-cols-8">
-          {(
-            [
-              ["lines", num(m.loc)],
-              ["production lines", num(row.prodLoc)],
-              ["files", num(m.files)],
-              ["links in", num(m.linksIn)],
-              ["links out", num(m.linksOut)],
-              ["changes, 12 months", num(m.changes12m)],
-              [`share after ${sponsor}`, share(m.postMarchShare)],
-              [
-                `lines after ${sponsor}`,
-                row.afterLines === null ? <NotMeasured /> : fmt(Math.round(row.afterLines)),
-              ],
-            ] as const
-          ).map(([k, v]) => (
+          {stats.map(([k, v]) => (
             <div key={k} className="flex flex-col gap-0.5">
               <dt className="text-muted-foreground">{k}</dt>
               <dd className="text-sm font-semibold tabular">{v}</dd>
@@ -270,7 +282,7 @@ function Landed({
     .slice(0, LANDED_SHOWN);
   const total = rows.reduce((s, r) => s + (r.afterLines ?? 0), 0);
   const max = Math.max(...shown.map((r) => r.afterLines ?? 0), 1);
-  const missing = rows.every((r) => r.afterLines === null);
+  if (rows.every((r) => r.afterLines === null)) return null;
   return (
     <section className="flex flex-col gap-4" aria-labelledby="landed">
       <SectionHead
@@ -283,9 +295,7 @@ function Landed({
           </span>
         }
       />
-      {missing ? (
-        <NotMeasured />
-      ) : shown.length === 0 ? (
+      {shown.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           No module has lines that arrived after {sponsor} in this run.
         </p>
@@ -324,12 +334,10 @@ function Landed({
           })}
         </ul>
       )}
-      {!missing && (
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Percentages are of all {fmt(Math.round(total))} production lines that arrived after{" "}
-          {sponsor}.
-        </p>
-      )}
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        Percentages are of all {fmt(Math.round(total))} production lines that arrived after{" "}
+        {sponsor}.
+      </p>
     </section>
   );
 }
@@ -362,13 +370,16 @@ function ModuleTable({
 }) {
   const sorted = sortRows(rows, state.sort, state.descending);
   const total = rows.reduce((s, r) => s + (r.m.loc ?? 0), 0);
+  const { shown: first, all, toggle } = useShowMore(sorted, ROWS_SHOWN);
+  // A module picked in the size map stays visible even when it sorts below the first rows.
+  const picked = all ? null : sorted.slice(ROWS_SHOWN).find((r) => r.m.id === state.module);
+  const shown = picked ? [...first, picked] : first;
   return (
     <section className="flex flex-col gap-4" aria-labelledby="size-table">
       <SectionHead
-        eyebrow="Table"
         title="Numbers per module"
         id="size-table"
-        aside="Sort by any column; the sort is kept in the address."
+        aside="Click a column to sort."
       />
       <Panel className="overflow-x-auto">
         <table className="w-full min-w-[1060px] text-sm">
@@ -401,8 +412,8 @@ function ModuleTable({
               })}
             </tr>
           </thead>
-          <tbody className="font-mono text-xs">
-            {sorted.map(({ m, prodLoc, afterLines }) => {
+          <tbody id="size-rows" className="font-mono text-xs">
+            {shown.map(({ m, prodLoc, afterLines }) => {
               const isSel = m.id === state.module;
               return (
                 <tr key={m.id} className={cn("border-b last:border-0", isSel && "bg-muted")}>
@@ -443,7 +454,7 @@ function ModuleTable({
                     </span>
                   </td>
                   <td className="px-3 py-2 text-right tabular">
-                    {afterLines === null ? <NotMeasured /> : fmt(Math.round(afterLines))}
+                    {afterLines === null ? EMPTY : fmt(Math.round(afterLines))}
                   </td>
                 </tr>
               );
@@ -451,11 +462,17 @@ function ModuleTable({
           </tbody>
         </table>
       </Panel>
+      <ShowMoreButton
+        total={sorted.length}
+        first={ROWS_SHOWN}
+        all={all}
+        onToggle={toggle}
+        noun="modules"
+        controls="size-rows"
+      />
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Lines and files count every file kind; the share after the date is over production lines,
-        and lines after the date are production lines × that share{" "}
-        <ComputedMark className="align-middle" />. Changes are the module&apos;s changes in the 12
-        months before the snapshot. No figure here ranks a person.
+        Lines and files count every file kind, while the share and lines after the date count
+        production lines only <ComputedMark className="align-middle" />.
       </p>
     </section>
   );
