@@ -1,0 +1,7 @@
+{
+  "blob_sha": "c72af4cb469fef8d5f03cf24e71f23adc4a6a2aa",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/theme.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package framework\n */\nimport useTheme from '../composables/use-theme';\n\n/**\n * Part of the login boot path (see `loginInitializer` in `application.ts`),\n * so the login screen follows the persisted preference without a session.\n */\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeTheme(): void {\n    useTheme();\n}\n"
+}

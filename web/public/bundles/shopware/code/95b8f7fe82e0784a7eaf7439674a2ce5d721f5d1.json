@@ -1,0 +1,7 @@
+{
+  "blob_sha": "95b8f7fe82e0784a7eaf7439674a2ce5d721f5d1",
+  "language": "php",
+  "path": "src/Storefront/Migration/V6_3/Migration1563785071AddThemeHelpText.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Migration\\V6_3;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nclass Migration1563785071AddThemeHelpText extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1563785071;\n    }\n\n    public function update(Connection $connection): void\n    {\n        $this->addColumn(\n            connection: $connection,\n            table: 'theme_translation',\n            column: 'help_texts',\n            type: 'JSON',\n        );\n    }\n\n    public function updateDestructive(Connection $connection): void\n    {\n    }\n}\n"
+}

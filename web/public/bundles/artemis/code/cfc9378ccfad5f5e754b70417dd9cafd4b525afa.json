@@ -1,0 +1,7 @@
+{
+  "blob_sha": "cfc9378ccfad5f5e754b70417dd9cafd4b525afa",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/text/config/TextApiNotPresentException.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.text.config;\n\nimport static de.tum.cit.aet.artemis.core.config.Constants.TEXT_ENABLED_PROPERTY_NAME;\n\nimport de.tum.cit.aet.artemis.core.api.AbstractApi;\nimport de.tum.cit.aet.artemis.core.exception.ApiConditionNotPresentException;\n\n/**\n * Exception that an optionally autowired API is not present.\n */\npublic class TextApiNotPresentException extends ApiConditionNotPresentException {\n\n    /**\n     * @param api the api class that should be present\n     */\n    public TextApiNotPresentException(Class<? extends AbstractApi> api) {\n        super(api, TEXT_ENABLED_PROPERTY_NAME);\n    }\n}\n"
+}

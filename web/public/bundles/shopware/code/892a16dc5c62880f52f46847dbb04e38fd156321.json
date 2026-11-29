@@ -1,0 +1,7 @@
+{
+  "blob_sha": "892a16dc5c62880f52f46847dbb04e38fd156321",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Footer/FooterPageletLoadedEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Footer;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Storefront\\Pagelet\\PageletLoadedEvent;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass FooterPageletLoadedEvent extends PageletLoadedEvent\n{\n    public function __construct(\n        protected FooterPagelet $pagelet,\n        SalesChannelContext $salesChannelContext,\n        Request $request\n    ) {\n        parent::__construct($salesChannelContext, $request);\n    }\n\n    public function getPagelet(): FooterPagelet\n    {\n        return $this->pagelet;\n    }\n}\n"
+}

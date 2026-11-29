@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bb727d0b96dd0b7681a2c484eb19dea6c05b8049",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/StudentDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record StudentDTO(long id, String login, String firstName, String lastName, String name, String registrationNumber,   // null if not provided\n        String email) {\n\n    public StudentDTO(long id, String login, String firstName, String lastName, String registrationNumber, String email) {\n        this(id, login, firstName, lastName, User.displayName(firstName, lastName, login), registrationNumber, email);\n    }\n}\n"
+}

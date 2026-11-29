@@ -817,7 +817,7 @@
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links."
   ],
-  "params_hash": "80db6d3a01863978e1ff235f4d2f5bdd2a37fc93424cb17609af220fbaaf46e0",
+  "params_hash": "3efcc3126ee6ae4dabcfccdaf34b32aae6ffdbc60a30378667a18bc15552c2dc",
   "repo": "shopware/shopware",
   "repo_id": "shopware",
   "repo_url": "https://github.com/shopware/shopware.git",
@@ -1996,7 +1996,7 @@
           "cheap_loop",
           "foundation_on_features"
         ],
-        "max_refs_per_cell": 3,
+        "max_refs_per_cell": 10,
         "offending_role_prefix": "offending",
         "yardstick_units": {
           "against_grain_links": "links",

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "11a952fbf8427ea78502a81d6c1c0a4d3d611a68",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/teaser-popover.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package innovation\n *\n * @private\n * @description Apply for upselling service only, no public usage\n */\n\nimport 'src/app/store/teaser-popover.store';\nimport type { TeaserSalesChannelConfig, TeaserPopoverConfig } from 'src/app/store/teaser-popover.store';\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeTeaserPopovers(): void {\n    const store = Shopware.Store.get('teaserPopover');\n\n    Shopware.ExtensionAPI.handle(\n        // @ts-expect-error - There are no types for this as it is private API\n        '__upsellingTeaserPopover',\n        (configuration: TeaserSalesChannelConfig | TeaserPopoverConfig) => {\n            if (configuration.positionId === 'sales-channel') {\n                store.addSalesChannel(configuration as TeaserSalesChannelConfig);\n                return;\n            }\n\n            store.addPopoverComponent(configuration as TeaserPopoverConfig);\n        },\n    );\n}\n"
+}

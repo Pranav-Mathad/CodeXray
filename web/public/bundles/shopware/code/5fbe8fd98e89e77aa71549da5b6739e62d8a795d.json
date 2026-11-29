@@ -1,0 +1,7 @@
+{
+  "blob_sha": "5fbe8fd98e89e77aa71549da5b6739e62d8a795d",
+  "language": "php",
+  "path": "src/Storefront/Pagelet/Country/CountryStateDataPageletCriteriaEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Pagelet\\Country;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Event\\NestedEvent;\nuse Shopware\\Core\\Framework\\Event\\ShopwareSalesChannelEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n/**\n * @codeCoverageIgnore\n */\n#[Package('discovery')]\nclass CountryStateDataPageletCriteriaEvent extends NestedEvent implements ShopwareSalesChannelEvent\n{\n    public function __construct(\n        private readonly Criteria $criteria,\n        private readonly SalesChannelContext $salesChannelContext,\n        private readonly Request $request\n    ) {\n    }\n\n    public function getCriteria(): Criteria\n    {\n        return $this->criteria;\n    }\n\n    public function getContext(): Context\n    {\n        return $this->salesChannelContext->getContext();\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->salesChannelContext;\n    }\n\n    public function getRequest(): Request\n    {\n        return $this->request;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e3cf120195733bca01cd1671ae9c756fa223008e",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/lecture/dto/LectureCourseHomeDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.lecture.dto;\n\nimport java.time.Instant;\nimport java.util.List;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.course.domain.CourseHomeSectionStatus;\nimport de.tum.cit.aet.artemis.course.dto.home.CourseHomeDTO;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record LectureCourseHomeDTO(CourseHomeSectionStatus status, List<CourseHomeDTO.ItemDTO> items, @Nullable Instant nextRefreshAt) {\n\n    public LectureCourseHomeDTO(CourseHomeSectionStatus status, List<CourseHomeDTO.ItemDTO> items) {\n        this(status, items, null);\n    }\n}\n"
+}

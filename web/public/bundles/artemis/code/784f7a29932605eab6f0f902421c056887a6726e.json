@@ -1,0 +1,7 @@
+{
+  "blob_sha": "784f7a29932605eab6f0f902421c056887a6726e",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/buildagent/dto/BuildJobResultCountDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.buildagent.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.programming.domain.build.BuildStatus;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record BuildJobResultCountDTO(BuildStatus status, long count) {\n}\n"
+}

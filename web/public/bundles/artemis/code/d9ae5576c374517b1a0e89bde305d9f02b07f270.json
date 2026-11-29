@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d9ae5576c374517b1a0e89bde305d9f02b07f270",
+  "language": "typescript",
+  "path": "src/main/webapp/app/hyperion/quiz/quiz-ai-generation-modal/quiz-ai-generation.types.ts",
+  "schema": "codexray.code/1",
+  "text": "import { MultipleChoiceQuestion } from 'app/quiz/shared/entities/multiple-choice-question.model';\nimport { QuizQuestionRefinementSuccess } from 'app/openapi/model/quiz-question-refinement-success';\n\nexport type GenerationLanguage = 'en' | 'de';\n\nexport type GeneratedQuestionType = 'single-choice' | 'multiple-choice' | 'true-false';\n\n/** A successful refinement response, narrowed to guarantee the refined question payload is present. */\nexport type SuccessfulRefinementResponse = QuizQuestionRefinementSuccess & { question: Omit<GeneratedQuestion, 'id'> };\n\nexport interface QuizQuestionRefinementResult {\n    refinedQuestion: MultipleChoiceQuestion;\n    reasoning: string;\n    previousQuestion: MultipleChoiceQuestion;\n}\n\nexport interface QuizQuestionBulkRefinementResult {\n    results: Map<MultipleChoiceQuestion, string>;\n    previousSnapshots: Map<MultipleChoiceQuestion, MultipleChoiceQuestion>;\n}\n\nexport interface GeneratedOption {\n    text: string;\n    correct: boolean;\n    hint?: string;\n    explanation?: string;\n}\n\nexport interface GeneratedQuestion {\n    id: string;\n    type: GeneratedQuestionType;\n    title: string;\n    questionText: string;\n    options: GeneratedOption[];\n    hint?: string;\n    explanation?: string;\n}\n"
+}

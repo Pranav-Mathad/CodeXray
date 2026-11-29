@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d96e4f95536aa3bc05a7a9b00cca2c1705497cb5",
+  "language": "typescript",
+  "path": "src/main/webapp/app/presentation/manage/presentation-assessment-instance-details.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input } from '@angular/core';\nimport { TranslateDirective } from 'app/foundation/language/translate.directive';\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\nimport { PresentationAssessment, PresentationAssessmentInstance, PresentationAssessmentMode } from 'app/presentation/shared/entities/presentation-assessment.model';\n\n/** Shows how and where a student presents. Given a presentation, its description and exercise are listed first. */\n@Component({\n    selector: 'jhi-presentation-assessment-instance-details',\n    templateUrl: './presentation-assessment-instance-details.component.html',\n    imports: [TranslateDirective, ArtemisTranslatePipe],\n})\nexport class PresentationAssessmentInstanceDetailsComponent {\n    protected readonly PresentationAssessmentMode = PresentationAssessmentMode;\n\n    readonly instance = input.required<PresentationAssessmentInstance>();\n    readonly presentationAssessment = input<PresentationAssessment>();\n}\n"
+}

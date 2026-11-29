@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0c600f806afa542050a3f1a27b2f4b4c1baefaca",
+  "language": "php",
+  "path": "src/Storefront/Migration/V6_3/Migration1564385960ThemeAddActiveFlag.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Migration\\V6_3;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\n\n/**\n * @internal\n */\n#[Package('discovery')]\nclass Migration1564385960ThemeAddActiveFlag extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1564385960;\n    }\n\n    public function update(Connection $connection): void\n    {\n        $this->addColumn(\n            connection: $connection,\n            table: 'theme',\n            column: 'active',\n            type: 'TINYINT(1)',\n            default: '1'\n        );\n\n        $connection->executeStatement('\n            UPDATE `media_default_folder` SET `association_fields` = \\'[\\\"media\\\"]\\' WHERE `entity` = \\'theme\\';\n        ');\n    }\n\n    public function updateDestructive(Connection $connection): void\n    {\n    }\n}\n"
+}

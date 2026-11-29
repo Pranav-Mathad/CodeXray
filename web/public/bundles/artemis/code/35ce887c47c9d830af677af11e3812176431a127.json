@@ -1,0 +1,7 @@
+{
+  "blob_sha": "35ce887c47c9d830af677af11e3812176431a127",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/shared/entities/submission/submission-sync-payload.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { User } from 'app/account/user/user.model';\nimport { Submission } from 'app/exercise/shared/entities/submission/submission.model';\n\n/** Instantiated and/or deserialized from server data; fields are populated after construction, hence the definite-assignment (!) markers. */\nexport class SubmissionSyncPayload {\n    public submission!: Submission;\n    public sender!: User;\n}\n\nexport function isSubmissionSyncPayload(arg: unknown): arg is SubmissionSyncPayload {\n    return typeof arg === 'object' && arg !== null && (arg as SubmissionSyncPayload).submission !== undefined && (arg as SubmissionSyncPayload).sender !== undefined;\n}\n"
+}

@@ -88,9 +88,9 @@ The other two take the same commands with their own URL and id:
 
 | Repository | Pinned commit | Whole run | Findings at END | Decisions | Bundle on disk |
 |---|---|---|---|---|---|
-| ls1intum/Artemis | `d8fc451` | 4.7 min | 219 | 16 | 37 MB |
-| shopware/shopware | `ec8b714` | 9.2 min | 179 | 1 | 31 MB |
-| Graylog2/graylog2-server | `4912933` | 4.7 min | 189 | 1 | 27 MB |
+| ls1intum/Artemis | `d8fc451` | 4.7 min | 219 | 16 | 42 MB |
+| shopware/shopware | `ec8b714` | 9.2 min | 179 | 1 | 32 MB |
+| Graylog2/graylog2-server | `4912933` | 4.7 min | 189 | 1 | 31 MB |
 
 Each repository has 10 findings in the list to fix first.
 

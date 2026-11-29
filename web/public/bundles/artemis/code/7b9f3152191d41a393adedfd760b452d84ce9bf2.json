@@ -1,0 +1,7 @@
+{
+  "blob_sha": "7b9f3152191d41a393adedfd760b452d84ce9bf2",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/IExerciseLifecycle.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.domain;\n\nimport java.time.ZonedDateTime;\n\nimport de.tum.cit.aet.artemis.quiz.domain.QuizBatch;\nimport de.tum.cit.aet.artemis.quiz.domain.QuizExercise;\n\npublic interface IExerciseLifecycle {\n\n    ZonedDateTime getDateFromExercise(Exercise exercise);\n\n    ZonedDateTime getDateFromQuizBatch(QuizBatch quizBatch, QuizExercise quizExercise);\n}\n"
+}

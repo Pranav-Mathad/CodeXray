@@ -857,7 +857,7 @@ A two-point comparison at March 2025 is confounded. In Artemis, three planned re
 
 "Drift isn't automatically bad", so every structural change gets a label and its evidence:
 
-1. **Same code, old layout.** Re-measure the newer snapshot using the older snapshot's module map. If most of the change disappears, it was a reorganisation. On Artemis's May 2026 split, exceptions per 1,000 lines rose 59% under the new layout and 5% under the old one.
+1. **Same code, old layout.** Re-measure the newer snapshot using the older snapshot's module map, on two measures: exceptions per 1,000 lines and links between modules. If at least half of the change in one of them disappears, it was a reorganisation. From 2026-04-01 to 2026-07-01 Artemis went from 48 to 66 modules; links between modules went from 12,140 to 14,103 under the new layout (+16.2%) and to 12,677 under the old one (+4.4%), so 73% of that change disappears and the split counts as a reorganisation. Exceptions per 1,000 lines moved little under either layout: 0.153 to 0.141 under the new one (-8.3%) and 0.142 under the old one (-7.1%).
 2. **Restructuring commits** flagged in Stage 1.
 3. **Dated decision documents** that announce the change. Shopware has 59 written since March 2025.
 4. **The stated goal of the pull request or issue** behind the change (R10). Job B reads it and says whether the structural change is a step toward that goal; the answer is labelled as AI and cites the pull request.

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "1343ce061ed1c359f71cf6b64cc4972854602eb1",
+  "language": "php",
+  "path": "src/Core/System/Currency/CurrencyLoadSubscriber.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Currency;\n\nuse Shopware\\Core\\Defaults;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Event\\EntityLoadedEvent;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\PartialEntity;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\EventDispatcher\\EventSubscriberInterface;\n\n/**\n * @internal\n */\n#[Package('fundamentals@framework')]\nclass CurrencyLoadSubscriber implements EventSubscriberInterface\n{\n    public static function getSubscribedEvents(): array\n    {\n        return [\n            CurrencyEvents::CURRENCY_LOADED_EVENT => 'setDefault',\n            'currency.partial_loaded' => 'setDefault',\n        ];\n    }\n\n    /**\n     * @param EntityLoadedEvent<CurrencyEntity|PartialEntity> $event\n     */\n    public function setDefault(EntityLoadedEvent $event): void\n    {\n        foreach ($event->getEntities() as $entity) {\n            $entity->assign([\n                'isSystemDefault' => ($entity->get('id') === Defaults::CURRENCY),\n            ]);\n        }\n    }\n}\n"
+}

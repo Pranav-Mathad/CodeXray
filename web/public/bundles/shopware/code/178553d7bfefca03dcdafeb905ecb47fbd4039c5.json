@@ -1,0 +1,7 @@
+{
+  "blob_sha": "178553d7bfefca03dcdafeb905ecb47fbd4039c5",
+  "language": "php",
+  "path": "src/Core/Content/Breadcrumb/SalesChannel/BreadcrumbRouteResponse.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Content\\Breadcrumb\\SalesChannel;\n\nuse Shopware\\Core\\Content\\Breadcrumb\\Struct\\BreadcrumbCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<BreadcrumbCollection>\n */\n#[Package('inventory')]\nclass BreadcrumbRouteResponse extends StoreApiResponse\n{\n    public function getBreadcrumbCollection(): BreadcrumbCollection\n    {\n        return $this->object;\n    }\n}\n"
+}

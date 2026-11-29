@@ -1,0 +1,7 @@
+{
+  "blob_sha": "bc2c1d801843d03b67d81823e24ef11fbadc693c",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exam/dto/conduction/FileUploadExerciseForConductionDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exam.dto.conduction;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.fileupload.domain.FileUploadExercise;\n\n/**\n * File-upload-exercise-specific fields carried in the conduction payload (unwrapped into the exercise object). The\n * example solution is already stripped from the entity before this factory runs.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record FileUploadExerciseForConductionDTO(String filePattern) {\n\n    /**\n     * Extracts the file-upload-specific fields.\n     *\n     * @param fileUploadExercise the file upload exercise to convert\n     * @return the file-upload-specific fields\n     */\n    public static FileUploadExerciseForConductionDTO of(FileUploadExercise fileUploadExercise) {\n        return new FileUploadExerciseForConductionDTO(fileUploadExercise.getFilePattern());\n    }\n}\n"
+}

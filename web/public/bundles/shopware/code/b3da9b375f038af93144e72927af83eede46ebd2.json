@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b3da9b375f038af93144e72927af83eede46ebd2",
+  "language": "php",
+  "path": "src/Core/Migration/Traits/MailSubjectUpdate.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Migration\\Traits;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n#[Package('framework')]\nclass MailSubjectUpdate\n{\n    public function __construct(\n        protected string $type,\n        protected ?string $enSubject = null,\n        protected ?string $deSubject = null\n    ) {\n    }\n\n    public function getType(): string\n    {\n        return $this->type;\n    }\n\n    public function getDeSubject(): ?string\n    {\n        return $this->deSubject;\n    }\n\n    public function getEnSubject(): ?string\n    {\n        return $this->enSubject;\n    }\n}\n"
+}

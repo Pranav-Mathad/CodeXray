@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a22056d204949a5ca7232b3f05ab0c6da330d88a",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/Participant.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.exercise.domain.participation;\n\nimport java.util.Set;\n\nimport com.fasterxml.jackson.annotation.JsonIgnore;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\npublic interface Participant {\n\n    Long getId();\n\n    String getName();\n\n    String getParticipantIdentifier();\n\n    /**\n     * convenience method\n     *\n     * @return either the user itself in a singleton set or all participants of a team\n     */\n    @JsonIgnore\n    Set<User> getParticipants();\n}\n"
+}

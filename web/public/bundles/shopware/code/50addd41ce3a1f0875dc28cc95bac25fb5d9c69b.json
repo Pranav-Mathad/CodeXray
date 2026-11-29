@@ -1,0 +1,7 @@
+{
+  "blob_sha": "50addd41ce3a1f0875dc28cc95bac25fb5d9c69b",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/init/topbar-button.init.ts",
+  "schema": "codexray.code/1",
+  "text": "/**\n * @sw-package innovation\n *\n * @private\n * @description Apply for upselling service only, no public usage\n */\n\nimport 'src/app/store/topbar-button.store';\n\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default function initializeTopBarButtons(): void {\n    // @ts-expect-error - There are no types for this as it is private API\n    Shopware.ExtensionAPI.handle('__upsellingMenuButton', (configuration) => {\n        const store = Shopware.Store.get('topBarButton');\n        store.buttons.push(configuration);\n    });\n}\n"
+}

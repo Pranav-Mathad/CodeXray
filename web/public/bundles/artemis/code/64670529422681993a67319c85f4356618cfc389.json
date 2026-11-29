@@ -1,0 +1,7 @@
+{
+  "blob_sha": "64670529422681993a67319c85f4356618cfc389",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/text/dto/ComplaintResponseRequestDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.text.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.assessment.dto.ComplaintResponseInputDTO;\n\n/**\n * Input DTO mirroring the {@code ComplaintResponse} wire shape the client sends when updating a text assessment after a\n * complaint. Only the fields the server needs are captured (the lock id, the response text and the complaint resolution\n * decision); the controller reconstructs a transient {@code ComplaintResponse} from these for the shared\n * assessment-update logic.\n *\n * @param id           the id of the (locked) complaint response\n * @param responseText the tutor's response text\n * @param complaint    the complaint carrying the accept/reject decision\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record ComplaintResponseRequestDTO(Long id, String responseText, ComplaintRequestDTO complaint) implements ComplaintResponseInputDTO {\n\n    /**\n     * The nested complaint shape carrying the resolution decision.\n     *\n     * @param id       the complaint id\n     * @param accepted whether the complaint was accepted\n     */\n    @JsonInclude(JsonInclude.Include.NON_EMPTY)\n    public record ComplaintRequestDTO(Long id, Boolean accepted) implements ComplaintInputDTO {\n    }\n}\n"
+}

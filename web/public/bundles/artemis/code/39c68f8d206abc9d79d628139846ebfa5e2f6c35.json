@@ -1,0 +1,7 @@
+{
+  "blob_sha": "39c68f8d206abc9d79d628139846ebfa5e2f6c35",
+  "language": "typescript",
+  "path": "src/main/webapp/app/presentation/manage/presentation-instance-actions.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { Component, input, output } from '@angular/core';\nimport { faPencilAlt, faTrash } from '@fortawesome/free-solid-svg-icons';\nimport { TumAetUiButtonComponent } from '@tumaet/ui-angular/button';\n\nimport { ArtemisTranslatePipe } from 'app/foundation/pipes/artemis-translate.pipe';\nimport { DeleteButtonDirective } from 'app/shared-ui/delete-dialog/directive/delete-button.directive';\nimport { ActionType } from 'app/shared-ui/delete-dialog/delete-dialog.model';\n\n/** Edit and delete buttons of an assigned student; only editors may delete. */\n@Component({\n    selector: 'jhi-presentation-instance-actions',\n    templateUrl: './presentation-instance-actions.component.html',\n    imports: [TumAetUiButtonComponent, DeleteButtonDirective, ArtemisTranslatePipe],\n})\nexport class PresentationInstanceActionsComponent {\n    protected readonly faPencilAlt = faPencilAlt;\n    protected readonly faTrash = faTrash;\n    protected readonly ActionType = ActionType;\n\n    readonly canDelete = input(false);\n\n    readonly editRequested = output<void>();\n    /** Emitted once the deletion is confirmed in the dialog. */\n    readonly deleteRequested = output<void>();\n}\n"
+}

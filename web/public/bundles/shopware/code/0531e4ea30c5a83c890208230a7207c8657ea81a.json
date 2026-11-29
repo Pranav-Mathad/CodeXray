@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0531e4ea30c5a83c890208230a7207c8657ea81a",
+  "language": "php",
+  "path": "src/Storefront/Framework/Routing/NotFound/NotFoundPageCacheKeyEvent.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\Framework\\Routing\\NotFound;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Event\\ShopwareEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\n\n#[Package('discovery')]\nclass NotFoundPageCacheKeyEvent implements ShopwareEvent\n{\n    public function __construct(\n        private string $key,\n        private readonly Request $request,\n        private readonly SalesChannelContext $context\n    ) {\n    }\n\n    public function getContext(): Context\n    {\n        return $this->context->getContext();\n    }\n\n    public function getSalesChannelContext(): SalesChannelContext\n    {\n        return $this->context;\n    }\n\n    public function getRequest(): Request\n    {\n        return $this->request;\n    }\n\n    public function getKey(): string\n    {\n        return $this->key;\n    }\n\n    public function setKey(string $key): void\n    {\n        $this->key = $key;\n    }\n}\n"
+}

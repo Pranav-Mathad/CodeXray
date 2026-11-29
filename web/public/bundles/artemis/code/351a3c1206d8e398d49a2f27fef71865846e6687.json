@@ -1,0 +1,7 @@
+{
+  "blob_sha": "351a3c1206d8e398d49a2f27fef71865846e6687",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/plagiarism/dto/PlagiarismCaseUserDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.plagiarism.dto;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record PlagiarismCaseUserDTO(Long id, @Nullable String login, @Nullable String name, @Nullable String visibleRegistrationNumber) {\n\n    public static @Nullable PlagiarismCaseUserDTO fromUser(@Nullable User user) {\n        if (user == null) {\n            return null;\n        }\n        return new PlagiarismCaseUserDTO(user.getId(), user.getLogin(), user.getName(), user.getVisibleRegistrationNumber());\n    }\n}\n"
+}

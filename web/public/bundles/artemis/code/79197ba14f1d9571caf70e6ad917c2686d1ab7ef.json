@@ -1,0 +1,7 @@
+{
+  "blob_sha": "79197ba14f1d9571caf70e6ad917c2686d1ab7ef",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/assessment/dto/UserNameAndLoginDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.assessment.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record UserNameAndLoginDTO(String name, String login) {\n\n    public static UserNameAndLoginDTO of(User user) {\n        return new UserNameAndLoginDTO(user.getName(), user.getLogin());\n    }\n}\n"
+}

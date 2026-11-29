@@ -1,0 +1,7 @@
+{
+  "blob_sha": "4161db87aab40183c03048fbc0e8f4fd5f1b26fa",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/plagiarism/dto/PlagiarismCasePostSummaryDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.plagiarism.dto;\n\nimport java.time.ZonedDateTime;\n\nimport org.jspecify.annotations.Nullable;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.communication.domain.Post;\n\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record PlagiarismCasePostSummaryDTO(Long id, ZonedDateTime creationDate) {\n\n    /**\n     * Maps a communication post entity to the plagiarism case post summary DTO.\n     *\n     * @param post the post entity\n     * @return the DTO representation\n     */\n    public static @Nullable PlagiarismCasePostSummaryDTO fromPost(@Nullable Post post) {\n        if (post == null) {\n            return null;\n        }\n        return new PlagiarismCasePostSummaryDTO(post.getId(), post.getCreationDate());\n    }\n}\n"
+}

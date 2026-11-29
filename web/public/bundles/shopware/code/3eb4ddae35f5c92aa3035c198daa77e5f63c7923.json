@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3eb4ddae35f5c92aa3035c198daa77e5f63c7923",
+  "language": "php",
+  "path": "src/Core/System/Consent/ConsentScope.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Consent;\n\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Log\\Package;\n\n/**\n * @internal\n *\n * @codeCoverageIgnore\n */\n#[Package('data-services')]\ninterface ConsentScope\n{\n    public function getName(): string;\n\n    /**\n     * @throws ConsentException when scope cannot be resolved from the given context\n     */\n    public function resolveIdentifier(Context $context): string;\n\n    /**\n     * Should return the identifier of the user/admin who performed the action\n     *\n     * @throws ConsentException when scope cannot be resolved from the given context\n     */\n    public function resolveActorIdentifier(Context $context): string;\n}\n"
+}

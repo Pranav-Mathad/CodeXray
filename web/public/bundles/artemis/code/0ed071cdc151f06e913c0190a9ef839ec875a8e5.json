@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0ed071cdc151f06e913c0190a9ef839ec875a8e5",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/course/dto/CourseRequestRequesterDTO.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.course.dto;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n/**\n * A lightweight DTO containing only the requester fields needed for course request display.\n */\n@JsonInclude(JsonInclude.Include.NON_EMPTY)\npublic record CourseRequestRequesterDTO(Long id, String login, String name, String email) {\n\n    public CourseRequestRequesterDTO(User user) {\n        this(user.getId(), user.getLogin(), user.getName(), user.getEmail());\n    }\n}\n"
+}

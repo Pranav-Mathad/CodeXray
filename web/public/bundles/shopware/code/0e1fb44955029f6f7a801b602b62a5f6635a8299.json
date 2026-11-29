@@ -1,0 +1,7 @@
+{
+  "blob_sha": "0e1fb44955029f6f7a801b602b62a5f6635a8299",
+  "language": "php",
+  "path": "src/Storefront/DependencyInjection/ThemeCompilerAssetCompilerPass.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Storefront\\DependencyInjection;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Storefront\\Theme\\ThemeCompiler;\nuse Symfony\\Component\\DependencyInjection\\Compiler\\CompilerPassInterface;\nuse Symfony\\Component\\DependencyInjection\\ContainerBuilder;\nuse Symfony\\Component\\DependencyInjection\\Reference;\n\n/**\n * Wires the `shopware.asset`-tagged services into Storefront's ThemeCompiler as its `$packages` argument.\n *\n * Lives in Storefront (not Core) so Core stays unaware of ThemeCompiler. The pass is a no-op when ThemeCompiler is not registered.\n *\n * @internal\n */\n#[Package('discovery')]\nclass ThemeCompilerAssetCompilerPass implements CompilerPassInterface\n{\n    public function process(ContainerBuilder $container): void\n    {\n        if (!$container->hasDefinition(ThemeCompiler::class)) {\n            return;\n        }\n\n        $assets = [];\n        foreach ($container->findTaggedServiceIds('shopware.asset') as $id => $config) {\n            $assets[$config[0]['asset']] = new Reference($id);\n        }\n\n        $container->getDefinition(ThemeCompiler::class)->setArgument('$packages', $assets);\n    }\n}\n"
+}

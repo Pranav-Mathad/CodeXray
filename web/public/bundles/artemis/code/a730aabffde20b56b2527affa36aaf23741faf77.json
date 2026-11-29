@@ -1,0 +1,7 @@
+{
+  "blob_sha": "a730aabffde20b56b2527affa36aaf23741faf77",
+  "language": "java",
+  "path": "src/main/java/de/tum/cit/aet/artemis/core/domain/CalendarSubscriptionTokenStore.java",
+  "schema": "codexray.code/1",
+  "text": "package de.tum.cit.aet.artemis.core.domain;\n\nimport jakarta.persistence.Column;\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.JoinColumn;\nimport jakarta.persistence.OneToOne;\nimport jakarta.persistence.Table;\n\nimport com.fasterxml.jackson.annotation.JsonIgnore;\n\nimport de.tum.cit.aet.artemis.account.domain.User;\n\n@Entity\n@Table(name = \"calendar_subscription_token_store\")\npublic class CalendarSubscriptionTokenStore extends DomainObject {\n\n    @Column(name = \"token\", length = 32, nullable = false, unique = true)\n    private String token;\n\n    @OneToOne\n    @JsonIgnore\n    @JoinColumn(name = \"jhi_user_id\", nullable = false, unique = true)\n    @Parent\n    private User user;\n\n    public String getToken() {\n        return token;\n    }\n\n    public void setToken(String token) {\n        this.token = token;\n    }\n\n    public User getUser() {\n        return user;\n    }\n\n    public void setUser(User user) {\n        this.user = user;\n    }\n}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "blob_sha": "b63f64505c0b63725753fd213f139eca397604cb",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exam/shared/entities/exam-user.model.ts",
+  "schema": "codexray.code/1",
+  "text": "import { User } from 'app/account/user/user.model';\nimport { Exam } from 'app/exam/shared/entities/exam.model';\nimport { BaseEntity } from 'app/foundation/model/base-entity';\n\nexport class ExamUser implements BaseEntity {\n    public id?: number;\n    public actualRoom?: string;\n    public actualSeat?: string;\n    public plannedRoom?: string;\n    public plannedSeat?: string;\n    public signingImagePath?: string;\n    public studentImagePath?: string;\n    public didCheckImage = false; // default value\n    public didCheckName = false; // default value\n    public didCheckLogin = false; // default value\n    public didCheckRegistrationNumber = false; // default value\n    public user?: User;\n    public exam?: Exam;\n\n    // helper attributes\n    public didExamUserAttendExam?: boolean;\n\n    constructor() {\n        this.didExamUserAttendExam = false;\n    }\n}\n"
+}

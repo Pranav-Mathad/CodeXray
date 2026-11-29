@@ -765,7 +765,7 @@
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links."
   ],
-  "params_hash": "1e285507b98fd92b52c7a643932ee9ec2c899d587fb57436d3d56d6e3b0157a2",
+  "params_hash": "b98590fc6ea5d6494ba76af6d4426bc3f391877719374c6bb6f839bbeb3d194d",
   "repo": "Graylog2/graylog2-server",
   "repo_id": "graylog",
   "repo_url": "https://github.com/Graylog2/graylog2-server.git",
@@ -1944,7 +1944,7 @@
           "cheap_loop",
           "foundation_on_features"
         ],
-        "max_refs_per_cell": 3,
+        "max_refs_per_cell": 10,
         "offending_role_prefix": "offending",
         "yardstick_units": {
           "against_grain_links": "links",

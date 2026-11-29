@@ -1,0 +1,7 @@
+{
+  "blob_sha": "d0c95ae7eff0211bbd4206e4fe40c5b35f57c1f2",
+  "language": "typescript",
+  "path": "src/main/webapp/app/exercise/dashboards/tutor-participation-graph/progress-bar/progress-bar.component.ts",
+  "schema": "codexray.code/1",
+  "text": "import { TumAetUiProgressBarComponent } from '@tumaet/ui-angular/progress-bar';\nimport { TumAetUiTooltipDirective } from '@tumaet/ui-angular/tooltip';\n\nimport { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';\nimport { round } from 'app/foundation/util/utils';\n\n@Component({\n    selector: 'jhi-progress-bar',\n    templateUrl: './progress-bar.component.html',\n    styleUrl: './progress-bar.component.css',\n    imports: [TumAetUiProgressBarComponent, TumAetUiTooltipDirective],\n    changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class ProgressBarComponent {\n    readonly tooltip = input<string>('');\n    readonly percentage = input<number>(0);\n    readonly numerator = input<number>(0);\n    readonly denominator = input<number>(0);\n\n    /** Sanitized percentage: 0 if not a number, or if both numerator and denominator are zero. */\n    readonly normalizedPercentage = computed(() => {\n        const isInvalid = this.numerator() === 0 && this.denominator() === 0;\n        const value = this.percentage();\n        if (isNaN(value) || isInvalid) {\n            return 0;\n        }\n        return round(value);\n    });\n}\n"
+}

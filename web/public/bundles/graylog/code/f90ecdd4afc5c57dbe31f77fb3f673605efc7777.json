@@ -1,0 +1,7 @@
+{
+  "blob_sha": "f90ecdd4afc5c57dbe31f77fb3f673605efc7777",
+  "language": "java",
+  "path": "graylog2-server/src/main/java/org/graylog2/indexer/IndexFailureService.java",
+  "schema": "codexray.code/1",
+  "text": "/*\n * Copyright (C) 2020 Graylog, Inc.\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the Server Side Public License, version 1,\n * as published by MongoDB, Inc.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n * Server Side Public License for more details.\n *\n * You should have received a copy of the Server Side Public License\n * along with this program. If not, see\n * <http://www.mongodb.com/licensing/server-side-public-license>.\n */\npackage org.graylog2.indexer;\n\nimport org.graylog2.plugin.database.PersistedService;\nimport org.joda.time.DateTime;\n\nimport java.util.List;\n\n/**\n * @author Dennis Oelkers <dennis@torch.sh>\n */\npublic interface IndexFailureService extends PersistedService, IndexFailureCounter {\n    List<IndexFailure> all(int limit, int offset);\n\n    long countSince(DateTime since);\n\n    long totalCount();\n}\n"
+}

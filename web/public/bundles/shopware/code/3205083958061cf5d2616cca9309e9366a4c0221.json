@@ -1,0 +1,7 @@
+{
+  "blob_sha": "3205083958061cf5d2616cca9309e9366a4c0221",
+  "language": "php",
+  "path": "src/Core/Framework/Adapter/Console/ShopwareStyle.php",
+  "schema": "codexray.code/1",
+  "text": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Framework\\Adapter\\Console;\n\nuse Shopware\\Core\\DevOps\\Environment\\EnvironmentHelper;\nuse Shopware\\Core\\Framework\\Feature;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Component\\Console\\Helper\\ProgressBar;\nuse Symfony\\Component\\Console\\Style\\SymfonyStyle;\n\n/**\n * @deprecated tag:v6.8.0 - Will be removed. Use {@see SymfonyStyle} instead\n */\n#[Package('framework')]\nclass ShopwareStyle extends SymfonyStyle\n{\n    public function createProgressBar(int $max = 0): ProgressBar\n    {\n        Feature::triggerDeprecationOrThrow(\n            'v6.8.0.0',\n            Feature::deprecatedClassMessage(self::class, 'v6.8.0.0')\n        );\n        $progressBar = parent::createProgressBar($max);\n\n        $character = (string) EnvironmentHelper::getVariable('PROGRESS_BAR_CHARACTER', '');\n        if ($character) {\n            $progressBar->setProgressCharacter($character);\n        }\n\n        $progressBar->setBarCharacter('<fg=magenta>=</>');\n\n        return $progressBar;\n    }\n}\n"
+}

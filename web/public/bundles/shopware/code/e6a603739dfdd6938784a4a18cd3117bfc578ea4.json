@@ -1,0 +1,7 @@
+{
+  "blob_sha": "e6a603739dfdd6938784a4a18cd3117bfc578ea4",
+  "language": "typescript",
+  "path": "src/Administration/Resources/app/administration/src/app/service/feature.service.ts",
+  "schema": "codexray.code/1",
+  "text": "import type { default as FeatureType, DeprecationOptions } from 'src/core/feature';\n\n/**\n * @sw-package framework\n *\n * @module app/feature-service\n */\n\n/**\n * A service for Feature flags\n */\n// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations\nexport default class FeatureService {\n    private Feature: typeof FeatureType;\n\n    constructor(Feature: typeof FeatureType) {\n        this.Feature = Feature;\n    }\n\n    isActive(flagName: string): boolean {\n        return this.Feature.isActive(flagName);\n    }\n\n    isRegistered(flagName: string): boolean {\n        return this.Feature.isRegistered(flagName);\n    }\n\n    triggerDeprecationOrThrow(majorFlag: string, message: string, options?: DeprecationOptions): void {\n        this.Feature.triggerDeprecationOrThrow(majorFlag, message, options);\n    }\n}\n"
+}
