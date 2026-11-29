@@ -1,5 +1,778 @@
 {
-  "batch_simulation": null,
+  "batch_simulation": {
+    "cell_changes": [
+      {
+        "after": 271,
+        "before": 273,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog-storage-elasticsearch7"
+      },
+      {
+        "after": 3,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog-storage-elasticsearch7"
+      },
+      {
+        "after": 301,
+        "before": 303,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog-storage-opensearch2"
+      },
+      {
+        "after": 3,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog-storage-opensearch2"
+      },
+      {
+        "after": 307,
+        "before": 309,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog-storage-opensearch3"
+      },
+      {
+        "after": 3,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog-storage-opensearch3"
+      },
+      {
+        "after": 1281,
+        "before": 1283,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 225,
+        "before": 236,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/security",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 14,
+        "before": 86,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 168,
+        "before": 96,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 440,
+        "before": 427,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 1,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/decorators",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 8,
+        "before": 17,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 12,
+        "before": 14,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/outputs",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 1247,
+        "before": 1235,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 237,
+        "before": 240,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/rest",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 492,
+        "before": 491,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/shared",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 119,
+        "before": 120,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/streams",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 42,
+        "before": 39,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/system",
+        "src": "M:graylog2-server/(other)"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/src/main/java/org/graylog/aws"
+      },
+      {
+        "after": 66,
+        "before": 65,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog/aws"
+      },
+      {
+        "after": 25,
+        "before": 24,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/audit",
+        "src": "M:graylog2-server/src/main/java/org/graylog/collectors"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/src/main/java/org/graylog/collectors"
+      },
+      {
+        "after": 67,
+        "before": 65,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog/collectors"
+      },
+      {
+        "after": 27,
+        "before": 28,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/rest",
+        "src": "M:graylog2-server/src/main/java/org/graylog/collectors"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/src/main/java/org/graylog/events"
+      },
+      {
+        "after": 121,
+        "before": 119,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog/events"
+      },
+      {
+        "after": 1,
+        "before": 4,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/src/main/java/org/graylog/integrations"
+      },
+      {
+        "after": 232,
+        "before": 229,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog/integrations"
+      },
+      {
+        "after": 17,
+        "before": 18,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/security",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 48,
+        "before": 46,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/audit",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 2,
+        "before": 4,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 18,
+        "before": 17,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 233,
+        "before": 229,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 3,
+        "before": 9,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/decorators",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 5,
+        "before": 33,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 501,
+        "before": 466,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 90,
+        "before": 94,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/rest",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 5,
+        "before": 3,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/system",
+        "src": "M:graylog2-server/src/main/java/org/graylog/plugins"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/src/main/java/org/graylog/scheduler"
+      },
+      {
+        "after": 6,
+        "before": 4,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/src/main/java/org/graylog/scheduler"
+      },
+      {
+        "after": 41,
+        "before": 27,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog2-server/src/main/java/org/graylog/security"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/(root)"
+      },
+      {
+        "after": 4,
+        "before": 3,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/(root)"
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/configuration",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/audit"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/rest",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/audit"
+      },
+      {
+        "after": 3,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/shared",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/audit"
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/utilities",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/audit"
+      },
+      {
+        "after": 1,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/bindings"
+      },
+      {
+        "after": 23,
+        "before": 21,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/bindings"
+      },
+      {
+        "after": 1,
+        "before": 5,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/jackson",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/bindings"
+      },
+      {
+        "after": 18,
+        "before": 19,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/periodical",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/bindings"
+      },
+      {
+        "after": 16,
+        "before": 17,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/security",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/bindings"
+      },
+      {
+        "after": 4,
+        "before": 5,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/bootstrap"
+      },
+      {
+        "after": 39,
+        "before": 38,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/bootstrap"
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/cluster"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/cluster"
+      },
+      {
+        "after": 3,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/indexer",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/cluster"
+      },
+      {
+        "after": 4,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/jackson",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/cluster"
+      },
+      {
+        "after": 17,
+        "before": 16,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/cluster"
+      },
+      {
+        "after": 7,
+        "before": 6,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/security",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/cluster"
+      },
+      {
+        "after": 132,
+        "before": 133,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/contentpacks"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/contentpacks"
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/contentpacks"
+      },
+      {
+        "after": 18,
+        "before": 17,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/contentpacks"
+      },
+      {
+        "after": 1,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/decorators",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/contentpacks"
+      },
+      {
+        "after": 69,
+        "before": 68,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/contentpacks"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/database"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/security",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/database"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/database"
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/database"
+      },
+      {
+        "after": 38,
+        "before": 30,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/decorators"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/events"
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/events"
+      },
+      {
+        "after": 15,
+        "before": 14,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/configuration",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/indexer"
+      },
+      {
+        "after": 13,
+        "before": 12,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/datatiering",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/indexer"
+      },
+      {
+        "after": 8,
+        "before": 6,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/notifications",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/indexer"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/periodical",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/indexer"
+      },
+      {
+        "after": 98,
+        "before": 95,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/indexer"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/inputs"
+      },
+      {
+        "after": 387,
+        "before": 386,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/inputs"
+      },
+      {
+        "after": 16,
+        "before": 21,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/security",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/migrations"
+      },
+      {
+        "after": 66,
+        "before": 61,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/migrations"
+      },
+      {
+        "after": 158,
+        "before": 94,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/migrations"
+      },
+      {
+        "after": 11,
+        "before": 12,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/indexer",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/outputs"
+      },
+      {
+        "after": 68,
+        "before": 62,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/outputs"
+      },
+      {
+        "after": 4,
+        "before": 5,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/configuration",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/periodical"
+      },
+      {
+        "after": 1,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/datatiering",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/periodical"
+      },
+      {
+        "after": 27,
+        "before": 31,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/indexer",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/periodical"
+      },
+      {
+        "after": 19,
+        "before": 21,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/notifications",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/periodical"
+      },
+      {
+        "after": 39,
+        "before": 42,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/periodical"
+      },
+      {
+        "after": 10,
+        "before": 12,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/security",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/plugin"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/bindings",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/plugin"
+      },
+      {
+        "after": 9,
+        "before": 7,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/plugin"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/decorators",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/plugin"
+      },
+      {
+        "after": 9,
+        "before": 8,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/indexer",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/plugin"
+      },
+      {
+        "after": 1,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/migrations",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/plugin"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/outputs",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/plugin"
+      },
+      {
+        "after": 76,
+        "before": 80,
+        "dst": "M:graylog2-server/src/main/java/org/graylog/plugins",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 167,
+        "before": 158,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/audit",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 66,
+        "before": 67,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 9,
+        "before": 10,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/configuration",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 56,
+        "before": 52,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/database",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 6,
+        "before": 7,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/decorators",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 154,
+        "before": 153,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 14,
+        "before": 15,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/security",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 298,
+        "before": 301,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/shared",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 41,
+        "before": 25,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/system",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 8,
+        "before": 9,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/utilities",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/rest"
+      },
+      {
+        "after": 16,
+        "before": 11,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/audit",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/shared"
+      },
+      {
+        "after": 138,
+        "before": 136,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/shared"
+      },
+      {
+        "after": 43,
+        "before": 49,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/rest",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/shared"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/streams",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/shared"
+      },
+      {
+        "after": 7,
+        "before": 6,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/system",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/shared"
+      },
+      {
+        "after": 79,
+        "before": 81,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/plugin",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/streams"
+      },
+      {
+        "after": 20,
+        "before": 18,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/shared",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/streams"
+      },
+      {
+        "after": 7,
+        "before": 6,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/cluster",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/system"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/rest",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/system"
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/security",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/system"
+      },
+      {
+        "after": 4,
+        "before": 0,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/audit",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/web"
+      },
+      {
+        "after": 1,
+        "before": 5,
+        "dst": "M:graylog2-server/src/main/java/org/graylog2/rest",
+        "src": "M:graylog2-server/src/main/java/org/graylog2/web"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-web-interface/src/integrations",
+        "src": "M:graylog2-web-interface/src/components"
+      },
+      {
+        "after": 72,
+        "before": 63,
+        "dst": "M:graylog2-web-interface/src/components",
+        "src": "M:graylog2-web-interface/src/integrations"
+      },
+      {
+        "after": 572,
+        "before": 576,
+        "dst": "M:graylog2-web-interface/src/components",
+        "src": "M:graylog2-web-interface/src/pages"
+      },
+      {
+        "after": 25,
+        "before": 24,
+        "dst": "M:graylog2-web-interface/src/views",
+        "src": "M:graylog2-web-interface/src/pages"
+      },
+      {
+        "after": 463,
+        "before": 459,
+        "dst": "M:graylog2-web-interface/src/components",
+        "src": "M:graylog2-web-interface/src/views"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:graylog2-web-interface/src/pages",
+        "src": "M:graylog2-web-interface/src/views"
+      }
+    ],
+    "fixes_applied": 13,
+    "fixes_skipped": 1,
+    "links_added": 352,
+    "links_removed": 235,
+    "loops_after": 188,
+    "loops_before": 203,
+    "new_exceptions": [],
+    "type": "cheap_loop"
+  },
   "coverage": [
     {
       "files_read": 6466,
@@ -89,8 +862,60 @@
     "Report: a decision document counts only when it was added after 2025-03-01 and names the module's full folder path, or the commit's pull-request number or id; 0 changes matched one of 0 such documents."
   ],
   "schema": "codexray.report/1",
-  "stability": [],
-  "usage": [],
+  "stability": [
+    {
+      "rbo": 1.0,
+      "test": "identical_rerun",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "test": "fresh_ai_run",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 0.969251,
+      "test": "commits_removed_5pct",
+      "top10_overlap": 1.0,
+      "top5_overlap": 0.8
+    },
+    {
+      "rbo": 0.943524,
+      "test": "end_date_minus_1_month",
+      "top10_overlap": 0.9,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 0.874524,
+      "test": "weights_changed_20pct",
+      "top10_overlap": 0.9,
+      "top5_overlap": 0.8
+    }
+  ],
+  "usage": [
+    {
+      "cached_calls": 0,
+      "cached_input_tokens": 158331,
+      "calls": 91,
+      "cost_usd": 1.800624,
+      "input_tokens": 190241,
+      "job": "B",
+      "model": "claude-opus-5-5",
+      "output_tokens": 51983
+    },
+    {
+      "cached_calls": 0,
+      "cached_input_tokens": 107908,
+      "calls": 106,
+      "cost_usd": 0.020205,
+      "input_tokens": 65437,
+      "job": "C",
+      "model": "claude-haiku-5-5",
+      "output_tokens": 20944
+    }
+  ],
   "weights": {
     "P": 0.2,
     "R": 0.4,
@@ -120,7 +945,7 @@
     {
       "name": "decisions_holding",
       "unit": "decisions",
-      "value": 0.0
+      "value": 1.0
     },
     {
       "name": "decisions_mostly_holding",
@@ -135,12 +960,12 @@
     {
       "name": "decisions_spreading",
       "unit": "decisions",
-      "value": 1.0
+      "value": 2.0
     },
     {
       "name": "exceptions_per_kloc",
       "unit": "per 1,000 lines",
-      "value": 0.006701
+      "value": 0.008041
     },
     {
       "name": "two_way_module_pairs",

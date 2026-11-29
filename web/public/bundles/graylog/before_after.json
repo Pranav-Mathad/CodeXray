@@ -6463,7 +6463,7 @@
       "kind": "restructuring",
       "label": "no_stated_intent",
       "source": "computed",
-      "title": "From 2025-04-01 to 2025-07-01 the modules went from 98 to 100 (2 new, 0 gone). Exceptions per 1,000 lines: 0.003 at 2025-04-01; at 2025-07-01 0.003 under the new layout (-1.6%) and 0.003 under the 2025-04-01 layout (-1.6%). Links between modules: 13,435 at 2025-04-01; at 2025-07-01 13,902 under the new layout (+3.5%) and 13,848 under the 2025-04-01 layout (+3.1%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
+      "title": "From 2025-04-01 to 2025-07-01 the modules went from 98 to 100 (2 new, 0 gone). Exceptions per 1,000 lines: 0.093 at 2025-04-01; at 2025-07-01 0.100 under the new layout (+7.0%) and 0.100 under the 2025-04-01 layout (+7.0%). Links between modules: 13,435 at 2025-04-01; at 2025-07-01 13,902 under the new layout (+3.5%) and 13,848 under the 2025-04-01 layout (+3.1%). Under the old layout, none of the change in exceptions per 1,000 lines disappears, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
     },
     {
       "basis": "restructuring_commit",
@@ -6515,7 +6515,7 @@
       "kind": "restructuring",
       "label": "planned",
       "source": "computed",
-      "title": "From 2025-10-01 to 2026-01-01 the modules went from 100 to 103 (3 new, 0 gone). Exceptions per 1,000 lines: 0.005 at 2025-10-01; at 2026-01-01 0.005 under the new layout (-4.8%) and 0.005 under the 2025-10-01 layout (-4.8%). Links between modules: 14,178 at 2025-10-01; at 2026-01-01 15,047 under the new layout (+6.1%) and 15,028 under the 2025-10-01 layout (+6.0%). Under the old layout, 2% of the change in links between modules disappears, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
+      "title": "From 2025-10-01 to 2026-01-01 the modules went from 100 to 103 (3 new, 0 gone). Exceptions per 1,000 lines: 0.103 at 2025-10-01; at 2026-01-01 0.092 under the new layout (-10.6%) and 0.092 under the 2025-10-01 layout (-10.6%). Links between modules: 14,178 at 2025-10-01; at 2026-01-01 15,047 under the new layout (+6.1%) and 15,028 under the 2025-10-01 layout (+6.0%). Under the old layout, none of the change in exceptions per 1,000 lines and 2% of the change in links between modules disappear, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
     },
     {
       "basis": null,
@@ -6553,7 +6553,7 @@
       "kind": "restructuring",
       "label": "no_stated_intent",
       "source": "computed",
-      "title": "From 2026-01-01 to 2026-04-01 the modules went from 103 to 105 (2 new, 0 gone). Exceptions per 1,000 lines: 0.005 at 2026-01-01; at 2026-04-01 0.004 under the new layout (-3.2%) and 0.004 under the 2026-01-01 layout (-3.2%). Links between modules: 15,047 at 2026-01-01; at 2026-04-01 15,624 under the new layout (+3.8%) and 15,565 under the 2026-01-01 layout (+3.4%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
+      "title": "From 2026-01-01 to 2026-04-01 the modules went from 103 to 105 (2 new, 0 gone). Exceptions per 1,000 lines: 0.092 at 2026-01-01; at 2026-04-01 0.089 under the new layout (-3.2%) and 0.089 under the 2026-01-01 layout (-3.2%). Links between modules: 15,047 at 2026-01-01; at 2026-04-01 15,624 under the new layout (+3.8%) and 15,565 under the 2026-01-01 layout (+3.4%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
     },
     {
       "basis": null,
@@ -6591,7 +6591,7 @@
       "kind": "restructuring",
       "label": "no_stated_intent",
       "source": "computed",
-      "title": "From 2026-04-01 to 2026-07-01 the modules went from 105 to 105 (2 new, 2 gone). Exceptions per 1,000 lines: 0.004 at 2026-04-01; at 2026-07-01 0.004 under the new layout (-3.6%) and 0.004 under the 2026-04-01 layout (-3.6%). Links between modules: 15,624 at 2026-04-01; at 2026-07-01 16,072 under the new layout (+2.9%) and 16,067 under the 2026-04-01 layout (+2.8%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
+      "title": "From 2026-04-01 to 2026-07-01 the modules went from 105 to 105 (2 new, 2 gone). Exceptions per 1,000 lines: 0.089 at 2026-04-01; at 2026-07-01 0.092 under the new layout (+2.7%) and 0.092 under the 2026-04-01 layout (+2.7%). Links between modules: 15,624 at 2026-04-01; at 2026-07-01 16,072 under the new layout (+2.9%) and 16,067 under the 2026-04-01 layout (+2.8%). Neither measure moved by more than 5%, so the old layout cannot show a reorganisation."
     },
     {
       "basis": null,
@@ -6629,7 +6629,7 @@
       "kind": "restructuring",
       "label": "no_stated_intent",
       "source": "computed",
-      "title": "From 2026-10-01 to 2026-11-27 the modules went from 105 to 106 (1 new, 0 gone). Exceptions per 1,000 lines: 0.004 at 2026-10-01; at 2026-11-27 0.007 under the new layout (+63.1%) and 0.007 under the 2026-10-01 layout (+63.1%). Links between modules: 16,346 at 2026-10-01; at 2026-11-27 16,437 under the new layout (+0.6%) and 16,437 under the 2026-10-01 layout (+0.6%). Under the old layout, none of the change in exceptions per 1,000 lines disappears, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
+      "title": "From 2026-10-01 to 2026-11-27 the modules went from 105 to 106 (1 new, 0 gone). Exceptions per 1,000 lines: 0.093 at 2026-10-01; at 2026-11-27 0.008 under the new layout (-91.4%) and 0.008 under the 2026-10-01 layout (-91.4%). Links between modules: 16,346 at 2026-10-01; at 2026-11-27 16,437 under the new layout (+0.6%) and 16,437 under the 2026-10-01 layout (+0.6%). Under the old layout, none of the change in exceptions per 1,000 lines disappears, so the layout change is not counted as a reorganisation (the rule asks for at least 50% of one change)."
     },
     {
       "basis": "restructuring_commit",
@@ -9889,31 +9889,31 @@
       "series": [
         {
           "snapshot_date": "2024-01-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2024-04-01",
-          "value": 0.0
+          "value": 1.0
         },
         {
           "snapshot_date": "2024-07-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2024-10-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2025-01-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2025-03-01",
-          "value": 0.0
+          "value": 1.0
         },
         {
           "snapshot_date": "2025-04-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2025-07-01",
@@ -9921,11 +9921,11 @@
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 1.0
+          "value": 2.0
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 0.0
+          "value": 1.0
         },
         {
           "snapshot_date": "2026-04-01",
@@ -9937,11 +9937,11 @@
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 0.0
+          "value": 1.0
         }
       ]
     },
@@ -10043,7 +10043,7 @@
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 0.0
+          "value": 1.0
         },
         {
           "snapshot_date": "2026-01-01",
@@ -10076,7 +10076,7 @@
         },
         {
           "snapshot_date": "2024-04-01",
-          "value": 1.0
+          "value": 2.0
         },
         {
           "snapshot_date": "2024-07-01",
@@ -10092,7 +10092,7 @@
         },
         {
           "snapshot_date": "2025-03-01",
-          "value": 1.0
+          "value": 2.0
         },
         {
           "snapshot_date": "2025-04-01",
@@ -10100,7 +10100,7 @@
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2025-10-01",
@@ -10108,15 +10108,15 @@
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 1.0
+          "value": 2.0
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2026-07-01",
-          "value": 1.0
+          "value": 3.0
         },
         {
           "snapshot_date": "2026-10-01",
@@ -10124,7 +10124,7 @@
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 1.0
+          "value": 2.0
         }
       ]
     },
@@ -10133,59 +10133,59 @@
       "series": [
         {
           "snapshot_date": "2024-01-01",
-          "value": 0.013141
+          "value": 0.08823
         },
         {
           "snapshot_date": "2024-04-01",
-          "value": 0.007166
+          "value": 0.084204
         },
         {
           "snapshot_date": "2024-07-01",
-          "value": 0.008773
+          "value": 0.096503
         },
         {
           "snapshot_date": "2024-10-01",
-          "value": 0.008572
+          "value": 0.096003
         },
         {
           "snapshot_date": "2025-01-01",
-          "value": 0.001709
+          "value": 0.09231
         },
         {
           "snapshot_date": "2025-03-01",
-          "value": 0.001658
+          "value": 0.091209
         },
         {
           "snapshot_date": "2025-04-01",
-          "value": 0.00328
+          "value": 0.093466
         },
         {
           "snapshot_date": "2025-07-01",
-          "value": 0.003227
+          "value": 0.100046
         },
         {
           "snapshot_date": "2025-10-01",
-          "value": 0.004759
+          "value": 0.103106
         },
         {
           "snapshot_date": "2026-01-01",
-          "value": 0.004531
+          "value": 0.092134
         },
         {
           "snapshot_date": "2026-04-01",
-          "value": 0.004384
+          "value": 0.089142
         },
         {
           "snapshot_date": "2026-07-01",
-          "value": 0.004226
+          "value": 0.091569
         },
         {
           "snapshot_date": "2026-10-01",
-          "value": 0.004109
+          "value": 0.093147
         },
         {
           "snapshot_date": "2026-11-27",
-          "value": 0.006701
+          "value": 0.008041
         }
       ]
     },

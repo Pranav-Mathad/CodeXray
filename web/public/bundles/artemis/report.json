@@ -1,5 +1,466 @@
 {
-  "batch_simulation": null,
+  "batch_simulation": {
+    "cell_changes": [
+      {
+        "after": 0,
+        "before": 4,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/(root)",
+        "src": "M:(other)"
+      },
+      {
+        "after": 2108,
+        "before": 2103,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/core",
+        "src": "M:(other)"
+      },
+      {
+        "after": 15,
+        "before": 17,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/jenkins",
+        "src": "M:(other)"
+      },
+      {
+        "after": 608,
+        "before": 610,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/lecture",
+        "src": "M:(other)"
+      },
+      {
+        "after": 1646,
+        "before": 1645,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+        "src": "M:(other)"
+      },
+      {
+        "after": 71,
+        "before": 69,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/videosource",
+        "src": "M:(other)"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:(other)"
+      },
+      {
+        "after": 35,
+        "before": 33,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:(other)"
+      },
+      {
+        "after": 2,
+        "before": 24,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/core",
+        "src": "M:src/main/java/de/tum/cit/aet/artemis/(root)"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/(root)",
+        "src": "M:src/main/java/de/tum/cit/aet/artemis/core"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/jenkins",
+        "src": "M:src/main/java/de/tum/cit/aet/artemis/core"
+      },
+      {
+        "after": 20,
+        "before": 21,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/core",
+        "src": "M:src/main/java/de/tum/cit/aet/artemis/jenkins"
+      },
+      {
+        "after": 61,
+        "before": 59,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/programming",
+        "src": "M:src/main/java/de/tum/cit/aet/artemis/jenkins"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/jenkins",
+        "src": "M:src/main/java/de/tum/cit/aet/artemis/programming"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/java/de/tum/cit/aet/artemis/lecture",
+        "src": "M:src/main/java/de/tum/cit/aet/artemis/videosource"
+      },
+      {
+        "after": 53,
+        "before": 54,
+        "dst": "M:src/main/webapp/app/core",
+        "src": "M:src/main/webapp/app/(root)"
+      },
+      {
+        "after": 13,
+        "before": 12,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/(root)"
+      },
+      {
+        "after": 0,
+        "before": 20,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/account"
+      },
+      {
+        "after": 179,
+        "before": 159,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/account"
+      },
+      {
+        "after": 0,
+        "before": 10,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/admin"
+      },
+      {
+        "after": 318,
+        "before": 287,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/admin"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/assessment"
+      },
+      {
+        "after": 228,
+        "before": 226,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/assessment"
+      },
+      {
+        "after": 44,
+        "before": 42,
+        "dst": "M:src/main/webapp/app/shared-ui",
+        "src": "M:src/main/webapp/app/assessment"
+      },
+      {
+        "after": 34,
+        "before": 36,
+        "dst": "M:src/main/webapp/app/text",
+        "src": "M:src/main/webapp/app/assessment"
+      },
+      {
+        "after": 0,
+        "before": 8,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/atlas"
+      },
+      {
+        "after": 320,
+        "before": 312,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/atlas"
+      },
+      {
+        "after": 0,
+        "before": 13,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/communication"
+      },
+      {
+        "after": 318,
+        "before": 305,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/communication"
+      },
+      {
+        "after": 1,
+        "before": 20,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/core"
+      },
+      {
+        "after": 218,
+        "before": 199,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/core"
+      },
+      {
+        "after": 0,
+        "before": 39,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/course"
+      },
+      {
+        "after": 591,
+        "before": 552,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/course"
+      },
+      {
+        "after": 1,
+        "before": 20,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/exam"
+      },
+      {
+        "after": 495,
+        "before": 476,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/exam"
+      },
+      {
+        "after": 99,
+        "before": 98,
+        "dst": "M:src/main/webapp/app/shared-ui",
+        "src": "M:src/main/webapp/app/exam"
+      },
+      {
+        "after": 38,
+        "before": 39,
+        "dst": "M:src/main/webapp/app/text",
+        "src": "M:src/main/webapp/app/exam"
+      },
+      {
+        "after": 0,
+        "before": 15,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/exercise"
+      },
+      {
+        "after": 469,
+        "before": 454,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/exercise"
+      },
+      {
+        "after": 0,
+        "before": 4,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/fileupload"
+      },
+      {
+        "after": 72,
+        "before": 68,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/fileupload"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/foundation"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/admin",
+        "src": "M:src/main/webapp/app/foundation"
+      },
+      {
+        "after": 15,
+        "before": 14,
+        "dst": "M:src/main/webapp/app/core",
+        "src": "M:src/main/webapp/app/foundation"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/tutorialgroup",
+        "src": "M:src/main/webapp/app/foundation"
+      },
+      {
+        "after": 0,
+        "before": 15,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/hyperion"
+      },
+      {
+        "after": 122,
+        "before": 107,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/hyperion"
+      },
+      {
+        "after": 0,
+        "before": 4,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/iris"
+      },
+      {
+        "after": 82,
+        "before": 78,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/iris"
+      },
+      {
+        "after": 0,
+        "before": 7,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/lecture"
+      },
+      {
+        "after": 268,
+        "before": 261,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/lecture"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/localci"
+      },
+      {
+        "after": 76,
+        "before": 74,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/localci"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/lti"
+      },
+      {
+        "after": 40,
+        "before": 38,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/lti"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/modeling"
+      },
+      {
+        "after": 107,
+        "before": 106,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/modeling"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/notification"
+      },
+      {
+        "after": 21,
+        "before": 20,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/notification"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/presentation"
+      },
+      {
+        "after": 50,
+        "before": 49,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/presentation"
+      },
+      {
+        "after": 0,
+        "before": 18,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/programming"
+      },
+      {
+        "after": 444,
+        "before": 426,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/programming"
+      },
+      {
+        "after": 0,
+        "before": 6,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/quiz"
+      },
+      {
+        "after": 256,
+        "before": 250,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/quiz"
+      },
+      {
+        "after": 0,
+        "before": 6,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/shared-ui"
+      },
+      {
+        "after": 164,
+        "before": 158,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/shared-ui"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/text",
+        "src": "M:src/main/webapp/app/shared-ui"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/sharing"
+      },
+      {
+        "after": 9,
+        "before": 8,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/sharing"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/text"
+      },
+      {
+        "after": 82,
+        "before": 81,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/text"
+      },
+      {
+        "after": 38,
+        "before": 35,
+        "dst": "M:src/main/webapp/app/shared-ui",
+        "src": "M:src/main/webapp/app/text"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:src/main/webapp/app/(root)",
+        "src": "M:src/main/webapp/app/tutorialgroup"
+      },
+      {
+        "after": 145,
+        "before": 141,
+        "dst": "M:src/main/webapp/app/foundation",
+        "src": "M:src/main/webapp/app/tutorialgroup"
+      }
+    ],
+    "fixes_applied": 8,
+    "fixes_skipped": 1,
+    "links_added": 259,
+    "links_removed": 262,
+    "loops_after": 285,
+    "loops_before": 304,
+    "new_exceptions": [],
+    "type": "cheap_loop"
+  },
   "coverage": [
     {
       "files_read": 6504,
@@ -268,8 +729,60 @@
     "Report: 146 files are emerging hotspots at END; the 25 with the highest z are listed."
   ],
   "schema": "codexray.report/1",
-  "stability": [],
-  "usage": [],
+  "stability": [
+    {
+      "rbo": 1.0,
+      "test": "identical_rerun",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "test": "fresh_ai_run",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 0.95635,
+      "test": "commits_removed_5pct",
+      "top10_overlap": 0.9,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 0.848884,
+      "test": "end_date_minus_1_month",
+      "top10_overlap": 0.7,
+      "top5_overlap": 0.8
+    },
+    {
+      "rbo": 0.922392,
+      "test": "weights_changed_20pct",
+      "top10_overlap": 0.8,
+      "top5_overlap": 1.0
+    }
+  ],
+  "usage": [
+    {
+      "cached_calls": 0,
+      "cached_input_tokens": 136983,
+      "calls": 90,
+      "cost_usd": 2.265152,
+      "input_tokens": 247068,
+      "job": "B",
+      "model": "claude-opus-5-5",
+      "output_tokens": 63844
+    },
+    {
+      "cached_calls": 0,
+      "cached_input_tokens": 63116,
+      "calls": 73,
+      "cost_usd": 0.017665,
+      "input_tokens": 75335,
+      "job": "C",
+      "model": "claude-haiku-5-5",
+      "output_tokens": 14617
+    }
+  ],
   "weights": {
     "P": 0.2,
     "R": 0.4,
@@ -299,7 +812,7 @@
     {
       "name": "decisions_holding",
       "unit": "decisions",
-      "value": 3.0
+      "value": 9.0
     },
     {
       "name": "decisions_mostly_holding",
@@ -314,12 +827,12 @@
     {
       "name": "decisions_spreading",
       "unit": "decisions",
-      "value": 8.0
+      "value": 11.0
     },
     {
       "name": "exceptions_per_kloc",
       "unit": "per 1,000 lines",
-      "value": 0.289491
+      "value": 0.290673
     },
     {
       "name": "two_way_module_pairs",

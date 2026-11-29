@@ -1,5 +1,154 @@
 {
-  "batch_simulation": null,
+  "batch_simulation": {
+    "cell_changes": [
+      {
+        "after": 5510,
+        "before": 5508,
+        "dst": "M:src/Core/Content",
+        "src": "M:(root)"
+      },
+      {
+        "after": 24300,
+        "before": 24286,
+        "dst": "M:src/Core/Framework",
+        "src": "M:(root)"
+      },
+      {
+        "after": 60,
+        "before": 64,
+        "dst": "M:src/Core/Installer",
+        "src": "M:(root)"
+      },
+      {
+        "after": 62,
+        "before": 72,
+        "dst": "M:src/Core/Maintenance",
+        "src": "M:(root)"
+      },
+      {
+        "after": 276,
+        "before": 278,
+        "dst": "M:src/Storefront/Framework",
+        "src": "M:(root)"
+      },
+      {
+        "after": 4097,
+        "before": 4094,
+        "dst": "M:src/Core/Framework",
+        "src": "M:src/Core/Checkout"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/Core/Migration",
+        "src": "M:src/Core/Checkout"
+      },
+      {
+        "after": 5621,
+        "before": 5618,
+        "dst": "M:src/Core/Framework",
+        "src": "M:src/Core/Content"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:src/Core/Maintenance",
+        "src": "M:src/Core/Content"
+      },
+      {
+        "after": 0,
+        "before": 2,
+        "dst": "M:src/Storefront/Framework",
+        "src": "M:src/Core/Content"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/Core/Installer",
+        "src": "M:src/Core/Framework"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/Core/Maintenance",
+        "src": "M:src/Core/Framework"
+      },
+      {
+        "after": 127,
+        "before": 123,
+        "dst": "M:src/Core/Framework",
+        "src": "M:src/Core/Maintenance"
+      },
+      {
+        "after": 63,
+        "before": 64,
+        "dst": "M:src/Core/Checkout",
+        "src": "M:src/Core/Migration"
+      },
+      {
+        "after": 2186,
+        "before": 2189,
+        "dst": "M:src/Core/Framework",
+        "src": "M:src/Core/Migration"
+      },
+      {
+        "after": 2540,
+        "before": 2539,
+        "dst": "M:src/Core/Framework",
+        "src": "M:src/Core/System"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/Core/Maintenance",
+        "src": "M:src/Core/System"
+      },
+      {
+        "after": 599,
+        "before": 598,
+        "dst": "M:src/Core/Framework",
+        "src": "M:src/Elasticsearch"
+      },
+      {
+        "after": 0,
+        "before": 1,
+        "dst": "M:src/Core/Maintenance",
+        "src": "M:src/Elasticsearch"
+      },
+      {
+        "after": 54,
+        "before": 53,
+        "dst": "M:src/Core/Content",
+        "src": "M:src/Storefront/DependencyInjection"
+      },
+      {
+        "after": 76,
+        "before": 77,
+        "dst": "M:src/Storefront/Framework",
+        "src": "M:src/Storefront/DependencyInjection"
+      },
+      {
+        "after": 68,
+        "before": 67,
+        "dst": "M:src/Core/Content",
+        "src": "M:src/Storefront/Framework"
+      },
+      {
+        "after": 309,
+        "before": 310,
+        "dst": "M:src/Core/Framework",
+        "src": "M:src/Storefront/Framework"
+      }
+    ],
+    "fixes_applied": 4,
+    "fixes_skipped": 0,
+    "links_added": 30,
+    "links_removed": 31,
+    "loops_after": 72,
+    "loops_before": 78,
+    "new_exceptions": [],
+    "type": "cheap_loop"
+  },
   "coverage": [
     {
       "files_read": 2881,
@@ -200,8 +349,60 @@
     "Report: a decision document counts only when it was added after 2025-03-01 and names the module's full folder path, or the commit's pull-request number or id; 4 changes matched one of 60 such documents."
   ],
   "schema": "codexray.report/1",
-  "stability": [],
-  "usage": [],
+  "stability": [
+    {
+      "rbo": 1.0,
+      "test": "identical_rerun",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "test": "fresh_ai_run",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 0.996692,
+      "test": "commits_removed_5pct",
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 0.791309,
+      "test": "end_date_minus_1_month",
+      "top10_overlap": 0.6,
+      "top5_overlap": 0.8
+    },
+    {
+      "rbo": 0.855121,
+      "test": "weights_changed_20pct",
+      "top10_overlap": 0.8,
+      "top5_overlap": 0.8
+    }
+  ],
+  "usage": [
+    {
+      "cached_calls": 0,
+      "cached_input_tokens": 152994,
+      "calls": 101,
+      "cost_usd": 2.226636,
+      "input_tokens": 237444,
+      "job": "B",
+      "model": "claude-opus-5-5",
+      "output_tokens": 63843
+    },
+    {
+      "cached_calls": 0,
+      "cached_input_tokens": 138448,
+      "calls": 146,
+      "cost_usd": 0.026961,
+      "input_tokens": 76716,
+      "job": "C",
+      "model": "claude-haiku-5-5",
+      "output_tokens": 30091
+    }
+  ],
   "weights": {
     "P": 0.2,
     "R": 0.4,
@@ -231,7 +432,7 @@
     {
       "name": "decisions_holding",
       "unit": "decisions",
-      "value": 0.0
+      "value": 5.0
     },
     {
       "name": "decisions_mostly_holding",
@@ -241,17 +442,17 @@
     {
       "name": "decisions_slipping",
       "unit": "decisions",
-      "value": 1.0
+      "value": 2.0
     },
     {
       "name": "decisions_spreading",
       "unit": "decisions",
-      "value": 0.0
+      "value": 2.0
     },
     {
       "name": "exceptions_per_kloc",
       "unit": "per 1,000 lines",
-      "value": 0.133868
+      "value": 0.174028
     },
     {
       "name": "two_way_module_pairs",

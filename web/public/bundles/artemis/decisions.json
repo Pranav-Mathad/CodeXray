@@ -2,6 +2,61 @@
   "checks": [
     {
       "conformance": 1.0,
+      "decision_id": "artemis/aiworker-contracts-independent",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 1,
+      "opportunities": 16,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/aiworker-not-depend-on-workloads",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 4,
+      "opportunities": 137,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/foundation-not-depend-on-shared-ui",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 13,
+      "opportunities": 72,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/foundation-not-depend-on-shared-ui",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 13,
+      "opportunities": 89,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/foundation-not-depend-on-shared-ui",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 13,
+      "opportunities": 93,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
       "decision_id": "artemis/habit-api-uses-domain",
       "exceptions": 0,
       "exceptions_per_kloc": 0.0,
@@ -1772,6 +1827,314 @@
       "status": "holding"
     },
     {
+      "conformance": 0.556452,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 220,
+      "exceptions_per_kloc": 0.583799,
+      "modules_covered": 17,
+      "opportunities": 496,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "4932dc9435fc9de42d178151079fc3c6d8e31cb5",
+      "status": "broken"
+    },
+    {
+      "conformance": 0.60501,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 205,
+      "exceptions_per_kloc": 0.515982,
+      "modules_covered": 17,
+      "opportunities": 519,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "1fd1813e1ed37fea9b7ee6a730fe06fc63698601",
+      "status": "broken"
+    },
+    {
+      "conformance": 0.623596,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 201,
+      "exceptions_per_kloc": 0.506752,
+      "modules_covered": 17,
+      "opportunities": 534,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
+      "status": "broken"
+    },
+    {
+      "conformance": 0.705426,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 152,
+      "exceptions_per_kloc": 0.392768,
+      "modules_covered": 17,
+      "opportunities": 516,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
+      "status": "broken"
+    },
+    {
+      "conformance": 0.969369,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 17,
+      "exceptions_per_kloc": 0.042791,
+      "modules_covered": 17,
+      "opportunities": 555,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "27f327a06f09f28b956f9161d1fa51ca7d96cb11",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.97084,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 17,
+      "exceptions_per_kloc": 0.041786,
+      "modules_covered": 17,
+      "opportunities": 583,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0c3135e48d3c502685331b9a792cdd7ec6af310c",
+      "status": "mostly_holding"
+    },
+    {
+      "conformance": 0.969208,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 21,
+      "exceptions_per_kloc": 0.04657,
+      "modules_covered": 18,
+      "opportunities": 682,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.995902,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 3,
+      "exceptions_per_kloc": 0.005893,
+      "modules_covered": 20,
+      "opportunities": 732,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "e3000cdd6fdfd2bd1e819c9636c55d26ce38c5bb",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.998679,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001802,
+      "modules_covered": 26,
+      "opportunities": 757,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
+      "status": "spreading"
+    },
+    {
+      "conformance": 0.998871,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001479,
+      "modules_covered": 26,
+      "opportunities": 886,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
+      "status": "holding"
+    },
+    {
+      "conformance": 0.999016,
+      "decision_id": "artemis/module-access-via-api-domain-dto",
+      "exceptions": 1,
+      "exceptions_per_kloc": 0.001182,
+      "modules_covered": 28,
+      "opportunities": 1016,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/notification-services-no-user-entity",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 13,
+      "opportunities": 82,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/notification-services-no-user-entity",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 13,
+      "opportunities": 84,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/notification-services-no-user-entity",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 14,
+      "opportunities": 101,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 35,
+      "opportunities": 14914,
+      "snapshot_date": "2024-01-01",
+      "snapshot_sha": "319af4b4bcac1aa9416aaf113894121972f9ab54",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 39,
+      "opportunities": 16262,
+      "snapshot_date": "2024-04-01",
+      "snapshot_sha": "8d47d7b5e466f92d81b93ed7348de92a6407033c",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 41,
+      "opportunities": 19253,
+      "snapshot_date": "2024-07-01",
+      "snapshot_sha": "257eefc2db8b037038dba62d3eae1b934c09c694",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 50,
+      "opportunities": 19952,
+      "snapshot_date": "2024-10-01",
+      "snapshot_sha": "4932dc9435fc9de42d178151079fc3c6d8e31cb5",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 49,
+      "opportunities": 21002,
+      "snapshot_date": "2025-01-01",
+      "snapshot_sha": "1fd1813e1ed37fea9b7ee6a730fe06fc63698601",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 49,
+      "opportunities": 21442,
+      "snapshot_date": "2025-03-01",
+      "snapshot_sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 39,
+      "opportunities": 20985,
+      "snapshot_date": "2025-04-01",
+      "snapshot_sha": "535e60bbf6a8b65623fcd784a4b7a5999913a02b",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 40,
+      "opportunities": 21519,
+      "snapshot_date": "2025-07-01",
+      "snapshot_sha": "27f327a06f09f28b956f9161d1fa51ca7d96cb11",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 41,
+      "opportunities": 22011,
+      "snapshot_date": "2025-10-01",
+      "snapshot_sha": "0c3135e48d3c502685331b9a792cdd7ec6af310c",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 45,
+      "opportunities": 23548,
+      "snapshot_date": "2026-01-01",
+      "snapshot_sha": "5af5e9d7371451e01af7cdd7599412334f2cc64f",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 48,
+      "opportunities": 25351,
+      "snapshot_date": "2026-04-01",
+      "snapshot_sha": "e3000cdd6fdfd2bd1e819c9636c55d26ce38c5bb",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 66,
+      "opportunities": 26633,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 68,
+      "opportunities": 31695,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
+      "status": "spreading"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/passkey-authentication-service-centralized",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 73,
+      "opportunities": 38235,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "spreading"
+    },
+    {
       "conformance": 1.0,
       "decision_id": "artemis/production-not-tests",
       "exceptions": 0,
@@ -1924,9 +2287,250 @@
       "snapshot_date": "2026-11-27",
       "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
       "status": "slipping"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/protocol-not-depend-on-runtime",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 2,
+      "opportunities": 50,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/shared-ui-not-depend-on-editor",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 14,
+      "opportunities": 292,
+      "snapshot_date": "2026-07-01",
+      "snapshot_sha": "bdf6352b6bf8d7dd13533570de148b620a207e95",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/shared-ui-not-depend-on-editor",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 14,
+      "opportunities": 312,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/shared-ui-not-depend-on-editor",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 14,
+      "opportunities": 305,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/tum-aet-ui-independent-of-artemis",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 1,
+      "opportunities": 146,
+      "snapshot_date": "2026-10-01",
+      "snapshot_sha": "b005f1fd82a2d7b5661487339a3919ecc52349ff",
+      "status": "holding"
+    },
+    {
+      "conformance": 1.0,
+      "decision_id": "artemis/tum-aet-ui-independent-of-artemis",
+      "exceptions": 0,
+      "exceptions_per_kloc": 0.0,
+      "modules_covered": 1,
+      "opportunities": 232,
+      "snapshot_date": "2026-11-27",
+      "snapshot_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+      "status": "holding"
     }
   ],
   "decisions": [
+    {
+      "args": {
+        "from": [
+          "path:src/main/java/de/tum/cit/aet/artemis/aiworker/domain/*",
+          "path:src/main/java/de/tum/cit/aet/artemis/aiworker/dto/*"
+        ],
+        "to": [
+          "M:src/main/java/de/tum/cit/aet/artemis/hyperion",
+          "path:src/main/java/de/tum/cit/aet/artemis/aiworker/service/*",
+          "path:src/main/java/de/tum/cit/aet/artemis/aiworker/config/*",
+          "M:src/main/java/de/tum/cit/aet/artemis/core"
+        ]
+      },
+      "exceptions_allowed": [],
+      "id": "artemis/aiworker-contracts-independent",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 1
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          36,
+          42
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerContractArchitectureTest.java"
+      },
+      "statement": "Classes in the aiworker domain and dto packages do not depend on hyperion, aiworker service or config, core, Spring, Docker, Hazelcast, Redisson or JPA packages."
+    },
+    {
+      "args": {
+        "from": "M:src/main/java/de/tum/cit/aet/artemis/aiworker",
+        "to": [
+          "M:src/main/java/de/tum/cit/aet/artemis/hyperion",
+          "M:src/main/java/de/tum/cit/aet/artemis/programming",
+          "M:src/main/java/de/tum/cit/aet/artemis/exercise",
+          "M:src/main/java/de/tum/cit/aet/artemis/iris",
+          "M:src/main/java/de/tum/cit/aet/artemis/athena",
+          "M:src/main/java/de/tum/cit/aet/artemis/localci",
+          "M:src/main/java/de/tum/cit/aet/artemis/localvc"
+        ]
+      },
+      "exceptions_allowed": [],
+      "id": "artemis/aiworker-not-depend-on-workloads",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 4
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          28,
+          33
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/aiworker/architecture/AiWorkerArchitectureTest.java"
+      },
+      "statement": "Classes in the aiworker package must not depend on classes in the hyperion, programming, exercise, iris, athena, localci or localvc packages."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/async-shared-executor-no-mail",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          46,
+          52
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AsyncMailArchitectureTest.java"
+      },
+      "statement": "Methods annotated @Async on the shared task executor must not transitively reach MailSendingService; mail sending must run on the mailTaskExecutor."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/check-conversation-course-on-write",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          51,
+          70
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/communication/architecture/CommunicationServiceArchitectureTest.java"
+      },
+      "statement": "Methods in ConversationMessagingService and AnswerMessageService that write posts or answer posts through a repository must also call PostingService.ensureConversationBelongsToCourseElseThrow."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/competency-beans-not-require-llm",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          93
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasFeatureGatingArchitectureTest.java"
+      },
+      "statement": "Beans gated behind artemis.atlas.enabled must not require, as a non-optional constructor parameter, a bean gated behind artemis.atlas.atlasllm.enabled."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/dtos-must-not-contain-entities",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          164,
+          359
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java"
+      },
+      "statement": "DTO classes in a module must not have fields referencing @Entity types, and REST controllers must not accept @Entity types in @RequestBody or @RequestPart parameters."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/dtos-no-entity-payloads",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          360,
+          371
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java"
+      },
+      "statement": "DTOs and wire payloads must not embed @Entity types, apart from Class<> type tokens, so that lazily loaded entities are never serialized."
+    },
+    {
+      "args": {
+        "from": "M:src/main/webapp/app/foundation",
+        "to": "M:src/main/webapp/app/shared-ui"
+      },
+      "exceptions_allowed": [],
+      "id": "artemis/foundation-not-depend-on-shared-ui",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 13
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          535,
+          541
+        ],
+        "path": "eslint.config.mjs"
+      },
+      "statement": "app/foundation/ must not depend on app/shared-ui/, because foundation is the base infrastructure layer with no DOM or UI."
+    },
     {
       "args": {
         "from": "role:api",
@@ -2229,6 +2833,497 @@
     },
     {
       "args": {
+        "door": [
+          "api",
+          "domain",
+          "dto"
+        ],
+        "target": [
+          "M:src/main/java/de/tum/cit/aet/artemis/athena",
+          "M:src/main/java/de/tum/cit/aet/artemis/atlas",
+          "M:src/main/java/de/tum/cit/aet/artemis/exam",
+          "M:src/main/java/de/tum/cit/aet/artemis/fileupload",
+          "M:src/main/java/de/tum/cit/aet/artemis/hyperion",
+          "M:src/main/java/de/tum/cit/aet/artemis/iris",
+          "M:src/main/java/de/tum/cit/aet/artemis/lecture",
+          "M:src/main/java/de/tum/cit/aet/artemis/lti",
+          "M:src/main/java/de/tum/cit/aet/artemis/modeling",
+          "M:src/main/java/de/tum/cit/aet/artemis/plagiarism",
+          "M:src/main/java/de/tum/cit/aet/artemis/text",
+          "M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+        ]
+      },
+      "exceptions_allowed": [
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              17,
+              21
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/athena/architecture/AthenaApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/athena/config/AthenaAuthorizationInterceptor.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              17,
+              21
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/athena/architecture/AthenaApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/athena/config/AthenaEnabled.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              16,
+              18
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/atlas/architecture/AtlasApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/atlas/config/AtlasNotPresentException.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              16,
+              18
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/exam/architecture/ExamApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/exam/config/ExamApiNotPresentException.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              15,
+              23
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/iris/config/PyrisAuthorizationInterceptor.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              15,
+              23
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/iris/config/IrisEnabled.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              15,
+              23
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/iris/architecture/IrisApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/event/NewResultEvent.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              16,
+              18
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/lecture/architecture/LectureApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/lecture/config/LectureApiNotPresentException.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              18,
+              20
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/lti/web/LtiResource.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              18,
+              20
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/lti/architecture/LtiApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/lti/config/CustomLti13Configurer.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              17,
+              21
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/modeling/architecture/ModelingApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/modeling/config/ModelingApiNotPresentException.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              17,
+              21
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/modeling/architecture/ModelingApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/modeling/config/ApollonEnabled.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              18,
+              20
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/plagiarism/exception/ProgrammingLanguageNotSupportedForPlagiarismDetectionException.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              18,
+              20
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/plagiarism/web/PlagiarismResultResponseBuilder.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              18,
+              20
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/plagiarism/architecture/PlagiarismApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/plagiarism/exception/PlagiarismApiNotPresentException.java"
+        },
+        {
+          "from": "*",
+          "source": {
+            "lines": [
+              16,
+              18
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/text/architecture/TextApiArchitectureTest.java"
+          },
+          "to": "src/main/java/de/tum/cit/aet/artemis/text/config/TextApiNotPresentException.java"
+        }
+      ],
+      "id": "artemis/module-access-via-api-domain-dto",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 35
+      },
+      "shape": "only_via",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          30,
+          61
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleAccessArchitectureTest.java"
+      },
+      "statement": "Classes outside a module may depend on that module's classes only through its api, domain and dto packages, unless explicitly ignored."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-direct-hazelcast-redis-usage",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          138
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/DistributedDataProviderArchitectureTest.java"
+      },
+      "statement": "Production classes other than the listed provider infrastructure classes must not depend on Hazelcast, Redisson or Spring Data Redis packages; all cross-node state goes through DistributedDataProvider."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-direct-temp-file-creation",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          91
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/core/architecture/TempFileArchitectureTest.java"
+      },
+      "statement": "All code except TempFileUtilService must use TempFileUtilService instead of calling Files.createTempDirectory or Files.createTempFile directly."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-google-library-imports",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          143,
+          151
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java"
+      },
+      "statement": "No class may depend on classes in the com.google packages (Guava, Gson); use Spring, Java Collections, Apache Commons Lang3 or Jackson alternatives instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-hk2-service-annotations",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          44,
+          49
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleServiceArchitectureTest.java"
+      },
+      "statement": "No class of a module may depend on classes in the org.jvnet.hk2.annotations package; Spring's Service annotation must be used instead."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-jackson-tree-model",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          54
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/JacksonTreeModelArchitectureTest.java"
+      },
+      "statement": "Production code does not use the Jackson tree model (JsonNode, ObjectNode, ArrayNode, TreeNode and the databind.node package) and does not call tree-building methods such as readTree or valueToTree."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-jackson2-in-production",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          806,
+          815
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java"
+      },
+      "statement": "Production code must not depend on Jackson 2 packages (com.fasterxml.jackson databind, core, dataformat, datatype, module, jr, jaxrs); only com.fasterxml.jackson.annotation may still be used."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-objectprovider-in-bean-constructors",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1206,
+          1218
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java"
+      },
+      "statement": "Constructors of Spring beans (controllers, repositories, services, components, but not configurations) must not take ObjectProvider parameters to work around circular dependencies."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-programmatic-transaction-management",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          421,
+          425
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java"
+      },
+      "statement": "Production classes do not depend on org.springframework.transaction classes outside its annotation package, and no class depends on the TransactionSynchronization support classes."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-rest-controllers-imported",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          961,
+          993
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java"
+      },
+      "statement": "No class may import a class annotated with @RestController, except the listed resource tests."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/no-root-dayjs-lodash-imports",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          863,
+          874
+        ],
+        "path": "eslint.config.mjs"
+      },
+      "statement": "Code imports 'dayjs/esm' and 'lodash-es' instead of 'dayjs' and 'lodash', and follows further restricted import patterns defined elsewhere in the config."
+    },
+    {
+      "args": {
+        "from": "path:src/main/java/de/tum/cit/aet/artemis/notification/service/notifications/*",
+        "to": "path:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java"
+      },
+      "exceptions_allowed": [
+        {
+          "from": "*/notification/service/notifications/SingleUserNotificationService.java",
+          "source": {
+            "lines": [
+              68,
+              74
+            ],
+            "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationMailServiceArchitectureTest.java"
+          },
+          "to": "*"
+        }
+      ],
+      "id": "artemis/notification-services-no-user-entity",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 14
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          62,
+          78
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/notification/architecture/NotificationMailServiceArchitectureTest.java"
+      },
+      "statement": "Services in notification.service.notifications, including the push_notifications subpackage, must not depend on the JPA User entity; SingleUserNotificationService is the documented exception."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/only-llm-core-builds-llm-clients",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          45,
+          57
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/LlmClientArchitectureTest.java"
+      },
+      "statement": "Only the LLM core packages core.service.llm and core.config.llm may depend on LLM provider client and model classes, or read the LLM endpoints that hold URLs and keys."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/only-messaging-service-uses-broker",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          124
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/WebsocketTopicArchitectureTest.java"
+      },
+      "statement": "No class other than WebsocketMessagingService depends on Spring's SimpMessageSendingOperations, so messages only go to declared websocket topics."
+    },
+    {
+      "args": {
+        "from": "!path:*/account/service/PasskeyAuthenticationService.java",
+        "to": "path:*/account/service/PasskeyAuthenticationService.java"
+      },
+      "exceptions_allowed": [],
+      "id": "artemis/passkey-authentication-service-centralized",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 73
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          96,
+          102
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/core/authorization/AuthorizationArchitectureTest.java"
+      },
+      "statement": "No production class other than PasskeyAuthenticationService itself may depend on PasskeyAuthenticationService; administrator elevation is decided by ElevatedAccessService."
+    },
+    {
+      "args": {
         "from": "kind:production",
         "to": "kind:test"
       },
@@ -2244,6 +3339,201 @@
         "path": null
       },
       "statement": "Production code does not depend on test code."
+    },
+    {
+      "args": {
+        "from": "path:src/main/java/de/tum/cit/aet/artemis/hyperion/protocol/*",
+        "to": "path:src/main/java/de/tum/cit/aet/artemis/hyperion/runtime/*"
+      },
+      "exceptions_allowed": [],
+      "id": "artemis/protocol-not-depend-on-runtime",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 2
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          21,
+          24
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/hyperion/runtime/architecture/RuntimeArchitectureTest.java"
+      },
+      "statement": "Classes in the hyperion protocol package must not depend on classes in the hyperion runtime package (nor on Spring or Micrometer)."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/rest-controllers-in-web-package",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1,
+          193
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleResourceArchitectureTest.java"
+      },
+      "statement": "REST controllers must be named with the suffix 'Resource', reside in the 'web' package, return ResponseEntity and follow REST path conventions."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/rest-controllers-no-entity-types",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          37,
+          42
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleEntityUsageArchitectureTest.java"
+      },
+      "statement": "REST controllers must not return or accept @Entity types, and DTO classes must not contain fields that reference @Entity types."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/scheduled-methods-use-system-principal",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          32,
+          38
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/SecurityContextArchitectureTest.java"
+      },
+      "statement": "Methods annotated with @Scheduled must not call SecurityUtils.setAuthorizationObject() and must install the system principal via runAsSystem or setSystemAuthorizationObject."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/scheduling-classes-only-optional",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          1309,
+          1316
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/ArchitectureTest.java"
+      },
+      "statement": "Classes that are not part of the scheduling profile may use classes annotated with the scheduling profile only through Optional-wrapped constructor injection."
+    },
+    {
+      "args": {
+        "from": "M:src/main/webapp/app/shared-ui",
+        "to": "M:src/main/webapp/app/editor"
+      },
+      "exceptions_allowed": [],
+      "id": "artemis/shared-ui-not-depend-on-editor",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 14
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          568,
+          573
+        ],
+        "path": "eslint.config.mjs"
+      },
+      "statement": "app/shared-ui/ must not depend on app/editor/, since shared-ui holds generic UI primitives and the editor stack sits above it."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/tests-use-test-repositories",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          237,
+          268
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/module/AbstractModuleRepositoryArchitectureTest.java"
+      },
+      "statement": "Test classes should use test repositories rather than production repositories that have test subclasses."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/token-endpoints-use-only-dtos",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          47,
+          55
+        ],
+        "path": "src/test/java/de/tum/cit/aet/artemis/shared/architecture/AllowedScopesArchitectureTest.java"
+      },
+      "statement": "Endpoints annotated with @AllowedScopes must also carry an @EnforceAtLeast annotation and must neither take nor return domain objects in their bodies."
+    },
+    {
+      "args": {
+        "from": "M:packages/tum-aet-ui",
+        "to": "path:src/main/webapp/app/*"
+      },
+      "exceptions_allowed": [],
+      "id": "artemis/tum-aet-ui-independent-of-artemis",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {
+        "modules_covered": 1
+      },
+      "shape": "forbid",
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          651,
+          655
+        ],
+        "path": "eslint.config.mjs"
+      },
+      "statement": "TUM AET UI must not depend on Artemis application code (app, test) or its application UI frameworks; host-specific code belongs in app/shared-ui/tum-aet-ui-integration."
+    },
+    {
+      "args": {},
+      "exceptions_allowed": [],
+      "id": "artemis/use-esm-library-variants",
+      "proposed_by": "ai",
+      "reviewed": true,
+      "scope": {},
+      "shape": null,
+      "source": {
+        "kind": "enforced",
+        "lines": [
+          312,
+          329
+        ],
+        "path": "eslint.config.mjs"
+      },
+      "statement": "Code must import dayjs from 'dayjs/esm' and lodash from 'lodash-es' instead of the plain packages, and must follow the tum-aet-ui consumer import patterns defined elsewhere."
     }
   ],
   "schema": "codexray.decisions/1"

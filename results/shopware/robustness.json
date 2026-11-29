@@ -1,0 +1,267 @@
+{
+  "baseline_top10": [
+    "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+    "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+    "shopware/shaky_foundation/F:src/Core/Content/Product/ProductDefinition.php",
+    "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+    "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+    "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+    "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+    "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+    "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity",
+    "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product"
+  ],
+  "end_sha": "ec8b7141762457f03741e59f85cb1eeb852b062d",
+  "findings": 213,
+  "schema": "codexray.robustness/1",
+  "target_top5_unchanged": 4,
+  "tests": [
+    {
+      "rbo": 1.0,
+      "same_findings_bytes": true,
+      "tables_differing": [],
+      "target_met": true,
+      "test": "identical_rerun",
+      "top10": [
+        "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+        "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+        "shopware/shaky_foundation/F:src/Core/Content/Product/ProductDefinition.php",
+        "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+        "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+        "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+        "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+        "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+        "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity",
+        "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product"
+      ],
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "target_met": true,
+      "test": "fresh_ai_run",
+      "top10": [
+        "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+        "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+        "shopware/shaky_foundation/F:src/Core/Content/Product/ProductDefinition.php",
+        "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+        "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+        "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+        "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+        "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+        "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity",
+        "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product"
+      ],
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0,
+      "verdict_votes": {
+        "findings_all_votes_agree": 22,
+        "findings_judged": 24,
+        "votes": 72,
+        "votes_matching_the_verdict": 69
+      }
+    },
+    {
+      "commits_removed": 994,
+      "rbo": 0.996692,
+      "seed": 20261128,
+      "target_met": true,
+      "test": "commits_removed_5pct",
+      "top10": [
+        "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+        "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+        "shopware/shaky_foundation/F:src/Core/Content/Product/ProductDefinition.php",
+        "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+        "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+        "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+        "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+        "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+        "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity",
+        "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product"
+      ],
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "end_date": "2026-10-27",
+      "end_sha": "2bb45b6094165de9a472df5d15336cc75ac55b92",
+      "rbo": 0.791309,
+      "target_met": true,
+      "test": "end_date_minus_1_month",
+      "top10": [
+        "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+        "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+        "shopware/shaky_foundation/F:src/Core/System/SalesChannel/SalesChannelContext.php",
+        "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+        "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+        "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+        "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+        "shopware/cheap_loop/M:src/Core/Content|M:src/Storefront/Framework",
+        "shopware/overloaded_class/F:src/Core/System/SalesChannel/SalesChannelEntity.php#SalesChannelEntity",
+        "shopware/cheap_loop/M:src/Core/Checkout|M:src/Core/Migration"
+      ],
+      "top10_overlap": 0.6,
+      "top5_overlap": 0.8
+    },
+    {
+      "rbo": 0.855121,
+      "target_met": true,
+      "test": "weights_changed_20pct",
+      "top10": [
+        "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+        "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+        "shopware/shaky_foundation/F:src/Core/System/SalesChannel/SalesChannelContext.php",
+        "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+        "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+        "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+        "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+        "shopware/cheap_loop/M:src/Core/Content|M:src/Storefront/Framework",
+        "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+        "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity"
+      ],
+      "top10_overlap": 0.8,
+      "top5_overlap": 0.8,
+      "variants": [
+        {
+          "rbo": 0.984359,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+            "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+            "shopware/shaky_foundation/F:src/Core/Content/Product/ProductDefinition.php",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+            "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+            "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+            "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product",
+            "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+            "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity"
+          ],
+          "top10_overlap": 1.0,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.23077,
+            "R": 0.384615,
+            "S": 0.384615
+          }
+        },
+        {
+          "rbo": 0.855121,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+            "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+            "shopware/shaky_foundation/F:src/Core/System/SalesChannel/SalesChannelContext.php",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+            "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+            "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+            "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+            "shopware/cheap_loop/M:src/Core/Content|M:src/Storefront/Framework",
+            "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+            "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity"
+          ],
+          "top10_overlap": 0.8,
+          "top5_overlap": 0.8,
+          "weights": {
+            "P": 0.166666,
+            "R": 0.416667,
+            "S": 0.416667
+          }
+        },
+        {
+          "rbo": 0.859799,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+            "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+            "shopware/shaky_foundation/F:src/Core/System/SalesChannel/SalesChannelContext.php",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+            "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+            "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+            "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+            "shopware/cheap_loop/M:src/Core/Content|M:src/Storefront/Framework",
+            "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity",
+            "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System"
+          ],
+          "top10_overlap": 0.8,
+          "top5_overlap": 0.8,
+          "weights": {
+            "P": 0.185185,
+            "R": 0.444445,
+            "S": 0.37037
+          }
+        },
+        {
+          "rbo": 0.984773,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+            "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+            "shopware/shaky_foundation/F:src/Core/Content/Product/ProductDefinition.php",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+            "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+            "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+            "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product",
+            "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+            "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity"
+          ],
+          "top10_overlap": 1.0,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.217391,
+            "R": 0.347826,
+            "S": 0.434783
+          }
+        },
+        {
+          "rbo": 0.863959,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+            "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+            "shopware/shaky_foundation/F:src/Core/PlatformRequest.php",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+            "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+            "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+            "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+            "shopware/cheap_loop/M:src/Core/Content|M:src/Storefront/Framework",
+            "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product"
+          ],
+          "top10_overlap": 0.8,
+          "top5_overlap": 0.8,
+          "weights": {
+            "P": 0.185185,
+            "R": 0.37037,
+            "S": 0.444445
+          }
+        },
+        {
+          "rbo": 0.981197,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "shopware/shaky_foundation/F:src/Core/Framework/Feature.php",
+            "shopware/shaky_foundation/F:src/Core/Framework/DataAbstractionLayer/DataAbstractionLayerException.php",
+            "shopware/shaky_foundation/F:src/Core/Content/Product/ProductDefinition.php",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/app/store|M:src/Administration/Resources/app/administration/src/core",
+            "shopware/foundation_on_features/M:src/Core/(root)|M:src/Core/DevOps",
+            "shopware/hidden_partners/F:src/Administration/Resources/app/administration/scripts/runNpmAudit.ts|F:src/Storefront/Resources/app/storefront/scripts/runNpmAudit.ts",
+            "shopware/overloaded_class/F:src/Core/Content/Product/ProductEntity.php#ProductEntity",
+            "shopware/overloaded_class/F:src/Core/Checkout/Customer/CustomerEntity.php#CustomerEntity",
+            "shopware/broken_rule/M:src/Administration/Resources/app/administration/src/module/sw-product|M:src/Administration/Resources/app/administration/src/module/sw-product",
+            "shopware/cheap_loop/M:src/Core/Maintenance|M:src/Core/System"
+          ],
+          "top10_overlap": 1.0,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.217391,
+            "R": 0.434783,
+            "S": 0.347826
+          }
+        }
+      ]
+    }
+  ]
+}

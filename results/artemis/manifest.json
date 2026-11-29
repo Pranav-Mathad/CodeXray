@@ -803,11 +803,11 @@
     "Model: A file's id is its path at END. A file deleted before END keeps the path it had at the snapshot, so its id changes if it was renamed before it was deleted.",
     "Model: Classes and functions are nodes directly under their file. Calls between functions are not established, so the map has no function-level links."
   ],
-  "params_hash": "a98a4e0ab379c686cec2d138c01977e6451f591cf7980ba5e2f493160d476b52",
+  "params_hash": "972a653782a41a49b7a22e5b2f1bfea1a249efde1d5d8e9f3d1d57db20e91bac",
   "repo": "ls1intum/Artemis",
   "repo_id": "artemis",
   "repo_url": "https://github.com/ls1intum/Artemis.git",
-  "rules_hash": null,
+  "rules_hash": "aeaaac2cff371a32172e53f1a348c7410e1767dc773bb8dfb849d7e8cc240da8",
   "schema": "codexray.manifest/1",
   "settings": {
     "analyze": {
@@ -931,13 +931,106 @@
         "api_key_env": "LLM_API_KEY",
         "base_url": "https://llm.hackatum.check24.de/api/v1/proxy/anthropic/auto"
       },
+      "job_a": {
+        "examples_per_rule": 5,
+        "exclude": [
+          "*/node_modules/*",
+          "*/vendor/*",
+          "*/fixtures/*",
+          "*/__snapshots__/*"
+        ],
+        "max_lines": 200,
+        "sources": [
+          {
+            "kind": "enforced",
+            "label": "architecture test",
+            "min_lines": 30,
+            "paths": [
+              "*ArchitectureTest.*",
+              "*ArchTest.*"
+            ]
+          },
+          {
+            "blocks": [
+              "<RestrictImports>",
+              "'no-restricted-imports'"
+            ],
+            "kind": "enforced",
+            "label": "import ban",
+            "paths": [
+              "pom.xml",
+              "*/pom.xml",
+              "eslint.config.*",
+              "*/eslint.config.*",
+              "*/eslint-config-*/index.js"
+            ]
+          },
+          {
+            "kind": "enforced",
+            "label": "analysis rule",
+            "paths": [
+              "*/StaticAnalyze/PHPStan/Rules/*Rule.php"
+            ]
+          },
+          {
+            "kind": "written",
+            "label": "decision document",
+            "paths": [
+              "adr/*.md",
+              "*/adr/*.md"
+            ]
+          },
+          {
+            "kind": "written",
+            "label": "guideline",
+            "paths": [
+              "coding-guidelines/*.md"
+            ]
+          },
+          {
+            "kind": "written",
+            "label": "rules file for agents",
+            "min_lines": 5,
+            "paths": [
+              "AGENTS.md",
+              "*/AGENTS.md",
+              "CLAUDE.md",
+              "*/CLAUDE.md",
+              ".github/copilot-instructions.md",
+              ".cursorrules",
+              ".cursor/rules/*"
+            ]
+          }
+        ],
+        "statement_max_words": 40,
+        "workers": 6
+      },
+      "job_b": {
+        "max_findings": 25,
+        "types": [
+          "broken_rule",
+          "cheap_loop",
+          "foundation_on_features",
+          "overloaded_class"
+        ]
+      },
+      "job_c": {
+        "max_changed_files": 5,
+        "max_names": 25,
+        "max_neighbours": 6,
+        "max_sentences": 2,
+        "max_words": 50,
+        "window_months": 12
+      },
       "jobs": {
         "A": {
+          "effort": "medium",
           "model": "claude-opus-5-5",
           "price_in": 4.0,
           "price_out": 20.0
         },
         "B": {
+          "effort": "medium",
           "model": "claude-opus-5-5",
           "price_in": 4.0,
           "price_out": 20.0
@@ -968,7 +1061,8 @@
       "stability": {
         "retries": 1,
         "votes": 3
-      }
+      },
+      "workers": 6
     },
     "labels": {
       "identity": {

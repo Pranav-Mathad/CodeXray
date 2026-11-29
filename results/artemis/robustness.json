@@ -1,0 +1,267 @@
+{
+  "baseline_top10": [
+    "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+    "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+    "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+    "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+    "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+    "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+    "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+    "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/SharedQueueManagementService.java",
+    "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+    "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+  ],
+  "end_sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+  "findings": 257,
+  "schema": "codexray.robustness/1",
+  "target_top5_unchanged": 4,
+  "tests": [
+    {
+      "rbo": 1.0,
+      "same_findings_bytes": true,
+      "tables_differing": [],
+      "target_met": true,
+      "test": "identical_rerun",
+      "top10": [
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+        "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+        "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/SharedQueueManagementService.java",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+        "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+      ],
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "rbo": 1.0,
+      "target_met": true,
+      "test": "fresh_ai_run",
+      "top10": [
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+        "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+        "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/SharedQueueManagementService.java",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+        "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+      ],
+      "top10_overlap": 1.0,
+      "top5_overlap": 1.0,
+      "verdict_votes": {
+        "findings_all_votes_agree": 17,
+        "findings_judged": 25,
+        "votes": 74,
+        "votes_matching_the_verdict": 66
+      }
+    },
+    {
+      "commits_removed": 628,
+      "rbo": 0.95635,
+      "seed": 20261128,
+      "target_met": true,
+      "test": "commits_removed_5pct",
+      "top10": [
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+        "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+        "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIEventListenerService.java",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+        "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+      ],
+      "top10_overlap": 0.9,
+      "top5_overlap": 1.0
+    },
+    {
+      "end_date": "2026-10-27",
+      "end_sha": "6990dc09efd4e49a3105331809ad69992e923f3a",
+      "rbo": 0.848884,
+      "target_met": true,
+      "test": "end_date_minus_1_month",
+      "top10": [
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+        "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/core|M:src/main/java/de/tum/cit/aet/artemis/exercise",
+        "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+        "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIEventListenerService.java",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+        "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/exam|M:src/main/java/de/tum/cit/aet/artemis/exam"
+      ],
+      "top10_overlap": 0.7,
+      "top5_overlap": 0.8
+    },
+    {
+      "rbo": 0.922392,
+      "target_met": true,
+      "test": "weights_changed_20pct",
+      "top10": [
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+        "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIEventListenerService.java",
+        "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+        "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+        "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/exam|M:src/main/java/de/tum/cit/aet/artemis/exam"
+      ],
+      "top10_overlap": 0.8,
+      "top5_overlap": 1.0,
+      "variants": [
+        {
+          "rbo": 0.952594,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+            "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+            "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+            "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIEventListenerService.java",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+            "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+          ],
+          "top10_overlap": 0.9,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.23077,
+            "R": 0.384615,
+            "S": 0.384615
+          }
+        },
+        {
+          "rbo": 0.959482,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+            "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+            "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+            "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIEventListenerService.java",
+            "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+          ],
+          "top10_overlap": 0.9,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.166666,
+            "R": 0.416667,
+            "S": 0.416667
+          }
+        },
+        {
+          "rbo": 0.984536,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+            "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+            "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+            "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/SharedQueueManagementService.java",
+            "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+          ],
+          "top10_overlap": 1.0,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.185185,
+            "R": 0.444445,
+            "S": 0.37037
+          }
+        },
+        {
+          "rbo": 0.924071,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+            "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+            "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIEventListenerService.java",
+            "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+            "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/exam|M:src/main/java/de/tum/cit/aet/artemis/exam"
+          ],
+          "top10_overlap": 0.8,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.217391,
+            "R": 0.347826,
+            "S": 0.434783
+          }
+        },
+        {
+          "rbo": 0.922392,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+            "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+            "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIEventListenerService.java",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+            "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+            "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/exam|M:src/main/java/de/tum/cit/aet/artemis/exam"
+          ],
+          "top10_overlap": 0.8,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.185185,
+            "R": 0.37037,
+            "S": 0.444445
+          }
+        },
+        {
+          "rbo": 0.991019,
+          "test": "weights_changed_20pct",
+          "top10": [
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+            "artemis/shaky_foundation/F:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+            "artemis/cheap_loop/M:src/main/webapp/app/course|M:src/main/webapp/app/shared-ui",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java|F:src/main/webapp/app/foundation/feature-toggle/feature-toggle.service.ts",
+            "artemis/cheap_loop/M:src/main/java/de/tum/cit/aet/artemis/notification|M:src/main/java/de/tum/cit/aet/artemis/programming",
+            "artemis/cheap_loop/M:src/main/webapp/app/(root)|M:src/main/webapp/app/foundation",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java|F:src/main/java/de/tum/cit/aet/artemis/localci/service/SharedQueueManagementService.java",
+            "artemis/hidden_partners/F:src/main/java/de/tum/cit/aet/artemis/localci/service/LocalCIProgrammingLanguageFeatureService.java|F:src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+            "artemis/broken_rule/M:src/main/java/de/tum/cit/aet/artemis/communication|M:src/main/java/de/tum/cit/aet/artemis/tutorialgroup"
+          ],
+          "top10_overlap": 1.0,
+          "top5_overlap": 1.0,
+          "weights": {
+            "P": 0.217391,
+            "R": 0.434783,
+            "S": 0.347826
+          }
+        }
+      ]
+    }
+  ]
+}

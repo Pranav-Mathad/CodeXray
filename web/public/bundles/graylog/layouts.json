@@ -91,6 +91,51 @@
       ]
     },
     {
+      "finding_id": "graylog/broken_rule/M:graylog2-web-interface/src/hooks|M:graylog2-web-interface/src/util",
+      "positions": [
+        {
+          "node_id": "M:graylog2-web-interface/src/components",
+          "x": 2009,
+          "y": 149
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/contexts",
+          "x": 638,
+          "y": 150
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/hooks",
+          "x": 1099,
+          "y": 135
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/logic",
+          "x": 2945,
+          "y": 193
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/pages",
+          "x": 176,
+          "y": 109
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/routing",
+          "x": 2488,
+          "y": 317
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/util",
+          "x": 1543,
+          "y": 281
+        },
+        {
+          "node_id": "M:graylog2-web-interface/src/views",
+          "x": 3393,
+          "y": 190
+        }
+      ]
+    },
+    {
       "finding_id": "graylog/cheap_loop/M:graylog2-server/src/main/java/org/graylog/collectors|M:graylog2-server/src/main/java/org/graylog2/indexer",
       "positions": [
         {

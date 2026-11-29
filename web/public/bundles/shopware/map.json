@@ -17,73 +17,73 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/(other)",
-      "source": "computed",
-      "text": "73 files and 6148 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds shared test helpers and mocks for the administration front end, such as deprecation checks, UUID and collection ids, timezone mocking, repository and feature-flag mocks. Store, core and component code use them, and product and order module tests depend on them."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/(root)",
-      "source": "computed",
-      "text": "10 files and 2037 lines. Uses 3 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the root-level configuration of the administration application, mainly its lint setup in `eslint.config.ts`, alongside test and build settings. The build, extension tooling and script modules rely on it, and recent work has centred on the lint and Jest configuration files."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/build",
-      "source": "computed",
-      "text": "118 files and 18584 lines. Uses 2 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the build tooling for the administration interface: Vite plugins that generate virtual modules, a transform that prepares Vue setup code, and helpers for the development process. Code generators, lint rules and the root build use it, and recent work touches the Vite plugin entry and the Vue setup transform."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/build/vite-8",
-      "source": "computed",
-      "text": "1 files and 15 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names are read by other modules. It is a build-tooling area for the administration front end, with a script that runs an npm audit as its most changed file."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/eslint-rules/core-rules",
-      "source": "computed",
-      "text": "27 files and 3674 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the custom lint rules for the administration code, such as checks on translation calls and global default use, with their spec files. No public names are read by other modules and no neighbours are listed, so the packet does not show how it is used elsewhere."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/eslint-rules/deprecation-rules",
-      "source": "computed",
-      "text": "51 files and 18245 lines. Uses 0 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds the custom lint rules that flag deprecated and private API usage in the administration front end, with small helpers for reading API markers, negated glob patterns and ESLint directives. The public API generator and the build step use it, and recent work touches the rule files themselves."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/eslint-rules/plugin-rules",
-      "source": "computed",
-      "text": "2 files and 33 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; this module exposes no public names, uses no other modules and is used by none. Its only recent change is to the file `index.js`."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/eslint-rules/test-rules",
-      "source": "computed",
-      "text": "10 files and 591 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose, and no public names are read from this module. Its files appear to be custom lint rules for tests, such as `no-vm-access.js` and `await-async-functions.js`, and no other module uses it or is used by it."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/extension-tooling",
-      "source": "computed",
-      "text": "6 files and 889 lines. Uses 4 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the lint and test configuration that extension developers share with the administration, with separate settings for ESLint and Jest. The administration root uses it, and a few admin modules (extension, flow and settings services) link to it, while the most recent work touched the ESLint settings."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/(root)",
-      "source": "computed",
-      "text": "5 files and 470 lines. Uses 1 other modules and is used by 4."
+      "source": "ai",
+      "text": "Holds the build helper scripts for the administration app, such as the feature flag and public API source file helpers. Several other script generators and the wider administration code depend on these helpers, and recent changes concern the npm audit script."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/codemods",
-      "source": "computed",
-      "text": "103 files and 10724 lines. Uses 3 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds code-transformation scripts that migrate administration components to the newer single-file component style, run by a single entry point named `run-sfc-migration`. The build tooling and core admin code use it, and recent work centres on the script and template transformers."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/componentImportResolver",
-      "source": "computed",
-      "text": "1 files and 225 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; the module has no public names, uses no other module and is used by none. Its only listed file is `generate.ts`, which changed once."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/create-spec-file",
-      "source": "computed",
-      "text": "1 files and 101 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names, dependencies, dependents or recently changed files are listed for this module. It appears to be a script folder for creating spec files, judging only by its name."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/entitySchemaConverter",
-      "source": "computed",
-      "text": "4 files and 269 lines. Uses 0 other modules and is used by 1."
+      "source": "ai",
+      "text": "Converts entity schema definitions into the form used by the administration's extension tooling, with its types kept alongside. Only the extension tooling module uses it, and it depends on nothing else in the packet."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/extensionTooling",
@@ -92,13 +92,13 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/generate-data-set-list",
-      "source": "computed",
-      "text": "3 files and 108 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Generates the list of data set identifiers used by the administration's build tooling, with the work of pulling those identifiers out of source files handled by `extract-data-set-ids`. The administration's meta area depends on it, and the root scripts folder is its only other link."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/generate-position-identifier-list",
-      "source": "computed",
-      "text": "3 files and 102 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Generates a list of position identifiers for the administration interface, using a single extraction step. The administration metadata module relies on it, and recent work touched its index file."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/generate-public-api",
@@ -112,53 +112,53 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/scripts/validate-package-json",
-      "source": "computed",
-      "text": "1 files and 47 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; the packet lists no public names, no dependencies, no users and no recently changed files for this module. Its name suggests it checks package definition files, but nothing else in the packet confirms this."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/(root)",
-      "source": "computed",
-      "text": "7 files and 1883 lines. Uses 22 other modules and is used by 4."
+      "source": "ai",
+      "text": "Holds the shared global type definitions for the administration source root, which the core, store, composables, mixins and services all draw on. Several extension and settings modules also depend on it, and most recent edits have touched the global types file itself."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/(root)",
-      "source": "computed",
-      "text": "2 files and 664 lines. Uses 7 other modules and is used by 1."
+      "source": "ai",
+      "text": "Starts the administration web application: its entry point wires together the app's services, core setup and initialisation steps. Only the parent root module depends on it, and recent work has been on the entry file `main.ts`."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/adapter",
-      "source": "computed",
-      "text": "27 files and 13854 lines. Uses 4 other modules and is used by 5."
+      "source": "ai",
+      "text": "Connects the administration's core services to the Vue view layer, mainly through the composition extension system and the Vue adapter. The core module and the component layer rely on it most, and recent work has centred on the Vue adapter file."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/component",
-      "source": "computed",
-      "text": "580 files and 113078 lines. Uses 8 other modules and is used by 6."
+      "source": "ai",
+      "text": "Holds the reusable user-interface building blocks of the administration, such as buttons, alerts, form fields, data grids and tree views, plus helpers for overriding template blocks. Core code, services and stores use these parts, and plugins and the order and import modules build on them."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/composables",
-      "source": "computed",
-      "text": "54 files and 5833 lines. Uses 3 other modules and is used by 16."
+      "source": "ai",
+      "text": "Holds the small reusable helper functions the administration interface shares, such as the theme, session, context, notification and snackbar helpers. Many components, init code and product and CMS modules depend on it, while the core and store modules feed into it."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/decorator",
-      "source": "computed",
-      "text": "6 files and 1542 lines. Uses 1 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds decorators for the administration app that extend existing services, such as the condition type data provider. It relies on the app service module and is used by the app root module."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/directive",
-      "source": "computed",
-      "text": "13 files and 2622 lines. Uses 0 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds the small Vue directives used across the administration interface, such as drag and drop behaviour for elements. The settings module for countries and the app initialisation both rely on these directives, and recent work touched tooltip and popover behaviour."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/filter",
-      "source": "computed",
-      "text": "27 files and 802 lines. Uses 1 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the display filters used across the administration interface, such as formatting media names and encoding unicode URIs. Settings screens, components and startup code draw on these filters, and recent changes touched salutation and breadcrumb filters."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/init",
-      "source": "computed",
-      "text": "69 files and 5054 lines. Uses 10 other modules and is used by 1."
+      "source": "ai",
+      "text": "Starts up the administration app by setting up its sidebar, router and other initial pieces before the screens load. It depends most on the core and store modules, and components and the app root rely on it."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/init-post",
@@ -167,48 +167,48 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/init-pre",
-      "source": "computed",
-      "text": "7 files and 487 lines. Uses 3 other modules and is used by 1."
+      "source": "ai",
+      "text": "Sets up the admin interface before it starts, with init files for the data store, state and API services. It relies heavily on the store module, and the application root module uses it."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/mixin",
-      "source": "computed",
-      "text": "33 files and 5014 lines. Uses 5 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the shared mixins of the administration interface, small reusable pieces of behaviour such as notifications, listings, form fields, validation and salutations. Many other parts of the interface, including the root and component folders, reuse them, and recent work touched the generic condition and listing mixins."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/plugin",
-      "source": "computed",
-      "text": "19 files and 1798 lines. Uses 1 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds the administration's plugin layer: small add-ons that add keyboard shortcuts, deprecation warnings, meta information, sanitising and call-stack tracing to the admin interface. Components use it most, and recent work has been on the shortcut and deprecation plugins."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/route",
-      "source": "computed",
-      "text": "1 files and 32 lines. Uses 0 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the routing setup for the administration interface, which decides which screen is shown for each address. The app initialisation and core parts of the administration use it, and the only recent change was to its index file."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/service",
-      "source": "computed",
-      "text": "69 files and 11846 lines. Uses 3 other modules and is used by 30."
+      "source": "ai",
+      "text": "Holds the shared service modules of the administration web app, covering search ranking, rule conditions, entity and file validation, privileges, caching, menus and feature flags. Most of the app root, components and other modules call into it, and it depends mainly on the core layer."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/state",
-      "source": "computed",
-      "text": "2 files and 79 lines. Uses 0 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the administration app's state setup, exposed through a single entry point. The module depends on nothing else, and only the pre-initialisation step of the app uses it, so the names do not show a wider purpose."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/app/store",
-      "source": "computed",
-      "text": "62 files and 5556 lines. Uses 3 other modules and is used by 13."
+      "source": "ai",
+      "text": "Holds the administration's shared client-side state stores, such as notifications, context, modals, extensions and settings items. Many parts of the admin interface read from these stores, and recent work touched the bulk edit and error stores."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/core",
-      "source": "computed",
-      "text": "291 files and 45838 lines. Uses 9 other modules and is used by 48."
+      "source": "ai",
+      "text": "Holds the core building blocks of the administration front end: data handling for entities, criteria and repositories, plus services for API access, login, validation and timezones. Components, modules and the app layer across the admin all depend on it, and recent changes touched the shared bootstrap and factories."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/meta",
-      "source": "computed",
-      "text": "2 files and 712 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration's meta module, whose public names are not read by the packet, so its purpose cannot be stated from names alone. Build scripts in the administration scripts folder use it, and most recent work is on `baseline.ts`."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/(root)",
@@ -222,23 +222,23 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-category",
-      "source": "computed",
-      "text": "43 files and 7968 lines. Uses 3 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the state store for the category detail page in the administration's category module, where a single category is loaded and edited. Core, app store and SEO settings code are used by it, and the module is used by the administration root and other code."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-cms",
-      "source": "computed",
-      "text": "408 files and 40045 lines. Uses 4 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the shared pieces of the content management (CMS) area of the admin: the CMS service, the page store, constants, mixins and favourites services for blocks and elements. Most other admin modules reach into it, and recent work is on the layout assignment modal and the list and detail pages."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-custom-entity",
-      "source": "computed",
-      "text": "15 files and 2987 lines. Uses 2 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the admin screens for custom entities, including generic list and detail pages and components such as CMS page assignment and social media cards. It draws on core services and app components, and no other module in the packet is shown to depend on it."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-customer",
-      "source": "computed",
-      "text": "33 files and 6562 lines. Uses 2 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds the customer management screens of the administration interface, including the customer list, the customer detail pages and the addresses shown for a customer. Core services and the app service layer are used by it, and recent work has been on the list and detail pages."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-dashboard",
@@ -247,18 +247,18 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-export-channel-tracking",
-      "source": "computed",
-      "text": "8 files and 683 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names are read and no other modules use it or are used by it. Its most changed files are an export channel filter mixin and specs for the customer and order list extensions."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-extension",
-      "source": "computed",
-      "text": "84 files and 12010 lines. Uses 5 other modules and is used by 5."
+      "source": "ai",
+      "text": "Manages the administration's extensions area: the store that holds installed and available extensions, the service that runs store actions, and an error mixin shared by extension screens. Core code and the first-run wizard depend on it, and recent work is on extension cards, listings and the removal dialog."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-extension-sdk",
-      "source": "computed",
-      "text": "3 files and 326 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names, neighbours or dependants were read for this module. Its most changed files are a page spec and an index file under the extension SDK area of the administration."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-first-run-wizard",
@@ -267,33 +267,33 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-flow",
-      "source": "computed",
-      "text": "62 files and 16349 lines. Uses 3 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the administration module for building automated flows, with its store of flow state and its shared constants. Core admin code depends on it most, and recent work is on flow detail pages and mail send and rule modals."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-import-export",
-      "source": "computed",
-      "text": "46 files and 10615 lines. Uses 2 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the administration interface for importing and exporting data, with its main public name being the import export service. It relies on the shared core and app services, and is loaded from the top of the administration source tree."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-inactivity-login",
-      "source": "computed",
-      "text": "4 files and 442 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose, since no public names were read and nothing uses or is used by this module. By its name it appears to concern the login page shown after inactivity, and recent work is on the page index file."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-integration",
-      "source": "computed",
-      "text": "8 files and 2049 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration screens for integrations, including a list page and an allowlist component for MCP access. It depends on the core administration code, and no other module uses it, while recent work touches the list page and the MCP allowlist."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-landing-page",
-      "source": "computed",
-      "text": "2 files and 52 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; this module has no public names read and is used by no other module. It depends on the administration service layer, and its only recent change is in its index file."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-login",
-      "source": "computed",
-      "text": "11 files and 1630 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the login screens of the administration: signing in and recovering a forgotten password. It uses shared components, core services and composables, and no other module depends on it."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-mail-template",
@@ -307,8 +307,8 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-media",
-      "source": "computed",
-      "text": "35 files and 6834 lines. Uses 2 other modules and is used by 1."
+      "source": "ai",
+      "text": "Provides the media area of the administration: browsing, uploading and editing media files, including sidebar details such as quick info and usage. Other admin components and the payments module draw on its access rules and a video cover helper."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-newsletter-recipient",
@@ -317,23 +317,23 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-oauth-authorize",
-      "source": "computed",
-      "text": "4 files and 548 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single public purpose, as no public names are read from it. Its name suggests an OAuth authorization screen in the administration, and it depends only on the core module and is used by no other module."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-order",
-      "source": "computed",
-      "text": "125 files and 33842 lines. Uses 4 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the admin interface for orders: order pages, document handling, and the stores and services behind them. Core, app services and bulk edit depend on it, and recent work is on order document cards and the order detail page."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-payments",
-      "source": "computed",
-      "text": "4 files and 150 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration interface module for payments, with access rules for it. No public names are read from it, and it is used by no other module; it depends on the app service, media and payment settings modules."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-privilege-error",
-      "source": "computed",
-      "text": "3 files and 91 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; the packet lists no public names, no dependencies, no dependents and no changed files for this module. Nothing about its role can be read from the packet."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product",
@@ -342,63 +342,63 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-product-stream",
-      "source": "computed",
-      "text": "15 files and 3545 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Administration interface module for product streams, the saved rules that select products. The names do not show a single purpose; most changed are the stream detail page, its value component and a preview modal."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-profile",
-      "source": "computed",
-      "text": "13 files and 2731 lines. Uses 3 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the profile area of the administration interface, where a user manages their own account details and preferences, with its state kept in a profile store. Composables, core code and the settings usage-data module rely on it, and recent work has centred on the profile index page."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-promotion-v2",
-      "source": "computed",
-      "text": "38 files and 5764 lines. Uses 2 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the admin interface for promotions, including the promotion detail page, its discount and code components, and a shared helper for promotion data. The public names are a helper and a detail-page store, and the module is used by the order module and by the admin core."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-property",
-      "source": "computed",
-      "text": "12 files and 1681 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration screens for product properties and their options, such as the property list and the option detail editor. It depends on the app service and core layers, and no other module is shown using it; the public names do not show a single purpose beyond that."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-review",
-      "source": "computed",
-      "text": "6 files and 878 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration screens for product reviews, including a review list and a review detail page. It uses shared mixins and is not used by other modules, and the names alone do not show more detail than that."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-sales-channel",
-      "source": "computed",
-      "text": "74 files and 17411 lines. Uses 2 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration screens for managing sales channels, such as the sales channel detail page and its base view. It uses core, service and component code from the administration app and no other module depends on it, while recent work is on the detail page and its base view."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings",
-      "source": "computed",
-      "text": "13 files and 4601 lines. Uses 2 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the settings area of the administration interface, whose shared list behaviour is exposed through `src/module/sw-settings/mixin/sw-settings-list.mixin`. Several other settings modules, such as snippet, custom field, document and logging, reuse that mixin, and most recent work is on the system configuration component."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-basic-information",
-      "source": "computed",
-      "text": "5 files and 290 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration settings area for basic shop information, with a settings page and a captcha selection component. The packet shows no public names read by other modules and no neighbours, so its wider role is unclear."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-cache",
-      "source": "computed",
-      "text": "5 files and 662 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the cache settings screen of the administration, where an administrator views and clears cache-related options. It uses the administration core and is not used by other modules; the names do not show a single public API, and recent work is on the cache settings index page."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-cart",
-      "source": "computed",
-      "text": "2 files and 89 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single clear purpose; the module name suggests it holds administration settings for the shopping cart. No other modules are shown using it or being used by it, and recent work touched its entry file and its page file."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-country",
-      "source": "computed",
-      "text": "25 files and 5829 lines. Uses 2 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the settings screens for editing countries in the administration, including general country data, address handling and states. It uses the directive and core layers of the administration, and no other module depends on it; the names alone do not show a public interface."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-currency",
-      "source": "computed",
-      "text": "10 files and 1207 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration screens for currency settings, judging by the file names of a list page and a detail page. The packet shows no public names and no links to other modules, and recent work touched the module index and the detail page most."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-custom-field",
@@ -417,18 +417,18 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-document",
-      "source": "computed",
-      "text": "6 files and 2160 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the settings screens for document configuration, with a detail page and a list page for managing document settings. It uses shared admin mixins and the parent settings module, and no other module depends on it; the names do not show a single public purpose."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-language",
-      "source": "computed",
-      "text": "9 files and 2646 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; the module appears to hold the administration screens for languages, with the list and detail pages changed most often. The packet shows no other modules using it and it uses none."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-listing",
-      "source": "computed",
-      "text": "16 files and 3698 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the settings screen for product listing options, including a page for the listing settings and a grid for criteria options. It depends on shared administration code and no other module depends on it, and recent work has centred on the criteria grid and the listing page."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-logging",
@@ -437,13 +437,13 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-login-registration",
-      "source": "computed",
-      "text": "3 files and 213 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single clear purpose, as no public names are read from this module. Its most changed files are the module index, a page index and a page spec, which suggest it holds the settings page for login and registration."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-mailer",
-      "source": "computed",
-      "text": "5 files and 565 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names are read and no other modules are linked to it. The file names suggest mailer settings, with an SMTP settings component and a settings page."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-measurement",
@@ -452,53 +452,53 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-media",
-      "source": "computed",
-      "text": "4 files and 313 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; the packet lists no public names and no neighbours. Recent work touched the settings media page and its specs, which suggests it relates to media settings."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-message-stats",
-      "source": "computed",
-      "text": "4 files and 463 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration settings page for message statistics, which appears to show figures about messages sent. No public names are read by other modules, and it depends only on the core module; the most changed files are its own index and page code and spec tests."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-newsletter",
-      "source": "computed",
-      "text": "3 files and 278 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a clear purpose; the packet lists no public names, and no other module uses or is used by this one. The most changed files are the module entry point, a page component and its spec, which suggest it covers newsletter settings."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-number-range",
-      "source": "computed",
-      "text": "8 files and 1590 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration screens for number ranges, the numbering sequences used for documents such as orders and invoices, with pages for listing, creating and editing them. No public names are read from other modules and no other modules are shown using it, and recent work is on the detail page."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-payment",
-      "source": "computed",
-      "text": "17 files and 1470 lines. Uses 2 other modules and is used by 1."
+      "source": "ai",
+      "text": "Provides the payment settings area of the administration, including an overview of payment methods and their detail and sorting views. Other modules such as payments use it, and it relies on the core and service layers."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-product-feature-sets",
-      "source": "computed",
-      "text": "11 files and 2417 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Appears to be the administration settings area for product feature sets, judging by its file names: a list page, a values card and a modal. It exposes no public names, uses the core module, and no other module depends on it."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-rule",
-      "source": "computed",
-      "text": "31 files and 7778 lines. Uses 2 other modules and is used by 2."
+      "source": "ai",
+      "text": "Holds the settings for rules in the administration interface, with a unit conversion helper as its only listed public name. Core, service and component code use it, and it is used by one component and one mixin."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-salutation",
-      "source": "computed",
-      "text": "6 files and 910 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the settings screens where administrators list and edit salutations, the forms of address used in customer correspondence. The names do not show a single public purpose; the most changed files are its detail and list pages and their specs."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-search",
-      "source": "computed",
-      "text": "28 files and 4464 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration screens for search settings, including live search, the search index and the choice of searchable content. No other module uses it, and the names do not show a single public purpose; recent work touches the live search, search index and searchable content components."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-seo",
-      "source": "computed",
-      "text": "10 files and 2191 lines. Uses 0 other modules and is used by 1."
+      "source": "ai",
+      "text": "Holds the SEO settings area of the admin, where search-friendly URL templates and their per-component store are managed. Root, category and product areas use it, and recent work is on the SEO URL template card and SEO URL component."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-services",
@@ -512,33 +512,33 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-shopware-updates",
-      "source": "computed",
-      "text": "8 files and 1363 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration screens for updating the Shopware shop, including a guided update wizard. It uses shared composables, and no other module depends on it; the names do not show a single public API, but recent work is on the wizard page."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-sitemap",
-      "source": "computed",
-      "text": "2 files and 94 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; the module has no public names read, and it is not used by or uses any other module in the packet. Its most changed files are its index and the sitemap settings page index."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-snippet",
-      "source": "computed",
-      "text": "13 files and 3220 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the administration screens for editing translation snippets in the settings area, with a list page and a detail page. It depends on the settings module and the core, and no other module uses it; recent work touched the list and detail pages."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-state-machine",
-      "source": "computed",
-      "text": "11 files and 1234 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the admin settings screens for state machines, with a list and detail page and components for listing and editing states. It uses the administration app service layer, and no other module depends on it, while recent work touched the state detail and list components."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-store",
-      "source": "computed",
-      "text": "3 files and 196 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "This module is the settings store area of the administration interface, but the packet shows no public names, neighbours or dependents, so its exact role is not clear from the names alone. Its most changed files are its index and the page index."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-tag",
-      "source": "computed",
-      "text": "8 files and 2294 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "This module appears to hold the administration settings screens for tags, judging only by its file paths, since no public names are read. Nothing else in the packet uses it, and it relies on the core module."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-tax",
@@ -547,163 +547,163 @@
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-units",
-      "source": "computed",
-      "text": "6 files and 921 lines. Uses 2 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names are read by other modules. The module sits in the administration settings area and uses the core and app service layers, and recent work is on the unit detail and list pages."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-usage-data",
-      "source": "computed",
-      "text": "21 files and 2032 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the usage data settings screens where a user gives or manages consent for sharing usage data. The only public name is the profile consent component, which the profile module uses, and it depends on the core module; recent work touches the consent modal and its data provider."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-settings-webhook",
-      "source": "computed",
-      "text": "11 files and 2263 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Provides the administration screens for managing webhooks in the settings area, including a list page and a deliveries view. It depends on the shared core of the administration and no other module uses it; the names do not show a public interface beyond the screens themselves."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-sso-error",
-      "source": "computed",
-      "text": "4 files and 197 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a clear purpose; no public names are listed, and no other modules use or are used by it. Its path places it in the administration single sign-on error area, and recent work is on its index page."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/src/module/sw-users-permissions",
-      "source": "computed",
-      "text": "38 files and 10982 lines. Uses 2 other modules and is used by 0."
+      "source": "ai",
+      "text": "Administration screens for managing users and roles, with listing and detail pages; the names do not show a single public purpose. It depends on core, composables and services, and no other module uses it."
     },
     {
       "node_id": "M:src/Administration/Resources/app/administration/twigVuePlugin",
-      "source": "computed",
-      "text": "2 files and 100 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names are read and no other modules use or are used by this one. Its only recent change is in the Twig-to-Vue processor file."
     },
     {
       "node_id": "M:src/Core/(other)",
-      "source": "computed",
-      "text": "85 files and 6888 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the shared test support code for the core: stub repositories, fixtures, builders and test traits that other test suites rely on. Most other modules and the root test setup use it, and recent edits concentrate on the static entity repository stub."
     },
     {
       "node_id": "M:src/Core/(root)",
-      "source": "computed",
-      "text": "7 files and 4066 lines. Uses 2 other modules and is used by 19."
+      "source": "ai",
+      "text": "Holds the core entry points of the platform: default settings, the request types the platform handles, the application kernel and test startup code. Many other modules across the platform depend on it, and most recent changes touch the test bootstrapper and kernel."
     },
     {
       "node_id": "M:src/Core/Checkout",
-      "source": "computed",
-      "text": "1050 files and 92174 lines. Uses 6 other modules and is used by 18."
+      "source": "ai",
+      "text": "Holds the checkout side of the shop: shopping carts, their line items and prices, and the customers, orders, shipping and payment methods that a purchase touches. Most other modules and the storefront pages use it, and recent work has been on document generation and customer registration."
     },
     {
       "node_id": "M:src/Core/Content",
-      "source": "computed",
-      "text": "1369 files and 115125 lines. Uses 7 other modules and is used by 19."
+      "source": "ai",
+      "text": "Holds the content side of the shop: products, categories, media and the shop pages and mail templates that show them. Most other parts of the system depend on it, and recent work is mainly on product detail and listing routes."
     },
     {
       "node_id": "M:src/Core/DevOps",
-      "source": "computed",
-      "text": "176 files and 22286 lines. Uses 9 other modules and is used by 9."
+      "source": "ai",
+      "text": "Holds the developer-operations tooling for the core: static analysis rules, test helpers, code generators and checks that run on changes before they merge. Most other modules use it, the environment and configuration helpers most of all, and recent work is on PHPStan rules for test mocks and deprecations."
     },
     {
       "node_id": "M:src/Core/Framework",
-      "source": "computed",
-      "text": "2315 files and 202286 lines. Uses 11 other modules and is used by 26."
+      "source": "ai",
+      "text": "Provides the shared foundation the rest of the platform builds on: the data abstraction layer for defining and querying entities, plus the request context, identifiers and test helpers. Almost every other module depends on it, and recent work touches its dependency injection configuration and definition validation."
     },
     {
       "node_id": "M:src/Core/Installer",
-      "source": "computed",
-      "text": "33 files and 2803 lines. Uses 5 other modules and is used by 3."
+      "source": "ai",
+      "text": "Guides a new shop through its first-time setup: checking that the server meets requirements, writing configuration, importing the database and running migrations, then handing over to the finished shop. It depends mostly on the framework module and is used by the root of the project."
     },
     {
       "node_id": "M:src/Core/Maintenance",
-      "source": "computed",
-      "text": "35 files and 4211 lines. Uses 7 other modules and is used by 8."
+      "source": "ai",
+      "text": "Holds the maintenance tooling for a shop: installing and setting up the system, provisioning users and sales channels, and staging copies of a shop for testing. Installer, the root application and the administration use it, and it relies heavily on the framework module."
     },
     {
       "node_id": "M:src/Core/Migration",
-      "source": "computed",
-      "text": "942 files and 71952 lines. Uses 5 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the database migration steps that change the storage schema and seed data over time, each named with a timestamp and a short description of its change. Most other modules are migrations-driven callers, and recent work is on adding product-related columns and the revocation request form."
     },
     {
       "node_id": "M:src/Core/Profiling",
-      "source": "computed",
-      "text": "22 files and 1786 lines. Uses 4 other modules and is used by 6."
+      "source": "ai",
+      "text": "Collects performance and debugging data while the shop runs, such as timings, database queries and feature flag use, so developers can see where time goes. Most other modules, including the root and checkout, report into it, and it builds on the framework module."
     },
     {
       "node_id": "M:src/Core/Service",
-      "source": "computed",
-      "text": "61 files and 4104 lines. Uses 3 other modules and is used by 0."
+      "source": "ai",
+      "text": "Manages the lifecycle of installable services and the permissions they request, including installing, updating and recording consent to them. The rest of the application depends on it heavily, and it relies mainly on the framework module."
     },
     {
       "node_id": "M:src/Core/System",
-      "source": "computed",
-      "text": "685 files and 52960 lines. Uses 8 other modules and is used by 22."
+      "source": "ai",
+      "text": "Holds the system-level building blocks of the shop: the sales channel and its context, plus languages, countries, currencies, users and domains. Most other modules, including checkout, content and the storefront, depend on it, and recent work touches sales channel setup and snippet translation loading."
     },
     {
       "node_id": "M:src/Elasticsearch",
-      "source": "computed",
-      "text": "128 files and 17221 lines. Uses 7 other modules and is used by 2."
+      "source": "ai",
+      "text": "Provides the search-engine integration: it keeps product and admin search data indexed in Elasticsearch and answers search queries against it. Most other parts of the platform use it, and it relies heavily on the core framework."
     },
     {
       "node_id": "M:src/Storefront/(other)",
-      "source": "computed",
-      "text": "5 files and 553 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds test helpers for the storefront: shared behaviour for controller and page tests, a test authentication subscriber, and a theme runtime configuration test service. Several root-level modules depend on these helpers, and recent changes touched the page test behaviour."
     },
     {
       "node_id": "M:src/Storefront/(root)",
-      "source": "computed",
-      "text": "1 files and 49 lines. Uses 3 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names are read from outside this module. It depends on the storefront dependency-injection and framework modules, and the most changed file is `src/Storefront/Storefront.php`."
     },
     {
       "node_id": "M:src/Storefront/Checkout",
-      "source": "computed",
-      "text": "8 files and 1060 lines. Uses 5 other modules and is used by 3."
+      "source": "ai",
+      "text": "Holds the storefront side of the checkout: the cart facade shoppers use, handling of shipping and payment methods that become blocked or change during checkout, and customer group rules. Most other modules reach it through the root, and it builds on the core checkout and framework modules."
     },
     {
       "node_id": "M:src/Storefront/Controller",
-      "source": "computed",
-      "text": "36 files and 6382 lines. Uses 14 other modules and is used by 4."
+      "source": "ai",
+      "text": "Holds the web request handlers of the online shop's storefront, covering pages such as accounts, login and registration, cart, checkout, navigation, products and content. Most other modules reach it through the storefront setup, and recent work has been on authentication, cart line items and account orders."
     },
     {
       "node_id": "M:src/Storefront/DependencyInjection",
-      "source": "computed",
-      "text": "13 files and 2475 lines. Uses 15 other modules and is used by 1."
+      "source": "ai",
+      "text": "Wires the storefront part of the shop into the application's container at startup, through compiler passes and a configuration definition. Storefront theme, framework and page modules depend on it, and the most recent work is in its service and controller setup files."
     },
     {
       "node_id": "M:src/Storefront/Event",
-      "source": "computed",
-      "text": "17 files and 478 lines. Uses 4 other modules and is used by 7."
+      "source": "ai",
+      "text": "Defines the events the storefront fires while it handles a shopping request, such as rendering a page, redirecting a visitor, or letting plugins react before a storefront route runs. Controllers, pages and pagelets use these events, and the core framework provides the base classes they extend."
     },
     {
       "node_id": "M:src/Storefront/Framework",
-      "source": "computed",
-      "text": "101 files and 8273 lines. Uses 10 other modules and is used by 9."
+      "source": "ai",
+      "text": "Provides the framework layer of the online shop front end: routing of storefront requests, SEO-friendly page addresses, sales channel domains, captcha checks and theme support. Most other modules depend on it, and the storefront controllers and dependency wiring rely on it heavily."
     },
     {
       "node_id": "M:src/Storefront/Mcp",
-      "source": "computed",
-      "text": "1 files and 249 lines. Uses 2 other modules and is used by 1."
+      "source": "ai",
+      "text": "Provides a storefront tool for reading and changing theme configuration, exposed through the `ThemeConfigTool`. It builds on the core framework and the storefront theme, and is wired in from the root and the storefront dependency setup."
     },
     {
       "node_id": "M:src/Storefront/Migration",
-      "source": "computed",
-      "text": "11 files and 564 lines. Uses 3 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the storefront's database migration steps, mostly for theme settings such as theme media, help text and an active flag. It depends on the core framework and nothing else in the packet uses it, and recent changes are on theme migrations."
     },
     {
       "node_id": "M:src/Storefront/Page",
-      "source": "computed",
-      "text": "145 files and 8143 lines. Uses 10 other modules and is used by 4."
+      "source": "ai",
+      "text": "Builds the data for each storefront web page, such as product, search, checkout, account and wishlist pages, by loading what each page needs before it is shown. Controllers and the dependency wiring rely on it, and it sits on the core framework, system, checkout and content modules."
     },
     {
       "node_id": "M:src/Storefront/Pagelet",
-      "source": "computed",
-      "text": "35 files and 1626 lines. Uses 7 other modules and is used by 3."
+      "source": "ai",
+      "text": "Loads the parts of storefront pages that are rendered separately, such as the header, footer, menu, newsletter sign-up, country and state lists, guest wishlist and captcha. Page and controller code calls these loaders, and the most recent work touched the newsletter and captcha loaders."
     },
     {
       "node_id": "M:src/Storefront/Resources",
-      "source": "computed",
-      "text": "2 files and 22 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names are read by other modules, and it uses and is used by nothing in the packet. The only recent changes are to configuration files for packages and routes."
     },
     {
       "node_id": "M:src/Storefront/Resources/app/administration",
-      "source": "computed",
-      "text": "31 files and 4941 lines. Uses 1 other modules and is used by 0."
+      "source": "ai",
+      "text": "Holds the administration interface for the storefront part of the shop, covering the theme manager and storefront settings screens. It reads from the shared administration core and service layer, and no other module depends on it; the most changed files are in the theme manager and storefront settings."
     },
     {
       "node_id": "M:src/Storefront/Resources/app/storefront",
@@ -712,23 +712,23 @@
     },
     {
       "node_id": "M:src/Storefront/Storybook",
-      "source": "computed",
-      "text": "1 files and 180 lines. Uses 5 other modules and is used by 2."
+      "source": "ai",
+      "text": "Provides the storefront storybook support through `StorybookService`, which builds on the core framework, system and content modules. The storefront theme, dependency injection setup and a controller rely on it, and recent work has been on that same service file."
     },
     {
       "node_id": "M:src/Storefront/System",
-      "source": "computed",
-      "text": "1 files and 66 lines. Uses 3 other modules and is used by 2."
+      "source": "ai",
+      "text": "Covers the storefront's system-level support for sales channels, with `SalesChannelAnalyticsLoader` as its only public name. It relies on the core framework and system modules and is used by the root and the storefront's dependency setup and controllers."
     },
     {
       "node_id": "M:src/Storefront/Theme",
-      "source": "computed",
-      "text": "104 files and 12946 lines. Uses 8 other modules and is used by 5."
+      "source": "ai",
+      "text": "Manages storefront themes: their registration, lifecycle and runtime configuration, and compiling theme styles and plugin settings for the shop front. Most other modules depend on it, and it relies heavily on the core framework; recent work is on the theme service, compiler and config builder."
     },
     {
       "node_id": "M:vendor-bin/roave-backward-compatibility-check",
-      "source": "computed",
-      "text": "1 files and 15 lines. Uses 0 other modules and is used by 0."
+      "source": "ai",
+      "text": "The names do not show a single purpose; no public names, neighbours or changed files are listed for this module. Nothing in the packet says what it is for."
     }
   ],
   "edges": [
@@ -216043,7 +216043,7 @@
     },
     {
       "changes_12m": 5,
-      "exceptions": 2,
+      "exceptions": 4,
       "files": 1,
       "links_in": 4,
       "links_out": 3,
@@ -216143,7 +216143,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 2,
       "links_out": 2,
@@ -216383,7 +216383,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 1,
@@ -216403,7 +216403,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 1,
@@ -216443,7 +216443,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 5,
+      "exceptions": 10,
       "files": 1,
       "links_in": 0,
       "links_out": 8,
@@ -216863,7 +216863,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 4,
       "links_out": 2,
@@ -216903,7 +216903,7 @@
     },
     {
       "changes_12m": 1,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 4,
       "links_out": 6,
@@ -217273,7 +217273,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 2,
+      "exceptions": 4,
       "files": 1,
       "links_in": 1,
       "links_out": 7,
@@ -217383,7 +217383,7 @@
     },
     {
       "changes_12m": 6,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 5,
       "links_out": 5,
@@ -217993,7 +217993,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 1,
       "links_out": 5,
@@ -218333,7 +218333,7 @@
     },
     {
       "changes_12m": 8,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 36,
       "links_out": 2,
@@ -218353,7 +218353,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 2,
+      "exceptions": 4,
       "files": 1,
       "links_in": 1,
       "links_out": 3,
@@ -218703,7 +218703,7 @@
     },
     {
       "changes_12m": 11,
-      "exceptions": 9,
+      "exceptions": 18,
       "files": 1,
       "links_in": 4,
       "links_out": 46,
@@ -249933,7 +249933,7 @@
     },
     {
       "changes_12m": 3,
-      "exceptions": 1,
+      "exceptions": 2,
       "files": 1,
       "links_in": 0,
       "links_out": 5,
@@ -263763,7 +263763,7 @@
     },
     {
       "changes_12m": 6,
-      "exceptions": 0,
+      "exceptions": 4,
       "files": 1,
       "links_in": 0,
       "links_out": 67,
@@ -276183,7 +276183,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 2,
+      "exceptions": 3,
       "files": 1,
       "links_in": 0,
       "links_out": 14,
@@ -282583,7 +282583,7 @@
     },
     {
       "changes_12m": 2,
-      "exceptions": 4,
+      "exceptions": 8,
       "files": 1,
       "links_in": 1,
       "links_out": 151,
@@ -371413,7 +371413,7 @@
     },
     {
       "changes_12m": 569,
-      "exceptions": 36,
+      "exceptions": 64,
       "files": 291,
       "links_in": 301,
       "links_out": 28,
@@ -372193,7 +372193,7 @@
     },
     {
       "changes_12m": 2248,
-      "exceptions": 7,
+      "exceptions": 8,
       "files": 1369,
       "links_in": 1160,
       "links_out": 6515,
@@ -372203,7 +372203,7 @@
     },
     {
       "changes_12m": 300,
-      "exceptions": 15,
+      "exceptions": 19,
       "files": 176,
       "links_in": 61,
       "links_out": 392,
@@ -372213,7 +372213,7 @@
     },
     {
       "changes_12m": 3940,
-      "exceptions": 256,
+      "exceptions": 261,
       "files": 2315,
       "links_in": 17293,
       "links_out": 1286,
