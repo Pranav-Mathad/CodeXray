@@ -73,7 +73,7 @@
           "action": "move_symbol",
           "from": "M:billing",
           "symbol": "TaxTable",
-          "text": "Moving `TaxTable` removes the link.",
+          "text": "The candidate fix is to move `TaxTable` into `shared`.",
           "to": "M:shared"
         },
         "model": null,
@@ -124,7 +124,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`shared` has 1 link(s) into `billing` (shared/money/Rounding.src:3), while `billing` uses `shared` 22 times. `shared` is used by 3 files, so the loop couples them. Moving `TaxTable` removes the link.",
+      "summary": "`shared` has 1 link(s) into `billing` (shared/money/Rounding.src:3), while `billing` uses `shared` 22 times. `shared` is used by 3 files, so the loop couples them. The candidate fix is to move `TaxTable` into `shared`.",
       "targets": [
         {
           "node_id": "M:shared",

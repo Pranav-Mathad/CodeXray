@@ -323,7 +323,7 @@ def _fix(reader: _Reader) -> Fix:
         return Fix(text="", action="none")
     symbol = str(reader.raw("symbol"))
     return Fix(
-        text=f"Moving `{symbol}` removes the link.",
+        text=f"The candidate fix is to move `{symbol}` into `{reader.name('source')}`.",
         action="move_symbol",
         symbol=symbol,
         from_=reader.node("target"),

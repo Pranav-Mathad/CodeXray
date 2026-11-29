@@ -78,7 +78,7 @@
             "start_line": 3
           }
         ],
-        "claim": "`accounts` has 2 link(s) into `orders` (accounts/Profile.src:4), while `orders` uses `accounts` 30 times. `accounts` is used by 9 files, so the loop couples them. Moving `OrderStatus` removes the link.",
+        "claim": "`accounts` has 2 link(s) into `orders` (accounts/Profile.src:4), while `orders` uses `accounts` 30 times. `accounts` is used by 9 files, so the loop couples them. The candidate fix is to move `OrderStatus` into `accounts`.",
         "confidence": "medium",
         "facts_used": [
           "weak_links",
@@ -90,7 +90,7 @@
           "action": "move_symbol",
           "from": "M:orders",
           "symbol": "OrderStatus",
-          "text": "Moving `OrderStatus` removes the link.",
+          "text": "The candidate fix is to move `OrderStatus` into `accounts`.",
           "to": "M:accounts"
         },
         "model": null,
@@ -141,7 +141,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`accounts` has 2 link(s) into `orders` (accounts/Profile.src:4), while `orders` uses `accounts` 30 times. `accounts` is used by 9 files, so the loop couples them. Moving `OrderStatus` removes the link.",
+      "summary": "`accounts` has 2 link(s) into `orders` (accounts/Profile.src:4), while `orders` uses `accounts` 30 times. `accounts` is used by 9 files, so the loop couples them. The candidate fix is to move `OrderStatus` into `accounts`.",
       "targets": [
         {
           "node_id": "M:accounts",
@@ -410,7 +410,7 @@
             "start_line": 3
           }
         ],
-        "claim": "`storage` has 1 link(s) into `billing` (storage/Ledger.src:3), while `billing` uses `storage` 20 times. `storage` is used by 4 files, so the loop couples them. Moving `CurrencyCode` removes the link.",
+        "claim": "`storage` has 1 link(s) into `billing` (storage/Ledger.src:3), while `billing` uses `storage` 20 times. `storage` is used by 4 files, so the loop couples them. The candidate fix is to move `CurrencyCode` into `storage`.",
         "confidence": "medium",
         "facts_used": [
           "weak_links",
@@ -422,7 +422,7 @@
           "action": "move_symbol",
           "from": "M:billing",
           "symbol": "CurrencyCode",
-          "text": "Moving `CurrencyCode` removes the link.",
+          "text": "The candidate fix is to move `CurrencyCode` into `storage`.",
           "to": "M:storage"
         },
         "model": null,
@@ -473,7 +473,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`storage` has 1 link(s) into `billing` (storage/Ledger.src:3), while `billing` uses `storage` 20 times. `storage` is used by 4 files, so the loop couples them. Moving `CurrencyCode` removes the link.",
+      "summary": "`storage` has 1 link(s) into `billing` (storage/Ledger.src:3), while `billing` uses `storage` 20 times. `storage` is used by 4 files, so the loop couples them. The candidate fix is to move `CurrencyCode` into `storage`.",
       "targets": [
         {
           "node_id": "M:storage",
@@ -899,7 +899,7 @@
             "start_line": 3
           }
         ],
-        "claim": "`catalog` has 1 link(s) into `search` (catalog/Listing.src:3), while `search` uses `catalog` 16 times. `catalog` is used by 2 files, so the loop couples them. Moving `SortKey` removes the link.",
+        "claim": "`catalog` has 1 link(s) into `search` (catalog/Listing.src:3), while `search` uses `catalog` 16 times. `catalog` is used by 2 files, so the loop couples them. The candidate fix is to move `SortKey` into `catalog`.",
         "confidence": "medium",
         "facts_used": [
           "weak_links",
@@ -911,7 +911,7 @@
           "action": "move_symbol",
           "from": "M:search",
           "symbol": "SortKey",
-          "text": "Moving `SortKey` removes the link.",
+          "text": "The candidate fix is to move `SortKey` into `catalog`.",
           "to": "M:catalog"
         },
         "model": null,
@@ -962,7 +962,7 @@
         "simulated": true,
         "target_link_removed": true
       },
-      "summary": "`catalog` has 1 link(s) into `search` (catalog/Listing.src:3), while `search` uses `catalog` 16 times. `catalog` is used by 2 files, so the loop couples them. Moving `SortKey` removes the link.",
+      "summary": "`catalog` has 1 link(s) into `search` (catalog/Listing.src:3), while `search` uses `catalog` 16 times. `catalog` is used by 2 files, so the loop couples them. The candidate fix is to move `SortKey` into `catalog`.",
       "targets": [
         {
           "node_id": "M:catalog",
